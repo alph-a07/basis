@@ -16,14 +16,30 @@ import kotlinx.serialization.encoding.Encoder
  */
 @Serializable(with = VariantStateKeySerializer::class)
 public data class VariantStateKey(
-    public val variant: VariantId,
+    public val variant: ComponentVariant,
     public val state: StateId,
-)
+) {
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is VariantStateKey) return false
+
+        return variant.name.equals(other.variant.name, ignoreCase = true) && state == other.state
+    }
+
+    override fun hashCode(): Int {
+        var result = variant.name.lowercase().hashCode()
+        result = 31 * result + state.hashCode()
+
+        return result
+    }
+}
 
 /**
  * Serializer for [VariantStateKey] serializing into a `'Variant.State'` string format.
  */
 public object VariantStateKeySerializer : KSerializer<VariantStateKey> {
+
     override val descriptor: SerialDescriptor =
         PrimitiveSerialDescriptor("VariantStateKey", PrimitiveKind.STRING)
 
@@ -36,8 +52,13 @@ public object VariantStateKeySerializer : KSerializer<VariantStateKey> {
         val parts = raw.split('.', limit = 2)
         require(parts.size == 2) { "Expected format 'Variant.State', was '$raw'." }
 
+        val variantName = parts[0]
+        val variant =
+            BaseVariant.entries.firstOrNull { it.name.equals(variantName, ignoreCase = true) }
+                ?: ComponentVariant.of(variantName)
+
         return VariantStateKey(
-            variant = VariantId.valueOf(parts[0]),
+            variant = variant,
             state = StateId.valueOf(parts[1]),
         )
     }

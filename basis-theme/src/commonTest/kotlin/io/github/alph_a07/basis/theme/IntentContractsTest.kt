@@ -27,6 +27,7 @@ import io.github.alph_a07.basis.theme.intent.controls.MotionConstraint
 import io.github.alph_a07.basis.theme.intent.controls.TouchTargetConstraint
 import io.github.alph_a07.basis.theme.intent.controls.TypographyConstraints
 import io.github.alph_a07.basis.theme.intent.controls.WeightClamp
+import io.github.alph_a07.basis.theme.intent.controls.overrides.BaseVariant
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ColorTokenOverrides
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentExtraPatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
@@ -43,7 +44,6 @@ import io.github.alph_a07.basis.theme.intent.controls.overrides.SurfaceColorOver
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
 import io.github.alph_a07.basis.theme.intent.controls.overrides.Treatment
 import io.github.alph_a07.basis.theme.intent.controls.overrides.UniversalStylePatch
-import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantStateKey
 import io.github.alph_a07.basis.theme.intent.dedupedCandidates
 import io.github.alph_a07.basis.theme.intent.excessSupportingColorCount
@@ -194,11 +194,11 @@ internal class IntentContractsTest {
                     ),
                 extra = ComponentExtraPatch.Surface(depth = DepthTokenPath.Level2),
             )
-        val key = VariantStateKey(VariantId.Primary, StateId.Pressed)
+        val key = VariantStateKey(BaseVariant.Primary, StateId.Pressed)
         val overrideSet =
             ComponentOverride(
                 all = patch,
-                byVariant = mapOf(VariantId.Primary to patch),
+                byVariant = mapOf(BaseVariant.Primary to patch),
                 byState = mapOf(StateId.Pressed to patch),
                 byVariantState = mapOf(key to patch),
             )

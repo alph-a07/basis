@@ -23,7 +23,7 @@ When resolving styles for a component, Basis evaluates patches in strict order (
 2. **`ControlIntent` Component Overrides**, from least to most specific:
    - **`all`**: Applied to every variant and state.
    - **`byState`**: Targets a specific interaction state (`StateId`).
-   - **`byVariant`**: Targets a specific variant (`VariantId`).
+   - **`byVariant`**: Targets a specific variant (`BaseVariant` or `ComponentVariant`).
    - **`byVariantState`**: Most specific — targets a variant-and-state key (`VariantStateKey`).
 3. **Per-Instance Call-Site Parameters** — modifiers or arguments passed directly at the composable call site.
 

@@ -21,6 +21,7 @@ import io.github.alph_a07.basis.theme.intent.controls.ContrastConstraint
 import io.github.alph_a07.basis.theme.intent.controls.ModeControl
 import io.github.alph_a07.basis.theme.intent.controls.MotionConstraint
 import io.github.alph_a07.basis.theme.intent.controls.TouchTargetConstraint
+import io.github.alph_a07.basis.theme.intent.controls.overrides.BaseVariant
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverride
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
@@ -31,7 +32,6 @@ import io.github.alph_a07.basis.theme.intent.controls.overrides.StateId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
 import io.github.alph_a07.basis.theme.intent.controls.overrides.Treatment
 import io.github.alph_a07.basis.theme.intent.controls.overrides.UniversalStylePatch
-import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId
 import io.github.alph_a07.basis.theme.resolution.constants.BaseTables
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
@@ -431,7 +431,7 @@ class ResolvePipelineTest {
     @Test
     fun componentFamilyPrefsConfiguredWithoutInstanceLevelContamination() {
         val surfaceId = ComponentId.Surface
-        val primaryVariant = VariantId.Primary
+        val primaryVariant = BaseVariant.Primary
         val pressedState = StateId.Pressed
 
         val allPatch =

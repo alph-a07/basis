@@ -3,8 +3,8 @@ package io.github.alph_a07.basis.theme.resolution.component
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverride
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentVariant
 import io.github.alph_a07.basis.theme.intent.controls.overrides.StateId
-import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantStateKey
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
 
@@ -31,7 +31,7 @@ import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
  */
 public fun resolveComponentStyle(
     id: ComponentId,
-    variant: VariantId? = null,
+    variant: ComponentVariant? = null,
     state: StateId? = null,
     override: ComponentOverride? = null,
     theme: ResolvedTheme,
@@ -39,10 +39,21 @@ public fun resolveComponentStyle(
     val variantStatePatch =
         if (variant != null && state != null) {
             override?.byVariantState?.get(VariantStateKey(variant, state))
+                ?: override?.byVariantState?.entries?.firstOrNull {
+                    it.key.variant.name.equals(variant.name, ignoreCase = true) && it.key.state == state
+                }?.value
         } else {
             null
         }
-    val variantPatch = if (variant != null) override?.byVariant?.get(variant) else null
+    val variantPatch =
+        if (variant != null) {
+            override?.byVariant?.get(variant)
+                ?: override?.byVariant?.entries?.firstOrNull {
+                    it.key.name.equals(variant.name, ignoreCase = true)
+                }?.value
+        } else {
+            null
+        }
     val statePatch = if (state != null) override?.byState?.get(state) else null
     val allPatch = override?.all
 
@@ -84,7 +95,7 @@ public fun resolveComponentStyle(
  */
 public fun resolveComponentStyle(
     id: ComponentId,
-    variant: VariantId? = null,
+    variant: ComponentVariant? = null,
     state: StateId? = null,
     overrides: ComponentOverrides? = null,
     theme: ResolvedTheme,

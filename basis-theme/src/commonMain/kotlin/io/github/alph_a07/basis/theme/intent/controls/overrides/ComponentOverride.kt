@@ -16,7 +16,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 public data class ComponentOverride(
     public val all: ComponentStylePatch? = null,
-    public val byVariant: Map<VariantId, ComponentStylePatch> = emptyMap(),
+    public val byVariant: Map<ComponentVariant, ComponentStylePatch> = emptyMap(),
     public val byState: Map<StateId, ComponentStylePatch> = emptyMap(),
     public val byVariantState: Map<VariantStateKey, ComponentStylePatch> = emptyMap(),
 )

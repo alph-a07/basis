@@ -1,16 +1,17 @@
 package io.github.alph_a07.basis.theme.resolution.component
 
 import io.github.alph_a07.basis.theme.intent.BasisIntent
+import io.github.alph_a07.basis.theme.intent.controls.overrides.BaseVariant
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentExtraPatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverride
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentStylePatch
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentVariant
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ProminenceTier
 import io.github.alph_a07.basis.theme.intent.controls.overrides.StateId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.Treatment
 import io.github.alph_a07.basis.theme.intent.controls.overrides.UniversalStylePatch
-import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantStateKey
 import io.github.alph_a07.basis.theme.resolution.resolve
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
@@ -92,17 +93,17 @@ class ComponentStyleResolutionTest {
             ComponentOverride(
                 all = all,
                 byState = mapOf(StateId.Pressed to byState),
-                byVariant = mapOf(VariantId.Filled to byVariant),
+                byVariant = mapOf(BaseVariant.Filled to byVariant),
                 byVariantState =
                     mapOf(
-                        VariantStateKey(VariantId.Filled, StateId.Pressed) to byVariantState,
+                        VariantStateKey(BaseVariant.Filled, StateId.Pressed) to byVariantState,
                     ),
             )
 
         val resolved =
             resolveComponentStyle(
                 id = ComponentId.Surface,
-                variant = VariantId.Filled,
+                variant = BaseVariant.Filled,
                 state = StateId.Pressed,
                 override = override,
                 theme = theme,
@@ -135,13 +136,13 @@ class ComponentStyleResolutionTest {
             ComponentOverride(
                 all = all,
                 byState = mapOf(StateId.Hovered to byState),
-                byVariant = mapOf(VariantId.Outlined to byVariant),
+                byVariant = mapOf(BaseVariant.Outlined to byVariant),
             )
 
         val resolved =
             resolveComponentStyle(
                 id = ComponentId.Surface,
-                variant = VariantId.Outlined,
+                variant = BaseVariant.Outlined,
                 state = StateId.Hovered,
                 override = override,
                 theme = theme,
@@ -217,13 +218,13 @@ class ComponentStyleResolutionTest {
         val override =
             ComponentOverride(
                 all = ComponentStylePatch(extra = allSurface),
-                byVariant = mapOf(VariantId.Primary to ComponentStylePatch(extra = variantSurface)),
+                byVariant = mapOf(BaseVariant.Primary to ComponentStylePatch(extra = variantSurface)),
             )
 
         val resolved =
             resolveComponentStyle(
                 id = ComponentId.Surface,
-                variant = VariantId.Primary,
+                variant = BaseVariant.Primary,
                 override = override,
                 theme = theme,
             )
@@ -380,5 +381,56 @@ class ComponentStyleResolutionTest {
             )
 
         assertEquals(DepthTokenPath.Level3.resolveIn(theme.depth), resolved.universal.depth)
+    }
+
+    @Test
+    fun resolveComponentStyle_customComponentVariant_resolvesMatchingPatch() {
+        val recessed = ComponentVariant.of("Recessed")
+        val patch =
+            ComponentStylePatch(
+                universal = UniversalStylePatch(prominence = ProminenceTier.Quiet),
+            )
+        val override =
+            ComponentOverride(
+                byVariant = mapOf(recessed to patch),
+            )
+
+        val resolved =
+            resolveComponentStyle(
+                id = ComponentId.Surface,
+                variant = ComponentVariant.of("Recessed"),
+                override = override,
+                theme = theme,
+            )
+
+        assertEquals(ProminenceTier.Quiet, resolved.universal.prominence)
+    }
+
+    @Test
+    fun resolveComponentStyle_variantDelegation_resolvesByNameMatch() {
+        val patch =
+            ComponentStylePatch(
+                universal = UniversalStylePatch(prominence = ProminenceTier.Primary),
+            )
+        val override =
+            ComponentOverride(
+                byVariant = mapOf(BaseVariant.Elevated to patch),
+            )
+
+        // Custom variant instance with identical name delegates/matches to BaseVariant.Elevated
+        val customElevated =
+            object : ComponentVariant {
+                override val name: String = "Elevated"
+            }
+
+        val resolved =
+            resolveComponentStyle(
+                id = ComponentId.Surface,
+                variant = customElevated,
+                override = override,
+                theme = theme,
+            )
+
+        assertEquals(ProminenceTier.Primary, resolved.universal.prominence)
     }
 }
