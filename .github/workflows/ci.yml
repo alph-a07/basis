@@ -132,7 +132,7 @@ jobs:
 
   summary:
     runs-on: ubuntu-latest
-    needs: [build, instrumentation]
+    needs: [ build, instrumentation ]
     if: always()
     steps:
       - uses: actions/checkout@v4
