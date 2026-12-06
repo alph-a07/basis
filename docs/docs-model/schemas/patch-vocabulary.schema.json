@@ -1,8 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://basis.alph-a07.github.io/schemas/patch-vocabulary.schema.json",
-  "title": "PatchVocabularyDocument",
-  "description": "Schema for the Basis design system patch vocabulary and token ladders.",
+  "title": "Patch-vocabulary",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -14,18 +12,19 @@
   ],
   "properties": {
     "schemaVersion": {
-      "type": "string",
-      "pattern": "^\\d+\\.\\d+\\.\\d+$",
-      "description": "Semantic schema version, e.g. 0.2.0."
+      "type": "string"
     },
     "provenance": {
       "type": "string",
-      "enum": ["generated"],
-      "description": "Origin of the document."
+      "enum": [
+        "generated"
+      ]
     },
     "source": {
       "type": "object",
-      "required": ["commit"],
+      "required": [
+        "commit"
+      ],
       "properties": {
         "commit": {
           "type": "string"
@@ -35,116 +34,157 @@
     },
     "universalFields": {
       "type": "array",
-      "minItems": 10,
-      "maxItems": 10,
       "items": {
-        "$ref": "#/definitions/UniversalFieldDoc"
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "summary"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "typeName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "values": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pathType": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "since": {
+            "type": "string"
+          },
+          "deprecated": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
       }
     },
     "extraFamilies": {
       "type": "array",
-      "minItems": 5,
-      "maxItems": 5,
       "items": {
-        "$ref": "#/definitions/ExtraFamilyDoc"
+        "type": "object",
+        "required": [
+          "family",
+          "summary",
+          "fields"
+        ],
+        "properties": {
+          "family": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "type",
+                "pathType",
+                "summary"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "pathType": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "since": {
+                  "type": "string"
+                },
+                "deprecated": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "since": {
+            "type": "string"
+          },
+          "deprecated": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
       }
     },
     "pathTypes": {
       "type": "array",
       "items": {
-        "$ref": "#/definitions/PathTypeDoc"
+        "type": "object",
+        "required": [
+          "pathType",
+          "prefix",
+          "ladder"
+        ],
+        "properties": {
+          "pathType": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "ladder": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "since": {
+            "type": "string"
+          },
+          "deprecated": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
       }
     }
   },
-  "additionalProperties": false,
-  "definitions": {
-    "UniversalFieldDoc": {
-      "type": "object",
-      "required": ["name", "type", "summary"],
-      "properties": {
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string",
-          "enum": ["enum", "tokenPath"]
-        },
-        "typeName": {
-          "type": "string"
-        },
-        "summary": {
-          "type": "string"
-        },
-        "values": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "pathType": {
-          "type": "string"
-        }
-      },
-      "additionalProperties": false
-    },
-    "ExtraFieldDoc": {
-      "type": "object",
-      "required": ["name", "type", "pathType", "summary"],
-      "properties": {
-        "name": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string",
-          "enum": ["tokenPath"]
-        },
-        "pathType": {
-          "type": "string"
-        },
-        "summary": {
-          "type": "string"
-        }
-      },
-      "additionalProperties": false
-    },
-    "ExtraFamilyDoc": {
-      "type": "object",
-      "required": ["family", "summary", "fields"],
-      "properties": {
-        "family": {
-          "type": "string",
-          "enum": ["Surface", "Icon", "Divider", "Interactive", "Spacer"]
-        },
-        "summary": {
-          "type": "string"
-        },
-        "fields": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/ExtraFieldDoc"
-          }
-        }
-      },
-      "additionalProperties": false
-    },
-    "PathTypeDoc": {
-      "type": "object",
-      "required": ["pathType", "prefix", "ladder"],
-      "properties": {
-        "pathType": {
-          "type": "string"
-        },
-        "prefix": {
-          "type": "string"
-        },
-        "ladder": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "additionalProperties": false
-    }
-  }
+  "additionalProperties": false
 }

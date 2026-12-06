@@ -14,6 +14,10 @@ async function generate() {
     { in: 'components.schema.json', out: 'components.d.ts' },
     { in: 'intent.schema.json', out: 'intent.d.ts' },
     { in: 'patch-vocabulary.schema.json', out: 'patch-vocabulary.d.ts' },
+    { in: 'modifiers.schema.json', out: 'modifiers.d.ts' },
+    { in: 'tokens.schema.json', out: 'tokens.d.ts' },
+    { in: 'samples.schema.json', out: 'samples.d.ts' },
+    { in: 'references.schema.json', out: 'references.d.ts' },
     { in: 'sidecar.schema.json', out: 'sidecar.d.ts' },
   ];
 
@@ -39,6 +43,10 @@ async function generate() {
 export * from './components';
 export * from './intent';
 export * from './patch-vocabulary';
+export * from './modifiers';
+export * from './tokens';
+export * from './samples';
+export * from './references';
 export * from './sidecar';
 `;
   fs.writeFileSync(path.join(typesDir, 'index.ts'), indexTs, 'utf-8');

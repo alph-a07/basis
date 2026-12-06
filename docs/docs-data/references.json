@@ -1,0 +1,837 @@
+{
+  "schemaVersion": "0.2.0",
+  "provenance": "generated",
+  "source": {
+    "commit": "ec43a688624d92e27abb171c4aaf12233d9c8485"
+  },
+  "references": [
+    {
+      "symbol": "Alignment",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/Alignment",
+      "title": "androidx.compose.ui.Alignment"
+    },
+    {
+      "symbol": "Alignment.Center",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/Alignment#Center()",
+      "title": "Alignment.Center"
+    },
+    {
+      "symbol": "Balanced",
+      "kind": "internal",
+      "href": "/docs/theming/set-brand",
+      "title": "BrandPresence.Balanced"
+    },
+    {
+      "symbol": "BasisIntent",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference",
+      "title": "BasisIntent root declaration"
+    },
+    {
+      "symbol": "BasisSurface",
+      "kind": "internal",
+      "href": "/docs/components/surface",
+      "title": "BasisSurface component"
+    },
+    {
+      "symbol": "BasisSurfaceDefaults",
+      "kind": "internal",
+      "href": "/docs/components/surface/api",
+      "title": "BasisSurfaceDefaults"
+    },
+    {
+      "symbol": "BasisSurfaceDefaults.shape",
+      "kind": "internal",
+      "href": "/docs/components/surface/api",
+      "title": "BasisSurfaceDefaults.shape"
+    },
+    {
+      "symbol": "BasisTheme",
+      "kind": "internal",
+      "href": "/docs/getting-started/quickstart",
+      "title": "BasisTheme ambient provider"
+    },
+    {
+      "symbol": "BasisTheme.colors",
+      "kind": "internal",
+      "href": "/docs/theming/set-brand",
+      "title": "BasisTheme.colors"
+    },
+    {
+      "symbol": "BasisTheme.colors.border",
+      "kind": "internal",
+      "href": "/docs/theming/set-brand",
+      "title": "BasisTheme.colors.border"
+    },
+    {
+      "symbol": "BasisTheme.colors.surface",
+      "kind": "internal",
+      "href": "/docs/theming/set-brand",
+      "title": "BasisTheme.colors.surface"
+    },
+    {
+      "symbol": "BasisTheme.depth",
+      "kind": "external",
+      "href": "https://github.com/alph-a07/basis/blob/main/basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/tokens/scalars/DepthTokens.kt",
+      "title": "BasisTheme.depth (DepthTokens: level1, level2, level3, level4)"
+    },
+    {
+      "symbol": "BasisTheme.minTouchTarget",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-min-touch-target",
+      "title": "BasisTheme.minTouchTarget"
+    },
+    {
+      "symbol": "BasisTheme.motion",
+      "kind": "external",
+      "href": "https://github.com/alph-a07/basis/blob/main/basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/tokens/motion/MotionTokens.kt",
+      "title": "BasisTheme.motion (MotionTokens)"
+    },
+    {
+      "symbol": "BasisTheme.radius",
+      "kind": "external",
+      "href": "https://github.com/alph-a07/basis/blob/main/basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/tokens/scalars/RadiusTokens.kt",
+      "title": "BasisTheme.radius (RadiusTokens)"
+    },
+    {
+      "symbol": "BasisTheme.spacing",
+      "kind": "external",
+      "href": "https://github.com/alph-a07/basis/blob/main/basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/tokens/scalars/SpacingTokens.kt",
+      "title": "BasisTheme.spacing (SpacingTokens)"
+    },
+    {
+      "symbol": "Boolean",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-boolean/",
+      "title": "kotlin.Boolean"
+    },
+    {
+      "symbol": "BorderStroke",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/foundation/BorderStroke",
+      "title": "androidx.compose.foundation.BorderStroke"
+    },
+    {
+      "symbol": "BrandPresence",
+      "kind": "internal",
+      "href": "/docs/theming/set-brand",
+      "title": "BrandPresence"
+    },
+    {
+      "symbol": "BrandPresence.Balanced",
+      "kind": "internal",
+      "href": "/docs/theming/set-brand",
+      "title": "BrandPresence.Balanced"
+    },
+    {
+      "symbol": "Brush",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Brush",
+      "title": "androidx.compose.ui.graphics.Brush"
+    },
+    {
+      "symbol": "CircleShape",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/foundation/shape/CircleShape",
+      "title": "androidx.compose.foundation.shape.CircleShape"
+    },
+    {
+      "symbol": "Color",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color",
+      "title": "androidx.compose.ui.graphics.Color"
+    },
+    {
+      "symbol": "Color.Black",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color#Black()",
+      "title": "Color.Black"
+    },
+    {
+      "symbol": "Color.Transparent",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color#Transparent()",
+      "title": "Color.Transparent"
+    },
+    {
+      "symbol": "Color.Unspecified",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color#Unspecified()",
+      "title": "Color.Unspecified"
+    },
+    {
+      "symbol": "Color.White",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Color#White()",
+      "title": "Color.White"
+    },
+    {
+      "symbol": "ColorSpec",
+      "kind": "internal",
+      "href": "/docs/theming/set-brand",
+      "title": "ColorSpec"
+    },
+    {
+      "symbol": "ColorTokenPath",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "ColorTokenPath"
+    },
+    {
+      "symbol": "ColorTokenPath.SurfaceDefault",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "ColorTokenPath.SurfaceDefault"
+    },
+    {
+      "symbol": "ComponentId",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "ComponentId"
+    },
+    {
+      "symbol": "ComponentId.Surface",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "ComponentId.Surface"
+    },
+    {
+      "symbol": "ComponentOverrides",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "ComponentOverrides"
+    },
+    {
+      "symbol": "Composable",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/runtime/Composable",
+      "title": "androidx.compose.runtime.Composable"
+    },
+    {
+      "symbol": "ConstraintsControl",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#controlintent",
+      "title": "ConstraintsControl"
+    },
+    {
+      "symbol": "ConstraintsControl.minTouchTarget",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#controlintent",
+      "title": "ConstraintsControl.minTouchTarget"
+    },
+    {
+      "symbol": "ContentDrawScope",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/drawscope/ContentDrawScope",
+      "title": "androidx.compose.ui.graphics.drawscope.ContentDrawScope"
+    },
+    {
+      "symbol": "ContrastConstraint",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#controlintent",
+      "title": "ContrastConstraint"
+    },
+    {
+      "symbol": "ControlIntent",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#controlintent",
+      "title": "ControlIntent"
+    },
+    {
+      "symbol": "DepthSpec",
+      "kind": "external",
+      "href": "https://github.com/alph-a07/basis/blob/main/basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/tokens/scalars/DepthTokens.kt",
+      "title": "io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec"
+    },
+    {
+      "symbol": "DomainIntent",
+      "kind": "internal",
+      "href": "/docs/theming/mood-domain",
+      "title": "DomainIntent"
+    },
+    {
+      "symbol": "Double",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-double/",
+      "title": "kotlin.Double"
+    },
+    {
+      "symbol": "Dp",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/Dp",
+      "title": "androidx.compose.ui.unit.Dp"
+    },
+    {
+      "symbol": "Dp.Hairline",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/Dp#Hairline()",
+      "title": "Dp.Hairline"
+    },
+    {
+      "symbol": "Dp.Infinity",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/Dp#Infinity()",
+      "title": "Dp.Infinity"
+    },
+    {
+      "symbol": "Dp.Unspecified",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/Dp#Unspecified()",
+      "title": "Dp.Unspecified"
+    },
+    {
+      "symbol": "DpValue",
+      "kind": "external",
+      "href": "https://github.com/alph-a07/basis/blob/main/basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/core/DpValue.kt",
+      "title": "io.github.alph_a07.basis.theme.core.DpValue"
+    },
+    {
+      "symbol": "DrawScope",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/drawscope/DrawScope",
+      "title": "androidx.compose.ui.graphics.drawscope.DrawScope"
+    },
+    {
+      "symbol": "Float",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-float/",
+      "title": "kotlin.Float"
+    },
+    {
+      "symbol": "FontControl",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#controlintent",
+      "title": "FontControl"
+    },
+    {
+      "symbol": "IdentityIntent",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#identityintent",
+      "title": "IdentityIntent"
+    },
+    {
+      "symbol": "Indication",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/foundation/Indication",
+      "title": "androidx.compose.foundation.Indication"
+    },
+    {
+      "symbol": "Int",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-int/",
+      "title": "kotlin.Int"
+    },
+    {
+      "symbol": "InteractionPattern",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#interactionpattern",
+      "title": "InteractionPattern"
+    },
+    {
+      "symbol": "InteractionSource",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/foundation/interaction/InteractionSource",
+      "title": "androidx.compose.foundation.interaction.InteractionSource"
+    },
+    {
+      "symbol": "LayoutDirection",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/LayoutDirection",
+      "title": "androidx.compose.ui.unit.LayoutDirection"
+    },
+    {
+      "symbol": "List",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-list/",
+      "title": "kotlin.collections.List"
+    },
+    {
+      "symbol": "LocalBasisContentColor",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "LocalBasisContentColor composition local"
+    },
+    {
+      "symbol": "LocalBasisTheme",
+      "kind": "internal",
+      "href": "/docs/theming/dark-mode",
+      "title": "LocalBasisTheme composition local"
+    },
+    {
+      "symbol": "Long",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-long/",
+      "title": "kotlin.Long"
+    },
+    {
+      "symbol": "Map",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-map/",
+      "title": "kotlin.collections.Map"
+    },
+    {
+      "symbol": "MinMaxLevels",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#controlintent",
+      "title": "MinMaxLevels"
+    },
+    {
+      "symbol": "ModeControl",
+      "kind": "internal",
+      "href": "/docs/theming/dark-mode",
+      "title": "ModeControl"
+    },
+    {
+      "symbol": "Modifier",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier",
+      "title": "androidx.compose.ui.Modifier"
+    },
+    {
+      "symbol": "Modifier.basisBorder",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-border",
+      "title": "Modifier.basisBorder"
+    },
+    {
+      "symbol": "Modifier.basisClearAndSetSemantics",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-clear-and-set-semantics",
+      "title": "Modifier.basisClearAndSetSemantics"
+    },
+    {
+      "symbol": "Modifier.basisClickable",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-clickable",
+      "title": "Modifier.basisClickable"
+    },
+    {
+      "symbol": "Modifier.basisClip",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-clip",
+      "title": "Modifier.basisClip"
+    },
+    {
+      "symbol": "Modifier.basisFocusRing",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-focus-ring",
+      "title": "Modifier.basisFocusRing"
+    },
+    {
+      "symbol": "Modifier.basisFocusable",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-focusable",
+      "title": "Modifier.basisFocusable"
+    },
+    {
+      "symbol": "Modifier.basisIndication",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-indication",
+      "title": "Modifier.basisIndication"
+    },
+    {
+      "symbol": "Modifier.basisMinTouchTarget",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-min-touch-target",
+      "title": "Modifier.basisMinTouchTarget"
+    },
+    {
+      "symbol": "Modifier.basisModifier",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-surface",
+      "title": "Modifier.basisModifier"
+    },
+    {
+      "symbol": "Modifier.basisPadding",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-padding",
+      "title": "Modifier.basisPadding"
+    },
+    {
+      "symbol": "Modifier.basisSelectable",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-selectable",
+      "title": "Modifier.basisSelectable"
+    },
+    {
+      "symbol": "Modifier.basisSemantics",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-semantics",
+      "title": "Modifier.basisSemantics"
+    },
+    {
+      "symbol": "Modifier.basisSurface",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-surface",
+      "title": "Modifier.basisSurface"
+    },
+    {
+      "symbol": "Modifier.basisToggleable",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-toggleable",
+      "title": "Modifier.basisToggleable"
+    },
+    {
+      "symbol": "Modifier.basisTouchTarget",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-min-touch-target",
+      "title": "Modifier.basisMinTouchTarget"
+    },
+    {
+      "symbol": "MoodIntent",
+      "kind": "internal",
+      "href": "/docs/theming/mood-domain",
+      "title": "MoodIntent"
+    },
+    {
+      "symbol": "MoodKnobs",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#moodknobs",
+      "title": "MoodKnobs"
+    },
+    {
+      "symbol": "MoodPreset",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#moodpreset",
+      "title": "MoodPreset"
+    },
+    {
+      "symbol": "MotionConstraint",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#controlintent",
+      "title": "MotionConstraint"
+    },
+    {
+      "symbol": "MutableInteractionSource",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/foundation/interaction/MutableInteractionSource",
+      "title": "androidx.compose.foundation.interaction.MutableInteractionSource"
+    },
+    {
+      "symbol": "OverrideValue",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "OverrideValue"
+    },
+    {
+      "symbol": "OverrideValue.Color",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "OverrideValue.Color"
+    },
+    {
+      "symbol": "ProductDomain",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#productdomain",
+      "title": "ProductDomain"
+    },
+    {
+      "symbol": "RectangleShape",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/RectangleShape",
+      "title": "androidx.compose.ui.graphics.RectangleShape"
+    },
+    {
+      "symbol": "Role",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role",
+      "title": "androidx.compose.ui.semantics.Role"
+    },
+    {
+      "symbol": "Role.Button",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role#Button()",
+      "title": "androidx.compose.ui.semantics.Role.Button"
+    },
+    {
+      "symbol": "Role.Checkbox",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role#Checkbox()",
+      "title": "androidx.compose.ui.semantics.Role.Checkbox"
+    },
+    {
+      "symbol": "Role.DropdownList",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role#DropdownList()",
+      "title": "androidx.compose.ui.semantics.Role.DropdownList"
+    },
+    {
+      "symbol": "Role.Image",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role#Image()",
+      "title": "androidx.compose.ui.semantics.Role.Image"
+    },
+    {
+      "symbol": "Role.None",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role",
+      "title": "androidx.compose.ui.semantics.Role (None / Unassigned)"
+    },
+    {
+      "symbol": "Role.RadioButton",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role#RadioButton()",
+      "title": "androidx.compose.ui.semantics.Role.RadioButton"
+    },
+    {
+      "symbol": "Role.Switch",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role#Switch()",
+      "title": "androidx.compose.ui.semantics.Role.Switch"
+    },
+    {
+      "symbol": "Role.Tab",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/Role#Tab()",
+      "title": "androidx.compose.ui.semantics.Role.Tab"
+    },
+    {
+      "symbol": "RoundedCornerShape",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/foundation/shape/RoundedCornerShape",
+      "title": "androidx.compose.foundation.shape.RoundedCornerShape"
+    },
+    {
+      "symbol": "SemanticsPropertyReceiver",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/semantics/SemanticsPropertyReceiver",
+      "title": "androidx.compose.ui.semantics.SemanticsPropertyReceiver"
+    },
+    {
+      "symbol": "Set",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-set/",
+      "title": "kotlin.collections.Set"
+    },
+    {
+      "symbol": "Shape",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/Shape",
+      "title": "androidx.compose.ui.graphics.Shape"
+    },
+    {
+      "symbol": "SolidColor",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/SolidColor",
+      "title": "androidx.compose.ui.graphics.SolidColor"
+    },
+    {
+      "symbol": "String",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-string/",
+      "title": "kotlin.String"
+    },
+    {
+      "symbol": "SurfaceColors",
+      "kind": "internal",
+      "href": "/docs/theming/dark-mode#3-surface-lightness-steps",
+      "title": "SurfaceColors"
+    },
+    {
+      "symbol": "SurfaceColors.inverse",
+      "kind": "internal",
+      "href": "/docs/theming/dark-mode#3-surface-lightness-steps",
+      "title": "SurfaceColors.inverse"
+    },
+    {
+      "symbol": "SurfaceVariant",
+      "kind": "internal",
+      "href": "/docs/components/surface/api",
+      "title": "SurfaceVariant"
+    },
+    {
+      "symbol": "SurfaceVariant.Default",
+      "kind": "internal",
+      "href": "/docs/components/surface/api",
+      "title": "SurfaceVariant.Default"
+    },
+    {
+      "symbol": "TextUnit",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/TextUnit",
+      "title": "androidx.compose.ui.unit.TextUnit"
+    },
+    {
+      "symbol": "TextUnit.Unspecified",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/unit/TextUnit#Unspecified()",
+      "title": "TextUnit.Unspecified"
+    },
+    {
+      "symbol": "ThemeMode",
+      "kind": "internal",
+      "href": "/docs/theming/dark-mode",
+      "title": "ThemeMode"
+    },
+    {
+      "symbol": "ThemeMode.Dark",
+      "kind": "internal",
+      "href": "/docs/theming/dark-mode",
+      "title": "ThemeMode.Dark"
+    },
+    {
+      "symbol": "ThemeMode.Light",
+      "kind": "internal",
+      "href": "/docs/theming/dark-mode",
+      "title": "ThemeMode.Light"
+    },
+    {
+      "symbol": "TokenOverrides",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "TokenOverrides"
+    },
+    {
+      "symbol": "TokenOverrides.paths",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "TokenOverrides.paths"
+    },
+    {
+      "symbol": "TouchTargetConstraint",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#controlintent",
+      "title": "TouchTargetConstraint"
+    },
+    {
+      "symbol": "Treatment",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "Treatment visual archetype"
+    },
+    {
+      "symbol": "TypographyConstraints",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#controlintent",
+      "title": "TypographyConstraints"
+    },
+    {
+      "symbol": "TypographyIdentity",
+      "kind": "internal",
+      "href": "/docs/theming/intent-reference#typographyidentity",
+      "title": "TypographyIdentity"
+    },
+    {
+      "symbol": "TypographyTokenPath",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "TypographyTokenPath"
+    },
+    {
+      "symbol": "Unit",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-unit/",
+      "title": "kotlin.Unit"
+    },
+    {
+      "symbol": "basisBorder",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-border",
+      "title": "basisBorder modifier"
+    },
+    {
+      "symbol": "basisClearAndSetSemantics",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-clear-and-set-semantics",
+      "title": "basisClearAndSetSemantics modifier"
+    },
+    {
+      "symbol": "basisClickable",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-clickable",
+      "title": "basisClickable modifier"
+    },
+    {
+      "symbol": "basisClip",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-clip",
+      "title": "basisClip modifier"
+    },
+    {
+      "symbol": "basisFocusRing",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-focus-ring",
+      "title": "basisFocusRing modifier"
+    },
+    {
+      "symbol": "basisFocusable",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-focusable",
+      "title": "basisFocusable modifier"
+    },
+    {
+      "symbol": "basisIndication",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-indication",
+      "title": "basisIndication modifier"
+    },
+    {
+      "symbol": "basisMinTouchTarget",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-min-touch-target",
+      "title": "basisMinTouchTarget modifier"
+    },
+    {
+      "symbol": "basisModifier",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-surface",
+      "title": "basisModifier root extension"
+    },
+    {
+      "symbol": "basisPadding",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-padding",
+      "title": "basisPadding modifier"
+    },
+    {
+      "symbol": "basisSelectable",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-selectable",
+      "title": "basisSelectable modifier"
+    },
+    {
+      "symbol": "basisSemantics",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-semantics",
+      "title": "basisSemantics modifier"
+    },
+    {
+      "symbol": "basisSurface",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-surface",
+      "title": "basisSurface modifier"
+    },
+    {
+      "symbol": "basisToggleable",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-toggleable",
+      "title": "basisToggleable modifier"
+    },
+    {
+      "symbol": "basisTouchTarget",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-min-touch-target",
+      "title": "basisMinTouchTarget modifier"
+    },
+    {
+      "symbol": "emptyList",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/empty-list.html",
+      "title": "kotlin.collections.emptyList"
+    },
+    {
+      "symbol": "emptyMap",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/empty-map.html",
+      "title": "kotlin.collections.emptyMap"
+    },
+    {
+      "symbol": "setOf",
+      "kind": "external",
+      "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/set-of.html",
+      "title": "kotlin.collections.setOf"
+    }
+  ]
+}

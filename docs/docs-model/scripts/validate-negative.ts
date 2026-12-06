@@ -114,6 +114,35 @@ guidelines:
 This sidecar intentionally omits the required Accessibility section.
 `,
     },
+    {
+      name: 'bad-internal-ref-href',
+      type: 'references',
+      expectedErrorSnippet: "must start with '/docs/'",
+      doc: {
+        schemaVersion: '0.2.0',
+        provenance: 'generated',
+        source: { commit: 'test' },
+        references: [
+          { symbol: 'BasisSurface', kind: 'internal', href: 'https://example.com', title: 'BasisSurface' },
+        ],
+      },
+    },
+    {
+      name: 'unmapped-kdoc-ref',
+      type: 'references',
+      expectedErrorSnippet: 'Unmapped KDoc ref [BrokenSymbol]',
+      doc: {
+        schemaVersion: '0.2.0',
+        provenance: 'generated',
+        source: { commit: 'test' },
+        references: [
+          { symbol: 'BasisSurface', kind: 'internal', href: '/docs/components/basis-surface', title: 'BasisSurface' },
+        ],
+      },
+      extraDocs: {
+        components: { components: [{ summary: 'Uses [BrokenSymbol] widget.' }] },
+      },
+    },
   ];
 
   let failedTests = 0;
@@ -122,6 +151,8 @@ This sidecar intentionally omits the required Accessibility section.
     let result;
     if (tc.type === 'components') {
       result = validator.validateComponents(tc.doc);
+    } else if (tc.type === 'references') {
+      result = validator.validateReferences(tc.doc, (tc as any).extraDocs ?? {});
     } else {
       result = validator.validateSidecarMdx(tc.content!, `${tc.name}.sidecar.mdx`);
     }

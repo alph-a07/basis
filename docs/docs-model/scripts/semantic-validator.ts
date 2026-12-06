@@ -11,8 +11,12 @@ export interface ValidationResult {
 export class SemanticValidator {
   private ajv: Ajv;
   private componentsSchema: any;
+  private modifiersSchema: any;
   private intentSchema: any;
   private patchVocabularySchema: any;
+  private tokensSchema: any;
+  private samplesSchema: any;
+  private referencesSchema: any;
   private sidecarSchema: any;
 
   constructor(schemasDir: string) {
@@ -22,19 +26,35 @@ export class SemanticValidator {
     this.componentsSchema = JSON.parse(
       fs.readFileSync(path.join(schemasDir, 'components.schema.json'), 'utf-8')
     );
+    this.modifiersSchema = JSON.parse(
+      fs.readFileSync(path.join(schemasDir, 'modifiers.schema.json'), 'utf-8')
+    );
     this.intentSchema = JSON.parse(
       fs.readFileSync(path.join(schemasDir, 'intent.schema.json'), 'utf-8')
     );
     this.patchVocabularySchema = JSON.parse(
       fs.readFileSync(path.join(schemasDir, 'patch-vocabulary.schema.json'), 'utf-8')
     );
+    this.tokensSchema = JSON.parse(
+      fs.readFileSync(path.join(schemasDir, 'tokens.schema.json'), 'utf-8')
+    );
+    this.samplesSchema = JSON.parse(
+      fs.readFileSync(path.join(schemasDir, 'samples.schema.json'), 'utf-8')
+    );
+    this.referencesSchema = JSON.parse(
+      fs.readFileSync(path.join(schemasDir, 'references.schema.json'), 'utf-8')
+    );
     this.sidecarSchema = JSON.parse(
       fs.readFileSync(path.join(schemasDir, 'sidecar.schema.json'), 'utf-8')
     );
 
     this.ajv.addSchema(this.componentsSchema, 'components');
+    this.ajv.addSchema(this.modifiersSchema, 'modifiers');
     this.ajv.addSchema(this.intentSchema, 'intent');
     this.ajv.addSchema(this.patchVocabularySchema, 'patch-vocabulary');
+    this.ajv.addSchema(this.tokensSchema, 'tokens');
+    this.ajv.addSchema(this.samplesSchema, 'samples');
+    this.ajv.addSchema(this.referencesSchema, 'references');
     this.ajv.addSchema(this.sidecarSchema, 'sidecar');
   }
 
@@ -61,6 +81,172 @@ export class SemanticValidator {
     }
 
     this.checkMajorVersion(doc.schemaVersion, 'patch-vocabulary', errors);
+    return { ok: errors.length === 0, errors };
+  }
+
+  validateTokens(doc: any): ValidationResult {
+    const errors: string[] = [];
+    const valid = this.ajv.validate('tokens', doc);
+    if (!valid && this.ajv.errors) {
+      for (const err of this.ajv.errors) {
+        errors.push(`[schema] tokens${err.instancePath}: ${err.message}`);
+      }
+    }
+
+    this.checkMajorVersion(doc.schemaVersion, 'tokens', errors);
+    if (!Array.isArray(doc.tokens) || doc.tokens.length === 0) {
+      errors.push('[semantic] tokens: Must declare a non-empty tokens array');
+    }
+    return { ok: errors.length === 0, errors };
+  }
+
+  validateSamples(doc: any): ValidationResult {
+    const errors: string[] = [];
+    const valid = this.ajv.validate('samples', doc);
+    if (!valid && this.ajv.errors) {
+      for (const err of this.ajv.errors) {
+        errors.push(`[schema] samples${err.instancePath}: ${err.message}`);
+      }
+    }
+
+    this.checkMajorVersion(doc.schemaVersion, 'samples', errors);
+    if (!Array.isArray(doc.samples) || doc.samples.length === 0) {
+      errors.push('[semantic] samples: Must declare a non-empty samples array');
+    } else {
+      const seen = new Set<string>();
+      for (const sample of doc.samples) {
+        if (seen.has(sample.id)) {
+          errors.push(`[semantic] samples: Duplicate sample id '${sample.id}'`);
+        }
+        seen.add(sample.id);
+      }
+    }
+    return { ok: errors.length === 0, errors };
+  }
+
+  validateReferences(
+    doc: any,
+    docs: Record<string, any> = {},
+  ): ValidationResult {
+    const errors: string[] = [];
+    const valid = this.ajv.validate('references', doc);
+    if (!valid && this.ajv.errors) {
+      for (const err of this.ajv.errors) {
+        errors.push(`[schema] references${err.instancePath}: ${err.message}`);
+      }
+    }
+
+    this.checkMajorVersion(doc.schemaVersion, 'references', errors);
+
+    const bySymbol = new Map<string, any>();
+    const componentIds = new Set<string>(
+      (docs.components?.components ?? []).map((c: any) => c.id)
+    );
+    const modifierIds = new Set<string>(
+      (docs.modifiers?.modifiers ?? []).map((m: any) => m.id)
+    );
+
+    if (!Array.isArray(doc.references) || doc.references.length === 0) {
+      errors.push('[semantic] references: Must declare a non-empty references array');
+    } else {
+      for (const entry of doc.references) {
+        if (bySymbol.has(entry.symbol)) {
+          errors.push(`[semantic] references: Duplicate symbol '${entry.symbol}'`);
+        }
+        bySymbol.set(entry.symbol, entry);
+
+        if (entry.kind === 'internal') {
+          if (!String(entry.href ?? '').startsWith('/docs/')) {
+            errors.push(
+              `[semantic] references: Internal symbol '${entry.symbol}' must start with '/docs/', got '${entry.href}'`
+            );
+          }
+          const compMatch = String(entry.href ?? '').match(/^\/docs\/components\/([^/#]+)/);
+          if (compMatch && componentIds.size > 0 && !componentIds.has(compMatch[1])) {
+            errors.push(
+              `[semantic] references: Symbol '${entry.symbol}' points to unknown component route '${entry.href}'`
+            );
+          }
+          const modMatch = String(entry.href ?? '').match(/^\/docs\/modifiers\/([^/#]+)/);
+          if (modMatch && modifierIds.size > 0 && !modifierIds.has(modMatch[1])) {
+            errors.push(
+              `[semantic] references: Symbol '${entry.symbol}' points to unknown modifier route '${entry.href}'`
+            );
+          }
+        } else if (entry.kind === 'external') {
+          if (!String(entry.href ?? '').startsWith('https://')) {
+            errors.push(
+              `[semantic] references: External symbol '${entry.symbol}' must start with 'https://', got '${entry.href}'`
+            );
+          }
+        }
+      }
+    }
+
+    const resolves = (rawSymbol: string): boolean => {
+      const clean = rawSymbol.replace(/\?$/, '').replace(/\(\)$/, '');
+      if (bySymbol.has(rawSymbol) || bySymbol.has(clean)) return true;
+      const dotIndex = clean.indexOf('.');
+      if (dotIndex > 0) {
+        const prefix = clean.slice(0, dotIndex);
+        if (prefix !== 'Modifier' && bySymbol.has(prefix)) return true;
+      }
+      return false;
+    };
+
+    const proseKeys = new Set(['description', 'summary', 'rationale', 'note', 'deprecationMessage']);
+    const typeTokenRegex = /\b[A-Z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)*\b/g;
+
+    const scan = (loc: string, node: any): void => {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) {
+        node.forEach((item, idx) => scan(`${loc}[${idx}]`, item));
+        return;
+      }
+      for (const [key, value] of Object.entries(node)) {
+        if (key === 'diagram') continue;
+        if (proseKeys.has(key) && typeof value === 'string') {
+          const withoutMd = value.replace(/\[[^\[\]]+\]\([^)]+\)/g, ' ');
+          for (const m of withoutMd.matchAll(/\[([A-Za-z0-9_.]+\??)\](?:\[([A-Za-z0-9_.]+\??)\])?/g)) {
+            const target = (m[2] || m[1]).trim();
+            const norm = target.replace(/\?$/, '').replace(/\(\)$/, '');
+            const isCross =
+              norm.length > 0 && (/^[A-Z]/.test(norm) || norm.includes('.') || norm.startsWith('basis'));
+            if (isCross && !resolves(target)) {
+              errors.push(`[semantic] references: Unmapped KDoc ref [${target}] at ${loc}.${key}`);
+            }
+          }
+        } else if ((key === 'parameters' || key === 'fields') && Array.isArray(value)) {
+          for (const member of value) {
+            if (!member || typeof member !== 'object') continue;
+            const memberLoc = `${loc}.${key}.${(member as any).name ?? '?'}`;
+            for (const fieldKey of ['type', 'defaultValue'] as const) {
+              const raw = (member as any)[fieldKey];
+              if (typeof raw === 'string') {
+                for (const m of raw.matchAll(typeTokenRegex)) {
+                  if (!resolves(m[0])) {
+                    errors.push(
+                      `[semantic] references: Unmapped ${fieldKey} symbol '${m[0]}' in '${raw}' at ${memberLoc}.${fieldKey}`
+                    );
+                  }
+                }
+              }
+            }
+            const rest: Record<string, any> = { ...member };
+            delete rest.type;
+            delete rest.defaultValue;
+            scan(memberLoc, rest);
+          }
+        } else {
+          scan(`${loc}.${key}`, value);
+        }
+      }
+    };
+
+    for (const [docName, docObj] of Object.entries(docs)) {
+      if (docObj) scan(docName, docObj);
+    }
+
     return { ok: errors.length === 0, errors };
   }
 
@@ -101,16 +287,29 @@ export class SemanticValidator {
   }
 
   validateComponents(doc: any, patchVocabDoc?: any): ValidationResult {
+    return this.validateEntryCatalog(doc, 'components', 'components', patchVocabDoc);
+  }
+
+  validateModifiers(doc: any, patchVocabDoc?: any): ValidationResult {
+    return this.validateEntryCatalog(doc, 'modifiers', 'modifiers', patchVocabDoc);
+  }
+
+  private validateEntryCatalog(
+    doc: any,
+    schemaName: string,
+    arrayKey: 'components' | 'modifiers',
+    patchVocabDoc?: any
+  ): ValidationResult {
     const errors: string[] = [];
 
-    const valid = this.ajv.validate('components', doc);
+    const valid = this.ajv.validate(schemaName, doc);
     if (!valid && this.ajv.errors) {
       for (const err of this.ajv.errors) {
-        errors.push(`[schema] components${err.instancePath}: ${err.message}`);
+        errors.push(`[schema] ${schemaName}${err.instancePath}: ${err.message}`);
       }
     }
 
-    this.checkMajorVersion(doc.schemaVersion, 'components', errors);
+    this.checkMajorVersion(doc.schemaVersion, schemaName, errors);
 
     const validUniversalFields = patchVocabDoc
       ? new Set(patchVocabDoc.universalFields.map((f: any) => f.name))
@@ -129,8 +328,9 @@ export class SemanticValidator {
           ['Spacer', new Set(['size'])],
         ]);
 
-    if (Array.isArray(doc.components)) {
-      for (const comp of doc.components) {
+    const entries = doc[arrayKey];
+    if (Array.isArray(entries)) {
+      for (const comp of entries) {
         this.validateComponentSemantic(comp, validUniversalFields, validExtraFamilies as any, errors);
       }
     }

@@ -3,11 +3,19 @@ import path from 'node:path';
 
 function checkProvenance() {
   const rootDir = path.resolve(__dirname, '..');
-  const generatedDir = path.join(rootDir, 'generated');
+  const generatedDir = path.resolve(rootDir, '..', 'docs-data');
 
   console.log('Checking provenance (strictly "generated")...');
 
-  const docNames = ['components.json', 'intent.json', 'patch-vocabulary.json'];
+  const docNames = [
+    'components.json',
+    'modifiers.json',
+    'intent.json',
+    'patch-vocabulary.json',
+    'tokens.json',
+    'samples.json',
+    'references.json',
+  ];
   let violations = 0;
 
   for (const docName of docNames) {
