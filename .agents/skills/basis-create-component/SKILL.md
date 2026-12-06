@@ -22,23 +22,23 @@ component is not done until §10–§12 are complete.
      fades). If performance or UX responsiveness still suffers, pivot to a cleaner, performant, mainstream design
      pattern and document the trade-off transparently in the task report (§12).
 
-Use the context graph before manual search. Do not update it unless explicitly asked; report graph impact in §11.
+Use the knowledge graph (`.ua/knowledge-graph.json`) and context graph (`graphify-out/graph.json`) before manual search. Refresh `/understand` and `/graphify --update` when completing substantial refactors or adding components, and report graph impact in §12.
 
-## 0. Fill-once placeholders
+## 0. Verification & Tooling Targets
 
-An unfilled placeholder makes its gate `HUMAN` (not verifiable). Never mark such a gate `PASS`.
+Any target marked `PENDING` makes its dependent gate `HUMAN` until Phase 1/2 lands; never mark a `PENDING` gate `PASS`.
 
-- `<UI_TEST_TASK>`: Gradle task for instrumented Compose tests
-- `<SCREENSHOT_CMD>`: entry point of the shared screenshot capture and anatomy annotation script
-- `<DEMO_REGISTRY>`: where demo-app entries are registered
-- `<MULTI_PREVIEW>`: the shared multi-preview annotation
-- `<BENCHMARK_TASK>`: Gradle task for the Macrobenchmark frame-timing run
-- `<REFERENCE_DEVICE>`: physical low/mid-range device used for all performance numbers (never an emulator)
+- **UI tests:** `./gradlew tests` (runs unit tests + instrumentation tests on connected device via `adb` / `ANDROID_SERIAL`)
+- **Screenshot & anatomy sync:** `./gradlew :basis-components:syncComponentScreenshots`
+- **Demo registry:** `io.github.alph_a07.basis.demo.registry.ComponentDemoRegistry` in `demo-app` (`PENDING` Phase 1 implementation)
+- **Multi-preview annotation:** `BasisMultiPreview` (`PENDING` Phase 1 implementation)
+- **Benchmark task:** `PENDING` Phase 2 conversion of `:basis-benchmark` from `android.library` to `androidx.benchmark.junit4`
+- **Baseline profile task:** `PENDING` Phase 2 conversion of `:basis-baseline-profile` from `android.library` to `com.android.test` + `androidx.baselineprofile`
+- **Reference device:** Physical low/mid-range Android device used for all performance numbers (never an emulator)
 
-## 1. Plan before code
+## 1. Plan before code (Docs-First & Zero Phantom Components)
 
-1. State the consumer responsibility in one sentence, and what the component is not responsible for. Start from the
-   consumer problem, not from parameters.
+1. **Author the pre-implementation spec first** in `docs/architecture/specs/<id>.spec.md` (unindexed by `docs-model`/`docs-site` so zero phantom components leak into the published catalog). State the consumer responsibility in one sentence, and what the component is not responsible for. Start from the consumer problem, not from parameters.
 2. Search the catalogue first (components, foundation modifiers, tokens). Take the first option that works: use as-is,
    compose around existing components, extract a reusable part, modify an existing component.
 3. A dependant's convenience never justifies modifying an existing component. Test: would the change make sense for that
@@ -56,8 +56,13 @@ An unfilled placeholder makes its gate `HUMAN` (not verifiable). Never mark such
    | Content | Consumer data | label text, item data |
 
    Never turn content differences into variants.
-5. Write down before coding: anatomy (every visual part has a reason to exist), variants, configurations, states,
-   interaction model, tokens used. If one cannot be explained, ask instead of guessing.
+5. Write down in `docs/architecture/specs/<id>.spec.md` before coding:
+   - Consumer responsibility & explicit non-goals
+   - Anatomy (every visual part has a reason to exist)
+   - Typed variants (`basis-theme` `ComponentVariant` enum for `ComponentId.<Name>`), configurations, and states (`Default`, `Pressed`, `Hovered`, `Focused`, `Disabled`, `Selected`, `Error`, `Loading`)
+   - Token bindings & Android `minSdk 24` fallback behaviour
+   - Accessibility contract (TalkBack role/label, `48.dp` touch target strategy, keyboard/pointer traversal, reduced motion)
+   If one cannot be explained, ask instead of guessing.
 
 ## 2. Naming and declaration
 
@@ -120,15 +125,22 @@ val contentInverse = BasisTheme.colors.content.inverse
 val textStyle = BasisTheme.typography.content.level1
 val paddingHorizontal = BasisTheme.spacing.level4.toDp()
 val cornerRadius = BasisTheme.radius.level2.toDp()
-val motionSpec = BasisTheme.motion.interactive.spatial
+val motionSpec = BasisTheme.motion.feedback
 ```
 
-A component consumes resolved theme data. It never inspects brand colors, derives colors, or decides contrast itself.
+Motion roles exposed by `BasisTheme.motion` are `feedback`, `stateTransition`, `transformation`, `expansion`, `reposition`, and `emphasis` (never invent non-existent roles like `interactive.spatial`).
+
+A component consumes resolved theme data. It never inspects brand colors, derives colors, duplicates `EnforceStage` floor constants (`48.dp`, `4.5f`, `11.sp`), or decides contrast itself.
 
 ## 5. Modifier composition
 
 No base classes. Build components by piping modifiers into composable slots. Never hand-roll clickable, selectable, or
 toggleable behaviour: the modifiers give touch target, focus, and a11y actions by construction.
+
+- **No duplicate interaction nodes:** `basisClickable`, `basisSelectable`, and `basisToggleable` already bundle `basisFocusRing`, indication (`LocalIndication.current` / `createBasisIndication`), and `basisMinTouchTarget`. Never chain `.basisIndication().basisClickable()` or `.basisFocusRing().basisClickable()`.
+- **Enforced touch-target floor:** `basisMinTouchTarget` must clamp `max(callSiteMin, constraintFloor)`—never allow a call-site `Dp` to shrink below `ConstraintsControl.minTouchTarget`. Prefer `PointerInputModifierNode.touchBoundsExpansion` when expanding pointer hit bounds without distorting visual bounds.
+- **Single-node consolidation & zero-alloc draw:** `Modifier.Node` (`ModifierNodeElement` + `CompositionLocalConsumerModifierNode`) must cache `Outline`, `Stroke`, and `Brush` outside `draw()`, delete artificial `delay()` / `job.join()` chains in tap feedback, and short-circuit animations under `preferReducedMotion`.
+- **Content-color propagation:** Only `@Composable BasisSurface` (not `Modifier.basisSurface`) provides `LocalBasisContentColor`; text/icon composables resolve color via explicit param → contrasting `LocalBasisContentColor` → `style.color` → `BasisTheme.colors.content.default`.
 
 | Concern         | Modifier                                  | Role                                                          |
 |-----------------|-------------------------------------------|---------------------------------------------------------------|
@@ -150,21 +162,19 @@ toggleable behaviour: the modifiers give touch target, focus, and a11y actions b
 All custom modifiers are `Modifier.Node`-based (`ModifierNodeElement`), never `composed {}`. All three layers (factory
 extension, element, node) remain co-located in the same modifier file under `basis.components.modifiers`.
 
-## 6. Component style resolution
+## 6. Component style resolution & variants
 
-If a component supports overrides via `ControlIntent`, wire resolution through `resolveComponentStyle`:
+Theme-level component/family customizations enter **solely** through `BasisIntent.control.components` (`ControlIntent`) and are resolved + `EnforceStage`-validated inside `basis-theme` (`ResolvedTheme`), never via unmemoized Compose-time resolution or duplicate parameters on `BasisTheme(...)`.
+
+- **Typed variants in `basis-theme`:** Component `*Variant` enums implementing `ComponentVariant` live in `basis-theme` alongside `ComponentId` (1:1 with implemented components; never use stringly `ComponentVariant.of(...)`).
+- **Read pre-resolved `@Immutable` locals:** Components read pre-resolved, `EnforceStage`-validated styles from `BasisTheme.components` (memoized once at the `BasisTheme` boundary with `fontRegistry`). Never call unmemoized `resolveComponentStyle(...)` inside a component body, and never eagerly allocate `RoundedCornerShape` or `BorderStroke` in composable default parameters (use `null` defaults and resolve from `BasisTheme.components.<family>`):
 
 ```kotlin
-val resolvedStyle = resolveComponentStyle(
-    id = ComponentId.Interactive,
-    variant = variantId,
-    state = stateId,
-    patches = BasisTheme.componentOverrides,
-    theme = BasisTheme.current,
-)
+val defaults = BasisTheme.components.surface.forVariant(variant)
+val effectiveShape = shape ?: defaults.shape
 ```
 
-Overrides must never be able to defeat accessibility constraints (contrast, touch target).
+Overrides must never bypass `EnforceStage` constraints (contrast, touch target, reduced motion).
 
 ## 7. Public API rules
 
@@ -198,31 +208,34 @@ KDoc on every public declaration:
 - `@param` for all parameters, `@property` for primary-constructor properties, `@throws` for exception contracts.
 - References to other types in square brackets (`[BasisTheme]`, `[DpValue]`).
 
-Documentation is created and updated in lockstep in the same task as the implementation:
+Documentation is created and updated in lockstep in the same task as the implementation (**Spec → KMP Contracts → Compose Component → Sidecar → Extract & Validate**):
 
-1. **Document at the source (Single Source of Truth):**
+1. **Pre-implementation spec vs. published catalog boundary:**
+    - Author design specs in `docs/architecture/specs/<id>.spec.md` (unindexed by `docs-model`/`docs-site`) before writing code.
+    - Add `ComponentId.<Name>`, typed `*Variant` (`basis-theme`), and `docs-runtime` `--b-comp-*` CSS emission **only in the same task** as the implemented Compose component.
+2. **Document at the source (Single Source of Truth):**
     - Components: Annotate with `@BasisComponentDoc(id = "<id>", family = "<Family>", role = "<Role>", ...)` from
       `io.github.alph_a07.basis.components.annotation`.
     - Modifiers: Annotate factory functions with
       `@BasisModifierDoc(id = "<id>", name = "<name>", summary = "<summary>", ...)` from
       `io.github.alph_a07.basis.components.annotation`.
-2. **Sidecar authoring:**
+3. **Sidecar authoring:**
     - Write the sidecar `docs/docs-model/sidecars/<id>.sidecar.mdx` with usage guidelines (`do`, `dont`, `notes`) and an
       `## Accessibility` section.
     - Consumer-facing only: focus on usage rules, accessibility expectations, and keyboard/pointer navigation; never
-      duplicate low-level implementation details.
-3. **Extraction pipeline (Driven by generated data):**
-    - Run `./gradlew :docs:docs-extract:generateDocsJson` to extract component and modifier metadata into
-      `docs/docs-site/src/content/components.json`.
-    - The documentation website, navigation sidebars, and dynamic routes (`/docs/components/[id]`,
-      `/docs/modifiers/[id]`) are driven strictly by this generated JSON schema.
+      duplicate low-level implementation details or API tables.
+4. **Extraction pipeline (Driven by generated data):**
+    - Run `./gradlew :docs:docs-extract:generateDocsJson` to extract component, modifier, intent, and patch-vocabulary metadata into
+      `docs/docs-model/generated/components.json` (plus `intent.json` and `patch-vocabulary.json`). Use `verifyDocsJson` during verification gates so `verifyAll` never dirties tracked JSON files.
+    - Extractors parse `ComponentId.kt`, `ModeControl.kt`, `FontControl.kt`, and all `@Composable` overloads (`.findAll`) dynamically—no hardcoded lists or counts. Every `ComponentId` and `*Variant` enum must map 1:1 to a real, implemented `@BasisComponentDoc` component and compile-verified sample (`@BasisSample` / `demo-app` test source set).
+    - The Astro documentation site (`docs/docs-site`), navigation sidebars, and dynamic routes (`/docs/components/[id]`,
+      `/docs/modifiers/[id]`) are driven strictly by `docs/docs-model/generated/` and `docs/docs-model/sidecars/`.
     - **Never maintain duplicate sources of truth:** Do not manually hardcode component or modifier lists, tables, or
       inventories across prose markdown documents. Hand-written prose must reference the dynamic catalog routes.
-4. **Validation:**
-    - Run `npm test --prefix docs/docs-model` to validate models, schema conformity, and sidecar sync.
-    - Run `npm test --prefix docs/docs-site` to validate Astro route rendering, sidebar integrity, and catalog
-      integrity.
-5. **Zero phantom declarations:**
+5. **Validation:**
+    - Run `npm test --prefix docs/docs-model` to validate models, schema conformity, and 1:1 sidecar/component parity.
+    - Run `npm test --prefix docs/docs-site` to validate Astro route rendering, sidebar integrity, Studio coverage, and snippet compilation.
+6. **Zero phantom declarations:**
     - Never document undeveloped or non-existent components or modifiers. Documentation strictly reflects real,
       implemented, and tested source code.
 
@@ -293,7 +306,7 @@ Evidence: `<UI_TEST_TASK>` plus the unit test task, with results.
 One shared script. Per component either **(a)** supply on-demand inputs to the shared script (default), or **(b)** add a
 dedicated script, only when the shared inputs cannot express the component; state why in §11.
 
-- [ ] Captured by `<SCREENSHOT_CMD>`, never by hand, from the demo scenes (G8). Deterministic: fixed size, density,
+- [ ] Captured by `./gradlew :basis-components:syncComponentScreenshots`, never by hand, from the demo scenes (G8). Deterministic: fixed size, density,
   locale, font, theme intent, animations off
 - [ ] Neutral theme. Set: default, each meaningful variant, key states; light and dark
 - [ ] (a) Inputs (scenes/states to capture, anatomy parts to label) declared as data; no component-specific logic added
@@ -315,10 +328,9 @@ dedicated script, only when the shared inputs cannot express the component; stat
 ### G6 Stable API [PUBLIC]
 
 - [ ] API dump diff is additive only for pre-existing symbols (see §11 step 3)
-- [ ] Adding a property to a public `data class` breaks constructor/`copy`/`componentN`. Follow the repo's chosen
-  pattern; if none exists, stop and ask
-- [ ] Public parameters are stable or immutable (no bare `List`, no unstable types); skippability is verified in G10
-- [ ] No styling parameters (§6)
+- [ ] Adding a property to a public `data class` breaks constructor/`copy`/`componentN`. Never use `data class` on public Compose ambient/local holders (`BasisThemeAmbient`, `Basis*Locals`, `*Defaults` models); preserve binary compatibility across `basis-components` (`releaseApiCheck`) and `basis-theme` (`apiCheck`).
+- [ ] Public parameters are stable or immutable (no bare `Map`/`List`, no unstable types); skippability is verified in G10
+- [ ] No styling parameters (§7)
 
 ### G7 Web documentation [PUBLIC]
 
@@ -334,18 +346,20 @@ dedicated script, only when the shared inputs cannot express the component; stat
 
 ### G8 Demo app entry [PUBLIC]
 
-- [ ] Registered in `<DEMO_REGISTRY>` under the correct family
+- [ ] Registered in `<DEMO_REGISTRY>` (`ComponentDemoRegistry`) under the correct family with `ComponentStatus.Implemented`
+- [ ] Dedicated demo screen authored under `demo-app/src/main/kotlin/io/github/alph_a07/basis/demo/screens/<Name>DemoScreen.kt`
+- [ ] Features interactive live preview with active state badges, `[Playground | Code | Docs]` tabs, and property controls
 - [ ] Shows every variant, key states (disabled, loading, skeleton, error, selected), meaningful configurations, long
   content, and one dynamic scenario (live state change)
 - [ ] Public API only. If the demo needs internals, that is an API gap: flag it
 - [ ] Follows the global theme mode and intent; no literals
 - [ ] These scenes are what G4 captures (single source)
-- [ ] The demo app assembles and the entry launches without a crash
+- [ ] The demo app assembles and the entry launches without a crash (`./gradlew :demo-app:assembleDebug`)
 
 ### G9 Theme and overrides
 
-- [ ] Global theme changes, family-level customization, partial customization, and light/dark all resolve coherently
-- [ ] `resolveComponentStyle` wired (§5) where overrides are supported, and tested
+- [ ] Global theme changes, family-level customization (`BasisIntent.control.components`), partial customization, and light/dark all resolve coherently through `BasisTheme.components`
+- [ ] No unmemoized `resolveComponentStyle` calls or post-resolution `BasisTheme` override bypasses; tested in `basis-theme` (`EnforceStage`) and `basis-components`
 - [ ] No design literal bypasses the theme; no component-local token families without evidence
 
 ### G10 Performance and state
@@ -365,9 +379,8 @@ artificial delays.
 
 **Static checks (every component, agent-verifiable)**
 
-- [ ] Composition is cheap: no IO or heavy calculation; derived values use `remember` / `derivedStateOf`
-- [ ] Style resolution is memoized on its keys (variant, state, overrides, theme). `resolveComponentStyle` is never
-  re-run on every recomposition
+- [ ] Composition is cheap: no IO or heavy calculation; `BasisTheme` ambient construction uses `remember`; derived values use `remember` / `derivedStateOf`
+- [ ] Component style resolution happens in `basis-theme` (`ResolvedTheme`) and is mapped once at `BasisTheme` entry (`BasisTheme.components`). Never call `resolveComponentStyle` or allocate `Shape`/`BorderStroke` in default composable parameters or per recomposition
 - [ ] Skippable per the Compose compiler stability report; no unstable parameters; lambdas stable or memoized
 - [ ] Animated and fast-changing values are read in the draw/layout phase (`graphicsLayer {}`, `drawBehind {}`,
   `offset {}`) or passed as `State`, never read in composition every frame
@@ -426,14 +439,11 @@ Run in order. Each step must pass before the next.
 
 1. `./gradlew ktlintFormat` then `./gradlew ktlintCheck`
 2. `./gradlew detekt` (0 issues allowed)
-3. `./gradlew :basis-components:releaseApiDump`, then inspect `git diff basis-components.api`. The dump accepts any
-   change, so it is not a check by itself: for pre-existing symbols there must be no removed or changed lines. Any
-   removal or change means stop and flag
-4. `./gradlew :docs:docs-extract:generateDocsJson` and `npm test --prefix docs/docs-model`
+3. `./gradlew :basis-components:releaseApiDump` (and `:basis-theme:apiDump` once BCV is enabled), then inspect `git diff *.api`. The dump accepts any change, so it is not a check by itself: for pre-existing symbols there must be no removed or changed lines. Any removal or change means stop and flag
+4. `./gradlew :docs:docs-extract:generateDocsJson` (and `verifyDocsJson`), then `npm test --prefix docs/docs-model`
 5. `npm test --prefix docs/docs-site`
-6. Gate commands not covered by `verifyAll`: `<UI_TEST_TASK>` (G3), `<SCREENSHOT_CMD>` (G4), and `<BENCHMARK_TASK>` on
-   `<REFERENCE_DEVICE>` (G10, when it applies)
-7. `./gradlew verifyAll` (must pass 100%)
+6. Gate commands: `./gradlew tests` (G3), `./gradlew :basis-components:syncComponentScreenshots` (G4), and Phase 2 `<BENCHMARK_TASK>` on `<REFERENCE_DEVICE>` (G10, when it applies)
+7. `./gradlew verifyAll` and `./gradlew test` across all modules (must pass 100%; refresh `/understand` and `/graphify --update` when adding components)
 
 ## 12. Report
 

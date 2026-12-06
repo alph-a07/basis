@@ -43,9 +43,10 @@ flowchart TD
 | `basis-theme` | Pure Kotlin Multiplatform (`jvm`, `js`) tokens and resolution engine. No Compose, no Android. |
 | `basis-components` | The published Android Compose library (`io.github.alph_a07:basis-components`). Holds `BasisTheme`, foundation modifiers, converters. |
 | `demo-app` | Interactive Android sample application and previews (`io.github.alph_a07:demo-app`). |
-| `basis-lint` | Custom Detekt and lint rules (`io.github.alph-a07:basis-detekt-rules`). |
+| `basis-lint` | Published Android Lint rules (`SpOnlyFontSizeDetector`, etc.). |
 | `docs-runtime` | Pure Kotlin Multiplatform facade exposing resolution engine and CSS emission to JS/Node. |
-| `build-logic` | Convention plugins. **An included build, not a subproject.** |
+| `docs-extract` | JVM/Kotlin extractor (`:docs:docs-extract`) producing `docs/docs-model/generated/*.json`. |
+| `build-logic` | Convention plugins, KSP token processor (`basis-theme-ksp`), and custom Detekt rules (`io.github.alph-a07:basis-detekt-rules`). **An included build, not a subproject.** |
 
 `build-logic` being an included build means the root `detekt` and `ktlintCheck` do not reach it. Any change to a convention plugin needs `-p build-logic` or it ships unchecked — or run [`verifyAll`](#checks), which covers it.
 
@@ -55,33 +56,22 @@ flowchart TD
 
 All Basis components are constructed following the **T0/T1/T2 hierarchy**:
 
-- **T0 (Private Primitives):** Indivisible interaction/visual atoms (indication ripple, focus ring, min touch target, content color). Never ship as public API.
-- **T1 (Public Fundamentals):** Foundation building blocks for apps and higher components (`basisSurface`, `basisClickable`, `basisSelectable`, `basisToggleable`, `basisMinTouchTarget`, `basisFocusRing`, `basisBorder`).
-- **T2 (Core Controls):** Atomic catalog components (`BasisButton`, `BasisTextField`, etc.) composed strictly from T0/T1 and resolved tokens.
+- **T0 (Private Primitives):** Indivisible interaction/visual atoms (`BasisIndicationNode`, focus ring, min touch target, content color). Never ship as public API.
+- **T1 (Public Fundamentals):** Implemented foundation building blocks for apps and higher components (`BasisSurface`, `basisSurface`, `basisClickable`, `basisSelectable`, `basisToggleable`, `basisMinTouchTarget`, `basisFocusRing`, `basisBorder`).
+- **T2 (Core Controls):** Catalog components composed strictly from T0/T1 and pre-resolved `BasisTheme` tokens once designed in `docs/architecture/specs/` and implemented in `basis-components`.
 
 ### Strict Engineering Invariants
 
 1. **No Hardcoded Tokens:** Never use raw hex strings (`#0284C7`), raw font sizes, raw elevation `dp`, or raw animation timings. All visual and spatial values must resolve from `BasisTheme`.
 2. **Accessible by Construction:** Every interactive element must satisfy the 48dp minimum touch target floor (`Modifier.basisMinTouchTarget()`), provide semantic accessibility roles (`Role.Button`, `Role.Checkbox`), and render theme focus rings (`Modifier.basisFocusRing()`).
-3. **Foundation Composition:** Composables do not inherit implementation classes. Compose components by applying foundation modifiers to foundational slots.
-4. **Style Resolution:** When component overrides or variants exist, resolve appearance via `resolveComponentStyle`:
+3. **Foundation Composition & No Duplicate Interaction Nodes:** Composables do not inherit implementation classes. Compose components by applying foundation modifiers to slots. `basisClickable`, `basisSelectable`, and `basisToggleable` already bundle focus ring, indication, and minimum touch target—never stack `.basisFocusRing()` or `.basisMinTouchTarget()` alongside `.basisClickable()`.
+4. **Style Resolution:** Theme-level component overrides enter via `BasisIntent.control.components` and are validated during `resolve(intent)`. Target Phase 0–1 architecture reads pre-resolved `@Immutable` styles from `BasisTheme.components` (never unmemoized per-instance `resolveComponentStyle(...)` calls).
+5. **Authoring Skill:** Follow [.agents/skills/basis-create-component/SKILL.md](.agents/skills/basis-create-component/SKILL.md) for full naming, KDoc, Docs-First, and verification rules.
+
+### Reference Implementation Pattern (Current Foundation Primitives)
 
 ```kotlin
-val resolvedStyle = resolveComponentStyle(
-    id = ComponentId.Interactive,
-    variant = variantId,
-    state = stateId,
-    patches = BasisTheme.componentOverrides,
-    theme = BasisTheme.current,
-)
-```
-
-5. **Authoring Skill:** Follow [.agents/skills/basis-create-component/SKILL.md](.agents/skills/basis-create-component/SKILL.md) for full naming, KDoc, and verification rules.
-
-### Reference Implementation Pattern
-
-```kotlin
-package io.github.alph_a07.basis.components.button
+package io.github.alph_a07.basis.demo.examples
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -92,37 +82,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import io.github.alph_a07.basis.components.modifiers.basisClickable
-import io.github.alph_a07.basis.components.modifiers.basisFocusRing
-import io.github.alph_a07.basis.components.modifiers.basisMinTouchTarget
 import io.github.alph_a07.basis.components.modifiers.basisSurface
 import io.github.alph_a07.basis.components.theme.BasisTheme
 import io.github.alph_a07.basis.components.theme.conversion.toDp
 
-/**
- * Atomic core button adhering to Basis foundation conventions.
- *
- * @param onClick Callback invoked on button press.
- * @param modifier Composable modifier chain.
- * @param label Button text content.
- */
 @Composable
-public fun BasisButton(
+public fun CustomActionTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     label: String,
 ) {
-    val buttonShape = RoundedCornerShape(BasisTheme.radius.level2.toDp())
+    val tileShape = RoundedCornerShape(BasisTheme.radius.level2.toDp())
 
     Box(
         modifier =
             modifier
                 .basisSurface(
-                    shape = buttonShape,
+                    shape = tileShape,
                     color = BasisTheme.colors.brand.primary,
                 )
-                .basisFocusRing(shape = buttonShape)
-                .basisClickable(role = Role.Button, onClick = onClick)
-                .basisMinTouchTarget()
+                .basisClickable(
+                    role = Role.Button,
+                    shape = tileShape,
+                    onClick = onClick,
+                )
                 .padding(
                     horizontal = BasisTheme.spacing.level4.toDp(),
                     vertical = BasisTheme.spacing.level3.toDp(),
@@ -245,14 +228,14 @@ Interactive showcase app with live theme switching, component previews, and stat
 | `./gradlew :demo-app:ktlintCheck` | Verification | Checks Kotlin formatting on `:demo-app`. |
 | `./gradlew :demo-app:ktlintFormat` | Formatting | Auto-formats Kotlin code in `:demo-app`. |
 
-#### 4. `:basis-lint` (Custom Lint & Detekt Rules)
-Custom Detekt rules enforcing Basis architectural invariants (`io.github.alph-a07:basis-detekt-rules`).
+#### 4. `:basis-lint` (Published Android Lint Rules)
+Android Lint detectors enforcing Basis usage (`SpOnlyFontSizeDetector`, etc.). Custom Detekt rules live in `build-logic:basis-detekt-rules`.
 
 | Task | Category | Description |
 | --- | --- | --- |
-| `./gradlew :basis-lint:test` | Verification | Runs unit tests asserting custom Detekt rules against code snippets. |
-| `./gradlew :basis-lint:classes` | Build | Compiles rule classes. |
-| `./gradlew :basis-lint:jar` | Build | Packages custom rules into distributor JAR. |
+| `./gradlew :basis-lint:test` | Verification | Runs Android Lint detector unit tests. |
+| `./gradlew :basis-lint:classes` | Build | Compiles detector classes. |
+| `./gradlew :basis-lint:jar` | Build | Packages lint checks JAR. |
 | `./gradlew :basis-lint:detekt` | Verification | Runs Detekt static analysis on `:basis-lint`. |
 | `./gradlew :basis-lint:ktlintCheck` | Verification | Checks Kotlin formatting on `:basis-lint`. |
 | `./gradlew :basis-lint:ktlintFormat` | Formatting | Auto-formats Kotlin code in `:basis-lint`. |

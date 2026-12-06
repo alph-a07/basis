@@ -74,7 +74,22 @@ Every claim must be scoped to where and how it is enforced. Avoid sweeping absol
 
 ## 6. Code Snippet Rules
 
-1. **Compilation Guarantee**: Every Kotlin code snippet shown in guides must compile in the `demo-app` test source set. Dead `onClick`s, invented imports, broken APIs, and syntax errors are prohibited. Non-Kotlin snippets (Gradle, bash, YAML) are exempt from compilation checks but must match tested versions.
+1. **Compilation Guarantee**: Every Kotlin code snippet shown in guides and `@BasisComponentDoc`/`@BasisModifierDoc` samples must compile against `:basis-components` and `:basis-theme` (via the compiled sample / `demo-app` test source set). Dead `onClick`s, invented imports, broken APIs, and syntax errors are prohibited. Non-Kotlin snippets (Gradle, bash, YAML) are exempt from compilation checks but must match tested versions.
 2. **Copy-Paste Readiness**: Code snippets must be complete enough for a developer to paste into an Android Studio project and compile without guesswork.
-3. **Canonical Imports**: Use public symbols only (`BasisTheme`, `BasisButton`, `BasisIntent`, `ThemeMode`).
+3. **Canonical Imports (Zero Phantom Symbols)**: Use implemented, public symbols only (e.g., `BasisTheme`, `BasisSurface`, `BasisIntent`, `ThemeMode`). Never reference unimplemented components (e.g., `BasisButton` before it ships in `basis-components`); pre-implementation component designs live strictly in `docs/architecture/specs/`.
 4. **No Material3 imports**: Do not reference `androidx.compose.material3.Text` or any Material3 symbols; use `BasicText` from `androidx.compose.foundation.text`.
+5. **Docs Site Token Dogfooding**: Documentation and Studio chrome (`docs/docs-site/src/styles/docs-tokens.css`) must consume resolved `--d-*` tokens from `theme.css` (`docs-runtime`), never hardcoded hexes or un-tokenized colors.
+
+---
+
+## 7. Docs-First & Single-Source-of-Truth Pipeline
+
+1. **Spec vs. Published Catalog Boundary:**
+   - Pre-implementation specs live in `docs/architecture/specs/<id>.spec.md` (unindexed by `docs-model` and `docs-site`).
+   - Published docs (`docs/docs-model/generated/*.json`, `docs/docs-model/sidecars/*.sidecar.mdx`, `docs/docs-site/src/content/docs/**`) reflect **only** implemented, `@BasisComponentDoc`/`@BasisModifierDoc`-annotated, tested code.
+2. **Mechanical Extraction & Verification:**
+   - `docs-extract` dynamically parses `basis-theme` (`ComponentId.kt`, `*Variant`, `ModeControl.kt`, `FontControl.kt`, `UniversalStylePatch.kt`) and `basis-components` (`.findAll` for all `@Composable` overloads)—no hardcoded enum lists or field counts.
+   - `./gradlew :docs:docs-extract:generateDocsJson` updates committed JSONs explicitly; `verifyDocsJson` validates sync against `build/generated/docs/` during `./gradlew verifyAll` without dirtying tracked git files.
+   - Conclude documentation/component updates only after `npm test --prefix docs/docs-model` and `npm test --prefix docs/docs-site` pass.
+3. **Studio UI & Android Parity Contract:**
+   - Studio chrome (`StudioApp.tsx`, `TopBar`, `ControlPanel`, `RightPane`) consumes `--docs-*` (derived from `--d-*`); `Stage` (`SceneFrame`) consumes `--b-*` exclusively. Maintain one `studio-ui.ts` config (`docs/docs-site/src/studio/config/studio-ui.ts`), omit empty nav groups in `DocsLayout.astro`, drive `PathMap.tsx` discriminators from `patch-vocabulary.json`, and never fake CSS effects in Studio without disclosing Android `minSdk 24` baseline behavior.

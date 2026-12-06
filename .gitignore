@@ -44,3 +44,6 @@ dist/
 
 # Generated documentation component screenshots
 /docs/docs-site/public/assets/components/**/*.png
+
+# Local architecture / planning docs (not tracked in git)
+/docs/architecture/
