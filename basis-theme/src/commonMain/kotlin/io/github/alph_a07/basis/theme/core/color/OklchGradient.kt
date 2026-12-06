@@ -1,11 +1,14 @@
 package io.github.alph_a07.basis.theme.core.color
 
+import kotlinx.serialization.Serializable
+
 /**
  * OKLCH gradient built from sorted stops.
  *
  * @property stops At least two stops with offsets in `[0, 1]` sorted ascending.
  * @property direction Gradient direction.
  */
+@Serializable
 public data class OklchGradient(
     public val stops: List<OklchStop>,
     public val direction: GradientDirection,
@@ -26,6 +29,7 @@ public data class OklchGradient(
  * @property color Color at this stop.
  * @property offset Position in `[0, 1]`.
  */
+@Serializable
 public data class OklchStop(
     public val color: Oklch,
     public val offset: Float,

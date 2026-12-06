@@ -8,6 +8,7 @@ import io.github.alph_a07.basis.theme.tokens.scalars.RadiusTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.SizeTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.SpacingTokens
 import io.github.alph_a07.basis.theme.tokens.typography.TypographyTokens
+import kotlinx.serialization.Serializable
 
 /**
  * Fully resolved theme for one [mode].
@@ -21,6 +22,7 @@ import io.github.alph_a07.basis.theme.tokens.typography.TypographyTokens
  * @property size Icon, avatar, control, and dot ladders.
  * @property motion Semantic motion purposes.
  */
+@Serializable
 public data class ResolvedTheme(
     public val mode: ThemeMode,
     public val color: ColorTokens,

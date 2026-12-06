@@ -3,6 +3,7 @@ package io.github.alph_a07.basis.theme.tokens.motion
 import io.github.alph_a07.basis.theme.core.codegen.BasisTokenPathFamily
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
+import kotlinx.serialization.Serializable
 
 /**
  * Semantic motion tokens for a [ResolvedTheme].
@@ -17,6 +18,7 @@ import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
  * @property emphasis Attention pulses and highlights.
  */
 @BasisTokenPathFamily(prefix = "motion", kind = "motion purpose")
+@Serializable
 public data class MotionTokens(
     public val feedback: MotionSpec,
     public val stateTransition: MotionSpec,

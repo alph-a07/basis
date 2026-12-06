@@ -6,6 +6,7 @@ import kotlinx.serialization.Serializable
 
 /** Depth ladders. */
 @BasisTokenPathFamily(prefix = "depth", kind = "depth level")
+@Serializable
 public data class DepthTokens(
     public val level1: DepthSpec,
     public val level2: DepthSpec,

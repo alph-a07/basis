@@ -1,0 +1,1251 @@
+{
+    "light": {
+        "mode": "Light",
+        "color": {
+            "surface": {
+                "default": {
+                    "l": 0.98,
+                    "c": 0.0038465625,
+                    "h": 262.5
+                },
+                "elevated": {
+                    "l": 1.0,
+                    "c": 1.5487849E-5,
+                    "h": 262.5
+                },
+                "recessed": {
+                    "l": 0.94,
+                    "c": 0.0038465625,
+                    "h": 262.5
+                },
+                "inverse": {
+                    "l": 0.18,
+                    "c": 0.0038465625,
+                    "h": 262.5
+                }
+            },
+            "content": {
+                "default": {
+                    "l": 0.2546,
+                    "c": 0.01538625,
+                    "h": 262.5
+                },
+                "muted": {
+                    "l": 0.48709998,
+                    "c": 0.01538625,
+                    "h": 262.5
+                },
+                "inverse": {
+                    "l": 0.9054,
+                    "c": 0.01538625,
+                    "h": 262.5
+                }
+            },
+            "icon": {
+                "default": {
+                    "l": 0.2546,
+                    "c": 0.017950624,
+                    "h": 262.5
+                },
+                "muted": {
+                    "l": 0.48709998,
+                    "c": 0.017950624,
+                    "h": 262.5
+                },
+                "inverse": {
+                    "l": 0.9054,
+                    "c": 0.017950624,
+                    "h": 262.5
+                }
+            },
+            "border": {
+                "default": {
+                    "l": 0.82,
+                    "c": 0.0076725,
+                    "h": 262.5
+                },
+                "muted": {
+                    "l": 0.89,
+                    "c": 0.0076725,
+                    "h": 262.5
+                },
+                "strong": {
+                    "l": 0.66,
+                    "c": 0.0076725,
+                    "h": 262.5
+                },
+                "inverse": {
+                    "l": 0.96,
+                    "c": 0.0076725,
+                    "h": 262.5
+                }
+            },
+            "selection": {
+                "surface": {
+                    "l": 0.9,
+                    "c": 0.022,
+                    "h": 258.75
+                },
+                "content": {
+                    "l": 0.30110002,
+                    "c": 0.01538625,
+                    "h": 262.5
+                },
+                "border": {
+                    "l": 0.66,
+                    "c": 0.00825,
+                    "h": 258.75
+                }
+            },
+            "focus": {
+                "ring": {
+                    "l": 0.2,
+                    "c": 0.02706,
+                    "h": 258.75
+                }
+            },
+            "positive": {
+                "surface": {
+                    "l": 0.94,
+                    "c": 0.041,
+                    "h": 145.0
+                },
+                "content": {
+                    "l": 0.35,
+                    "c": 0.106599994,
+                    "h": 145.0
+                },
+                "border": {
+                    "l": 0.35,
+                    "c": 0.073800005,
+                    "h": 145.0
+                },
+                "icon": {
+                    "l": 0.35,
+                    "c": 0.106599994,
+                    "h": 145.0
+                }
+            },
+            "negative": {
+                "surface": {
+                    "l": 0.94,
+                    "c": 0.041,
+                    "h": 25.0
+                },
+                "content": {
+                    "l": 0.35,
+                    "c": 0.106599994,
+                    "h": 25.0
+                },
+                "border": {
+                    "l": 0.35,
+                    "c": 0.073800005,
+                    "h": 25.0
+                },
+                "icon": {
+                    "l": 0.35,
+                    "c": 0.106599994,
+                    "h": 25.0
+                }
+            },
+            "caution": {
+                "surface": {
+                    "l": 0.94,
+                    "c": 0.041,
+                    "h": 85.0
+                },
+                "content": {
+                    "l": 0.35,
+                    "c": 0.106599994,
+                    "h": 85.0
+                },
+                "border": {
+                    "l": 0.35,
+                    "c": 0.073800005,
+                    "h": 85.0
+                },
+                "icon": {
+                    "l": 0.35,
+                    "c": 0.106599994,
+                    "h": 85.0
+                }
+            },
+            "info": {
+                "surface": {
+                    "l": 0.94,
+                    "c": 0.041,
+                    "h": 250.0
+                },
+                "content": {
+                    "l": 0.35,
+                    "c": 0.106599994,
+                    "h": 250.0
+                },
+                "border": {
+                    "l": 0.35,
+                    "c": 0.073800005,
+                    "h": 250.0
+                },
+                "icon": {
+                    "l": 0.35,
+                    "c": 0.106599994,
+                    "h": 250.0
+                }
+            },
+            "gradient": {
+                "brand": {
+                    "stops": [
+                        {
+                            "color": {
+                                "l": 0.2,
+                                "c": 0.033,
+                                "h": 258.75
+                            },
+                            "offset": 0.0
+                        },
+                        {
+                            "color": {
+                                "l": 0.2,
+                                "c": 0.02706,
+                                "h": 286.75
+                            },
+                            "offset": 1.0
+                        }
+                    ],
+                    "direction": "Vertical"
+                },
+                "surface": {
+                    "stops": [
+                        {
+                            "color": {
+                                "l": 0.98,
+                                "c": 0.004125,
+                                "h": 258.75
+                            },
+                            "offset": 0.0
+                        },
+                        {
+                            "color": {
+                                "l": 1.0,
+                                "c": 0.004125,
+                                "h": 258.75
+                            },
+                            "offset": 1.0
+                        }
+                    ],
+                    "direction": "Vertical"
+                }
+            },
+            "brand": {
+                "primary": {
+                    "l": 0.2,
+                    "c": 0.033,
+                    "h": 258.75
+                },
+                "secondary": {
+                    "l": 0.2,
+                    "c": 0.02805,
+                    "h": 293.75
+                },
+                "tertiary": {
+                    "l": 0.2,
+                    "c": 0.02475,
+                    "h": 33.75
+                },
+                "quaternary": {
+                    "l": 0.2,
+                    "c": 0.02145,
+                    "h": 328.75
+                }
+            }
+        },
+        "typography": {
+            "structure": {
+                "level1": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 23.136,
+                    "weight": 500,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level2": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 19.43026,
+                    "weight": 500,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level3": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 16.927464,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level4": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 14.21616,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level5": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 11.939129,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level6": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 11.0,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                }
+            },
+            "content": {
+                "level1": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "inter"
+                    },
+                    "size": 16.256,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level2": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "inter"
+                    },
+                    "size": 14.48325,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level3": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "inter"
+                    },
+                    "size": 12.903823,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level4": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "inter"
+                    },
+                    "size": 11.4966345,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level5": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "inter"
+                    },
+                    "size": 11.0,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                }
+            },
+            "metadata": {
+                "level1": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "google-sans"
+                    },
+                    "size": 12.192,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentMuted"
+                    }
+                },
+                "level2": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "google-sans"
+                    },
+                    "size": 11.153397,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentMuted"
+                    }
+                },
+                "level3": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "google-sans"
+                    },
+                    "size": 11.0,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentMuted"
+                    }
+                }
+            }
+        },
+        "spacing": {
+            "level1": 4.0,
+            "level2": 9.0,
+            "level3": 13.0,
+            "level4": 17.0,
+            "level5": 26.0,
+            "level6": 35.0,
+            "level7": 44.0,
+            "level8": 52.0
+        },
+        "radius": {
+            "none": 0.0,
+            "level1": 3.0,
+            "level2": 5.0,
+            "level3": 8.0,
+            "level4": 10.0,
+            "level5": 16.0,
+            "level6": 21.0,
+            "level7": 31.0,
+            "level8": 41.0,
+            "full": 9999.0
+        },
+        "depth": {
+            "level1": {
+                "elevation": 1.855,
+                "shadowAlpha": 0.2,
+                "shadowBlur": 3.71,
+                "shadowYOffset": 0.9275
+            },
+            "level2": {
+                "elevation": 1.855,
+                "shadowAlpha": 0.2,
+                "shadowBlur": 3.71,
+                "shadowYOffset": 0.9275
+            },
+            "level3": {
+                "elevation": 1.855,
+                "shadowAlpha": 0.2,
+                "shadowBlur": 3.71,
+                "shadowYOffset": 0.9275
+            },
+            "level4": {
+                "elevation": 1.855,
+                "shadowAlpha": 0.2,
+                "shadowBlur": 3.71,
+                "shadowYOffset": 0.9275
+            }
+        },
+        "size": {
+            "icon": {
+                "level1": 12.143999,
+                "level2": 16.192,
+                "level3": 20.24,
+                "level4": 24.287998,
+                "level5": 32.384
+            },
+            "avatar": {
+                "level1": 24.0,
+                "level2": 32.0,
+                "level3": 40.0,
+                "level4": 56.0,
+                "level5": 72.0
+            },
+            "control": {
+                "level1": 48.0,
+                "level2": 48.0,
+                "level3": 48.768,
+                "level4": 56.896004,
+                "level5": 65.024
+            },
+            "dot": {
+                "level1": 6.0719995,
+                "level2": 8.096,
+                "level3": 10.12
+            }
+        },
+        "motion": {
+            "feedback": {
+                "duration": 252,
+                "easing": "Standard"
+            },
+            "stateTransition": {
+                "duration": 252,
+                "easing": "Standard"
+            },
+            "transformation": {
+                "duration": 252,
+                "easing": "Standard"
+            },
+            "expansion": {
+                "duration": 252,
+                "easing": "Standard"
+            },
+            "reposition": {
+                "duration": 252,
+                "easing": "Standard"
+            },
+            "emphasis": {
+                "duration": 252,
+                "easing": "Standard"
+            }
+        }
+    },
+    "dark": {
+        "mode": "Dark",
+        "color": {
+            "surface": {
+                "default": {
+                    "l": 0.16,
+                    "c": 0.0038465625,
+                    "h": 262.5
+                },
+                "elevated": {
+                    "l": 0.22,
+                    "c": 0.0038465625,
+                    "h": 262.5
+                },
+                "recessed": {
+                    "l": 0.12,
+                    "c": 0.0038465625,
+                    "h": 262.5
+                },
+                "inverse": {
+                    "l": 0.92,
+                    "c": 0.0038465625,
+                    "h": 262.5
+                }
+            },
+            "content": {
+                "default": {
+                    "l": 0.87609994,
+                    "c": 0.01538625,
+                    "h": 262.5
+                },
+                "muted": {
+                    "l": 0.6622,
+                    "c": 0.01538625,
+                    "h": 262.5
+                },
+                "inverse": {
+                    "l": 0.23180002,
+                    "c": 0.01538625,
+                    "h": 262.5
+                }
+            },
+            "icon": {
+                "default": {
+                    "l": 0.87609994,
+                    "c": 0.017950624,
+                    "h": 262.5
+                },
+                "muted": {
+                    "l": 0.6622,
+                    "c": 0.017950624,
+                    "h": 262.5
+                },
+                "inverse": {
+                    "l": 0.23180002,
+                    "c": 0.017950624,
+                    "h": 262.5
+                }
+            },
+            "border": {
+                "default": {
+                    "l": 0.42,
+                    "c": 0.0076725,
+                    "h": 262.5
+                },
+                "muted": {
+                    "l": 0.32,
+                    "c": 0.0076725,
+                    "h": 262.5
+                },
+                "strong": {
+                    "l": 0.58,
+                    "c": 0.0076725,
+                    "h": 262.5
+                },
+                "inverse": {
+                    "l": 0.18,
+                    "c": 0.0076725,
+                    "h": 262.5
+                }
+            },
+            "selection": {
+                "surface": {
+                    "l": 0.3,
+                    "c": 0.022,
+                    "h": 258.75
+                },
+                "content": {
+                    "l": 0.86679995,
+                    "c": 0.01538625,
+                    "h": 262.5
+                },
+                "border": {
+                    "l": 0.58,
+                    "c": 0.00825,
+                    "h": 258.75
+                }
+            },
+            "focus": {
+                "ring": {
+                    "l": 0.93,
+                    "c": 0.02706,
+                    "h": 258.75
+                }
+            },
+            "positive": {
+                "surface": {
+                    "l": 0.28,
+                    "c": 0.041,
+                    "h": 145.0
+                },
+                "content": {
+                    "l": 0.85,
+                    "c": 0.106599994,
+                    "h": 145.0
+                },
+                "border": {
+                    "l": 0.85,
+                    "c": 0.073800005,
+                    "h": 145.0
+                },
+                "icon": {
+                    "l": 0.85,
+                    "c": 0.106599994,
+                    "h": 145.0
+                }
+            },
+            "negative": {
+                "surface": {
+                    "l": 0.28,
+                    "c": 0.041,
+                    "h": 25.0
+                },
+                "content": {
+                    "l": 0.85,
+                    "c": 0.106599994,
+                    "h": 25.0
+                },
+                "border": {
+                    "l": 0.85,
+                    "c": 0.073800005,
+                    "h": 25.0
+                },
+                "icon": {
+                    "l": 0.85,
+                    "c": 0.106599994,
+                    "h": 25.0
+                }
+            },
+            "caution": {
+                "surface": {
+                    "l": 0.28,
+                    "c": 0.041,
+                    "h": 85.0
+                },
+                "content": {
+                    "l": 0.85,
+                    "c": 0.106599994,
+                    "h": 85.0
+                },
+                "border": {
+                    "l": 0.85,
+                    "c": 0.073800005,
+                    "h": 85.0
+                },
+                "icon": {
+                    "l": 0.85,
+                    "c": 0.106599994,
+                    "h": 85.0
+                }
+            },
+            "info": {
+                "surface": {
+                    "l": 0.28,
+                    "c": 0.041,
+                    "h": 250.0
+                },
+                "content": {
+                    "l": 0.85,
+                    "c": 0.106599994,
+                    "h": 250.0
+                },
+                "border": {
+                    "l": 0.85,
+                    "c": 0.073800005,
+                    "h": 250.0
+                },
+                "icon": {
+                    "l": 0.85,
+                    "c": 0.106599994,
+                    "h": 250.0
+                }
+            },
+            "gradient": {
+                "brand": {
+                    "stops": [
+                        {
+                            "color": {
+                                "l": 0.93,
+                                "c": 0.033,
+                                "h": 258.75
+                            },
+                            "offset": 0.0
+                        },
+                        {
+                            "color": {
+                                "l": 0.93,
+                                "c": 0.02706,
+                                "h": 286.75
+                            },
+                            "offset": 1.0
+                        }
+                    ],
+                    "direction": "Vertical"
+                },
+                "surface": {
+                    "stops": [
+                        {
+                            "color": {
+                                "l": 0.16,
+                                "c": 0.004125,
+                                "h": 258.75
+                            },
+                            "offset": 0.0
+                        },
+                        {
+                            "color": {
+                                "l": 0.22,
+                                "c": 0.004125,
+                                "h": 258.75
+                            },
+                            "offset": 1.0
+                        }
+                    ],
+                    "direction": "Vertical"
+                }
+            },
+            "brand": {
+                "primary": {
+                    "l": 0.93,
+                    "c": 0.033,
+                    "h": 258.75
+                },
+                "secondary": {
+                    "l": 0.93,
+                    "c": 0.02805,
+                    "h": 293.75
+                },
+                "tertiary": {
+                    "l": 0.93,
+                    "c": 0.02475,
+                    "h": 33.75
+                },
+                "quaternary": {
+                    "l": 0.93,
+                    "c": 0.02145,
+                    "h": 328.75
+                }
+            }
+        },
+        "typography": {
+            "structure": {
+                "level1": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 23.136,
+                    "weight": 500,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level2": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 19.43026,
+                    "weight": 500,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level3": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 16.927464,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level4": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 14.21616,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level5": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 11.939129,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level6": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "roboto-condensed"
+                    },
+                    "size": 11.0,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.010449999,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                }
+            },
+            "content": {
+                "level1": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "inter"
+                    },
+                    "size": 16.256,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level2": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "inter"
+                    },
+                    "size": 14.48325,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level3": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "inter"
+                    },
+                    "size": 12.903823,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level4": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "inter"
+                    },
+                    "size": 11.4966345,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                },
+                "level5": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "inter"
+                    },
+                    "size": 11.0,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
+                    }
+                }
+            },
+            "metadata": {
+                "level1": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "google-sans"
+                    },
+                    "size": 12.192,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentMuted"
+                    }
+                },
+                "level2": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "google-sans"
+                    },
+                    "size": 11.153397,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentMuted"
+                    }
+                },
+                "level3": {
+                    "family": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                        "id": "google-sans"
+                    },
+                    "size": 11.0,
+                    "weight": 400,
+                    "lineHeight": 1.25,
+                    "letterSpacing": -0.01,
+                    "color": {
+                        "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentMuted"
+                    }
+                }
+            }
+        },
+        "spacing": {
+            "level1": 4.0,
+            "level2": 9.0,
+            "level3": 13.0,
+            "level4": 17.0,
+            "level5": 26.0,
+            "level6": 35.0,
+            "level7": 44.0,
+            "level8": 52.0
+        },
+        "radius": {
+            "none": 0.0,
+            "level1": 3.0,
+            "level2": 5.0,
+            "level3": 8.0,
+            "level4": 10.0,
+            "level5": 16.0,
+            "level6": 21.0,
+            "level7": 31.0,
+            "level8": 41.0,
+            "full": 9999.0
+        },
+        "depth": {
+            "level1": {
+                "elevation": 1.855,
+                "shadowAlpha": 0.2,
+                "shadowBlur": 3.71,
+                "shadowYOffset": 0.9275
+            },
+            "level2": {
+                "elevation": 1.855,
+                "shadowAlpha": 0.2,
+                "shadowBlur": 3.71,
+                "shadowYOffset": 0.9275
+            },
+            "level3": {
+                "elevation": 1.855,
+                "shadowAlpha": 0.2,
+                "shadowBlur": 3.71,
+                "shadowYOffset": 0.9275
+            },
+            "level4": {
+                "elevation": 1.855,
+                "shadowAlpha": 0.2,
+                "shadowBlur": 3.71,
+                "shadowYOffset": 0.9275
+            }
+        },
+        "size": {
+            "icon": {
+                "level1": 12.143999,
+                "level2": 16.192,
+                "level3": 20.24,
+                "level4": 24.287998,
+                "level5": 32.384
+            },
+            "avatar": {
+                "level1": 24.0,
+                "level2": 32.0,
+                "level3": 40.0,
+                "level4": 56.0,
+                "level5": 72.0
+            },
+            "control": {
+                "level1": 48.0,
+                "level2": 48.0,
+                "level3": 48.768,
+                "level4": 56.896004,
+                "level5": 65.024
+            },
+            "dot": {
+                "level1": 6.0719995,
+                "level2": 8.096,
+                "level3": 10.12
+            }
+        },
+        "motion": {
+            "feedback": {
+                "duration": 252,
+                "easing": "Standard"
+            },
+            "stateTransition": {
+                "duration": 252,
+                "easing": "Standard"
+            },
+            "transformation": {
+                "duration": 252,
+                "easing": "Standard"
+            },
+            "expansion": {
+                "duration": 252,
+                "easing": "Standard"
+            },
+            "reposition": {
+                "duration": 252,
+                "easing": "Standard"
+            },
+            "emphasis": {
+                "duration": 252,
+                "easing": "Standard"
+            }
+        }
+    },
+    "report": {
+        "entries": [
+            {
+                "path": "domain",
+                "stage": "Domain",
+                "status": "Absent",
+                "message": "No domain or interaction selected; influences carry no opinion."
+            },
+            {
+                "path": "mood",
+                "stage": "Mood",
+                "status": "Honored",
+                "message": "Mood profile applied to theme profile."
+            },
+            {
+                "path": "typography.structure",
+                "stage": "Fonts",
+                "status": "Absent",
+                "message": "No requested family fills the structure ladder; derived dynamically from catalog based on intent.",
+                "enforced": "catalog:roboto-condensed"
+            },
+            {
+                "path": "typography.content",
+                "stage": "Fonts",
+                "status": "Absent",
+                "message": "No requested family fills the content ladder; derived dynamically from catalog based on intent.",
+                "enforced": "catalog:inter"
+            },
+            {
+                "path": "typography.metadata",
+                "stage": "Fonts",
+                "status": "Absent",
+                "message": "No requested family fills the metadata ladder; derived dynamically from catalog based on intent.",
+                "enforced": "catalog:google-sans"
+            },
+            {
+                "path": "color.derivation",
+                "stage": "Base",
+                "status": "Honored",
+                "message": "Color tokens derived from mood, brand, and domain signals.",
+                "enforced": "258.75"
+            },
+            {
+                "path": "size.control.level1",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Control size raised to the minimum touch target.",
+                "requested": "32.512",
+                "enforced": "48"
+            },
+            {
+                "path": "size.control.level2",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Control size raised to the minimum touch target.",
+                "requested": "40.64",
+                "enforced": "48"
+            },
+            {
+                "path": "typography.structure.level6",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Text size raised to the minimum readable size.",
+                "requested": "10.0268",
+                "enforced": "11"
+            },
+            {
+                "path": "typography.content.level5",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Text size raised to the minimum readable size.",
+                "requested": "10.2429",
+                "enforced": "11"
+            },
+            {
+                "path": "typography.metadata.level3",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Text size raised to the minimum readable size.",
+                "requested": "10.2033",
+                "enforced": "11"
+            },
+            {
+                "path": "size.control.level1",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Control size raised to the minimum touch target.",
+                "requested": "32.512",
+                "enforced": "48"
+            },
+            {
+                "path": "size.control.level2",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Control size raised to the minimum touch target.",
+                "requested": "40.64",
+                "enforced": "48"
+            },
+            {
+                "path": "typography.structure.level6",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Text size raised to the minimum readable size.",
+                "requested": "10.0268",
+                "enforced": "11"
+            },
+            {
+                "path": "typography.content.level5",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Text size raised to the minimum readable size.",
+                "requested": "10.2429",
+                "enforced": "11"
+            },
+            {
+                "path": "typography.metadata.level3",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Text size raised to the minimum readable size.",
+                "requested": "10.2033",
+                "enforced": "11"
+            }
+        ],
+        "modes": [
+            "Light",
+            "Dark"
+        ],
+        "fontAssignments": {
+            "structure": {
+                "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                "id": "roboto-condensed"
+            },
+            "content": {
+                "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                "id": "inter"
+            },
+            "metadata": {
+                "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
+                "id": "google-sans"
+            },
+            "unusedCandidates": []
+        }
+    }
+}

@@ -13,6 +13,7 @@ import kotlinx.serialization.Serializable
  * Structure carries hierarchy, Content carries readable body, Metadata carries captions and labels.
  */
 @BasisTokenPathFamily(prefix = "typography", kind = "typography role")
+@Serializable
 public data class TypographyTokens(
     public val structure: StructureType,
     public val content: ContentType,
@@ -20,6 +21,7 @@ public data class TypographyTokens(
 )
 
 /** Title and hierarchy ladder, level 1 largest through level 6 smallest. */
+@Serializable
 public data class StructureType(
     public val level1: TypeRole,
     public val level2: TypeRole,
@@ -30,6 +32,7 @@ public data class StructureType(
 )
 
 /** Body and readable-text ladder, level 1 largest through level 5 smallest. */
+@Serializable
 public data class ContentType(
     public val level1: TypeRole,
     public val level2: TypeRole,
@@ -39,6 +42,7 @@ public data class ContentType(
 )
 
 /** Caption, label, and helper ladder, level 1 largest through level 3 smallest. */
+@Serializable
 public data class MetadataType(
     public val level1: TypeRole,
     public val level2: TypeRole,

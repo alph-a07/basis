@@ -68,3 +68,18 @@ tasks.register<Test>("updateGolden") {
     systemProperty("basis.parity.update", "true")
     systemProperty("basis.parity.dir", projectDir.resolve("src/commonTest/kotlin").absolutePath)
 }
+
+tasks.register<Test>("updateGoldenSnapshots") {
+    group = "verification"
+    description = "Generates golden snapshot JSON files for the theme resolution pipeline."
+    dependsOn("compileTestKotlinJvm")
+    val jvmTestTask = tasks.named<Test>("jvmTest").get()
+    classpath = jvmTestTask.classpath
+    testClassesDirs = jvmTestTask.testClassesDirs
+    filter {
+        includeTestsMatching("*GoldenSnapshotTest*")
+    }
+    systemProperty("basis.parity.update", "true")
+    // Pass UPDATE_GOLDEN via environment
+    environment("UPDATE_GOLDEN", "1")
+}

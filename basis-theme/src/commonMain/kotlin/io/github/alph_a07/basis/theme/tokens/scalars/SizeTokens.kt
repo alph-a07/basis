@@ -2,8 +2,10 @@ package io.github.alph_a07.basis.theme.tokens.scalars
 
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.codegen.BasisTokenPathFamily
+import kotlinx.serialization.Serializable
 
 /** Size ladders: Icons, Avatars, Controls and Dots. */
+@Serializable
 public data class SizeTokens(
     @BasisTokenPathFamily(prefix = "size.icon", kind = "icon size level")
     public val icon: IconSizes,
@@ -14,6 +16,7 @@ public data class SizeTokens(
 )
 
 /** Icon sizes, level 1 smallest through level 5 largest. */
+@Serializable
 public data class IconSizes(
     public val level1: DpValue,
     public val level2: DpValue,
@@ -23,6 +26,7 @@ public data class IconSizes(
 )
 
 /** Avatar sizes, level 1 smallest through level 5 largest. */
+@Serializable
 public data class AvatarSizes(
     public val level1: DpValue,
     public val level2: DpValue,
@@ -36,6 +40,7 @@ public data class AvatarSizes(
  *
  * Enforce raises these to the minimum touch target floor.
  */
+@Serializable
 public data class ControlSizes(
     public val level1: DpValue,
     public val level2: DpValue,
@@ -45,6 +50,7 @@ public data class ControlSizes(
 )
 
 /** Dot sizes, level 1 smallest through level 3 largest. */
+@Serializable
 public data class DotSizes(
     public val level1: DpValue,
     public val level2: DpValue,
