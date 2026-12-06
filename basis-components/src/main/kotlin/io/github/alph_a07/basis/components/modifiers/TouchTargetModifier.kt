@@ -46,7 +46,7 @@ private val DEFAULT_MIN_TOUCH_TARGET_DP: Dp = 48.dp
             "        .basisMinTouchTarget()\n" +
             "        .basisClickable { /* action */ }\n" +
             ") {\n" +
-            "    Icon(Icons.Default.Close, contentDescription = \"Close\")\n" +
+            "    BasicText(\"Close\")\n" +
             "}",
 )
 public fun Modifier.basisMinTouchTarget(min: Dp = Dp.Unspecified): Modifier =

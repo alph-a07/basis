@@ -26,8 +26,7 @@ import io.github.alph_a07.basis.components.annotation.BasisModifierDoc
             "        contentDescription = \"Rating: 4.5 out of 5 stars\"\n" +
             "    }\n" +
             ") {\n" +
-            "    Icon(Icons.Default.Star, contentDescription = null)\n" +
-            "    Text(\"4.5\")\n" +
+            "    BasicText(\"4.5\")\n" +
             "}",
 )
 public fun Modifier.basisClearAndSetSemantics(

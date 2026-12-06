@@ -23,7 +23,7 @@ import io.github.alph_a07.basis.components.annotation.BasisModifierDoc
             "        .size(64.dp)\n" +
             "        .basisClip(CircleShape)\n" +
             ") {\n" +
-            "    Image(bitmap = avatarBitmap, contentDescription = \"Avatar\")\n" +
+            "    BasicText(\"Avatar\")\n" +
             "}",
 )
 public fun Modifier.basisClip(

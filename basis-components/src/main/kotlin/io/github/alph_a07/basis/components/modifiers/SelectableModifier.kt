@@ -29,13 +29,13 @@ import io.github.alph_a07.basis.components.annotation.BasisModifierDoc
         "Row(\n" +
             "    modifier = Modifier\n" +
             "        .basisSelectable(\n" +
-            "            selected = isSelected,\n" +
+            "            selected = true,\n" +
             "            role = Role.RadioButton,\n" +
-            "            onClick = { onSelect() }\n" +
+            "            onClick = {}\n" +
             "        )\n" +
             "        .basisPadding(all = BasisTheme.spacing.level2)\n" +
             ") {\n" +
-            "    RadioButton(selected = isSelected, onClick = null)\n" +
+
             "    BasicText(\"Option Label\")\n" +
             "}",
 )

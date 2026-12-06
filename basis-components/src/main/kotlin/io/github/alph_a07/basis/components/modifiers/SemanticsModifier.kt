@@ -20,12 +20,12 @@ import io.github.alph_a07.basis.components.annotation.BasisModifierDoc
     respectsReducedMotion = false,
     sampleCode =
         "Box(\n" +
-            "    modifier = Modifier.basisSemantics {\n" +
+            "    modifier = Modifier.basisSemantics(properties = {\n" +
             "        role = Role.Tab\n" +
             "        stateDescription = \"Selected tab 1 of 3\"\n" +
-            "    }\n" +
+            "    })\n" +
             ") {\n" +
-            "    Text(\"Overview\")\n" +
+            "    BasicText(\"Overview\")\n" +
             "}",
 )
 public fun Modifier.basisSemantics(

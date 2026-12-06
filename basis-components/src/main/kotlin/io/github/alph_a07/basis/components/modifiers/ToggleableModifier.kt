@@ -29,13 +29,13 @@ import io.github.alph_a07.basis.components.annotation.BasisModifierDoc
         "Row(\n" +
             "    modifier = Modifier\n" +
             "        .basisToggleable(\n" +
-            "            value = isChecked,\n" +
+            "            value = true,\n" +
             "            role = Role.Checkbox,\n" +
-            "            onValueChange = { isChecked = it }\n" +
+            "            onValueChange = {}\n" +
             "        )\n" +
             "        .basisPadding(all = BasisTheme.spacing.level2)\n" +
             ") {\n" +
-            "    Checkbox(checked = isChecked, onCheckedChange = null)\n" +
+
             "    BasicText(\"Enable Push Notifications\")\n" +
             "}",
 )
