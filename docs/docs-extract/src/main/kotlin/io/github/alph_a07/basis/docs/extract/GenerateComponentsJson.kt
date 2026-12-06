@@ -3,14 +3,18 @@ package io.github.alph_a07.basis.docs.extract
 import java.io.File
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 
 /**
- * Entrypoint to generate components.json from basis-components Kotlin sources.
+ * Entrypoint to generate components.json and modifiers.json from basis-components Kotlin sources.
  */
 @OptIn(ExperimentalSerializationApi::class)
 public fun main(args: Array<String>) {
     require(args.isNotEmpty()) {
-        "Usage: GenerateComponentsJsonKt <componentsSourceDir> [outputFiles...]"
+        "Usage: GenerateComponentsJsonKt <componentsSourceDir> [outputDir]"
     }
 
     val inputDir = File(args[0])
@@ -37,7 +41,6 @@ public fun main(args: Array<String>) {
     val componentExtractor = ComponentExtractor(componentsDir)
     val extractedComponents = componentExtractor.extractAll(commit)
 
-    val allComponents = extractedComponents + extractedModifiers
     println(
         "Extracted ${extractedComponents.size} components and ${extractedModifiers.size} modifiers " +
             "from ${inputDir.absolutePath}",
@@ -46,6 +49,7 @@ public fun main(args: Array<String>) {
     val jsonCodec =
         Json {
             prettyPrint = true
+
             prettyPrintIndent = "  "
             ignoreUnknownKeys = true
             encodeDefaults = true
@@ -53,44 +57,66 @@ public fun main(args: Array<String>) {
             explicitNulls = false
         }
 
-    val outputTargets = resolveOutputTargets(args)
+    val outputDir = resolveOutputDir(args)
 
-    outputTargets.forEach { file ->
-        writeComponentsTarget(file, commit, allComponents, jsonCodec)
+    writeDocument(
+        file = File(outputDir, "components.json"),
+        key = "components",
+        entries = extractedComponents,
+        commit = commit,
+        jsonCodec = jsonCodec,
+    )
+
+    writeDocument(
+        file = File(outputDir, "modifiers.json"),
+        key = "modifiers",
+        entries = extractedModifiers,
+        commit = commit,
+        jsonCodec = jsonCodec,
+    )
+}
+
+private fun resolveOutputDir(args: Array<String>): File {
+    if (args.size > 1) {
+        val target = File(args[1])
+
+        return if (target.extension == "json") target.parentFile ?: target else target
     }
+
+    return File("docs/docs-data")
 }
 
-private fun resolveOutputTargets(args: Array<String>): List<File> {
-    val targets =
-        if (args.size > 1) {
-            args.drop(1).map { File(it) }
-        } else {
-            listOf(File("docs/docs-model/generated/components.json"))
-        }
-
-    return targets
-}
-
-private fun writeComponentsTarget(
+private fun writeDocument(
     file: File,
+    key: String,
+    entries: List<ComponentDocEntry>,
     commit: String,
-    components: List<ComponentDocEntry>,
     jsonCodec: Json,
 ) {
-    val generatedDoc =
-        ComponentsDocument(
-            schemaVersion = "0.2.0",
-            provenance = "generated",
-            source = SourceCommit(commit = commit),
-            components = components,
-        )
+    val document =
+        buildJsonObject {
+            put("schemaVersion", "0.2.0")
+            put("provenance", "generated")
+            put(
+                "source",
+                buildJsonObject {
+                    put("commit", commit)
+                },
+            )
 
-    val jsonOutput = jsonCodec.encodeToString(ComponentsDocument.serializer(), generatedDoc) + "\n"
+            put(
+                key,
+                buildJsonArray {
+                    entries.forEach { entry ->
+                        add(jsonCodec.encodeToJsonElement(ComponentDocEntry.serializer(), entry))
+                    }
+                },
+            )
+        }
+
+    val jsonOutput = jsonCodec.encodeToString(document) + "\n"
     file.parentFile?.mkdirs()
     file.writeText(jsonOutput)
 
-    println(
-        "Generated ${file.absolutePath} with ${components.size} entries " +
-            "(commit: $commit)",
-    )
+    println("Generated ${file.absolutePath} with ${entries.size} entries (commit: $commit)")
 }

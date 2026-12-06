@@ -30,6 +30,10 @@ class IntentExtractorTest {
         assertEquals(11, doc.domain.interactions.size, "InteractionPattern count must be 11")
 
         assertEquals(5, doc.control.fields.size, "ControlIntent fields count must be 5")
+
+        val brandColorField = doc.identity.fields.first { it.id == "brandColor" }
+        assertTrue(brandColorField.type.isNotBlank(), "FieldDoc.type must be populated")
+        assertEquals("null", brandColorField.defaultValue)
     }
 
     @Test

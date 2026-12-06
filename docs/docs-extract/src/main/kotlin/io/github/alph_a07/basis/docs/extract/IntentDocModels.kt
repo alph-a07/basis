@@ -59,17 +59,33 @@ public data class SupportingColorsDoc(
 )
 
 /**
+ * Numeric inclusive range bounds for an intent field.
+ *
+ * @property min Inclusive minimum value.
+ * @property max Inclusive maximum value.
+ */
+@Serializable
+public data class RangeDoc(
+    public val min: Double,
+    public val max: Double,
+)
+
+/**
  * Single choice item representing an enum entry or archetypal option.
  *
  * @property id Identifier matching the Kotlin declaration name.
  * @property label Human-readable Title Case display label.
  * @property summary First-sentence KDoc documentation summary.
+ * @property since Basis version where this choice was introduced.
+ * @property deprecated Deprecation notice or version when deprecated, if any.
  */
 @Serializable
 public data class ChoiceDoc(
     public val id: String,
     public val label: String,
     public val summary: String,
+    public val since: String = "",
+    public val deprecated: String = "",
 )
 
 /**
@@ -78,12 +94,22 @@ public data class ChoiceDoc(
  * @property id Kotlin property identifier name.
  * @property label Human-readable Title Case display label.
  * @property summary First-sentence KDoc documentation summary.
+ * @property type Kotlin property type name.
+ * @property defaultValue Default value expression in Kotlin, when defaulted.
+ * @property range Optional numeric range constraint for bounded numeric fields.
+ * @property since Basis version where this field was introduced.
+ * @property deprecated Deprecation notice or version when deprecated, if any.
  */
 @Serializable
 public data class FieldDoc(
     public val id: String,
     public val label: String,
     public val summary: String,
+    public val type: String = "",
+    public val defaultValue: String? = null,
+    public val range: RangeDoc? = null,
+    public val since: String = "",
+    public val deprecated: String = "",
 )
 
 /**
@@ -108,6 +134,8 @@ public data class MoodDoc(
  * @property positiveLabel Positive pole label parsed from KDoc toward clause.
  * @property min Minimum allowed knob value (-1.0).
  * @property max Maximum allowed knob value (1.0).
+ * @property since Basis version where this knob was introduced.
+ * @property deprecated Deprecation notice or version when deprecated, if any.
  */
 @Serializable
 public data class KnobDoc(
@@ -118,6 +146,8 @@ public data class KnobDoc(
     public val positiveLabel: String,
     public val min: Double,
     public val max: Double,
+    public val since: String = "",
+    public val deprecated: String = "",
 )
 
 /**

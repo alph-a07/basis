@@ -20,6 +20,22 @@ public data class ComponentsDocument(
 )
 
 /**
+ * Top-level modifiers catalog document model matching modifiers.schema.json.
+ *
+ * @property schemaVersion Semantic schema version.
+ * @property provenance Origin of the document.
+ * @property source Source repository commit metadata.
+ * @property modifiers Catalog of Basis modifiers.
+ */
+@Serializable
+public data class ModifiersDocument(
+    val schemaVersion: String = "0.2.0",
+    val provenance: String = "generated",
+    val source: SourceCommit,
+    val modifiers: List<ComponentDocEntry>,
+)
+
+/**
  * Documentation entity for a single Basis component, atom, or modifier.
  */
 @Serializable
@@ -47,6 +63,8 @@ public data class ComponentDocEntry(
 public data class LifecycleDoc(
     val status: String,
     val addedIn: String,
+    val deprecatedIn: String? = null,
+    val deprecationReason: String? = null,
 )
 
 /**

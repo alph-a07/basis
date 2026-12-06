@@ -41,16 +41,20 @@ public class ModifierExtractor(
             return null
         }
 
-        return buildComponentDocEntry(file, commit, docAnnotation, primaryFunction, functions)
+        val header = content.substringBefore("public fun Modifier.${primaryFunction.name}")
+        val lifecycle = KDocParser.extractLifecycle(primaryFunction.rawKDoc + "\n" + header)
+
+        return buildComponentDocEntry(file, commit, docAnnotation, functions, lifecycle)
     }
 
     private fun buildComponentDocEntry(
         file: File,
         commit: String,
         docAnnotation: ParsedDocAnnotation,
-        primaryFunction: ParsedFunction,
         functions: List<ParsedFunction>,
+        lifecycle: LifecycleDoc,
     ): ComponentDocEntry {
+        val primaryFunction = functions.first()
         val mainKdocText = ModifierParsing.extractKDocDescription(primaryFunction.kdocText)
         val summary = KDocParser.extractFirstSentence(mainKdocText)
         val description = mainKdocText.ifBlank { summary }
@@ -63,7 +67,7 @@ public class ModifierExtractor(
                 name = primaryFunction.name,
                 family = "Foundation",
                 kind = "modifier",
-                lifecycle = LifecycleDoc(status = "stable", addedIn = "0.1.0"),
+                lifecycle = lifecycle,
                 summary = summary,
                 description = description,
                 packageName = "io.github.alph_a07.basis.components.modifiers",

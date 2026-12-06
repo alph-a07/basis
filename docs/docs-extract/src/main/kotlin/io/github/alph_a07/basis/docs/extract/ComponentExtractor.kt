@@ -67,6 +67,7 @@ public class ComponentExtractor(
         val mainKdocText = ModifierParsing.extractKDocDescription(rawKdoc)
         val summary = KDocParser.extractFirstSentence(mainKdocText)
         val description = mainKdocText.ifBlank { summary }
+        val lifecycle = KDocParser.extractLifecycle(rawKdoc + "\n" + content.substringBefore("public fun $className"))
 
         val relativePath = file.toRelativeString(resolveProjectRoot(file)).replace('\\', '/')
         val sourceUrl = "https://github.com/alph-a07/basis/blob/$commit/$relativePath"
@@ -78,7 +79,7 @@ public class ComponentExtractor(
                 name = className,
                 family = docAnnotation.family,
                 kind = "component",
-                lifecycle = LifecycleDoc(status = "stable", addedIn = "0.1.0"),
+                lifecycle = lifecycle,
                 summary = summary,
                 description = description,
                 packageName = packageName,
@@ -110,7 +111,7 @@ public class ComponentExtractor(
     ): ApiDoc {
         val signatures = mutableListOf<SignatureDoc>()
 
-        extractFactorySignature(content)?.let { signatures.add(it) }
+        extractFactorySignatures(content).forEach { signatures.add(it) }
         extractClassSignature(className, content)?.let { signatures.add(it) }
 
         val samples =
@@ -171,41 +172,41 @@ public class ComponentExtractor(
     }
 }
 
-private fun extractFactorySignature(content: String): SignatureDoc? {
+private fun extractFactorySignatures(content: String): List<SignatureDoc> {
     val factoryPrefixRegex = Regex("""@Composable\s+public fun (\w+)\s*\(""")
-    val match = factoryPrefixRegex.find(content)
-    val openParenIdx = match?.range?.last ?: -1
-    val closeParenIdx = if (openParenIdx != -1) findMatchingCloseParen(content, openParenIdx) else -1
-    if (match == null || closeParenIdx == -1) {
-        return null
-    }
 
-    val funName = match.groupValues[1]
-    val paramsRaw = content.substring(openParenIdx + 1, closeParenIdx)
-    val afterCloseParen = content.substring(closeParenIdx + 1)
-    val returnTypeMatch = Regex("""^\s*(?::\s*(\w+))?""").find(afterCloseParen)
-    val returnType = returnTypeMatch?.groupValues?.get(1)?.ifBlank { "Unit" } ?: "Unit"
+    return factoryPrefixRegex.findAll(content).mapNotNull { match ->
+        val openParenIdx = match.range.last
+        val closeParenIdx = findMatchingCloseParen(content, openParenIdx)
+        if (closeParenIdx == -1) return@mapNotNull null
 
-    val codeBefore = content.substring(0, match.range.first)
-    val funKDoc = ModifierParsing.extractRawKdocBefore(codeBefore)
-    val paramDocs = ModifierParsing.parseKDocParamTags(funKDoc)
-    val params = ModifierParsing.parseParameters(paramsRaw, paramDocs)
+        val funName = match.groupValues[1]
+        val paramsRaw = content.substring(openParenIdx + 1, closeParenIdx)
+        val afterCloseParen = content.substring(closeParenIdx + 1)
+        val returnTypeMatch = Regex("""^\s*(?::\s*(\w+))?""").find(afterCloseParen)
+        val returnType = returnTypeMatch?.groupValues?.get(1)?.ifBlank { "Unit" } ?: "Unit"
 
-    val decl =
-        "@Composable\npublic fun $funName(\n" +
-            params.joinToString(",\n") { p ->
-                val defaultPart = if (p.defaultValue != null) " = ${p.defaultValue}" else ""
+        val codeBefore = content.substring(0, match.range.first)
+        val funKDoc = ModifierParsing.extractRawKdocBefore(codeBefore)
+        val paramDocs = ModifierParsing.parseKDocParamTags(funKDoc)
+        val params = ModifierParsing.parseParameters(paramsRaw, paramDocs)
 
-                "    ${p.name}: ${p.type}$defaultPart"
-            } + "\n): $returnType"
+        val decl =
+            "@Composable\npublic fun $funName(\n" +
+                params.joinToString(",\n") { p ->
+                    val defaultPart = if (p.defaultValue != null) " = ${p.defaultValue}" else ""
 
-    return SignatureDoc(
-        name = funName,
-        declaration = decl,
-        parameters = params,
-        returnType = returnType,
-        kdoc = funKDoc,
-    )
+                    "    ${p.name}: ${p.type}$defaultPart"
+                } + "\n): $returnType"
+
+        SignatureDoc(
+            name = funName,
+            declaration = decl,
+            parameters = params,
+            returnType = returnType,
+            kdoc = funKDoc,
+        )
+    }.toList()
 }
 
 private fun findMatchingCloseParen(content: String, openParenIdx: Int): Int {

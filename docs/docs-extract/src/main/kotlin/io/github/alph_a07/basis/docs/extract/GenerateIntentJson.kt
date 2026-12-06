@@ -15,12 +15,14 @@ public fun main(args: Array<String>) {
     val rootDir = resolveProjectRoot(intentDir)
     val commit = GitCommitLocator.currentCommit(rootDir)
 
-    val extractor = IntentExtractor(intentDir)
+    val extractor = IntentExtractor(intentDir, DocsMetadata.load(docsMetadataFile(rootDir)))
     val doc = extractor.extract(commit)
 
     val jsonCodec =
         Json {
             prettyPrint = true
+            encodeDefaults = true
+            explicitNulls = false
 
             prettyPrintIndent = "  "
         }
@@ -31,7 +33,7 @@ public fun main(args: Array<String>) {
         if (args.size > 1) {
             args.drop(1).map { File(it) }
         } else {
-            listOf(File("docs/docs-model/generated/intent.json"))
+            listOf(File("docs/docs-data/intent.json"))
         }
 
     outputTargets.forEach { file ->
@@ -41,6 +43,8 @@ public fun main(args: Array<String>) {
         println("Generated ${file.absolutePath} (commit: $commit)")
     }
 }
+
+internal fun docsMetadataFile(rootDir: File): File = DocsMetadata.defaultFile(rootDir)
 
 internal fun resolveProjectRoot(start: File): File {
     var current: File? = start.canonicalFile

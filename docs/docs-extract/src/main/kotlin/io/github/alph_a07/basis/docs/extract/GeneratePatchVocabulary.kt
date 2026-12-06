@@ -15,12 +15,14 @@ public fun main(args: Array<String>) {
     val rootDir = resolveProjectRoot(overridesDir)
     val commit = GitCommitLocator.currentCommit(rootDir)
 
-    val extractor = PatchVocabularyExtractor(overridesDir)
+    val extractor = PatchVocabularyExtractor(overridesDir, DocsMetadata.load(docsMetadataFile(rootDir)))
     val doc = extractor.extract(commit)
 
     val jsonCodec =
         Json {
             prettyPrint = true
+            encodeDefaults = true
+            explicitNulls = false
 
             prettyPrintIndent = "  "
         }
@@ -31,7 +33,7 @@ public fun main(args: Array<String>) {
         if (args.size > 1) {
             args.drop(1).map { File(it) }
         } else {
-            listOf(File("docs/docs-model/generated/patch-vocabulary.json"))
+            listOf(File("docs/docs-data/patch-vocabulary.json"))
         }
 
     outputTargets.forEach { file ->

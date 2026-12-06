@@ -31,6 +31,8 @@ public data class PatchVocabularyDocument(
  * @property summary First-sentence KDoc documentation summary.
  * @property values Valid enum entry values if an enum field.
  * @property pathType Token path type identifier if a token path field.
+ * @property since Basis version where this field was introduced.
+ * @property deprecated Deprecation notice or version when deprecated, if any.
  */
 @Serializable
 public data class UniversalFieldDoc(
@@ -40,6 +42,8 @@ public data class UniversalFieldDoc(
     public val summary: String,
     public val values: List<String>? = null,
     public val pathType: String? = null,
+    public val since: String = "",
+    public val deprecated: String = "",
 )
 
 /**
@@ -48,12 +52,16 @@ public data class UniversalFieldDoc(
  * @property family Extra patch family name (e.g. Surface, Icon, Divider, Interactive, Spacer).
  * @property summary First-sentence KDoc documentation summary of the family.
  * @property fields Additional styling fields provided by this family.
+ * @property since Basis version where this family was introduced.
+ * @property deprecated Deprecation notice or version when deprecated, if any.
  */
 @Serializable
 public data class ExtraFamilyDoc(
     public val family: String,
     public val summary: String,
     public val fields: List<ExtraFieldDoc>,
+    public val since: String = "",
+    public val deprecated: String = "",
 )
 
 /**
@@ -63,6 +71,8 @@ public data class ExtraFamilyDoc(
  * @property type Field classification ("tokenPath").
  * @property pathType Token path type identifier.
  * @property summary First-sentence KDoc documentation summary.
+ * @property since Basis version where this field was introduced.
+ * @property deprecated Deprecation notice or version when deprecated, if any.
  */
 @Serializable
 public data class ExtraFieldDoc(
@@ -70,6 +80,8 @@ public data class ExtraFieldDoc(
     public val type: String,
     public val pathType: String,
     public val summary: String,
+    public val since: String = "",
+    public val deprecated: String = "",
 )
 
 /**
@@ -78,10 +90,14 @@ public data class ExtraFieldDoc(
  * @property pathType Kotlin enum type name of the path family.
  * @property prefix Stable dotted prefix of the path family.
  * @property ladder Ordered list of valid dotted paths.
+ * @property since Basis version where this path family was introduced.
+ * @property deprecated Deprecation notice or version when deprecated, if any.
  */
 @Serializable
 public data class PathTypeDoc(
     public val pathType: String,
     public val prefix: String,
     public val ladder: List<String>,
+    public val since: String = "",
+    public val deprecated: String = "",
 )
