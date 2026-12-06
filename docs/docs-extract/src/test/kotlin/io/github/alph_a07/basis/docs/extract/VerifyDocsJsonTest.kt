@@ -23,6 +23,7 @@ class VerifyDocsJsonTest {
                     "patch-vocabulary.json",
                     "tokens.json",
                     "samples.json",
+                    "references.json",
                 )
 
             files.forEach { name ->

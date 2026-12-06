@@ -143,6 +143,7 @@ private val DOCUMENTS =
         "patch-vocabulary.json",
         "tokens.json",
         "samples.json",
+        "references.json",
     )
 
 private val SCHEMAS =
@@ -153,4 +154,5 @@ private val SCHEMAS =
         "patch-vocabulary.schema.json",
         "tokens.schema.json",
         "samples.schema.json",
+        "references.schema.json",
     )

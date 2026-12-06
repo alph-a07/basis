@@ -27,6 +27,7 @@ public fun main(args: Array<String>) {
             "patch-vocabulary.schema.json" to PatchVocabularyDocument.serializer().descriptor,
             "tokens.schema.json" to TokensDocument.serializer().descriptor,
             "samples.schema.json" to SamplesDocument.serializer().descriptor,
+            "references.schema.json" to ReferencesDocument.serializer().descriptor,
         )
 
     outputDir.mkdirs()
