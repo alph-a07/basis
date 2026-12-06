@@ -1,1 +1,2 @@
 io.github.alph_a07.basis.ksp.common.BasisTokenPathFamilyProcessorProvider
+io.github.alph_a07.basis.ksp.docs.DocsMetadataProcessorProvider
