@@ -16,13 +16,13 @@ import org.gradle.tooling.events.task.TaskFinishEvent
 import org.gradle.tooling.events.task.TaskSkippedResult
 import org.gradle.tooling.events.task.TaskSuccessResult
 
-val verifyAllChecks = listOf("assemble", "lint", "detekt", "ktlintCheck", "releaseApiCheck")
+val verifyAllChecks = listOf("assemble", "test", "lint", "detekt", "ktlintCheck", "releaseApiCheck")
 val fixAllChecks = listOf("ktlintFormat", "lintFix")
 
 val verifyAll =
     tasks.register("verifyAll") {
         group = "verification"
-        description = "Runs assemble, lint, detekt, ktlint and releaseApiCheck across every build."
+        description = "Runs assemble, test, lint, detekt, ktlint and releaseApiCheck across every build."
     }
 
 val fixAll =
@@ -138,6 +138,7 @@ abstract class VerificationReporter : BuildService<ReporterParams>, OperationCom
             "detekt",
             "ktlintCheck",
             "releaseApiCheck",
+            "verifyDocsJson",
             "ktlintFormat",
             "lintFix",
             "connectedDebugAndroidTest",
@@ -484,6 +485,7 @@ val styledTaskNames =
         "generateComponentsJson",
         "generateIntentJson",
         "generatePatchVocabulary",
+        "verifyDocsJson",
         "check",
     )
 val isPipelineActive =
@@ -551,6 +553,9 @@ gradle.projectsEvaluated {
         dependsOn(buildLogic.task(":detekt"), buildLogic.task(":ktlintCheck"))
         dependsOn(buildLogic.task(":basis-theme-ksp:detekt"))
         dependsOn(buildLogic.task(":basis-theme-ksp:ktlintCheck"))
+        dependsOn(buildLogic.task(":basis-detekt-rules:test"))
+        dependsOn(buildLogic.task(":basis-theme-ksp:test"))
+        dependsOn(project(":docs:docs-extract").tasks.named("verifyDocsJson"))
     }
     fixAll.configure { dependsOn(buildLogic.task(":ktlintFormat")) }
 }

@@ -11,4 +11,8 @@ extensions.configure<KtlintExtension> {
             .get()
             .requiredVersion,
     )
+    // Build output (generated docs samples) is not authored source.
+    filter {
+        exclude("**/generated/**")
+    }
 }
