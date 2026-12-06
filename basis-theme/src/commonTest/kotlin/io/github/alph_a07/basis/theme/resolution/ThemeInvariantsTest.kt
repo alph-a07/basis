@@ -1,0 +1,197 @@
+package io.github.alph_a07.basis.theme.resolution
+
+import io.github.alph_a07.basis.theme.core.color.Oklch
+import io.github.alph_a07.basis.theme.core.color.contrastRatio
+import io.github.alph_a07.basis.theme.intent.BasisIntent
+import io.github.alph_a07.basis.theme.intent.BrandPresence
+import io.github.alph_a07.basis.theme.resolution.enforce.ContrastPair
+import io.github.alph_a07.basis.theme.resolution.enforce.ownedContrastPairs
+import io.github.alph_a07.basis.theme.resolution.golden.canonicalCases
+import io.github.alph_a07.basis.theme.resolution.parity.ParityCorpus
+import io.github.alph_a07.basis.theme.tokens.color.ColorTokens
+import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
+import io.github.alph_a07.basis.theme.tokens.core.ResolvedThemePair
+import io.github.alph_a07.basis.theme.tokens.core.resolveIn
+import io.github.alph_a07.basis.theme.tokens.typography.TypeRole
+import kotlin.test.Test
+import kotlin.test.assertTrue
+
+/**
+ * Cross-corpus invariants the resolution pipeline must hold for every canonical intent.
+ *
+ * The suite runs on JVM and JS over the parity corpus plus the canonical golden intents. Invariants
+ * that the pipeline does not yet guarantee are deliberately absent; they are added by the stage that
+ * makes them true.
+ */
+class ThemeInvariantsTest {
+
+    private val corpus: List<Pair<String, BasisIntent>> =
+        ParityCorpus.cases.map { it.id to it.intent } + canonicalCases.map { it.id to it.intent }
+
+    @Test
+    fun resolutionIsDeterministic() {
+        val failures = mutableListOf<String>()
+
+        for ((id, intent) in corpus) {
+            if (resolve(intent) != resolve(intent)) {
+                failures += "$id: two resolutions of the same intent differ."
+            }
+        }
+
+        assertTrue(failures.isEmpty(), "Determinism violations:\n" + failures.joinToString("\n"))
+    }
+
+    @Test
+    fun surfaceLightnessHierarchyHolds() {
+        val failures = mutableListOf<String>()
+
+        for ((id, intent) in corpus) {
+            failures += surfaceHierarchyViolations(id, intent, resolve(intent))
+        }
+
+        assertTrue(failures.isEmpty(), "Surface hierarchy violations:\n" + failures.joinToString("\n"))
+    }
+
+    @Test
+    fun ownedContrastPairsMeetFloor() {
+        val failures = mutableListOf<String>()
+
+        for ((id, intent) in corpus) {
+            failures += contrastViolations(id, intent, resolve(intent))
+        }
+
+        assertTrue(failures.isEmpty(), "Contrast violations:\n" + failures.joinToString("\n"))
+    }
+
+    @Test
+    fun textRolesMeetReadableFloor() {
+        val failures = mutableListOf<String>()
+
+        for ((id, intent) in corpus) {
+            failures += textFloorViolations(id, intent, resolve(intent))
+        }
+
+        assertTrue(failures.isEmpty(), "Text floor violations:\n" + failures.joinToString("\n"))
+    }
+
+    private fun surfaceHierarchyViolations(
+        id: String,
+        intent: BasisIntent,
+        pair: ResolvedThemePair,
+    ): List<String> {
+        if (surfacePaths.any { it in pinnedPaths(intent) } || tintsElevatedSurface(intent)) {
+            return emptyList()
+        }
+
+        return modes(pair).flatMap { theme ->
+            val surface = theme.color.surface
+            val label = "$id/${theme.mode.name.lowercase()}"
+            buildList {
+                if (surface.elevated.l <= surface.default.l) {
+                    add("$label: surface.elevated.l (${surface.elevated.l}) must exceed surface.default.l.")
+                }
+                if (surface.default.l <= surface.recessed.l) {
+                    add("$label: surface.default.l (${surface.default.l}) must exceed surface.recessed.l.")
+                }
+            }
+        }
+    }
+
+    private fun contrastViolations(
+        id: String,
+        intent: BasisIntent,
+        pair: ResolvedThemePair,
+    ): List<String> {
+        val pinned = pinnedPaths(intent)
+        val minContrast = intent.control?.constraints?.minContrast?.minRatio ?: DEFAULT_MIN_CONTRAST
+
+        return modes(pair).flatMap { theme ->
+            ownedContrastPairs().mapNotNull { contrastPair ->
+                contrastViolation(id, theme, contrastPair, pinned, minContrast)
+            }
+        }
+    }
+
+    private fun contrastViolation(
+        id: String,
+        theme: ResolvedTheme,
+        contrastPair: ContrastPair,
+        pinned: Set<String>,
+        minContrast: Float,
+    ): String? {
+        if (contrastPair.foregroundPath in pinned || contrastPair.backgroundPath in pinned) return null
+
+        val foreground = theme.color.resolveColor(contrastPair.foregroundPath) ?: return null
+        val background = theme.color.resolveColor(contrastPair.backgroundPath) ?: return null
+        val floor =
+            if (contrastPair.foregroundPath == ColorTokenPath.FocusRing.path) FOCUS_MIN_CONTRAST else minContrast
+        val achieved = contrastRatio(foreground, background)
+
+        return if (achieved < floor) {
+            "$id/${theme.mode.name.lowercase()}: ${contrastPair.foregroundPath} on " +
+                "${contrastPair.backgroundPath} achieves $achieved < $floor."
+        } else {
+            null
+        }
+    }
+
+    private fun textFloorViolations(
+        id: String,
+        intent: BasisIntent,
+        pair: ResolvedThemePair,
+    ): List<String> {
+        val constraints = intent.control?.constraints
+        val requestedFloor = constraints?.typography?.minReadableSize?.value
+        val floor = maxOf(DEFAULT_MIN_TEXT_SIZE, requestedFloor ?: DEFAULT_MIN_TEXT_SIZE)
+
+        return modes(pair).flatMap { theme ->
+            val label = "$id/${theme.mode.name.lowercase()}"
+            theme.roles().mapNotNull { (path, role) ->
+                if (role.size.value < floor) "$label: $path size ${role.size.value}sp < ${floor}sp." else null
+            }
+        }
+    }
+
+    private fun modes(pair: ResolvedThemePair): List<ResolvedTheme> = listOfNotNull(pair.light, pair.dark)
+
+    private fun pinnedPaths(intent: BasisIntent): Set<String> = intent.control?.tokens?.paths?.keys ?: emptySet()
+
+    /** Brand presence that tints the elevated surface, which trades lightness separation for brand hue. */
+    private fun tintsElevatedSurface(intent: BasisIntent): Boolean =
+        intent.identity?.presence in setOf(BrandPresence.Strong, BrandPresence.Dominant)
+
+    private fun ColorTokens.resolveColor(path: String): Oklch? =
+        ColorTokenPath.entries.firstOrNull { it.path == path }?.resolveIn(this)
+
+    private fun ResolvedTheme.roles(): List<Pair<String, TypeRole>> =
+        listOf(
+            "typography.structure.level1" to typography.structure.level1,
+            "typography.structure.level2" to typography.structure.level2,
+            "typography.structure.level3" to typography.structure.level3,
+            "typography.structure.level4" to typography.structure.level4,
+            "typography.structure.level5" to typography.structure.level5,
+            "typography.structure.level6" to typography.structure.level6,
+            "typography.content.level1" to typography.content.level1,
+            "typography.content.level2" to typography.content.level2,
+            "typography.content.level3" to typography.content.level3,
+            "typography.content.level4" to typography.content.level4,
+            "typography.content.level5" to typography.content.level5,
+            "typography.metadata.level1" to typography.metadata.level1,
+            "typography.metadata.level2" to typography.metadata.level2,
+            "typography.metadata.level3" to typography.metadata.level3,
+        )
+
+    private companion object {
+        private const val DEFAULT_MIN_CONTRAST: Float = 4.5f
+        private const val DEFAULT_MIN_TEXT_SIZE: Float = 11f
+        private const val FOCUS_MIN_CONTRAST: Float = 3f
+
+        private val surfacePaths =
+            listOf(
+                ColorTokenPath.SurfaceDefault.path,
+                ColorTokenPath.SurfaceElevated.path,
+                ColorTokenPath.SurfaceRecessed.path,
+            )
+    }
+}

@@ -55,6 +55,20 @@ tasks.register("test") {
     dependsOn("jvmTest", "jsTest")
 }
 
+// KSP refuses to recreate an existing output file, so the docs metadata is cleared before each run.
+val cleanDocsMetadata =
+    tasks.register<Delete>("cleanDocsMetadata") {
+        delete(
+            layout.buildDirectory.dir(
+                "generated/ksp/metadata/commonMain/resources/io/github/alph_a07/basis/theme/docs/generated",
+            ),
+        )
+    }
+
+tasks.matching { it.name == "kspCommonMainKotlinMetadata" }.configureEach {
+    dependsOn(cleanDocsMetadata)
+}
+
 tasks.register<Test>("updateGolden") {
     group = "verification"
     description = "Generates expected parity outputs from the JVM reference into ParityGoldens.kt."
@@ -67,6 +81,7 @@ tasks.register<Test>("updateGolden") {
     }
     systemProperty("basis.parity.update", "true")
     systemProperty("basis.parity.dir", projectDir.resolve("src/commonTest/kotlin").absolutePath)
+    outputs.upToDateWhen { false }
 }
 
 tasks.register<Test>("updateGoldenSnapshots") {
@@ -80,6 +95,6 @@ tasks.register<Test>("updateGoldenSnapshots") {
         includeTestsMatching("*GoldenSnapshotTest*")
     }
     systemProperty("basis.parity.update", "true")
-    // Pass UPDATE_GOLDEN via environment
     environment("UPDATE_GOLDEN", "1")
+    outputs.upToDateWhen { false }
 }

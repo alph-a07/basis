@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "0.2.0",
+  "provenance": "generated",
+  "source": {
+    "commit": "ec43a688624d92e27abb171c4aaf12233d9c8485"
+  },
+  "universalFields": [
+    {
+      "name": "prominence",
+      "type": "enum",
+      "typeName": "ProminenceTier",
+      "summary": "Hierarchy tier of the component instance.",
+      "values": [
+        "Primary",
+        "Secondary",
+        "Tertiary",
+        "Quiet"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "treatment",
+      "type": "enum",
+      "typeName": "Treatment",
+      "summary": "Visual treatment family of the component instance.",
+      "values": [
+        "Fill",
+        "Outline",
+        "Soft",
+        "Ghost",
+        "Inverse"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "surface",
+      "type": "tokenPath",
+      "summary": "Surface color path, e.g. [ColorTokenPath.SurfaceDefault].",
+      "pathType": "ColorTokenPath",
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "content",
+      "type": "tokenPath",
+      "summary": "Content color path.",
+      "pathType": "ColorTokenPath",
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "border",
+      "type": "tokenPath",
+      "summary": "Border color path.",
+      "pathType": "ColorTokenPath",
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "radius",
+      "type": "tokenPath",
+      "summary": "Radius level path.",
+      "pathType": "RadiusTokenPath",
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "typography",
+      "type": "tokenPath",
+      "summary": "Typography role path.",
+      "pathType": "TypographyTokenPath",
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "padding",
+      "type": "tokenPath",
+      "summary": "Outer content padding spacing path.",
+      "pathType": "SpacingTokenPath",
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "gap",
+      "type": "tokenPath",
+      "summary": "Inner slot spacing path.",
+      "pathType": "SpacingTokenPath",
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "depth",
+      "type": "tokenPath",
+      "summary": "Depth level path defining elevation and shadow.",
+      "pathType": "DepthTokenPath",
+      "since": "",
+      "deprecated": ""
+    }
+  ],
+  "extraFamilies": [
+    {
+      "family": "Divider",
+      "summary": "Divider-family fields beyond the universal patch.",
+      "fields": [
+        {
+          "name": "thickness",
+          "type": "tokenPath",
+          "pathType": "SpacingTokenPath",
+          "summary": "Divider stroke thickness path.",
+          "since": "",
+          "deprecated": ""
+        }
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "family": "Icon",
+      "summary": "Icon-family fields beyond the universal patch.",
+      "fields": [
+        {
+          "name": "size",
+          "type": "tokenPath",
+          "pathType": "IconSizeTokenPath",
+          "summary": "Icon size level path from the theme size ladder.",
+          "since": "",
+          "deprecated": ""
+        }
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "family": "Interactive",
+      "summary": "Interactive affordance fields beyond the universal patch.",
+      "fields": [
+        {
+          "name": "motion",
+          "type": "tokenPath",
+          "pathType": "MotionTokenPath",
+          "summary": "Motion purpose path for interaction indication.",
+          "since": "",
+          "deprecated": ""
+        }
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "family": "Spacer",
+      "summary": "Spacer-family fields beyond the universal patch.",
+      "fields": [
+        {
+          "name": "size",
+          "type": "tokenPath",
+          "pathType": "SpacingTokenPath",
+          "summary": "Spacing ladder path defining the default spacer extent.",
+          "since": "",
+          "deprecated": ""
+        }
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "family": "Surface",
+      "summary": "Surface-family fields beyond the universal patch.",
+      "fields": [
+        {
+          "name": "depth",
+          "type": "tokenPath",
+          "pathType": "DepthTokenPath",
+          "summary": "Depth level path defining elevation and shadow.",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "name": "borderWidth",
+          "type": "tokenPath",
+          "pathType": "SpacingTokenPath",
+          "summary": "Border stroke thickness path.",
+          "since": "",
+          "deprecated": ""
+        }
+      ],
+      "since": "",
+      "deprecated": ""
+    }
+  ],
+  "pathTypes": [
+    {
+      "pathType": "IconSizeTokenPath",
+      "prefix": "size.icon",
+      "ladder": [
+        "size.icon.level1",
+        "size.icon.level2",
+        "size.icon.level3",
+        "size.icon.level4",
+        "size.icon.level5"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "pathType": "ControlSizeTokenPath",
+      "prefix": "size.control",
+      "ladder": [
+        "size.control.level1",
+        "size.control.level2",
+        "size.control.level3",
+        "size.control.level4",
+        "size.control.level5"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "pathType": "SpacingTokenPath",
+      "prefix": "spacing",
+      "ladder": [
+        "spacing.level1",
+        "spacing.level2",
+        "spacing.level3",
+        "spacing.level4",
+        "spacing.level5",
+        "spacing.level6",
+        "spacing.level7",
+        "spacing.level8"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "pathType": "RadiusTokenPath",
+      "prefix": "radius",
+      "ladder": [
+        "radius.none",
+        "radius.level1",
+        "radius.level2",
+        "radius.level3",
+        "radius.level4",
+        "radius.level5",
+        "radius.level6",
+        "radius.level7",
+        "radius.level8",
+        "radius.full"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "pathType": "DepthTokenPath",
+      "prefix": "depth",
+      "ladder": [
+        "depth.level1",
+        "depth.level2",
+        "depth.level3",
+        "depth.level4"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "pathType": "ColorTokenPath",
+      "prefix": "color",
+      "ladder": [
+        "color.surface.default",
+        "color.surface.elevated",
+        "color.surface.recessed",
+        "color.surface.inverse",
+        "color.content.default",
+        "color.content.muted",
+        "color.content.inverse",
+        "color.icon.default",
+        "color.icon.muted",
+        "color.icon.inverse",
+        "color.border.default",
+        "color.border.muted",
+        "color.border.strong",
+        "color.border.inverse",
+        "color.selection.surface",
+        "color.selection.content",
+        "color.selection.border",
+        "color.focus.ring",
+        "color.positive.surface",
+        "color.positive.content",
+        "color.positive.border",
+        "color.positive.icon",
+        "color.negative.surface",
+        "color.negative.content",
+        "color.negative.border",
+        "color.negative.icon",
+        "color.caution.surface",
+        "color.caution.content",
+        "color.caution.border",
+        "color.caution.icon",
+        "color.info.surface",
+        "color.info.content",
+        "color.info.border",
+        "color.info.icon",
+        "color.brand.primary",
+        "color.brand.secondary",
+        "color.brand.tertiary",
+        "color.brand.quaternary"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "pathType": "MotionTokenPath",
+      "prefix": "motion",
+      "ladder": [
+        "motion.feedback",
+        "motion.stateTransition",
+        "motion.transformation",
+        "motion.expansion",
+        "motion.reposition",
+        "motion.emphasis"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "pathType": "TypographyTokenPath",
+      "prefix": "typography",
+      "ladder": [
+        "typography.structure.level1",
+        "typography.structure.level2",
+        "typography.structure.level3",
+        "typography.structure.level4",
+        "typography.structure.level5",
+        "typography.structure.level6",
+        "typography.content.level1",
+        "typography.content.level2",
+        "typography.content.level3",
+        "typography.content.level4",
+        "typography.content.level5",
+        "typography.metadata.level1",
+        "typography.metadata.level2",
+        "typography.metadata.level3"
+      ],
+      "since": "",
+      "deprecated": ""
+    }
+  ]
+}

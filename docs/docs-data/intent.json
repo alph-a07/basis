@@ -1,0 +1,656 @@
+{
+  "schemaVersion": "0.2.0",
+  "provenance": "generated",
+  "source": {
+    "commit": "ec43a688624d92e27abb171c4aaf12233d9c8485"
+  },
+  "identity": {
+    "presence": [
+      {
+        "id": "Subtle",
+        "label": "Subtle",
+        "summary": "Brand color reaches selection, focus, and gradients only.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Balanced",
+        "label": "Balanced",
+        "summary": "Subtle surfaces plus a brand-filled primary call to action.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Strong",
+        "label": "Strong",
+        "summary": "[Balanced] plus elevated tint and stronger borders.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Dominant",
+        "label": "Dominant",
+        "summary": "[Balanced] plus a mild tint on the default surface as well.",
+        "since": "",
+        "deprecated": ""
+      }
+    ],
+    "supportingColors": {
+      "max": 3
+    },
+    "fields": [
+      {
+        "id": "brandColor",
+        "label": "Brand Color",
+        "summary": "Primary brand color, in any supported intake color space.",
+        "type": "ColorSpec?",
+        "defaultValue": "null",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "supportingColors",
+        "label": "Supporting Colors",
+        "summary": "Secondary brand anchors; at most three are honored and extras are rejected during normalization.",
+        "type": "List",
+        "defaultValue": "emptyList()",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "presence",
+        "label": "Presence",
+        "summary": "How evident the brand color should be in semantic roles.",
+        "type": "BrandPresence?",
+        "defaultValue": "null",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "typography",
+        "label": "Typography",
+        "summary": "Brand typeface intent, as candidates, role pins, or both.",
+        "type": "TypographyIdentity?",
+        "defaultValue": "null",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "deriveColors",
+        "label": "Derive Colors",
+        "summary": "When `true` (default), colors are synthesized from mood, brand, and domain signals.",
+        "type": "Boolean",
+        "defaultValue": "true",
+        "since": "",
+        "deprecated": ""
+      }
+    ]
+  },
+  "mood": {
+    "presets": [
+      {
+        "id": "Neutral",
+        "label": "Neutral",
+        "summary": "Balanced defaults with no stylistic lean.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Calm",
+        "label": "Calm",
+        "summary": "Low energy, soft contrast, and quiet motion.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Professional",
+        "label": "Professional",
+        "summary": "Restrained, trustworthy, and information-first.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Bold",
+        "label": "Bold",
+        "summary": "High chroma, punchy contrast, and forward typography.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Playful",
+        "label": "Playful",
+        "summary": "Rounded, lively, and playful.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Minimal",
+        "label": "Minimal",
+        "summary": "Reduced palette, generous space, and minimal ornament.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Expressive",
+        "label": "Expressive",
+        "summary": "Display-forward typography with expressive color and motion.",
+        "since": "",
+        "deprecated": ""
+      }
+    ],
+    "knobs": [
+      {
+        "id": "warmth",
+        "label": "Warmth",
+        "summary": "Cooler toward warmer.",
+        "negativeLabel": "Cooler",
+        "positiveLabel": "warmer",
+        "min": -1.0,
+        "max": 1.0,
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "chroma",
+        "label": "Chroma",
+        "summary": "Muted toward saturated.",
+        "negativeLabel": "Muted",
+        "positiveLabel": "saturated",
+        "min": -1.0,
+        "max": 1.0,
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "contrast",
+        "label": "Contrast",
+        "summary": "Softer toward punchier; a preference, never an accessibility floor.",
+        "negativeLabel": "Softer",
+        "positiveLabel": "punchier",
+        "min": -1.0,
+        "max": 1.0,
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "density",
+        "label": "Density",
+        "summary": "Airy toward compact.",
+        "negativeLabel": "Airy",
+        "positiveLabel": "compact",
+        "min": -1.0,
+        "max": 1.0,
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "roundness",
+        "label": "Roundness",
+        "summary": "Sharper toward rounder.",
+        "negativeLabel": "Sharper",
+        "positiveLabel": "rounder",
+        "min": -1.0,
+        "max": 1.0,
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "typographyExpressiveness",
+        "label": "Typography Expressiveness",
+        "summary": "Restrained toward display-forward.",
+        "negativeLabel": "Restrained",
+        "positiveLabel": "display-forward",
+        "min": -1.0,
+        "max": 1.0,
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "motionEnergy",
+        "label": "Motion Energy",
+        "summary": "Quiet toward lively.",
+        "negativeLabel": "Quiet",
+        "positiveLabel": "lively",
+        "min": -1.0,
+        "max": 1.0,
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "playfulness",
+        "label": "Playfulness",
+        "summary": "Serious toward playful.",
+        "negativeLabel": "Serious",
+        "positiveLabel": "playful",
+        "min": -1.0,
+        "max": 1.0,
+        "since": "",
+        "deprecated": ""
+      }
+    ]
+  },
+  "domain": {
+    "domains": [
+      {
+        "id": "Finance",
+        "label": "Finance",
+        "summary": "Banking, investing, and money management.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Health",
+        "label": "Health",
+        "summary": "Wellness, clinical, and care products.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Social",
+        "label": "Social",
+        "summary": "Community, messaging, and identity-driven products.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Productivity",
+        "label": "Productivity",
+        "summary": "Tools, trackers, and work-focused products.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Commerce",
+        "label": "Commerce",
+        "summary": "Stores, marketplaces, and purchasing flows.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Media",
+        "label": "Media",
+        "summary": "Streaming, news, and entertainment products.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Education",
+        "label": "Education",
+        "summary": "Learning, courses, and reference products.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Travel",
+        "label": "Travel",
+        "summary": "Booking, planning, and trip products.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Utilities",
+        "label": "Utilities",
+        "summary": "Device, utility, and system-facing products.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Other",
+        "label": "Other",
+        "summary": "Anything outside the named domains.",
+        "since": "",
+        "deprecated": ""
+      }
+    ],
+    "interactions": [
+      {
+        "id": "DataNavigation",
+        "label": "Data Navigation",
+        "summary": "Tables, charts, and dense record browsing.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "FormsEntry",
+        "label": "Forms Entry",
+        "summary": "Long and multi-field input flows.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "ChatMessaging",
+        "label": "Chat Messaging",
+        "summary": "Conversational, message-heavy surfaces.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "ContentFeed",
+        "label": "Content Feed",
+        "summary": "Scroll-first streams of mixed content.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "ContentReading",
+        "label": "Content Reading",
+        "summary": "Focused long-form reading.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "SearchDiscovery",
+        "label": "Search Discovery",
+        "summary": "Query-first finding and exploration.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "MediaBrowse",
+        "label": "Media Browse",
+        "summary": "Visual grids of media items.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "DashboardMonitoring",
+        "label": "Dashboard Monitoring",
+        "summary": "Live metrics and operational monitoring.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "CheckoutCommerce",
+        "label": "Checkout Commerce",
+        "summary": "Cart, payment, and purchase completion.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "AuthOnboarding",
+        "label": "Auth Onboarding",
+        "summary": "Sign-in, sign-up, and first-run experiences.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "SettingsAdmin",
+        "label": "Settings Admin",
+        "summary": "Configuration-heavy preference surfaces.",
+        "since": "",
+        "deprecated": ""
+      }
+    ]
+  },
+  "control": {
+    "fields": [
+      {
+        "id": "tokens",
+        "label": "Tokens",
+        "summary": "Sparse typed token overrides mirroring the token tree; [TokenOverrides.paths] is the secondary path-map form for codegen and migrations.",
+        "type": "TokenOverrides?",
+        "defaultValue": "null",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "components",
+        "label": "Components",
+        "summary": "Per-component, variant, and state style patches.",
+        "type": "ComponentOverrides?",
+        "defaultValue": "null",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "mode",
+        "label": "Mode",
+        "summary": "Preferred color mode and which modes are generated.",
+        "type": "ModeControl?",
+        "defaultValue": "null",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "fonts",
+        "label": "Fonts",
+        "summary": "Deep type locks such as per-level families and weight clamps; brand-level typography identity belongs to [TypographyIdentity].",
+        "type": "FontControl?",
+        "defaultValue": "null",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "constraints",
+        "label": "Constraints",
+        "summary": "Non-negotiable floors applied after all overrides.",
+        "type": "ConstraintsControl?",
+        "defaultValue": "null",
+        "since": "",
+        "deprecated": ""
+      }
+    ],
+    "mode": {
+      "preferred": [
+        {
+          "id": "Light",
+          "label": "Light",
+          "summary": "Light appearance.",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "Dark",
+          "label": "Dark",
+          "summary": "Dark appearance.",
+          "since": "",
+          "deprecated": ""
+        }
+      ],
+      "targets": [
+        {
+          "id": "Light",
+          "label": "Light",
+          "summary": "Light appearance.",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "Dark",
+          "label": "Dark",
+          "summary": "Dark appearance.",
+          "since": "",
+          "deprecated": ""
+        }
+      ],
+      "fields": [
+        {
+          "id": "preferred",
+          "label": "Preferred",
+          "summary": "Mode the host application leans toward; a pairing hint, not a filter.",
+          "type": "ThemeMode?",
+          "defaultValue": "null",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "targets",
+          "label": "Targets",
+          "summary": "Set of theme modes to deliver in the resolved theme.",
+          "type": "Set",
+          "defaultValue": "setOf(ThemeMode.Light, ThemeMode.Dark)",
+          "since": "",
+          "deprecated": ""
+        }
+      ]
+    },
+    "fonts": {
+      "fields": [
+        {
+          "id": "levelFamilies",
+          "label": "Level Families",
+          "summary": "Font family control per [TypographyTokenPath].",
+          "type": "Map",
+          "defaultValue": "emptyMap()",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "weightClamps",
+          "label": "Weight Clamps",
+          "summary": "Weight bounds per [TypographyTokenPath].",
+          "type": "Map",
+          "defaultValue": "emptyMap()",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "features",
+          "label": "Features",
+          "summary": "OpenType feature sets per [TypographyTokenPath].",
+          "type": "Map",
+          "defaultValue": "emptyMap()",
+          "since": "",
+          "deprecated": ""
+        }
+      ]
+    },
+    "constraints": {
+      "fields": [
+        {
+          "id": "minContrast",
+          "label": "Min Contrast",
+          "summary": "Minimum contrast ratio between content and its backing surface.",
+          "type": "ContrastConstraint?",
+          "defaultValue": "null",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "minTouchTarget",
+          "label": "Min Touch Target",
+          "summary": "Minimum interactive edge length.",
+          "type": "TouchTargetConstraint?",
+          "defaultValue": "null",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "spacing",
+          "label": "Spacing",
+          "summary": "Min/max clamps on the spacing ladder, in dp.",
+          "type": "MinMaxLevels?",
+          "defaultValue": "null",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "size",
+          "label": "Size",
+          "summary": "Min/max clamps on the control-size ladder, in dp.",
+          "type": "MinMaxLevels?",
+          "defaultValue": "null",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "radius",
+          "label": "Radius",
+          "summary": "Min/max clamps on the radius ladder, in dp.",
+          "type": "MinMaxLevels?",
+          "defaultValue": "null",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "motion",
+          "label": "Motion",
+          "summary": "Reduced-motion preference and duration bias.",
+          "type": "MotionConstraint?",
+          "defaultValue": "null",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "typography",
+          "label": "Typography",
+          "summary": "Minimum readable size and font-scale floor.",
+          "type": "TypographyConstraints?",
+          "defaultValue": "null",
+          "since": "",
+          "deprecated": ""
+        }
+      ]
+    },
+    "tokens": {
+      "fields": [
+        {
+          "id": "paths",
+          "label": "Paths",
+          "summary": "Secondary path to override tokens keyed by dotted string, e.g. `\"color.surface.default\"` to [OverrideValue.Color].",
+          "type": "Map",
+          "defaultValue": "default",
+          "since": "",
+          "deprecated": ""
+        }
+      ]
+    },
+    "components": {
+      "fields": [
+        {
+          "id": "byComponent",
+          "label": "By Component",
+          "summary": "Patches per component id, e.g. [ComponentId.Surface].",
+          "type": "Map",
+          "defaultValue": "emptyMap()",
+          "since": "",
+          "deprecated": ""
+        }
+      ],
+      "components": [
+        {
+          "id": "Surface",
+          "label": "Surface",
+          "summary": "Structural surface container.",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "Interactive",
+          "label": "Interactive",
+          "summary": "Foundational interactive container.",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "Text",
+          "label": "Text",
+          "summary": "Typography component.",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "Icon",
+          "label": "Icon",
+          "summary": "Icon component.",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "Divider",
+          "label": "Divider",
+          "summary": "Visual horizontal or vertical separator.",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "Spacer",
+          "label": "Spacer",
+          "summary": "Empty layout spacing component.",
+          "since": "",
+          "deprecated": ""
+        }
+      ]
+    }
+  }
+}

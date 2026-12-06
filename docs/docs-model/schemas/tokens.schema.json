@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tokens",
+  "type": "object",
+  "required": [
+    "source",
+    "tokens"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "string",
+      "enum": [
+        "generated"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "commit"
+      ],
+      "properties": {
+        "commit": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "family",
+          "valueType",
+          "defaultLight",
+          "defaultDark"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "valueType": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "defaultLight": {},
+          "defaultDark": {},
+          "since": {
+            "type": "string"
+          },
+          "deprecated": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
