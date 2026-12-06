@@ -82,7 +82,7 @@ const modifierLinks = Array.from(modifiersSubgroup.querySelectorAll('a.nav-link'
 assert.strictEqual(modifierLinks.length, expectedModifiers.length, `Modifiers subgroup must contain all ${expectedModifiers.length} modifiers`);
 
 for (const mod of expectedModifiers) {
-  const link = modifierLinks.find((l) => l.getAttribute('href') === `/docs/modifiers/${mod.id}`);
+  const link = modifierLinks.find((l) => l.getAttribute('href')?.replace(/^\/basis/, '') === `/docs/modifiers/${mod.id}`);
   assert(link, `Sidebar must contain link to /docs/modifiers/${mod.id}`);
   assert(link.textContent?.includes(mod.title), `Link text must contain semantic title ${mod.title}`);
   assert(!link.textContent?.includes(mod.name), `Link text must not contain technical name ${mod.name}`);
@@ -112,7 +112,9 @@ for (const mod of expectedModifiers) {
   const activeTabOverview = tabsNav.querySelector('a.tab-link.active[aria-current="page"]');
   assert(activeTabOverview && activeTabOverview.textContent?.trim() === 'Overview', `${mod.name} Overview tab must be active`);
 
-  const apiTabLink = tabsNav.querySelector(`a.tab-link[href="/docs/modifiers/${mod.id}/api"]`);
+  const apiTabLink = tabsNav.querySelector(
+    `a.tab-link[href="/docs/modifiers/${mod.id}/api"], a.tab-link[href="/basis/docs/modifiers/${mod.id}/api"]`
+  );
   assert(apiTabLink, `${mod.name} must have link to API tab`);
 
   // Quick Start

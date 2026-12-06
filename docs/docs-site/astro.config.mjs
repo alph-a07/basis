@@ -6,7 +6,7 @@ import react from '@astrojs/react';
 const isProd = import.meta.env.PROD;
 
 export default defineConfig({
-  site: isProd ? 'https://alph-a07.github.io/basis' : undefined,
+  site: isProd ? 'https://alph-a07.github.io' : undefined,
   base: isProd ? '/basis/' : '/',
   integrations: [react(), mdx()],
   output: 'static',

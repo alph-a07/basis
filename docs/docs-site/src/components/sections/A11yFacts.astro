@@ -1,6 +1,7 @@
 ---
 import KDocText from '../KDocText.astro';
 import { formatTypeExpression } from '../../lib/format-kdoc';
+import { resolvePath } from '../../lib/paths';
 
 interface TouchTarget {
   minWidthDp: number;
@@ -56,7 +57,7 @@ const { accessibility, narrative } = Astro.props;
         <strong>{accessibility?.touchTarget?.minHeightDp || 48}dp</strong>
         {accessibility?.touchTarget?.enforced && (
           <a
-            href="/docs/modifiers/basis-min-touch-target"
+            href={resolvePath('/docs/modifiers/basis-min-touch-target')}
             class="enforced-tag-link"
             title="Enforced via basisMinTouchTarget"
           >

@@ -3,6 +3,7 @@ import type { NavGroup } from '../types/navigation';
 import SearchModal from './SearchModal.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import versionData from '../generated/version.json';
+import { resolvePath, normalizePath } from '../lib/paths';
 
 interface Props {
   currentPath?: string;
@@ -55,14 +56,14 @@ const staticGroups: NavGroup[] = [
 ];
 
 function isPathActive(itemHref: string): boolean {
-  if (itemHref === currentPath) return true;
-  if (itemHref.startsWith('/docs/components/')) {
-    const compBase = itemHref;
-    return currentPath === compBase || currentPath.startsWith(`${compBase}/`);
+  const normCurrent = normalizePath(currentPath);
+  const normItem = normalizePath(itemHref);
+  if (normItem === normCurrent) return true;
+  if (normItem.startsWith('/docs/components/')) {
+    return normCurrent === normItem || normCurrent.startsWith(`${normItem}/`);
   }
-  if (itemHref.startsWith('/docs/modifiers/')) {
-    const modBase = itemHref;
-    return currentPath === modBase || currentPath.startsWith(`${modBase}/`);
+  if (normItem.startsWith('/docs/modifiers/')) {
+    return normCurrent === normItem || normCurrent.startsWith(`${normItem}/`);
   }
   return false;
 }
@@ -78,7 +79,7 @@ const displayGroups = navGroups.length > 0 ? navGroups : staticGroups;
     <!-- Header: Logo + Search Trigger -->
     <div class="sidebar-header">
       <div class="logo-row">
-        <a href="/" class="brand-link" aria-label="Basis Home">
+        <a href={resolvePath('/')} class="brand-link" aria-label="Basis Home">
           <svg class="brand-logo" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="4" stroke="var(--docs-accent, #3b82f6)" stroke-width="2" />
             <circle cx="12" cy="12" r="4" fill="var(--docs-accent, #3b82f6)" />
@@ -124,7 +125,7 @@ const displayGroups = navGroups.length > 0 ? navGroups : staticGroups;
                   return (
                     <li class="nav-item">
                       <a
-                        href={item.href}
+                        href={resolvePath(item.href)}
                         class={`nav-link ${active ? 'active' : ''}`}
                         aria-current={active ? 'page' : undefined}
                       >
@@ -160,7 +161,7 @@ const displayGroups = navGroups.length > 0 ? navGroups : staticGroups;
                     </summary>
                     <ul class="nav-group-list subgroup-list">
                       {foundationComponents.map((comp) => {
-                        const href = `/docs/components/${comp.id}`;
+                        const href = resolvePath(`/docs/components/${comp.id}`);
                         const active = isPathActive(href);
                         return (
                           <li class="nav-item">
@@ -199,7 +200,7 @@ const displayGroups = navGroups.length > 0 ? navGroups : staticGroups;
                     </summary>
                     <ul class="nav-group-list subgroup-list">
                       {modifierGroups.map((mod) => {
-                        const href = `/docs/modifiers/${mod.id}`;
+                        const href = resolvePath(`/docs/modifiers/${mod.id}`);
                         const active = isPathActive(href);
                         return (
                           <li class="nav-item">
@@ -247,7 +248,7 @@ const displayGroups = navGroups.length > 0 ? navGroups : staticGroups;
                 </summary>
                 <ul class="nav-group-list subgroup-list">
                   {group.components.map((comp) => {
-                    const href = `/docs/components/${comp.id}`;
+                    const href = resolvePath(`/docs/components/${comp.id}`);
                     const active = isPathActive(href);
                     return (
                       <li class="nav-item">

@@ -94,6 +94,73 @@ public final class io/github/alph_a07/basis/components/modifiers/TouchTargetModi
 	public static final fun basisMinTouchTarget-ch3aPfs (Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
 }
 
+public final class io/github/alph_a07/basis/components/surface/BasisSurfaceDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/alph_a07/basis/components/surface/BasisSurfaceDefaults;
+	public final fun border (Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/runtime/Composer;II)Landroidx/compose/foundation/BorderStroke;
+	public final fun color-wmQWz5c (Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/runtime/Composer;II)J
+	public final fun contentColor-wmQWz5c (Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/runtime/Composer;II)J
+	public final fun depth (Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/runtime/Composer;II)Lio/github/alph_a07/basis/theme/tokens/scalars/DepthSpec;
+	public final fun shape (Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/graphics/Shape;
+}
+
+public final class io/github/alph_a07/basis/components/surface/BasisSurfaceKt {
+	public static final fun BasisSurface-LHOAhiI (Landroidx/compose/ui/Modifier;Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/ui/graphics/Shape;JJLandroidx/compose/foundation/BorderStroke;Lio/github/alph_a07/basis/theme/tokens/scalars/DepthSpec;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public abstract interface class io/github/alph_a07/basis/components/surface/SurfaceVariant : io/github/alph_a07/basis/theme/intent/controls/overrides/ComponentVariant {
+	public static final field Companion Lio/github/alph_a07/basis/components/surface/SurfaceVariant$Companion;
+}
+
+public final class io/github/alph_a07/basis/components/surface/SurfaceVariant$Companion {
+	public final fun getEntries ()Ljava/util/List;
+}
+
+public final class io/github/alph_a07/basis/components/surface/SurfaceVariant$Default : io/github/alph_a07/basis/components/surface/SurfaceVariant, io/github/alph_a07/basis/theme/intent/controls/overrides/ComponentVariant {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/alph_a07/basis/components/surface/SurfaceVariant$Default;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/alph_a07/basis/components/surface/SurfaceVariant$Elevated : io/github/alph_a07/basis/components/surface/SurfaceVariant, io/github/alph_a07/basis/theme/intent/controls/overrides/ComponentVariant {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/alph_a07/basis/components/surface/SurfaceVariant$Elevated;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/alph_a07/basis/components/surface/SurfaceVariant$Inverse : io/github/alph_a07/basis/components/surface/SurfaceVariant, io/github/alph_a07/basis/theme/intent/controls/overrides/ComponentVariant {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/alph_a07/basis/components/surface/SurfaceVariant$Inverse;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/alph_a07/basis/components/surface/SurfaceVariant$Outlined : io/github/alph_a07/basis/components/surface/SurfaceVariant, io/github/alph_a07/basis/theme/intent/controls/overrides/ComponentVariant {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/alph_a07/basis/components/surface/SurfaceVariant$Outlined;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/alph_a07/basis/components/surface/SurfaceVariant$Recessed : io/github/alph_a07/basis/components/surface/SurfaceVariant {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/alph_a07/basis/components/surface/SurfaceVariant$Recessed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/alph_a07/basis/components/theme/BasisTheme {
 	public static final field $stable I
 	public static final field INSTANCE Lio/github/alph_a07/basis/components/theme/BasisTheme;
@@ -160,8 +227,8 @@ public final class io/github/alph_a07/basis/components/theme/conversion/ColorCon
 }
 
 public final class io/github/alph_a07/basis/components/theme/conversion/ComponentStyleConversionsKt {
-	public static final fun resolveComponentStyle (Lio/github/alph_a07/basis/components/theme/BasisTheme;Lio/github/alph_a07/basis/theme/intent/controls/overrides/ComponentId;Lio/github/alph_a07/basis/theme/intent/controls/overrides/VariantId;Lio/github/alph_a07/basis/theme/intent/controls/overrides/StateId;Landroidx/compose/runtime/Composer;II)Lio/github/alph_a07/basis/theme/resolution/component/ResolvedComponentStyle;
-	public static final fun resolveUniversalStyle (Lio/github/alph_a07/basis/components/theme/BasisTheme;Lio/github/alph_a07/basis/theme/intent/controls/overrides/ComponentId;Lio/github/alph_a07/basis/theme/intent/controls/overrides/VariantId;Lio/github/alph_a07/basis/theme/intent/controls/overrides/StateId;Landroidx/compose/runtime/Composer;II)Lio/github/alph_a07/basis/components/theme/conversion/ComposeUniversalStyle;
+	public static final fun resolveComponentStyle (Lio/github/alph_a07/basis/components/theme/BasisTheme;Lio/github/alph_a07/basis/theme/intent/controls/overrides/ComponentId;Lio/github/alph_a07/basis/theme/intent/controls/overrides/ComponentVariant;Lio/github/alph_a07/basis/theme/intent/controls/overrides/StateId;Landroidx/compose/runtime/Composer;II)Lio/github/alph_a07/basis/theme/resolution/component/ResolvedComponentStyle;
+	public static final fun resolveUniversalStyle (Lio/github/alph_a07/basis/components/theme/BasisTheme;Lio/github/alph_a07/basis/theme/intent/controls/overrides/ComponentId;Lio/github/alph_a07/basis/theme/intent/controls/overrides/ComponentVariant;Lio/github/alph_a07/basis/theme/intent/controls/overrides/StateId;Landroidx/compose/runtime/Composer;II)Lio/github/alph_a07/basis/components/theme/conversion/ComposeUniversalStyle;
 	public static final fun toComposeUniversalStyle (Lio/github/alph_a07/basis/theme/resolution/component/ResolvedComponentStyle;Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/components/theme/conversion/ComposeUniversalStyle;
 	public static final fun toComposeUniversalStyle (Lio/github/alph_a07/basis/theme/resolution/component/ResolvedComponentStyle;Lio/github/alph_a07/basis/theme/tokens/core/ResolvedTheme;Lio/github/alph_a07/basis/components/theme/font/FontFamilyRegistry;)Lio/github/alph_a07/basis/components/theme/conversion/ComposeUniversalStyle;
 	public static final fun toComposeUniversalStyle (Lio/github/alph_a07/basis/theme/resolution/component/ResolvedUniversalStyle;Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/components/theme/conversion/ComposeUniversalStyle;

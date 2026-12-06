@@ -6,6 +6,7 @@ import Toc from '../components/Toc.astro';
 import type { TocItem } from '../types/navigation';
 import { getCollection } from 'astro:content';
 import { getSemanticTitle } from '../lib/semantic-title';
+import { resolvePath } from '../lib/paths';
 
 interface Props {
   title: string;
@@ -64,7 +65,7 @@ for (const doc of docsEntries) {
   }
   sectionsMap.get(section)!.push({
     title: doc.data.title,
-    href: `/docs/${doc.id}`,
+    href: resolvePath(`/docs/${doc.id}`),
     order: doc.data.order,
   });
 }

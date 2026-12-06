@@ -6,6 +6,7 @@ import A11yFacts from '../sections/A11yFacts.astro';
 import CodeBlock from '../CodeBlock.astro';
 import KDocText from '../KDocText.astro';
 import { getSemanticTitle } from '../../lib/semantic-title';
+import { resolvePath } from '../../lib/paths';
 
 interface Props {
   modifier: any;
@@ -29,8 +30,8 @@ const additionalDescription =
     : undefined;
 
 const tabs = [
-  { id: 'overview', label: 'Overview', path: `/docs/modifiers/${modifier.id}` },
-  { id: 'api', label: 'API', path: `/docs/modifiers/${modifier.id}/api` },
+  { id: 'overview', label: 'Overview', path: resolvePath(`/docs/modifiers/${modifier.id}`) },
+  { id: 'api', label: 'API', path: resolvePath(`/docs/modifiers/${modifier.id}/api`) },
 ];
 ---
 

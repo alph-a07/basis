@@ -1,0 +1,17 @@
+---
+id: surface
+guidelines:
+  do:
+    - Use semantic `SurfaceVariant` variants (`Default`, `Elevated`, `Recessed`, `Outlined`, `Inverse`) to express structural hierarchy.
+    - Rely on `LocalBasisContentColor` automatically provided by `BasisSurface` for descendant text and icons.
+  dont:
+    - Do not stack multiple elevated surfaces needlessly without hierarchy intent.
+    - Do not hardcode content colors inside surfaces; let child elements consume `LocalBasisContentColor`.
+  notes:
+    - In dark mode, elevation is rendered using tonal luminance steps rather than invisible drop shadows.
+    - Surfaces support theme overrides through `ComponentId.Surface` in `BasisTheme`.
+---
+
+## Accessibility
+
+`BasisSurface` acts as a structural visual container. It provides high-contrast background fills paired with matching ambient `LocalBasisContentColor` values to satisfy WCAG AA contrast ratios across all semantic variants. Non-interactive surfaces remain silent in the accessibility tree, allowing screen readers to focus directly on interactive and informative descendant elements.

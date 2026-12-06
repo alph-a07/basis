@@ -115,6 +115,18 @@ tasks.register("generatePatchVocabulary") {
     dependsOn(":docs:docs-extract:generatePatchVocabulary")
 }
 
+tasks.register("generateDocsJson") {
+    group = "documentation"
+    description = "Delegates to :docs:docs-extract:generateDocsJson."
+    dependsOn(":docs:docs-extract:generateDocsJson")
+}
+
+tasks.register("generateComponentScreenshots") {
+    group = "documentation"
+    description = "Delegates to :basis-components:syncComponentScreenshots."
+    dependsOn(":basis-components:syncComponentScreenshots")
+}
+
 tasks.register("syncBaselineProfile") {
     group = "verification"
     description = "Delegates to :basis-baseline-profile:syncBaselineProfile."

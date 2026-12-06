@@ -46,16 +46,40 @@ const hasStates = states.length > 0;
   <div class="variant-block">
     <h3 class="section-subtitle">Prominence Variants</h3>
     {hasVariants ? (
-      <div class="variants-grid">
-        {variants.map((v) => (
-          <div class="variant-card">
-            <div class="variant-card-header">
-              <span class="variant-name">{v.name}</span>
-              <code class="variant-id">{v.id}</code>
-            </div>
-            {v.description && <p class="variant-desc"><KDocText text={v.description} /></p>}
-          </div>
-        ))}
+      <div class="table-responsive">
+        <table class="variants-table" aria-label="Component prominence variants">
+          <colgroup>
+            <col class="col-name" />
+            <col class="col-id" />
+            <col class="col-desc" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Variant</th>
+              <th scope="col">Identifier</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {variants.map((v) => (
+              <tr>
+                <td class="variant-name-cell">
+                  <strong class="variant-name">{v.name}</strong>
+                </td>
+                <td class="variant-id-cell">
+                  <code class="variant-id">{v.id}</code>
+                </td>
+                <td class="variant-desc-cell">
+                  {v.description ? (
+                    <KDocText text={v.description} />
+                  ) : (
+                    <span class="empty-dash">—</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     ) : (
       <p class="empty-hint">No specialized variants defined; uses default component styling.</p>
@@ -66,16 +90,40 @@ const hasStates = states.length > 0;
   <div class="state-block">
     <h3 class="section-subtitle">Interaction States</h3>
     {hasStates ? (
-      <div class="states-grid">
-        {states.map((s) => (
-          <div class="state-card">
-            <div class="state-card-header">
-              <span class="state-name">{s.name}</span>
-              <code class="state-id">{s.id}</code>
-            </div>
-            {s.description && <p class="state-desc"><KDocText text={s.description} /></p>}
-          </div>
-        ))}
+      <div class="table-responsive">
+        <table class="states-table" aria-label="Component interaction states">
+          <colgroup>
+            <col class="col-name" />
+            <col class="col-id" />
+            <col class="col-desc" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">State</th>
+              <th scope="col">Identifier</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {states.map((s) => (
+              <tr>
+                <td class="state-name-cell">
+                  <strong class="state-name">{s.name}</strong>
+                </td>
+                <td class="state-id-cell">
+                  <code class="state-id">{s.id}</code>
+                </td>
+                <td class="state-desc-cell">
+                  {s.description ? (
+                    <KDocText text={s.description} />
+                  ) : (
+                    <span class="empty-dash">—</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     ) : (
       <p class="empty-hint">Standard interactive states applied (enabled, disabled).</p>
@@ -119,7 +167,7 @@ const hasStates = states.length > 0;
   .variants-states-section {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.5rem;
     margin: 0;
   }
 
@@ -127,71 +175,158 @@ const hasStates = states.length > 0;
     font-size: 1rem;
     font-weight: 700;
     color: var(--docs-text, #e6edf3);
-    margin: 0 0 0.6rem 0;
+    margin: 0 0 0.75rem 0;
   }
 
-  .variants-grid,
-  .states-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 0.75rem;
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-top: 1px solid var(--docs-border-subtle, #21262d);
+    border-bottom: 1px solid var(--docs-border-subtle, #21262d);
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    box-sizing: border-box;
+    margin: 0;
   }
 
-  .variant-card,
-  .state-card {
-    background: color-mix(in srgb, var(--docs-text, #e6edf3) 2.5%, transparent);
-    border: 1px solid var(--docs-border-subtle, #21262d);
-    border-radius: 6px;
-    padding: 0.75rem 0.9rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    transition: border-color 0.15s ease, background 0.15s ease;
+  :global([data-theme="dark"]) .table-responsive {
+    border-top: 1px solid var(--docs-border-subtle, rgba(255, 255, 255, 0.08));
+    border-bottom: 1px solid var(--docs-border-subtle, rgba(255, 255, 255, 0.08));
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
-  .variant-card:hover,
-  .state-card:hover {
-    border-color: var(--docs-border, #30363d);
-    background: color-mix(in srgb, var(--docs-text, #e6edf3) 5%, transparent);
+  .variants-table,
+  .states-table {
+    width: 100%;
+    min-width: 520px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: left;
   }
 
-  :global([data-theme="light"]) .variant-card,
-  :global([data-theme="light"]) .state-card {
-    background: var(--docs-surface, #ffffff);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  .col-name {
+    width: 20%;
   }
 
-  .variant-card-header,
-  .state-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+  .col-id {
+    width: 20%;
+  }
+
+  .col-desc {
+    width: 60%;
+  }
+
+  .variants-table th,
+  .states-table th {
+    padding: 0.6rem 0.85rem;
+    background: color-mix(in srgb, var(--docs-text, #e6edf3) 4%, transparent);
+    color: var(--docs-text-muted, #8b949e);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--docs-border-subtle, #21262d);
+    white-space: nowrap;
+  }
+
+  :global([data-theme="light"]) .variants-table th,
+  :global([data-theme="light"]) .states-table th {
+    background: var(--docs-surface-recessed, #f6f8fa);
+    color: var(--docs-text-muted, #64748b);
+    border-bottom-color: var(--docs-border-subtle, #e2e8f0);
+  }
+
+  :global([data-theme="dark"]) .variants-table th,
+  :global([data-theme="dark"]) .states-table th {
+    background: color-mix(in srgb, var(--docs-text, #e6edf3) 4%, transparent);
+    color: var(--docs-text-muted, #94a3b8);
+    border-bottom-color: var(--docs-border-subtle, rgba(255, 255, 255, 0.08));
+  }
+
+  .variants-table td,
+  .states-table td {
+    padding: 0.65rem 0.85rem;
+    background: transparent;
+    border-bottom: 1px solid var(--docs-border-subtle, #f1f5f9);
+    vertical-align: top;
+    line-height: 1.5;
+    transition: background 0.12s ease;
+  }
+
+  :global([data-theme="dark"]) .variants-table td,
+  :global([data-theme="dark"]) .states-table td {
+    border-bottom-color: var(--docs-border-subtle, rgba(255, 255, 255, 0.05));
+  }
+
+  .variants-table tbody tr:nth-child(even) td,
+  .states-table tbody tr:nth-child(even) td {
+    background: var(--docs-table-row-alt);
+  }
+
+  .variants-table tbody tr:hover td,
+  .states-table tbody tr:hover td {
+    background: var(--docs-table-row-hover);
+  }
+
+  .variants-table tr:last-child td,
+  .states-table tr:last-child td {
+    border-bottom: none;
   }
 
   .variant-name,
   .state-name {
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--docs-text, #e6edf3);
   }
 
-  .variant-id,
-  .state-id {
-    font-size: 0.75rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    background: var(--docs-surface-recessed, #21262d);
-    color: var(--docs-text-muted, #8b949e);
-    padding: 0.1rem 0.35rem;
-    border-radius: 4px;
+  :global([data-theme="light"]) .variant-name,
+  :global([data-theme="light"]) .state-name {
+    color: var(--docs-text, #0f172a);
   }
 
-  .variant-desc,
-  .state-desc {
+  .variant-id,
+  .state-id {
     font-size: 0.8125rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: var(--docs-surface-recessed, #21262d);
+    color: var(--docs-accent, #58a6ff);
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    border: 1px solid rgba(88, 166, 255, 0.15);
+    display: inline-block;
+  }
+
+  :global([data-theme="light"]) .variant-id,
+  :global([data-theme="light"]) .state-id {
+    background: #f1f5f9;
+    color: #0366d6;
+    border-color: rgba(3, 102, 214, 0.15);
+  }
+
+  .variant-desc-cell,
+  .state-desc-cell {
+    font-size: 0.875rem;
     color: var(--docs-text-muted, #8b949e);
-    margin: 0;
-    line-height: 1.45;
+  }
+
+  :global([data-theme="light"]) .variant-desc-cell,
+  :global([data-theme="light"]) .state-desc-cell {
+    color: #475569;
+  }
+
+  .empty-dash {
+    color: var(--docs-text-muted, #8b949e);
+    opacity: 0.5;
   }
 
   .gallery-grid {

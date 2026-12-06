@@ -62,4 +62,15 @@ class ComponentExtractorTest {
             tempDir.deleteRecursively()
         }
     }
+
+    @Test
+    fun extractBasisSurfaceRealSource() {
+        val projectRoot = resolveProjectRoot(File("."))
+        val componentsDir = File(projectRoot, "basis-components/src/main/kotlin/io/github/alph_a07/basis/components")
+        val extractor = ComponentExtractor(componentsDir)
+        val entries = extractor.extractAll(commit = "test-commit")
+        val surface = entries.find { it.id == "surface" }
+
+        assertTrue(surface != null, "surface component not found in entries: ${entries.map { it.id }}")
+    }
 }

@@ -84,13 +84,45 @@ val syncComponentScreenshotsTask =
                 com.android.build.api.variant.LibraryAndroidComponentsExtension::class.java,
             )
         val adbProvider = androidComponents.sdkComponents.adb
-        val targetDir = rootProject.file("docs/docs-site/public/assets/components/indication")
+        val targetDir = rootProject.layout.projectDirectory.dir("docs/docs-site/public/assets/components")
+        val componentProvider = providers.gradleProperty("component")
 
         isIgnoreExitValue = true
 
         doFirst {
-            targetDir.mkdirs()
-            executable = adbProvider.get().asFile.absolutePath
-            args("pull", "/sdcard/Download/screenshots/indication/.", targetDir.absolutePath)
+            val baseDir = targetDir.asFile
+            baseDir.mkdirs()
+            val adbExec = adbProvider.get().asFile.absolutePath
+            executable = adbExec
+
+            val envSerial = System.getenv("ANDROID_SERIAL")
+            val targetSerial =
+                if (!envSerial.isNullOrBlank()) {
+                    envSerial
+                } else {
+                    try {
+                        val proc = ProcessBuilder(adbExec, "devices").start()
+                        val text = proc.inputStream.bufferedReader().readText()
+                        proc.waitFor()
+                        text.lines()
+                            .drop(1)
+                            .map { it.trim() }
+                            .firstOrNull { it.endsWith("device") && !it.startsWith("List of") }
+                            ?.split("\\s+".toRegex())
+                            ?.firstOrNull()
+                    } catch (_: Exception) {
+                        null
+                    }
+                }
+
+            val prefixArgs = if (targetSerial != null) listOf("-s", targetSerial) else emptyList()
+            val component = componentProvider.orNull
+            if (component != null) {
+                val compDir = baseDir.resolve(component)
+                compDir.mkdirs()
+                setArgs(prefixArgs + listOf("pull", "/sdcard/Download/screenshots/$component/.", compDir.absolutePath))
+            } else {
+                setArgs(prefixArgs + listOf("pull", "/sdcard/Download/screenshots/.", baseDir.absolutePath))
+            }
         }
     }

@@ -2,8 +2,6 @@ package io.github.alph_a07.basis.docs.extract
 
 import java.io.File
 
-private const val FACTORY_MATCH_GROUP_RETURN_TYPE = 3
-
 /**
  * Parsed representation of a `@BasisComponentDoc` annotation.
  */
@@ -98,7 +96,7 @@ public class ComponentExtractor(
                         gallery = ComponentMetadataCatalog.buildGallery(docAnnotation.id),
                     ),
                 api = buildComponentApiDoc(docAnnotation, className, content),
-                overrides = OverridesDoc(),
+                overrides = ComponentMetadataCatalog.buildOverrides(docAnnotation.id),
                 accessibility = buildComponentAccessibilityDoc(docAnnotation),
             )
 
@@ -174,13 +172,21 @@ public class ComponentExtractor(
 }
 
 private fun extractFactorySignature(content: String): SignatureDoc? {
-    val factoryRegex = Regex("""@Composable\s+public fun (\w+)\(([\s\S]*?)\):\s*(\w+)""")
-    val factoryMatch = factoryRegex.find(content) ?: return null
+    val factoryPrefixRegex = Regex("""@Composable\s+public fun (\w+)\s*\(""")
+    val match = factoryPrefixRegex.find(content)
+    val openParenIdx = match?.range?.last ?: -1
+    val closeParenIdx = if (openParenIdx != -1) findMatchingCloseParen(content, openParenIdx) else -1
+    if (match == null || closeParenIdx == -1) {
+        return null
+    }
 
-    val funName = factoryMatch.groupValues[1]
-    val paramsRaw = factoryMatch.groupValues[2]
-    val returnType = factoryMatch.groupValues[FACTORY_MATCH_GROUP_RETURN_TYPE]
-    val codeBefore = content.substring(0, factoryMatch.range.first)
+    val funName = match.groupValues[1]
+    val paramsRaw = content.substring(openParenIdx + 1, closeParenIdx)
+    val afterCloseParen = content.substring(closeParenIdx + 1)
+    val returnTypeMatch = Regex("""^\s*(?::\s*(\w+))?""").find(afterCloseParen)
+    val returnType = returnTypeMatch?.groupValues?.get(1)?.ifBlank { "Unit" } ?: "Unit"
+
+    val codeBefore = content.substring(0, match.range.first)
     val funKDoc = ModifierParsing.extractRawKdocBefore(codeBefore)
     val paramDocs = ModifierParsing.parseKDocParamTags(funKDoc)
     val params = ModifierParsing.parseParameters(paramsRaw, paramDocs)
@@ -200,6 +206,24 @@ private fun extractFactorySignature(content: String): SignatureDoc? {
         returnType = returnType,
         kdoc = funKDoc,
     )
+}
+
+private fun findMatchingCloseParen(content: String, openParenIdx: Int): Int {
+    var depth = 1
+    for (i in (openParenIdx + 1) until content.length) {
+        when (content[i]) {
+            '(' -> depth++
+            ')' -> {
+                depth--
+
+                if (depth == 0) {
+                    return i
+                }
+            }
+        }
+    }
+
+    return -1
 }
 
 private fun extractClassSignature(className: String, content: String): SignatureDoc? {
@@ -287,11 +311,12 @@ private fun extractClassName(content: String): String? {
 
 private fun extractClassKDoc(content: String, className: String): String {
     val classIdx = content.indexOf("class $className")
-    if (classIdx == -1) {
+    val targetIdx = if (classIdx != -1) classIdx else content.indexOf("fun $className")
+    if (targetIdx == -1) {
         return ""
     }
 
-    val codeBefore = content.substring(0, classIdx)
+    val codeBefore = content.substring(0, targetIdx)
 
     return ModifierParsing.extractRawKdocBefore(codeBefore)
 }

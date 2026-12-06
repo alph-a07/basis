@@ -9,6 +9,7 @@ import GuidelinesCard from '../sections/GuidelinesCard.astro';
 import CodeBlock from '../CodeBlock.astro';
 import KDocText from '../KDocText.astro';
 import { getSemanticTitle } from '../../lib/semantic-title';
+import { resolvePath } from '../../lib/paths';
 
 interface Props {
   component: any;
@@ -32,10 +33,10 @@ const additionalDescription =
     : undefined;
 
 const tabs = [
-  { id: 'overview', label: 'Overview', path: `/docs/components/${component.id}` },
-  { id: 'api', label: 'API', path: `/docs/components/${component.id}/api` },
-  { id: 'overrides', label: 'Overrides', path: `/docs/components/${component.id}/overrides` },
-  { id: 'accessibility', label: 'Accessibility', path: `/docs/components/${component.id}/accessibility` },
+  { id: 'overview', label: 'Overview', path: resolvePath(`/docs/components/${component.id}`) },
+  { id: 'api', label: 'API', path: resolvePath(`/docs/components/${component.id}/api`) },
+  { id: 'overrides', label: 'Overrides', path: resolvePath(`/docs/components/${component.id}/overrides`) },
+  { id: 'accessibility', label: 'Accessibility', path: resolvePath(`/docs/components/${component.id}/accessibility`) },
 ];
 ---
 

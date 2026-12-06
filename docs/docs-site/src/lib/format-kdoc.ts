@@ -1,3 +1,5 @@
+import { resolvePath } from './paths';
+
 /**
  * Maps Kotlin, Jetpack Compose, and Basis symbols to documentation URLs.
  */
@@ -354,7 +356,8 @@ function renderSymbolTag(symbol: string): string {
     const externalAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
     const titleAttr = info.title ? ` title="${escapeHtml(info.title)}"` : '';
     const icon = isExternal ? getExternalIconSvg() : '';
-    return `<a href="${info.url}" class="kdoc-symbol-link${isExternal ? ' external' : ''}"${externalAttrs}${titleAttr}><code>${escapeHtml(symbol)}</code>${icon}</a>`;
+    const targetUrl = resolvePath(info.url);
+    return `<a href="${targetUrl}" class="kdoc-symbol-link${isExternal ? ' external' : ''}"${externalAttrs}${titleAttr}><code>${escapeHtml(symbol)}</code>${icon}</a>`;
   }
   const titleAttr = info?.title ? ` title="${escapeHtml(info.title)}"` : '';
   return `<code class="kdoc-symbol-ref"${titleAttr}>${escapeHtml(symbol)}</code>`;
@@ -394,7 +397,7 @@ export function formatKdoc(text: string | null | undefined): string {
   processed = processed.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
     const isExternal = url.startsWith('http://') || url.startsWith('https://');
     const externalAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-    const safeUrl = escapeHtml(url);
+    const safeUrl = escapeHtml(resolvePath(url));
     const safeLabel = escapeHtml(label);
     const icon = isExternal ? getExternalIconSvg() : '';
     return pushToken(`<a href="${safeUrl}" class="kdoc-link${isExternal ? ' external' : ''}"${externalAttrs}>${safeLabel}${icon}</a>`);
@@ -411,7 +414,8 @@ export function formatKdoc(text: string | null | undefined): string {
       const externalAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
       const titleAttr = info.title ? ` title="${escapeHtml(info.title)}"` : '';
       const icon = isExternal ? getExternalIconSvg() : '';
-      return pushToken(`<a href="${info.url}" class="kdoc-symbol-link${isExternal ? ' external' : ''}"${externalAttrs}${titleAttr}><code>${safeLabel}</code>${icon}</a>`);
+      const targetUrl = resolvePath(info.url);
+      return pushToken(`<a href="${targetUrl}" class="kdoc-symbol-link${isExternal ? ' external' : ''}"${externalAttrs}${titleAttr}><code>${safeLabel}</code>${icon}</a>`);
     }
     const titleAttr = info?.title ? ` title="${escapeHtml(info.title)}"` : '';
     return pushToken(`<code class="kdoc-symbol-ref"${titleAttr}>${safeLabel}</code>`);
@@ -438,7 +442,8 @@ export function formatKdoc(text: string | null | undefined): string {
         const externalAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
         const titleAttr = info.title ? ` title="${escapeHtml(info.title)}"` : '';
         const icon = isExternal ? getExternalIconSvg() : '';
-        return pushToken(`<a href="${info.url}" class="kdoc-symbol-link${isExternal ? ' external' : ''}"${externalAttrs}${titleAttr}><code>${escapeHtml(clean)}</code>${icon}</a>`);
+        const targetUrl = resolvePath(info.url);
+        return pushToken(`<a href="${targetUrl}" class="kdoc-symbol-link${isExternal ? ' external' : ''}"${externalAttrs}${titleAttr}><code>${escapeHtml(clean)}</code>${icon}</a>`);
       }
     }
     return pushToken(`<code class="kdoc-inline-code">${escapeHtml(code)}</code>`);

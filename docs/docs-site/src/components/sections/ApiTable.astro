@@ -191,18 +191,26 @@ const { signatures = [], samples = [] } = Astro.props;
   .table-responsive {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid var(--docs-border, #e2e8f0);
-    border-radius: 8px;
-    background: var(--docs-surface, #ffffff);
-    box-shadow: var(--docs-shadow-sm);
+    -webkit-overflow-scrolling: touch;
+    border-top: 1px solid var(--docs-border-subtle, #21262d);
+    border-bottom: 1px solid var(--docs-border-subtle, #21262d);
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     box-sizing: border-box;
     margin-bottom: 1.5rem;
   }
 
   :global([data-theme="dark"]) .table-responsive {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: var(--docs-surface, #0d0d0d);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-top-color: var(--docs-border-subtle, rgba(255, 255, 255, 0.08));
+    border-bottom-color: var(--docs-border-subtle, rgba(255, 255, 255, 0.08));
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .params-table {
@@ -231,20 +239,26 @@ const { signatures = [], samples = [] } = Astro.props;
 
   .params-table th {
     padding: 0.6rem 0.85rem;
-    background: var(--docs-surface-recessed, #f1f5f9);
-    color: var(--docs-text-muted, #64748b);
+    background: color-mix(in srgb, var(--docs-text, #e6edf3) 4%, transparent);
+    color: var(--docs-text-muted, #8b949e);
     font-weight: 600;
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    border-bottom: 1px solid var(--docs-border, #e2e8f0);
+    border-bottom: 1px solid var(--docs-border-subtle, #21262d);
     white-space: nowrap;
   }
 
+  :global([data-theme="light"]) .params-table th {
+    background: var(--docs-surface-recessed, #f6f8fa);
+    color: var(--docs-text-muted, #64748b);
+    border-bottom-color: var(--docs-border-subtle, #e2e8f0);
+  }
+
   :global([data-theme="dark"]) .params-table th {
-    background: #0d0d0d;
+    background: color-mix(in srgb, var(--docs-text, #e6edf3) 4%, transparent);
     color: var(--docs-text-muted, #94a3b8);
-    border-bottom-color: rgba(255, 255, 255, 0.08);
+    border-bottom-color: var(--docs-border-subtle, rgba(255, 255, 255, 0.08));
   }
 
   .params-table td {
@@ -258,7 +272,7 @@ const { signatures = [], samples = [] } = Astro.props;
   }
 
   :global([data-theme="dark"]) .params-table td {
-    border-bottom-color: rgba(255, 255, 255, 0.05);
+    border-bottom-color: var(--docs-border-subtle, rgba(255, 255, 255, 0.05));
     color: var(--docs-text, #f1f5f9);
   }
 

@@ -81,6 +81,10 @@ public data class GeometryRect(
     val y: Double,
     val width: Double,
     val height: Double,
+    val type: String? = null,
+    val targetX: Double? = null,
+    val targetY: Double? = null,
+    val radius: Double? = null,
 )
 
 /**
@@ -115,6 +119,7 @@ public data class PartDoc(
     val name: String,
     val description: String,
     val optional: Boolean = false,
+    val param: String? = null,
 )
 
 /**
@@ -187,6 +192,7 @@ public data class SampleDoc(
 @Serializable
 public data class OverridesDoc(
     val universalFields: List<String> = emptyList(),
+    val extraFamily: String? = null,
     val matrix: List<MatrixEntryDoc> = emptyList(),
 )
 

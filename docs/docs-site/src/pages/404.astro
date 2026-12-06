@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { resolvePath } from '../lib/paths';
 ---
 
 <BaseLayout title="404 — Page Not Found" description="The page you requested could not be found.">
@@ -11,8 +12,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         The documentation page you requested does not exist or has been moved.
       </p>
       <div class="error-actions">
-        <a href="/" class="btn-primary">Return Home</a>
-        <a href="/docs/getting-started/overview" class="btn-secondary">Explore Documentation</a>
+        <a href={resolvePath('/')} class="btn-primary">Return Home</a>
+        <a href={resolvePath('/docs/getting-started/overview')} class="btn-secondary">Explore Documentation</a>
       </div>
     </div>
   </main>

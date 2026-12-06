@@ -151,7 +151,7 @@
     },
     "PartDoc": {
       "type": "object",
-      "description": "Anatomy part descriptor with PascalCase ID.",
+      "description": "Anatomy part descriptor with case-sensitive API parameter mapping.",
       "required": [
         "id",
         "name",
@@ -161,8 +161,13 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Z][A-Za-z0-9]*$",
-          "description": "PascalCase enum identifier matching Kotlin part enum."
+          "pattern": "^[a-zA-Z][a-zA-Z0-9]*$",
+          "description": "Identifier matching part key in bounds map."
+        },
+        "param": {
+          "type": "string",
+          "pattern": "^[a-z][a-zA-Z0-9]*$",
+          "description": "Case-sensitive Kotlin composable parameter name mapped to this part, e.g. border, depth, content, shape."
         },
         "name": {
           "type": "string",
@@ -181,7 +186,7 @@
     },
     "GeometryRect": {
       "type": "object",
-      "description": "Normalized bounding box rectangle.",
+      "description": "Normalized bounding box rectangle or pointer geometry.",
       "required": [
         "x",
         "y",
@@ -204,6 +209,23 @@
         "height": {
           "type": "number",
           "description": "Height in pixels."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["box", "arrow"],
+          "description": "Visual presentation style of the annotation."
+        },
+        "targetX": {
+          "type": "number",
+          "description": "Target horizontal point for arrow callout."
+        },
+        "targetY": {
+          "type": "number",
+          "description": "Target vertical point for arrow callout."
+        },
+        "radius": {
+          "type": "number",
+          "description": "Corner radius in pixels for containerized box."
         }
       },
       "additionalProperties": false

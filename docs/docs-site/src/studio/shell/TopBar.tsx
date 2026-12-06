@@ -1,5 +1,6 @@
 import React from 'react';
 import { STARTER_INTENTS, type StarterIntent } from '../config/studio-ui.js';
+import { resolvePath } from '../../lib/paths';
 
 interface TopBarProps {
   canUndo: boolean;
@@ -24,7 +25,7 @@ export const TopBar: React.FC<TopBarProps> = ({
     <header className="studio-topbar" aria-label="Studio top navigation">
       {/* Left: Logo + Basis */}
       <div className="topbar-left">
-        <a href="/" className="brand-link" aria-label="Basis Home">
+        <a href={resolvePath('/')} className="brand-link" aria-label="Basis Home">
           <svg className="brand-logo" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" strokeWidth="2.5" />
             <circle cx="12" cy="12" r="4" fill="currentColor" />
@@ -123,7 +124,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         </button>
 
         {/* CTA Open docs */}
-        <a href="/" className="studio-btn btn-docs" aria-label="Open documentation">
+        <a href={resolvePath('/docs/getting-started/overview')} className="studio-btn btn-docs" aria-label="Open documentation">
           <span className="btn-docs-full">Open docs</span>
           <span className="btn-docs-compact">Docs</span>
         </a>

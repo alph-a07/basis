@@ -7,12 +7,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import io.github.alph_a07.basis.components.theme.BasisTheme
 import io.github.alph_a07.basis.components.theme.font.FontFamilyRegistry
+import io.github.alph_a07.basis.theme.intent.controls.overrides.BaseVariant
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverride
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentVariant
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ProminenceTier
 import io.github.alph_a07.basis.theme.intent.controls.overrides.StateId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.Treatment
-import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId
 import io.github.alph_a07.basis.theme.resolution.component.ResolvedComponentStyle
 import io.github.alph_a07.basis.theme.resolution.component.ResolvedUniversalStyle
 import io.github.alph_a07.basis.theme.resolution.component.resolveComponentStyle as resolveThemeComponentStyle
@@ -26,7 +27,7 @@ import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
  * it against the theme token tree according to cascading specificity precedence.
  *
  * @param id The component family identifier.
- * @param variant Optional variant within the family (e.g. [VariantId.Primary]).
+ * @param variant Optional variant within the family (e.g. [BaseVariant.Primary]).
  * @param state Optional interaction state (e.g. [StateId.Pressed]).
  * @return Fully resolved component style.
  */
@@ -34,7 +35,7 @@ import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
 @ReadOnlyComposable
 public fun BasisTheme.resolveComponentStyle(
     id: ComponentId,
-    variant: VariantId? = null,
+    variant: ComponentVariant? = null,
     state: StateId? = null,
 ): ResolvedComponentStyle = resolveThemeComponentStyle(
     id = id,
@@ -49,7 +50,7 @@ public fun BasisTheme.resolveComponentStyle(
  * returning Compose-ready primitives.
  *
  * @param id The component family identifier.
- * @param variant Optional variant within the family (e.g. [VariantId.Primary]).
+ * @param variant Optional variant within the family (e.g. [BaseVariant.Primary]).
  * @param state Optional interaction state (e.g. [StateId.Pressed]).
  * @return Fully resolved Compose universal style.
  */
@@ -57,7 +58,7 @@ public fun BasisTheme.resolveComponentStyle(
 @ReadOnlyComposable
 public fun BasisTheme.resolveUniversalStyle(
     id: ComponentId,
-    variant: VariantId? = null,
+    variant: ComponentVariant? = null,
     state: StateId? = null,
 ): ComposeUniversalStyle = resolveComponentStyle(id, variant, state).universal.toComposeUniversalStyle(
     theme = current.theme,

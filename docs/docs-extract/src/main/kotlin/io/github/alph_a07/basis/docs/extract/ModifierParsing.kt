@@ -87,11 +87,11 @@ internal object ModifierParsing {
         val type: String
         val defaultValue: String?
         if (eqIdx != -1) {
-            type = rest.substring(0, eqIdx).trim()
+            type = rest.substring(0, eqIdx).trim().removeSuffix(",")
 
-            defaultValue = rest.substring(eqIdx + 1).trim()
+            defaultValue = rest.substring(eqIdx + 1).trim().removeSuffix(",")
         } else {
-            type = rest.trim()
+            type = rest.trim().removeSuffix(",")
 
             defaultValue = null
         }

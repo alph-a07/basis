@@ -41,3 +41,6 @@ skills-lock.json
 node_modules/
 dist/
 .astro/
+
+# Generated documentation component screenshots
+/docs/docs-site/public/assets/components/**/*.png

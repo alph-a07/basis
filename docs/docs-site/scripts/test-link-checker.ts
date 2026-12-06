@@ -119,7 +119,8 @@ for (const filePath of htmlFiles) {
     // Resolve relative or root pathname
     let targetFilePath = '';
     if (pathname.startsWith('/')) {
-      const cleanPath = pathname.replace(/^\//, '');
+      const strippedPath = pathname.replace(/^\/basis(\/|$)/, '/');
+      const cleanPath = strippedPath.replace(/^\//, '');
       const candidateIndex = path.join(distDir, cleanPath, 'index.html');
       const candidateDirect = path.join(distDir, `${cleanPath}.html`);
       const candidateExact = path.join(distDir, cleanPath);

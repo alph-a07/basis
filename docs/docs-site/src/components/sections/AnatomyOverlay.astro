@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import KDocText from '../KDocText.astro';
 
 interface Part {
@@ -6,6 +8,7 @@ interface Part {
   name: string;
   description: string;
   optional?: boolean;
+  param?: string;
 }
 
 interface Bounds {
@@ -13,6 +16,10 @@ interface Bounds {
   y: number;
   width: number;
   height: number;
+  type?: 'box' | 'arrow';
+  targetX?: number;
+  targetY?: number;
+  radius?: number;
 }
 
 interface Screenshot {
@@ -47,6 +54,17 @@ const parts = anatomy?.parts || [];
 const bounds = anatomy?.bounds || {};
 const screenshot = anatomy?.screenshot || { width: 640, height: 360 };
 const hasAnatomy = parts.length > 0;
+
+function imageExists(url?: string): boolean {
+  if (!url) return false;
+  if (url.startsWith('http://') || url.startsWith('https://')) return true;
+  const clean = url.replace(/^\//, '');
+  const publicDir = path.resolve(process.cwd(), 'public');
+  return fs.existsSync(path.join(publicDir, clean));
+}
+
+const hasLightImg = imageExists(screenshot.lightUrl);
+const hasDarkImg = imageExists(screenshot.darkUrl);
 ---
 
 <div class="anatomy-section">
@@ -59,7 +77,7 @@ const hasAnatomy = parts.length > 0;
       >
         <!-- Component visual preview / screenshot -->
         <div class="anatomy-visual">
-          {screenshot.lightUrl ? (
+          {hasLightImg ? (
             <div class="anatomy-screenshot-wrapper">
               <img
                 src={resolveUrl(screenshot.lightUrl)}
@@ -68,7 +86,7 @@ const hasAnatomy = parts.length > 0;
                 height={screenshot.height}
                 class="anatomy-img anatomy-img-light"
               />
-              {screenshot.darkUrl && (
+              {hasDarkImg && (
                 <img
                   src={resolveUrl(screenshot.darkUrl)}
                   alt={`${componentName} anatomy preview in dark mode`}
@@ -99,15 +117,93 @@ const hasAnatomy = parts.length > 0;
             <filter id="badge-shadow" x="-20%" y="-20%" width="140%" height="140%">
               <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.5" />
             </filter>
+            <filter id="badge-active-shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#2563eb" flood-opacity="0.6" />
+            </filter>
+            <marker
+              id="anatomy-arrowhead"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+            >
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="anatomy-arrow-head" />
+            </marker>
           </defs>
 
           {parts.map((part, index) => {
             const b = bounds[part.id];
             if (!b) return null;
-            const isOuter = part.id.toLowerCase() === 'container' || b.width > 250;
-            // Center over icon/atom or place near corner for large container
-            let badgeX = isOuter ? b.x - 2 : b.x + Math.min(14, b.width / 2);
-            let badgeY = b.y - 14 > 14 ? b.y - 14 : b.y + 14;
+            const isArrow = b.type === 'arrow' || (b.targetX !== undefined && b.targetY !== undefined);
+
+            if (isArrow && b.targetX !== undefined && b.targetY !== undefined) {
+              const badgeX = b.x;
+              const badgeY = b.y;
+              const targetX = b.targetX;
+              const targetY = b.targetY;
+
+              const dx = targetX - badgeX;
+              const dy = targetY - badgeY;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              const startX = dist > 14 ? badgeX + (dx / dist) * 12 : badgeX;
+              const startY = dist > 14 ? badgeY + (dy / dist) * 12 : badgeY;
+
+              return (
+                <g class="anatomy-marker-group" data-part={part.id}>
+                  <!-- Directional Pointer Arrow Line -->
+                  <line
+                    x1={startX}
+                    y1={startY}
+                    x2={targetX}
+                    y2={targetY}
+                    class="anatomy-arrow-line"
+                    marker-end="url(#anatomy-arrowhead)"
+                  />
+
+                  <!-- Target Pulse Dot -->
+                  <circle
+                    cx={targetX}
+                    cy={targetY}
+                    r="2.5"
+                    class="anatomy-target-dot"
+                  />
+
+                  <!-- Focus Ring -->
+                  <circle
+                    cx={badgeX}
+                    cy={badgeY}
+                    r="15"
+                    class="anatomy-badge-ring"
+                  />
+
+                  <!-- Numbered Marker Badge -->
+                  <circle
+                    cx={badgeX}
+                    cy={badgeY}
+                    r="11"
+                    class="anatomy-badge"
+                    filter="url(#badge-shadow)"
+                  />
+                  <text
+                    x={badgeX}
+                    y={badgeY}
+                    class="anatomy-badge-num"
+                    dominant-baseline="central"
+                    text-anchor="middle"
+                  >
+                    {index + 1}
+                  </text>
+                </g>
+              );
+            }
+
+            const isContainer = part.id.toLowerCase() === 'container';
+            const cornerRadius = b.radius ?? (isContainer ? 48 : 10);
+            // Place badge cleanly above the top edge with leader line (avoiding corner curves)
+            const badgeX = isContainer ? b.x + 64 : b.x + 28;
+            const badgeY = b.y - 24 > 14 ? b.y - 24 : b.y + 24;
 
             return (
               <g class="anatomy-marker-group" data-part={part.id}>
@@ -117,20 +213,28 @@ const hasAnatomy = parts.length > 0;
                   y={b.y}
                   width={b.width}
                   height={b.height}
-                  rx="6"
+                  rx={cornerRadius}
                   class="anatomy-box"
                 />
 
-                <!-- Leader Dot / Line if badge is offset -->
-                {b.y - 14 > 14 && (
+                <!-- Leader Line if badge is offset above -->
+                {badgeY < b.y && (
                   <line
                     x1={badgeX}
-                    y1={badgeY + 8}
+                    y1={badgeY + 11}
                     x2={badgeX}
                     y2={b.y}
                     class="anatomy-leader"
                   />
                 )}
+
+                <!-- Focus Ring -->
+                <circle
+                  cx={badgeX}
+                  cy={badgeY}
+                  r="15"
+                  class="anatomy-badge-ring"
+                />
 
                 <!-- Numbered Marker Badge -->
                 <circle
@@ -167,7 +271,9 @@ const hasAnatomy = parts.length > 0;
               <div class="part-details">
                 <div class="part-header">
                   <span class="part-name">{part.name}</span>
-                  <code class="part-id">{part.id}</code>
+                  {(part.param || part.id) && (
+                    <code class="part-id">{part.param ?? part.id}</code>
+                  )}
                   {part.optional !== undefined && (
                     <span class={`part-presence ${part.optional ? 'optional' : 'required'}`}>
                       {part.optional ? 'Optional' : 'Required'}
@@ -285,23 +391,101 @@ const hasAnatomy = parts.length > 0;
     pointer-events: none;
   }
 
+  .anatomy-marker-group {
+    pointer-events: all;
+    cursor: pointer;
+  }
+
   .anatomy-box {
-    fill: color-mix(in srgb, var(--docs-accent, #2563eb) 8%, transparent);
+    fill: transparent;
     stroke: var(--docs-accent, #2563eb);
     stroke-width: 1.5;
     stroke-dasharray: 4 4;
-    transition: fill 0.15s ease, stroke-width 0.15s ease;
+    opacity: 0.45;
+    transition: opacity 0.2s ease, stroke-width 0.2s ease, fill 0.2s ease;
+  }
+
+  .anatomy-marker-group:hover .anatomy-box,
+  .anatomy-marker-group.is-active .anatomy-box {
+    opacity: 1;
+    stroke-width: 2;
+    stroke-dasharray: none;
+    fill: color-mix(in srgb, var(--docs-accent, #2563eb) 6%, transparent);
   }
 
   .anatomy-leader {
     stroke: var(--docs-accent, #2563eb);
     stroke-width: 1.5;
+    opacity: 0.6;
+    transition: opacity 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  .anatomy-marker-group:hover .anatomy-leader,
+  .anatomy-marker-group.is-active .anatomy-leader {
+    opacity: 1;
+    stroke-width: 2;
+  }
+
+  .anatomy-arrow-line {
+    stroke: var(--docs-accent, #2563eb);
+    stroke-width: 1.5;
+    opacity: 0.65;
+    transition: opacity 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  .anatomy-arrow-head {
+    fill: var(--docs-accent, #2563eb);
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+
+  .anatomy-target-dot {
+    fill: var(--docs-accent, #2563eb);
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+  }
+
+  .anatomy-marker-group:hover .anatomy-arrow-line,
+  .anatomy-marker-group.is-active .anatomy-arrow-line {
+    opacity: 1;
+    stroke-width: 2.2;
+  }
+
+  .anatomy-marker-group:hover .anatomy-arrow-head,
+  .anatomy-marker-group.is-active .anatomy-arrow-head {
+    opacity: 1;
+  }
+
+  .anatomy-marker-group:hover .anatomy-target-dot,
+  .anatomy-marker-group.is-active .anatomy-target-dot {
+    opacity: 1;
+  }
+
+  .anatomy-badge-ring {
+    fill: color-mix(in srgb, var(--docs-accent, #2563eb) 20%, transparent);
+    stroke: var(--docs-accent, #2563eb);
+    stroke-width: 1.5;
+    opacity: 0;
+    transition: opacity 0.2s ease, r 0.2s ease;
+  }
+
+  .anatomy-marker-group:hover .anatomy-badge-ring,
+  .anatomy-marker-group.is-active .anatomy-badge-ring {
+    opacity: 1;
+    r: 16;
   }
 
   .anatomy-badge {
     fill: var(--docs-accent, #2563eb);
     stroke: var(--docs-surface, #0d0d0d);
     stroke-width: 2;
+    transition: fill 0.2s ease, filter 0.2s ease;
+  }
+
+  .anatomy-marker-group:hover .anatomy-badge,
+  .anatomy-marker-group.is-active .anatomy-badge {
+    fill: var(--docs-accent-hover, #3b82f6);
+    filter: url(#badge-active-shadow);
   }
 
   .anatomy-badge-num {
@@ -337,11 +521,13 @@ const hasAnatomy = parts.length > 0;
     border: 1px solid var(--docs-border-subtle, #21262d);
     border-radius: 6px;
     transition: border-color 0.15s ease, background 0.15s ease;
+    cursor: pointer;
   }
 
-  .part-card:hover {
-    border-color: var(--docs-border, #30363d);
-    background: color-mix(in srgb, var(--docs-text, #e6edf3) 5%, transparent);
+  .part-card:hover,
+  .part-card.is-active {
+    border-color: var(--docs-accent, #58a6ff);
+    background: color-mix(in srgb, var(--docs-accent, #2563eb) 8%, transparent);
   }
 
   :global([data-theme="light"]) .part-card {
@@ -428,3 +614,36 @@ const hasAnatomy = parts.length > 0;
     color: var(--docs-text-muted, #8b949e);
   }
 </style>
+
+<script>
+  function setupAnatomyInteractions() {
+    const cards = document.querySelectorAll<HTMLElement>('.part-card');
+    cards.forEach((card) => {
+      const partId = card.getAttribute('data-part-id');
+      if (!partId) return;
+
+      const marker = document.querySelector<HTMLElement>(`.anatomy-marker-group[data-part="${partId}"]`);
+      if (!marker) return;
+
+      const activate = () => {
+        card.classList.add('is-active');
+        marker.classList.add('is-active');
+      };
+      const deactivate = () => {
+        card.classList.remove('is-active');
+        marker.classList.remove('is-active');
+      };
+
+      card.addEventListener('mouseenter', activate);
+      card.addEventListener('mouseleave', deactivate);
+      marker.addEventListener('mouseenter', activate);
+      marker.addEventListener('mouseleave', deactivate);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupAnatomyInteractions);
+  } else {
+    setupAnatomyInteractions();
+  }
+</script>
