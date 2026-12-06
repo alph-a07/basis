@@ -98,4 +98,37 @@ console.log('--- Testing formatKdoc & formatTypeExpression ---');
   console.log('✓ formatTypeExpression handles default values');
 }
 
+// 9. SSoT Basis internal references & compound generic/composable/default types
+{
+  const kdocBasis = formatKdoc('Uses [Balanced], [TypographyIdentity], [SurfaceColors.inverse], and [SurfaceVariant].');
+  assert.ok(kdocBasis.includes('href="/docs/theming/set-brand"'), '[Balanced] routes to set-brand');
+  assert.ok(
+    kdocBasis.includes('href="/docs/theming/intent-reference#typographyidentity"'),
+    '[TypographyIdentity] routes to intent-reference anchor',
+  );
+  assert.ok(
+    kdocBasis.includes('href="/docs/theming/dark-mode#3-surface-lightness-steps"'),
+    '[SurfaceColors.inverse] routes to dark-mode section',
+  );
+  assert.ok(kdocBasis.includes('href="/docs/components/surface/api"'), '[SurfaceVariant] routes to surface API');
+
+  const composableHtml = formatTypeExpression('@Composable () -> Unit');
+  assert.ok(composableHtml.includes('androidx/compose/runtime/Composable'), '@Composable links to Compose docs');
+  assert.ok(composableHtml.includes('kotlin/-unit/'), 'Unit links to Kotlin stdlib');
+
+  const listHtml = formatTypeExpression('List<ColorSpec>');
+  assert.ok(listHtml.includes('kotlin.collections/-list/'), 'List links to Kotlin stdlib');
+  assert.ok(listHtml.includes('href="/docs/theming/set-brand"'), 'ColorSpec links internally');
+
+  const defaultsCallHtml = formatTypeExpression('BasisSurfaceDefaults.shape(variant)');
+  assert.ok(defaultsCallHtml.includes('href="/docs/components/surface/api"'), 'BasisSurfaceDefaults.shape links internally');
+  assert.ok(!defaultsCallHtml.includes('href="variant"'), 'Call args are not misparsed as markdown links');
+
+  const setOfHtml = formatTypeExpression('setOf(ThemeMode.Light, ThemeMode.Dark)');
+  assert.ok(setOfHtml.includes('kotlin.collections/set-of.html'), 'setOf links to Kotlin stdlib');
+  assert.ok(setOfHtml.includes('href="/docs/theming/dark-mode"'), 'ThemeMode entries link internally');
+
+  console.log('✓ SSoT references and compound expressions resolve cleanly');
+}
+
 console.log('All format-kdoc tests passed successfully!');
