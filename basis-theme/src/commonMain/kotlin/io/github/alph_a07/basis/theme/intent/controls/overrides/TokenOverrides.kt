@@ -4,7 +4,6 @@ import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.Transient
 
 /**
  * Token overrides for a [ResolvedTheme] tree. Only non-null or non-empty fields are applied.
@@ -21,27 +20,41 @@ import kotlinx.serialization.Transient
  */
 @Serializable
 public data class TokenOverrides(
-    @Transient
     public val color: ColorTokenOverrides? = null,
-    @Transient
     public val typography: TypographyTokenOverrides? = null,
-    @Transient
     public val spacing: LevelSpacingOverrides? = null,
-    @Transient
     public val radius: RadiusOverrides? = null,
-    @Transient
     public val depth: DepthOverrides? = null,
-    @Transient
     public val size: SizeOverrides? = null,
-    @Transient
     public val motion: MotionOverrides? = null,
     @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.ALWAYS)
     public val paths: Map<String, OverrideValue> =
-        flattenTokenOverrides(color, spacing, radius, size),
+        computeFlattenedPaths(
+            FlattenInput(
+                color = color,
+                typography = typography,
+                spacing = spacing,
+                radius = radius,
+                depth = depth,
+                size = size,
+                motion = motion,
+            ),
+        ),
 ) {
     init {
-        val flattened = flattenTokenOverrides(color, spacing, radius, size)
+        val flattened =
+            computeFlattenedPaths(
+                FlattenInput(
+                    color = color,
+                    typography = typography,
+                    spacing = spacing,
+                    radius = radius,
+                    depth = depth,
+                    size = size,
+                    motion = motion,
+                ),
+            )
 
         for ((path, value) in flattened) {
             val explicit = paths[path]
@@ -61,10 +74,10 @@ public data class TokenOverrides(
          * ```
          * val overrides = TokenOverrides.fromPaths(
          *     "color.surface.default" to OverrideValue.Color(OverrideMode.Both(Oklch(0.5, 0.1, 0.2))),
-         *     "typography.structure.level1" to OverrideValue.Typography(TypeRole(...)),
+         *     "typography.structure.level1" to OverrideValue.TypographyPatch(TypeRolePatch(...)),
          *     "spacing.level3" to OverrideValue.Dp(DpValue(16f)),
-         *     "depth.level2" to OverrideValue.Depth(DepthSpec(...)),
-         *     "motion.default" to OverrideValue.Motion(MotionSpec(...))
+         *     "depth.level2" to OverrideValue.DepthPatch(DepthSpecPatch(...)),
+         *     "motion.feedback" to OverrideValue.MotionPatch(MotionSpecPatch(...))
          * )
          * ```
          *
@@ -74,4 +87,55 @@ public data class TokenOverrides(
         public fun fromPaths(vararg entries: Pair<String, OverrideValue>): TokenOverrides =
             TokenOverrides(paths = entries.toMap())
     }
+}
+
+/**
+ * Input parameters for computing flattened token override paths.
+ */
+internal data class FlattenInput(
+    val color: ColorTokenOverrides?,
+    val typography: TypographyTokenOverrides?,
+    val spacing: LevelSpacingOverrides?,
+    val radius: RadiusOverrides?,
+    val depth: DepthOverrides?,
+    val size: SizeOverrides?,
+    val motion: MotionOverrides?,
+)
+
+/**
+ * Computes the flattened paths map from the typed override fields without creating a
+ * [TokenOverrides] instance (to avoid infinite recursion in default value computation).
+ */
+internal fun computeFlattenedPaths(input: FlattenInput): Map<String, OverrideValue> {
+    val map = LinkedHashMap<String, OverrideValue>()
+
+    if (input.color != null) {
+        flattenColorOverrides(input.color, map)
+    }
+
+    if (input.typography != null) {
+        flattenTypographyOverrides(input.typography, map)
+    }
+
+    if (input.spacing != null) {
+        flattenSpacingOverrides(input.spacing, map)
+    }
+
+    if (input.radius != null) {
+        flattenRadiusOverrides(input.radius, map)
+    }
+
+    if (input.depth != null) {
+        flattenDepthOverrides(input.depth, map)
+    }
+
+    if (input.size != null) {
+        flattenSizeOverrides(input.size, map)
+    }
+
+    if (input.motion != null) {
+        flattenMotionOverrides(input.motion, map)
+    }
+
+    return map
 }

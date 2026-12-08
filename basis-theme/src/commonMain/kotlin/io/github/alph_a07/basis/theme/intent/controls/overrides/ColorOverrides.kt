@@ -3,6 +3,7 @@ package io.github.alph_a07.basis.theme.intent.controls.overrides
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.OklchGradient
 import io.github.alph_a07.basis.theme.tokens.color.ColorTokens
+import kotlinx.serialization.Serializable
 
 /**
  * Color overrides for a [ColorTokens] tree. Only non-null fields are applied.
@@ -20,6 +21,7 @@ import io.github.alph_a07.basis.theme.tokens.color.ColorTokens
  * @property gradient Overrides for [ColorTokens.gradient].
  * @property brand Overrides for [ColorTokens.brand].
  */
+@Serializable
 public data class ColorTokenOverrides(
     public val surface: SurfaceColorOverrides? = null,
     public val content: ContentColorOverrides? = null,
@@ -36,6 +38,7 @@ public data class ColorTokenOverrides(
 )
 
 /** Surface colors overrides. */
+@Serializable
 public data class SurfaceColorOverrides(
     public val default: OverrideMode<Oklch>? = null,
     public val elevated: OverrideMode<Oklch>? = null,
@@ -44,6 +47,7 @@ public data class SurfaceColorOverrides(
 )
 
 /** Content colors overrides. */
+@Serializable
 public data class ContentColorOverrides(
     public val default: OverrideMode<Oklch>? = null,
     public val muted: OverrideMode<Oklch>? = null,
@@ -51,6 +55,7 @@ public data class ContentColorOverrides(
 )
 
 /** Icon colors overrides. */
+@Serializable
 public data class IconColorOverrides(
     public val default: OverrideMode<Oklch>? = null,
     public val muted: OverrideMode<Oklch>? = null,
@@ -58,6 +63,7 @@ public data class IconColorOverrides(
 )
 
 /** Border colors overrides. */
+@Serializable
 public data class BorderColorOverrides(
     public val default: OverrideMode<Oklch>? = null,
     public val muted: OverrideMode<Oklch>? = null,
@@ -66,6 +72,7 @@ public data class BorderColorOverrides(
 )
 
 /** Selection state overrides. */
+@Serializable
 public data class SelectionColorOverrides(
     public val surface: OverrideMode<Oklch>? = null,
     public val content: OverrideMode<Oklch>? = null,
@@ -73,11 +80,13 @@ public data class SelectionColorOverrides(
 )
 
 /** Focus affordance overrides. */
+@Serializable
 public data class FocusColorOverrides(
     public val ring: OverrideMode<Oklch>? = null,
 )
 
 /** Status role colors overrides. */
+@Serializable
 public data class StatusColorOverrides(
     public val surface: OverrideMode<Oklch>? = null,
     public val content: OverrideMode<Oklch>? = null,
@@ -86,12 +95,14 @@ public data class StatusColorOverrides(
 )
 
 /** Gradient colors overrides. */
+@Serializable
 public data class GradientColorOverrides(
     public val brand: OverrideMode<OklchGradient>? = null,
     public val surface: OverrideMode<OklchGradient>? = null,
 )
 
 /** Brand colors overrides. */
+@Serializable
 public data class BrandColorOverrides(
     public val primary: OverrideMode<Oklch>? = null,
     public val secondary: OverrideMode<Oklch>? = null,

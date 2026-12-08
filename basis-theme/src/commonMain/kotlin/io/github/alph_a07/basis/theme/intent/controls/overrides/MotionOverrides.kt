@@ -5,6 +5,7 @@ import io.github.alph_a07.basis.theme.core.motion.EasingKind
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.core.motion.SpringParams
 import io.github.alph_a07.basis.theme.tokens.motion.MotionTokens
+import kotlinx.serialization.Serializable
 
 /**
  * Overrides for [MotionTokens]; only non-null fields are applied.
@@ -16,6 +17,7 @@ import io.github.alph_a07.basis.theme.tokens.motion.MotionTokens
  * @property reposition Overrides for [MotionTokens.reposition].
  * @property emphasis Overrides for [MotionTokens.emphasis].
  */
+@Serializable
 public data class MotionOverrides(
     public val feedback: MotionSpecPatch? = null,
     public val stateTransition: MotionSpecPatch? = null,
@@ -33,6 +35,7 @@ public data class MotionOverrides(
  * @property delay Replacement start delay.
  * @property spring Replacement spring parameters.
  */
+@Serializable
 public data class MotionSpecPatch(
     public val duration: DurationValue? = null,
     public val easing: EasingKind? = null,

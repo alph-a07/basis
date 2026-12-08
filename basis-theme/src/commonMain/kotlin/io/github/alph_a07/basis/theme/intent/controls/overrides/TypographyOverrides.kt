@@ -7,8 +7,10 @@ import io.github.alph_a07.basis.theme.core.SpValue
 import io.github.alph_a07.basis.theme.intent.controls.FontControl
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef
+import kotlinx.serialization.Serializable
 
 /** Typography overrides, only non-null fields are applied. */
+@Serializable
 public data class TypographyTokenOverrides(
     public val structure: StructureTypeOverrides? = null,
     public val content: ContentTypeOverrides? = null,
@@ -16,6 +18,7 @@ public data class TypographyTokenOverrides(
 )
 
 /** Structure types overrides, only non-null fields are applied. */
+@Serializable
 public data class StructureTypeOverrides(
     public val level1: TypeRolePatch? = null,
     public val level2: TypeRolePatch? = null,
@@ -26,6 +29,7 @@ public data class StructureTypeOverrides(
 )
 
 /** Content types overrides, only non-null fields are applied. */
+@Serializable
 public data class ContentTypeOverrides(
     public val level1: TypeRolePatch? = null,
     public val level2: TypeRolePatch? = null,
@@ -35,6 +39,7 @@ public data class ContentTypeOverrides(
 )
 
 /** Metadata types overrides, only non-null fields are applied. */
+@Serializable
 public data class MetadataTypeOverrides(
     public val level1: TypeRolePatch? = null,
     public val level2: TypeRolePatch? = null,
@@ -51,6 +56,7 @@ public data class MetadataTypeOverrides(
  * @property letterSpacing Replacement letter spacing in em.
  * @property color Replacement semantic color reference.
  */
+@Serializable
 public data class TypeRolePatch(
     public val family: FontFamilyRef? = null,
     public val size: SpValue? = null,

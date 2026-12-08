@@ -39,7 +39,7 @@ public sealed interface OverrideValue {
     public data class Dp(public val value: DpValue) : OverrideValue
 
     /**
-     * Whole-role typography replacement.
+     * Whole-role typography replacement (full composite).
      *
      * @property value Replacement composite.
      */
@@ -47,7 +47,15 @@ public sealed interface OverrideValue {
     public data class Typography(public val value: TypeRole) : OverrideValue
 
     /**
-     * Motion purpose replacement.
+     * Partial typography role replacement (patch).
+     *
+     * @property value Replacement patch.
+     */
+    @Serializable
+    public data class TypographyPatch(public val value: TypeRolePatch) : OverrideValue
+
+    /**
+     * Motion purpose replacement (full spec).
      *
      * @property value Replacement timing spec.
      */
@@ -55,10 +63,26 @@ public sealed interface OverrideValue {
     public data class Motion(public val value: MotionSpec) : OverrideValue
 
     /**
-     * Depth level replacement.
+     * Partial motion purpose replacement (patch).
+     *
+     * @property value Replacement timing patch.
+     */
+    @Serializable
+    public data class MotionPatch(public val value: MotionSpecPatch) : OverrideValue
+
+    /**
+     * Depth level replacement (full spec).
      *
      * @property value Replacement elevation spec.
      */
     @Serializable
     public data class Depth(public val value: DepthSpec) : OverrideValue
+
+    /**
+     * Partial depth level replacement (patch).
+     *
+     * @property value Replacement elevation patch.
+     */
+    @Serializable
+    public data class DepthPatch(public val value: DepthSpecPatch) : OverrideValue
 }

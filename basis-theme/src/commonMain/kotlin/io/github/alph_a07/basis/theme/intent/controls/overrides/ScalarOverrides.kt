@@ -1,8 +1,10 @@
 package io.github.alph_a07.basis.theme.intent.controls.overrides
 
 import io.github.alph_a07.basis.theme.core.DpValue
+import kotlinx.serialization.Serializable
 
 /** Spacing levels overrides, only non-null fields are applied. */
+@Serializable
 public data class LevelSpacingOverrides(
     public val level1: DpValue? = null,
     public val level2: DpValue? = null,
@@ -15,6 +17,7 @@ public data class LevelSpacingOverrides(
 )
 
 /** Radius levels overrides, only non-null fields are applied. */
+@Serializable
 public data class RadiusOverrides(
     public val level1: DpValue? = null,
     public val level2: DpValue? = null,
@@ -27,6 +30,7 @@ public data class RadiusOverrides(
 )
 
 /** Depth levels overrides, only non-null fields are applied. */
+@Serializable
 public data class DepthOverrides(
     public val level1: DepthSpecPatch? = null,
     public val level2: DepthSpecPatch? = null,
@@ -45,6 +49,7 @@ public data class DepthOverrides(
  * @property shadowBlur Replacement shadow blur in dp.
  * @property shadowYOffset Replacement shadow vertical offset in dp.
  */
+@Serializable
 public data class DepthSpecPatch(
     public val elevation: DpValue? = null,
     public val shadowAlpha: OverrideMode<Float>? = null,
@@ -53,6 +58,7 @@ public data class DepthSpecPatch(
 )
 
 /** Icons, avatars, controls and dots size overrides, only non-null fields are applied. */
+@Serializable
 public data class SizeOverrides(
     public val icon: IconSizeOverrides? = null,
     public val avatar: AvatarSizeOverrides? = null,
@@ -61,6 +67,7 @@ public data class SizeOverrides(
 )
 
 /** Icon size overrides, only non-null fields are applied. */
+@Serializable
 public data class IconSizeOverrides(
     public val level1: DpValue? = null,
     public val level2: DpValue? = null,
@@ -70,6 +77,7 @@ public data class IconSizeOverrides(
 )
 
 /** Avatar size overrides, only non-null fields are applied. */
+@Serializable
 public data class AvatarSizeOverrides(
     public val level1: DpValue? = null,
     public val level2: DpValue? = null,
@@ -79,6 +87,7 @@ public data class AvatarSizeOverrides(
 )
 
 /** Control size overrides, only non-null fields are applied. */
+@Serializable
 public data class ControlSizeOverrides(
     public val level1: DpValue? = null,
     public val level2: DpValue? = null,
@@ -88,6 +97,7 @@ public data class ControlSizeOverrides(
 )
 
 /** Dot size overrides, only non-null fields are applied. */
+@Serializable
 public data class DotSizeOverrides(
     public val level1: DpValue? = null,
     public val level2: DpValue? = null,
