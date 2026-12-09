@@ -62,16 +62,18 @@ internal fun deriveBorders(
 
 internal fun deriveSelection(
     selection: SelectionColors,
-    surfaces: SurfaceColors,
     anchor: Oklch,
     neutralHue: Float,
     weights: DerivationWeights,
     tint: Float,
-): SelectionColors = SelectionColors(
-    surface = tint(selection.surface, anchor, tint),
-    content = scaleContent(selection.content, surfaces.default.l, neutralHue, weights),
-    border = tint(selection.border, anchor, tint),
-)
+): SelectionColors {
+    val tintedSurface = tint(selection.surface, anchor, tint)
+    return SelectionColors(
+        surface = tintedSurface,
+        content = scaleContent(selection.content, tintedSurface.l, neutralHue, weights),
+        border = tint(selection.border, anchor, tint),
+    )
+}
 
 internal fun deriveStatus(
     status: StatusColors,

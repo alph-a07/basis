@@ -14,6 +14,7 @@ import io.github.alph_a07.basis.theme.tokens.color.BrandColors
 import io.github.alph_a07.basis.theme.tokens.color.ColorTokens
 import io.github.alph_a07.basis.theme.tokens.color.FocusColors
 import io.github.alph_a07.basis.theme.tokens.color.GradientColors
+import io.github.alph_a07.basis.theme.tokens.color.SurfaceColors
 
 /**
  * Derives the semantic color tree from base neutrals, brand identity and color [weights].
@@ -41,13 +42,13 @@ internal fun deriveColorTokens(
         content = deriveContents(base.content, surfaces, neutralHue, weights),
         icon = deriveIcons(base.icon, surfaces, neutralHue, weights),
         border = deriveBorders(base.border, neutralHue, weights, anchor, tints),
-        selection = deriveSelection(base.selection, surfaces, anchor, neutralHue, weights, selectionTint),
+        selection = deriveSelection(base.selection, anchor, neutralHue, weights, selectionTint),
         focus = deriveFocus(anchor, weights),
         positive = deriveStatus(base.positive, weights),
         negative = deriveStatus(base.negative, weights),
         caution = deriveStatus(base.caution, weights),
         info = deriveStatus(base.info, weights),
-        gradient = deriveGradients(base, anchor, brand, weights),
+        gradient = deriveGradients(surfaces, anchor, brand, weights),
         brand = mapBrandGamut(brand ?: base.brand),
     )
 }
@@ -61,7 +62,7 @@ internal fun verticalGradient(
 )
 
 private fun deriveGradients(
-    base: ColorTokens,
+    surfaces: SurfaceColors,
     anchor: Oklch,
     brand: BrandColors?,
     weights: DerivationWeights,
@@ -74,7 +75,7 @@ private fun deriveGradients(
 
     return GradientColors(
         brand = verticalGradient(anchor, second),
-        surface = verticalGradient(base.surface.default, base.surface.elevated),
+        surface = verticalGradient(surfaces.default, surfaces.elevated),
     )
 }
 
