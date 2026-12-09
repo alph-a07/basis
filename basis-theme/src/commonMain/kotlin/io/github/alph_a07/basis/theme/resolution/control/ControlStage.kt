@@ -2,12 +2,14 @@ package io.github.alph_a07.basis.theme.resolution.control
 
 import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.resolution.ResolutionContext
-import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 
-/** Control stage applying token and path overrides for a mode. */
+/** Control stage applying token path overrides for a mode. */
 internal object ControlStage {
     /**
-     * Applies family overrides and custom path overrides for [mode] into [context].
+     * Applies the canonical flat path overrides for [mode] into [context].
+     *
+     * Every recognized path is recorded in the mode-scoped lock set so enforcement never
+     * silently moves a token Control decided.
      *
      * @param context Resolution context holding control overrides and diagnostics.
      * @param mode Target theme mode.
@@ -15,24 +17,14 @@ internal object ControlStage {
     fun process(context: ResolutionContext, mode: ThemeMode) {
         val overrides = context.normalized.control?.tokens ?: return
         val draft = requireNotNull(context.drafts[mode])
-        val locked = mutableSetOf<ColorTokenPath>()
-
-        val withFamilyOverrides =
-            draft.copy(
-                color = applyColorOverrides(draft.color, overrides.color, mode, locked),
-                typography = applyTypographyOverrides(draft.typography, overrides),
-                spacing = applySpacingOverrides(draft.spacing, overrides),
-                radius = applyRadiusOverrides(draft.radius, overrides),
-                depth = applyDepthOverrides(draft.depth, overrides.depth, mode),
-                motion = applyMotionOverrides(draft.motion, overrides),
-            )
 
         context.drafts[mode] =
             applyPathOverrides(
-                draft = withFamilyOverrides,
+                draft = draft,
                 paths = overrides.paths,
                 mode = mode,
                 entries = context.entries,
+                lockedPaths = context.lockedPathsFor(mode),
             )
     }
 }
