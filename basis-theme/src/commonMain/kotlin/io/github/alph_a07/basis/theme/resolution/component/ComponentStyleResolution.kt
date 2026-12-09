@@ -1,108 +1,100 @@
 package io.github.alph_a07.basis.theme.resolution.component
 
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverride
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentVariant
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentRule
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentStylePatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.StateId
-import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantStateKey
+import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
+import io.github.alph_a07.basis.theme.tokens.core.resolveIn
 
 /**
- * Resolves the visual and structural styling of a component instance by merging [override]
- * with [theme] token trees.
+ * Merges style patches in ascending precedence order; for each field the last non-null value
+ * wins, so more specific patches passed later override general ones.
  *
- * Precedence follows cascading specificity:
- * 1. [ComponentOverride.byVariantState] (most specific: exact variant and state combination)
- * 2. [ComponentOverride.byVariant] (variant-wide override)
- * 3. [ComponentOverride.byState] (state-wide override across all variants)
- * 4. [ComponentOverride.all] (base component-wide override)
- *
- * Irrelevant universal fields remain null, allowing components to fall back to their local
- * treatment defaults. Extra patches that do not match the expected type for [id] are rejected
- * and omitted per policy.
- *
- * @param id Stable identifier of the component family being resolved.
- * @param variant Optional variant within the component family (e.g. `"primary"`).
- * @param state Optional interaction state (e.g. `"pressed"`).
- * @param override Component override specification, or null if none was supplied.
- * @param theme The resolved theme tree used to resolve token paths into concrete values.
- * @return Fully resolved component style.
+ * @param patches Patches ordered from least to most specific.
+ * @return The merged patch.
  */
-public fun resolveComponentStyle(
-    id: ComponentId,
-    variant: ComponentVariant? = null,
-    state: StateId? = null,
-    override: ComponentOverride? = null,
-    theme: ResolvedTheme,
-): ResolvedComponentStyle {
-    val variantStatePatch =
-        if (variant != null && state != null) {
-            override?.byVariantState?.get(VariantStateKey(variant, state))
-                ?: override?.byVariantState?.entries?.firstOrNull {
-                    it.key.variant.name.equals(variant.name, ignoreCase = true) && it.key.state == state
-                }?.value
-        } else {
-            null
-        }
-    val variantPatch =
-        if (variant != null) {
-            override?.byVariant?.get(variant)
-                ?: override?.byVariant?.entries?.firstOrNull {
-                    it.key.name.equals(variant.name, ignoreCase = true)
-                }?.value
-        } else {
-            null
-        }
-    val statePatch = if (state != null) override?.byState?.get(state) else null
-    val allPatch = override?.all
+internal fun mergeStylePatches(patches: List<ComponentStylePatch>): ComponentStylePatch {
+    var merged = ComponentStylePatch()
 
-    val resolvedUniversal =
-        resolveUniversal(
-            variantState = variantStatePatch?.universal,
-            variant = variantPatch?.universal,
-            state = statePatch?.universal,
-            all = allPatch?.universal,
-            theme = theme,
-        )
+    for (patch in patches) {
+        merged =
+            ComponentStylePatch(
+                surface = patch.surface ?: merged.surface,
+                content = patch.content ?: merged.content,
+                border = patch.border ?: merged.border,
+                radius = patch.radius ?: merged.radius,
+                typography = patch.typography ?: merged.typography,
+                padding = patch.padding ?: merged.padding,
+                gap = patch.gap ?: merged.gap,
+                depth = patch.depth ?: merged.depth,
+            )
+    }
 
-    val resolvedExtra =
-        resolveExtra(
-            id = id,
-            variantState = variantStatePatch?.extra,
-            variant = variantPatch?.extra,
-            state = statePatch?.extra,
-            all = allPatch?.extra,
-        )
-
-    return ResolvedComponentStyle(
-        id = id,
-        universal = resolvedUniversal,
-        extra = resolvedExtra,
-    )
+    return merged
 }
 
 /**
- * Resolves the visual and structural styling of a component instance by selecting [id] from [overrides]
- * and merging it with [theme] token trees.
+ * Resolves every token path in [patch] to its concrete value in [theme].
  *
- * @param id Stable identifier of the component family being resolved.
- * @param variant Optional variant within the component family (e.g. `"primary"`).
- * @param state Optional interaction state (e.g. `"pressed"`).
- * @param overrides Collection of component overrides, or null if none was configured.
- * @param theme The resolved theme tree used to resolve token paths into concrete values.
- * @return Fully resolved component style.
+ * @param patch Merged patch whose paths are resolved.
+ * @param theme Resolved theme tree for the mode being compiled.
+ * @return The fully resolved style; unspecified fields remain null.
  */
-public fun resolveComponentStyle(
-    id: ComponentId,
-    variant: ComponentVariant? = null,
-    state: StateId? = null,
-    overrides: ComponentOverrides? = null,
+internal fun resolveStyle(
+    patch: ComponentStylePatch,
     theme: ResolvedTheme,
-): ResolvedComponentStyle = resolveComponentStyle(
-    id = id,
-    variant = variant,
-    state = state,
-    override = overrides?.byComponent?.get(id),
-    theme = theme,
+): ResolvedStyle = ResolvedStyle(
+    surface = patch.surface?.resolveIn(theme.color),
+    content = patch.content?.resolveIn(theme.color),
+    border = patch.border?.resolveIn(theme.color),
+    radius = patch.radius?.resolveIn(theme.radius),
+    typography = patch.typography?.resolveIn(theme.typography),
+    padding = patch.padding?.resolveIn(theme.spacing),
+    gap = patch.gap?.resolveIn(theme.spacing),
+    depth = patch.depth?.resolveIn(theme.depth),
 )
+
+/**
+ * Merges every rule matching one selector key into a single patch.
+ *
+ * Matching rules cascade by specificity (selector axis count), then by declaration order;
+ * for each patch field the most specific, latest matching rule wins.
+ *
+ * @param rules Component rules in declaration order.
+ * @param id Component family being compiled.
+ * @param variant Variant key being compiled, or null for the general axis.
+ * @param state State being compiled, or null for the general axis.
+ * @return The merged patch for the selector key.
+ */
+internal fun mergedPatch(
+    rules: List<ComponentRule>,
+    id: ComponentId,
+    variant: VariantId?,
+    state: StateId?,
+): ComponentStylePatch {
+    val bySpecificity = compareBy<IndexedValue<ComponentRule>> { it.value.specificity }
+    val sorted =
+        matchingRules(rules, id, variant, state)
+            .sortedWith(bySpecificity.thenBy { it.index })
+
+    return mergeStylePatches(sorted.map { it.value.patch })
+}
+
+/**
+ * Returns the rules matching one selector key, preserving declaration indices.
+ *
+ * A rule matches when its variant is null or equal to [variant] and its state is null or
+ * equal to [state]. A null query selector matches only general rules.
+ */
+internal fun matchingRules(
+    rules: List<ComponentRule>,
+    id: ComponentId,
+    variant: VariantId?,
+    state: StateId?,
+): List<IndexedValue<ComponentRule>> = rules.withIndex().filter { (_, rule) ->
+    rule.component == id &&
+        (rule.variant == null || (variant != null && rule.variant == variant)) &&
+        (rule.state == null || (state != null && rule.state == state))
+}
