@@ -1,83 +1,59 @@
 package io.github.alph_a07.basis.theme.intent.controls.overrides
 
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
-import kotlinx.serialization.EncodeDefault
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 /**
- * Token overrides for a [ResolvedTheme] tree. Only non-null or non-empty fields are applied.
+ * Token overrides for a [ResolvedTheme] tree, held as one canonical flat dotted-path map.
  *
- * @property color Color role overrides, with mode-scoped OKLCH values.
- * @property typography Typography role overrides, applied to both modes.
- * @property spacing Spacing ladder overrides, applied to both modes.
- * @property radius Radius ladder overrides, applied to both modes.
- * @property depth Depth ladder overrides, with mode-scoped shadow alpha.
- * @property size Icon, avatar, control, and dot size overrides, applied to both modes.
- * @property motion Motion purpose overrides, applied to both modes.
- * @property paths Secondary path to override tokens keyed by dotted string, e.g.
- * `"color.surface.default"` to [OverrideValue.Color].
+ * Every entry addresses exactly one token by its stable dotted path, for example
+ * `"color.surface.default"` to [OverrideValue.Color], `"spacing.level4"` to [OverrideValue.Dp],
+ * or `"motion.feedback"` to [OverrideValue.MotionPatch]. There is no parallel typed schema:
+ * the [paths] map is the single source of truth, so a serialized override round-trips losslessly
+ * across every token family.
+ *
+ * Prefer [build] for typed construction or [fromPaths] for raw path pairs.
+ *
+ * @property paths Dotted token path to override value pairs; unlisted tokens keep derived values.
  */
 @Serializable
 public data class TokenOverrides(
-    public val color: ColorTokenOverrides? = null,
-    public val typography: TypographyTokenOverrides? = null,
-    public val spacing: LevelSpacingOverrides? = null,
-    public val radius: RadiusOverrides? = null,
-    public val depth: DepthOverrides? = null,
-    public val size: SizeOverrides? = null,
-    public val motion: MotionOverrides? = null,
-    @OptIn(ExperimentalSerializationApi::class)
-    @EncodeDefault(EncodeDefault.Mode.ALWAYS)
-    public val paths: Map<String, OverrideValue> =
-        computeFlattenedPaths(
-            FlattenInput(
-                color = color,
-                typography = typography,
-                spacing = spacing,
-                radius = radius,
-                depth = depth,
-                size = size,
-                motion = motion,
-            ),
-        ),
+    public val paths: Map<String, OverrideValue> = emptyMap(),
 ) {
-    init {
-        val flattened =
-            computeFlattenedPaths(
-                FlattenInput(
-                    color = color,
-                    typography = typography,
-                    spacing = spacing,
-                    radius = radius,
-                    depth = depth,
-                    size = size,
-                    motion = motion,
-                ),
-            )
-
-        for ((path, value) in flattened) {
-            val explicit = paths[path]
-
-            require(explicit == null || explicit == value) {
-                "TokenOverrides conflict: typed property for '$path' has value $value but explicit path has $explicit"
-            }
-        }
-    }
-
     public companion object {
+
+        /**
+         * Builds a [TokenOverrides] through the typed [TokenOverridesScope] DSL, writing entries
+         * directly into the canonical [paths] map.
+         *
+         * ```
+         * val overrides = TokenOverrides.build {
+         *     color(ColorTokenPath.SurfaceDefault, OverrideMode.Both(Oklch(0.5f, 0.1f, 200f)))
+         *     spacing(SpacingTokenPath.Level4, DpValue(24f))
+         *     motionPatch(MotionTokenPath.Feedback, MotionSpecPatch(duration = DurationValue(300L)))
+         * }
+         * ```
+         *
+         * @param block Receiver scope collecting typed path entries.
+         * @return A [TokenOverrides] holding every entry the scope recorded.
+         */
+        public fun build(block: TokenOverridesScope.() -> Unit): TokenOverrides {
+            val scope = TokenOverridesScope()
+            scope.block()
+
+            return TokenOverrides(paths = scope.entries())
+        }
 
         /**
          * Creates a [TokenOverrides] instance from a vararg of dotted-path to [OverrideValue] pairs.
          *
-         * Example usage:
          * ```
          * val overrides = TokenOverrides.fromPaths(
-         *     "color.surface.default" to OverrideValue.Color(OverrideMode.Both(Oklch(0.5, 0.1, 0.2))),
-         *     "typography.structure.level1" to OverrideValue.TypographyPatch(TypeRolePatch(...)),
+         *     "color.surface.default" to OverrideValue.Color(OverrideMode.Both(Oklch(0.5f, 0.1f, 0.2f))),
+         *     "typography.structure.level1" to OverrideValue.TypographyPatch(TypeRolePatch()),
          *     "spacing.level3" to OverrideValue.Dp(DpValue(16f)),
-         *     "depth.level2" to OverrideValue.DepthPatch(DepthSpecPatch(...)),
-         *     "motion.feedback" to OverrideValue.MotionPatch(MotionSpecPatch(...))
+         *     "depth.level2" to OverrideValue.DepthPatch(DepthSpecPatch()),
+         *     "motion.feedback" to OverrideValue.MotionPatch(MotionSpecPatch()),
          * )
          * ```
          *
@@ -87,55 +63,4 @@ public data class TokenOverrides(
         public fun fromPaths(vararg entries: Pair<String, OverrideValue>): TokenOverrides =
             TokenOverrides(paths = entries.toMap())
     }
-}
-
-/**
- * Input parameters for computing flattened token override paths.
- */
-internal data class FlattenInput(
-    val color: ColorTokenOverrides?,
-    val typography: TypographyTokenOverrides?,
-    val spacing: LevelSpacingOverrides?,
-    val radius: RadiusOverrides?,
-    val depth: DepthOverrides?,
-    val size: SizeOverrides?,
-    val motion: MotionOverrides?,
-)
-
-/**
- * Computes the flattened paths map from the typed override fields without creating a
- * [TokenOverrides] instance (to avoid infinite recursion in default value computation).
- */
-internal fun computeFlattenedPaths(input: FlattenInput): Map<String, OverrideValue> {
-    val map = LinkedHashMap<String, OverrideValue>()
-
-    if (input.color != null) {
-        flattenColorOverrides(input.color, map)
-    }
-
-    if (input.typography != null) {
-        flattenTypographyOverrides(input.typography, map)
-    }
-
-    if (input.spacing != null) {
-        flattenSpacingOverrides(input.spacing, map)
-    }
-
-    if (input.radius != null) {
-        flattenRadiusOverrides(input.radius, map)
-    }
-
-    if (input.depth != null) {
-        flattenDepthOverrides(input.depth, map)
-    }
-
-    if (input.size != null) {
-        flattenSizeOverrides(input.size, map)
-    }
-
-    if (input.motion != null) {
-        flattenMotionOverrides(input.motion, map)
-    }
-
-    return map
 }

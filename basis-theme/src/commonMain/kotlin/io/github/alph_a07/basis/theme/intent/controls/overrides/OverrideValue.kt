@@ -2,6 +2,7 @@ package io.github.alph_a07.basis.theme.intent.controls.overrides
 
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.color.Oklch
+import io.github.alph_a07.basis.theme.core.color.OklchGradient
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
@@ -28,6 +29,23 @@ public sealed interface OverrideValue {
          * @param value Replacement color shared by both modes.
          */
         public constructor(value: Oklch) : this(OverrideMode.Both(value))
+    }
+
+    /**
+     * Mode-scoped OKLCH gradient token replacement for the `color.gradient.brand` and
+     * `color.gradient.surface` paths.
+     *
+     * @property value Replacement gradient, scoped to one or both generated modes.
+     */
+    @Serializable
+    public data class Gradient(public val value: OverrideMode<OklchGradient>) : OverrideValue {
+
+        /**
+         * Builds a replacement applied to every generated mode.
+         *
+         * @param value Replacement gradient shared by both modes.
+         */
+        public constructor(value: OklchGradient) : this(OverrideMode.Both(value))
     }
 
     /**
