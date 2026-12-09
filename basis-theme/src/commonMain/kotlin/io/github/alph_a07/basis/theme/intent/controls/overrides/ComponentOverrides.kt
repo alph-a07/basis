@@ -3,14 +3,15 @@ package io.github.alph_a07.basis.theme.intent.controls.overrides
 import kotlinx.serialization.Serializable
 
 /**
- * Per-component style patches keyed by component id.
+ * Ordered component style rules, compiled into the resolved component table during resolution.
  *
- * Patches never carry raw colors, dimensions, or instance keys; they reference token paths and
- * are interpreted at component read time, most specific binding winning.
+ * Rules apply in deterministic cascade order: by specificity (selector axis count), then by
+ * declaration index. When two rules with the same selector set the same patch field, the later
+ * declaration wins and the clash is reported.
  *
- * @property byComponent Patches per component id, e.g. [ComponentId.Surface].
+ * @property rules Component rules in declaration order.
  */
 @Serializable
 public data class ComponentOverrides(
-    public val byComponent: Map<ComponentId, ComponentOverride> = emptyMap(),
+    public val rules: List<ComponentRule> = emptyList(),
 )
