@@ -10,10 +10,9 @@ import kotlinx.serialization.Serializable
 /**
  * Intent to drive fine-grained control over a resolved theme.
  *
- * @property tokens Sparse typed token overrides mirroring the token tree; [TokenOverrides.paths] is
- * the secondary path-map form for codegen and migrations.
- * @property components Per-component, variant, and state style patches.
- * @property mode Preferred color mode and which modes are generated.
+ * @property tokens Canonical flat dotted-path token overrides; see [TokenOverrides].
+ * @property components Ordered per-component style rules; see [ComponentOverrides].
+ * @property mode Color modes generated for the resolved theme.
  * @property fonts Deep type locks such as per-level families and weight clamps; brand-level
  * typography identity belongs to [TypographyIdentity].
  * @property constraints Non-negotiable floors applied after all overrides.
