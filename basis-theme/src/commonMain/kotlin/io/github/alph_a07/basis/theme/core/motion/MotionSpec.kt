@@ -1,6 +1,7 @@
 package io.github.alph_a07.basis.theme.core.motion
 
 import io.github.alph_a07.basis.theme.core.DurationValue
+import io.github.alph_a07.basis.theme.intent.controls.overrides.MotionSpecPatch
 import kotlinx.serialization.Serializable
 
 /**
@@ -21,6 +22,18 @@ public data class MotionSpec(
     public val delay: DurationValue = DurationValue(0L),
     public val spring: SpringParams? = null,
 )
+
+/**
+ * Applies a partial [MotionSpecPatch] to this [MotionSpec], returning a new [MotionSpec] with
+ * non-null patch fields replacing the corresponding fields.
+ */
+public fun MotionSpec.copyWithPatch(patch: MotionSpecPatch): MotionSpec =
+    MotionSpec(
+        duration = patch.duration ?: this.duration,
+        easing = patch.easing ?: this.easing,
+        delay = patch.delay ?: this.delay,
+        spring = patch.spring ?: this.spring,
+    )
 
 /**
  * Spring parameters for [EasingKind.Spring] motion.
