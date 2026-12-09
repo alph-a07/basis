@@ -19,31 +19,20 @@ import io.github.alph_a07.basis.theme.tokens.motion.MotionTokens
  * @param motion Derived motion purposes.
  * @param constraint Motion floors as specified, or null for no floor.
  * @param entries Accumulator of report entries for actual rewrites.
+ * @param lockedPaths Token paths Control locked; the duration bias leaves those purposes alone.
  * @return The motion purposes with floors applied.
  */
 internal fun enforceMotion(
     motion: MotionTokens,
     constraint: MotionConstraint?,
     entries: MutableList<ReportEntry>,
+    lockedPaths: Set<String>,
 ): MotionTokens {
     if (constraint == null) {
         return motion
     }
 
-    val bias = constraint.maxDurationBias
-    val biased =
-        if (bias == null) {
-            motion
-        } else {
-            motion.copy(
-                feedback = motion.feedback.biased(bias),
-                stateTransition = motion.stateTransition.biased(bias),
-                transformation = motion.transformation.biased(bias),
-                expansion = motion.expansion.biased(bias),
-                reposition = motion.reposition.biased(bias),
-                emphasis = motion.emphasis.biased(bias),
-            )
-        }
+    val biased = applyDurationBias(motion, constraint.maxDurationBias, entries, lockedPaths)
 
     if (!constraint.preferReducedMotion) {
         return biased
@@ -67,6 +56,65 @@ internal fun enforceMotion(
         emphasis = reducedSpatial(),
     )
 }
+
+private fun applyDurationBias(
+    motion: MotionTokens,
+    bias: Float?,
+    entries: MutableList<ReportEntry>,
+    lockedPaths: Set<String>,
+): MotionTokens {
+    if (bias == null) {
+        return motion
+    }
+
+    /** Applies the bias to one purpose and reports any duration change. */
+    fun apply(path: String, spec: MotionSpec): MotionSpec {
+        val biasedSpec = spec.biased(bias)
+
+        return when {
+            biasedSpec.duration.milliseconds == spec.duration.milliseconds -> biasedSpec
+            path in lockedPaths -> {
+                entries +=
+                    ReportEntry(
+                        path = path,
+                        stage = ResolutionStage.Enforce,
+                        status = ReportStatus.Rejected,
+                        message = "Duration bias skipped because Control locked this motion purpose.",
+                        requested = spec.duration.milliseconds.toString(),
+                        enforced = spec.duration.milliseconds.toString(),
+                    )
+                spec
+            }
+            else -> {
+                entries += biasedReportEntry(path, spec, biasedSpec)
+                biasedSpec
+            }
+        }
+    }
+
+    return motion.copy(
+        feedback = apply("motion.feedback", motion.feedback),
+        stateTransition = apply("motion.stateTransition", motion.stateTransition),
+        transformation = apply("motion.transformation", motion.transformation),
+        expansion = apply("motion.expansion", motion.expansion),
+        reposition = apply("motion.reposition", motion.reposition),
+        emphasis = apply("motion.emphasis", motion.emphasis),
+    )
+}
+
+private fun biasedReportEntry(
+    path: String,
+    original: MotionSpec,
+    biased: MotionSpec,
+): ReportEntry = ReportEntry(
+    path = path,
+    stage = ResolutionStage.Enforce,
+    status = ReportStatus.OverriddenByConstraint,
+    message =
+        "Duration capped by maxDurationBias: ${original.duration.milliseconds}ms → ${biased.duration.milliseconds}ms.",
+    requested = original.duration.milliseconds.toString(),
+    enforced = biased.duration.milliseconds.toString(),
+)
 
 private fun MotionSpec.biased(bias: Float): MotionSpec = copy(
     duration = DurationValue((duration.milliseconds * (1f + bias)).toLong().coerceAtLeast(0L)),

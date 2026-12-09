@@ -26,6 +26,7 @@ import io.github.alph_a07.basis.theme.tokens.typography.TypographyTokens
  * @param floor Smallest allowed rendered text size.
  * @param isDark Whether the active mode is Dark mode.
  * @param entries Accumulator of report entries for actual overrides.
+ * @param lockedPaths Token paths Control locked, whose roles keep their specified values.
  * @return The typography tree with every size and color constraint enforced.
  */
 internal fun enforceTypographyConstraints(
@@ -33,8 +34,13 @@ internal fun enforceTypographyConstraints(
     floor: SpValue,
     isDark: Boolean,
     entries: MutableList<ReportEntry>,
+    lockedPaths: Set<String>,
 ): TypographyTokens {
     fun role(current: TypeRole, path: String): TypeRole {
+        if (path in lockedPaths) {
+            return current
+        }
+
         val entry = (current.family as? FontFamilyRef.Catalog)?.let { GoogleFontCatalog.find(it.id) }
         val opticalFloor = entry?.minOpticalSizeDp ?: floor.value
         val effectiveFloor = maxOf(floor.value, opticalFloor)
