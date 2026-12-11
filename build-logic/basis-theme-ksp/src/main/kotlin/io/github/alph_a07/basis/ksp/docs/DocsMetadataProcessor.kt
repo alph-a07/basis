@@ -111,8 +111,7 @@ internal class DocsMetadataProcessor(
         val receiver =
             resolver
                 .getSymbolsWithAnnotation(KNOB_ANNOTATION)
-                .mapNotNull { it as? KSClassDeclaration }
-                .firstOrNull()
+                .firstNotNullOfOrNull { it as? KSClassDeclaration }
                 ?: return emptyList()
 
         val propTags = receiver.docString.propertyTags()
@@ -134,7 +133,7 @@ internal class DocsMetadataProcessor(
 
     private fun patches(resolver: Resolver): PatchDoc =
         PatchDoc(
-            universalFields = universalPatchFields(resolver.classDeclaration(UNIVERSAL_PATCH)),
+            fields = universalPatchFields(resolver.classDeclaration(COMPONENT_STYLE_PATCH)),
             extraFamilies = extraPatchFamilies(resolver.classDeclaration(EXTRA_PATCH)),
         )
 
@@ -256,7 +255,8 @@ internal class DocsMetadataProcessor(
         const val OUTPUT_PACKAGE = "io.github.alph_a07.basis.theme.docs.generated"
         const val OUTPUT_FILE = "basis-theme-docs-metadata"
 
-        const val UNIVERSAL_PATCH = "io.github.alph_a07.basis.theme.intent.controls.overrides.UniversalStylePatch"
+        const val COMPONENT_STYLE_PATCH =
+            "io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentStylePatch"
         const val EXTRA_PATCH = "io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentExtraPatch"
 
         const val FAMILY_ANNOTATION = "io.github.alph_a07.basis.theme.core.codegen.BasisTokenPathFamily"
@@ -268,7 +268,7 @@ internal class DocsMetadataProcessor(
         val ROOT_CLASSES =
             listOf(
                 "io.github.alph_a07.basis.theme.intent.BasisIntent",
-                UNIVERSAL_PATCH,
+                COMPONENT_STYLE_PATCH,
                 EXTRA_PATCH,
                 "io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId",
             )

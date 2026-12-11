@@ -69,7 +69,7 @@ internal data class ExtraFamilyDoc(
 
 /** Patch fields and extra families. */
 internal data class PatchDoc(
-    val universalFields: List<PatchFieldDoc>,
+    val fields: List<PatchFieldDoc>,
     val extraFamilies: List<ExtraFamilyDoc>,
 )
 
@@ -107,7 +107,7 @@ internal object DocsMetadataEmitter {
         val classes = model.classes.joinToString(",\n", transform = ::emitClass)
         val enums = model.enums.joinToString(",\n", transform = ::emitEnum)
         val knobs = model.knobs.joinToString(",\n", transform = ::emitKnob)
-        val universal = model.patches.universalFields.joinToString(", ", transform = ::emitPatchField)
+        val fields = model.patches.fields.joinToString(", ", transform = ::emitPatchField)
         val extraFamilies = model.patches.extraFamilies.joinToString(",\n", transform = ::emitExtraFamily)
         val tokenPaths = model.tokenPaths.joinToString(",\n", transform = ::emitTokenPath)
 
@@ -116,7 +116,7 @@ internal object DocsMetadataEmitter {
             |  "classes": [$classes],
             |  "enums": [$enums],
             |  "knobs": [$knobs],
-            |  "patches": {"universalFields": [$universal], "extraFamilies": [$extraFamilies]},
+            |  "patches": {"fields": [$fields], "extraFamilies": [$extraFamilies]},
             |  "tokenPaths": [$tokenPaths]
             |}
         """.trimMargin()
