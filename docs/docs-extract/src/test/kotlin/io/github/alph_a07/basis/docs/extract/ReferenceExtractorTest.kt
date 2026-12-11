@@ -184,7 +184,7 @@ class ReferenceExtractorTest {
                             ),
                         ),
                 ),
-            overrides = OverridesDoc(universalFields = emptyList()),
+            overrides = OverridesDoc(fields = emptyList()),
             accessibility =
                 AccessibilityDoc(
                     role = "None",

@@ -14,16 +14,14 @@ class PatchVocabularyExtractorTest {
             ?: File("basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides")
 
     @Test
-    fun extractsVocabularyMatchingUniversalFieldsAndExtraFamilies() {
+    fun extractsVocabularyMatchingFlatPatchFieldsWithoutExtraFamilies() {
         val extractor = PatchVocabularyExtractor(overridesDir)
         val doc = extractor.extract(commit = "test-commit")
 
-        assertEquals(10, doc.universalFields.size, "Universal fields count must be 10")
-        val fieldNames = doc.universalFields.map { it.name }.toSet()
-        val expectedUniversal =
+        assertEquals(8, doc.fields.size, "Patch fields count must be 8")
+        val fieldNames = doc.fields.map { it.name }.toSet()
+        val expectedFields =
             setOf(
-                "prominence",
-                "treatment",
                 "surface",
                 "content",
                 "border",
@@ -33,13 +31,9 @@ class PatchVocabularyExtractorTest {
                 "gap",
                 "depth",
             )
-        assertEquals(expectedUniversal, fieldNames)
+        assertEquals(expectedFields, fieldNames)
 
-        assertEquals(5, doc.extraFamilies.size, "Extra families count must be 5")
-        val familyNames = doc.extraFamilies.map { it.family }.toSet()
-        val expectedFamilies = setOf("Surface", "Icon", "Divider", "Interactive", "Spacer")
-
-        assertEquals(expectedFamilies, familyNames)
+        assertTrue(doc.extraFamilies.isEmpty(), "Flat patch schema declares no extra families")
     }
 
     @Test

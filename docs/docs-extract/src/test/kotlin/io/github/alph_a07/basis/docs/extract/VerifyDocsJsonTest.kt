@@ -27,14 +27,20 @@ class VerifyDocsJsonTest {
                 )
 
             files.forEach { name ->
-                File(generated, name).writeText("""{"source":{"commit":"aaa"},"value":1}""")
+                File(generated, name).writeText(
+                    """{"source":{"commit":"aaa"},"sourceUrl":"https://x/blob/aaaaaaa/x.kt","value":1}""",
+                )
 
-                File(tracked, name).writeText("""{"source":{"commit":"bbb"},"value":1}""")
+                File(tracked, name).writeText(
+                    """{"source":{"commit":"bbb"},"sourceUrl":"https://x/blob/bbbbbbb/x.kt","value":1}""",
+                )
             }
 
             verifyDocsJson(generated, tracked)
 
-            File(generated, "tokens.json").writeText("""{"source":{"commit":"aaa"},"value":2}""")
+            File(generated, "tokens.json").writeText(
+                """{"source":{"commit":"aaa"},"sourceUrl":"https://x/blob/aaaaaaa/x.kt","value":2}""",
+            )
 
             val error =
                 assertFailsWith<IllegalStateException> {

@@ -47,7 +47,7 @@ class DocsMetadataTest {
 
     @Test
     fun declaresPatchVocabulary() {
-        assertTrue(metadata.patches.universalFields.isNotEmpty(), "no universal patch fields")
-        assertTrue(metadata.patches.extraFamilies.isNotEmpty(), "no extra patch families")
+        assertTrue(metadata.patches.fields.isNotEmpty(), "no patch fields")
+        assertTrue(metadata.patches.extraFamilies.isEmpty(), "flat patch schema declares extra families")
     }
 }
