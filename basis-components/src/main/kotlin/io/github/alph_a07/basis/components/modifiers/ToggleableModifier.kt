@@ -2,8 +2,8 @@ package io.github.alph_a07.basis.components.modifiers
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import io.github.alph_a07.basis.components.annotation.BasisModifierDoc
@@ -39,6 +39,7 @@ import io.github.alph_a07.basis.components.annotation.BasisModifierDoc
             "    BasicText(\"Enable Push Notifications\")\n" +
             "}",
 )
+@Composable
 public fun Modifier.basisToggleable(
     value: Boolean,
     enabled: Boolean = true,
@@ -46,9 +47,8 @@ public fun Modifier.basisToggleable(
     interactionSource: MutableInteractionSource? = null,
     shape: Shape? = null,
     onValueChange: (Boolean) -> Unit,
-): Modifier {
-    val indication = createBasisIndication(shape = shape)
-    val toggleableModifier =
+): Modifier =
+    basisInteractionCore(enabled = enabled, shape = shape) { indication ->
         Modifier.toggleable(
             value = value,
             interactionSource = interactionSource,
@@ -57,17 +57,4 @@ public fun Modifier.basisToggleable(
             role = role,
             onValueChange = onValueChange,
         )
-
-    val focusRingModifier =
-        if (enabled) {
-            Modifier.basisFocusRing(shape = shape ?: RectangleShape)
-        } else {
-            Modifier
-        }
-
-    return this
-        .basisModifier()
-        .then(focusRingModifier)
-        .then(toggleableModifier)
-        .basisMinTouchTarget()
-}
+    }

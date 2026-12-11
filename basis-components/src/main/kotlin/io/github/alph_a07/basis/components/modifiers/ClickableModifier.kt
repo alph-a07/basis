@@ -4,8 +4,8 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import io.github.alph_a07.basis.components.annotation.BasisModifierDoc
@@ -43,6 +43,7 @@ import io.github.alph_a07.basis.components.annotation.BasisModifierDoc
             "    BasicText(\"Interactive Tile\")\n" +
             "}",
 )
+@Composable
 @OptIn(ExperimentalFoundationApi::class)
 public fun Modifier.basisClickable(
     enabled: Boolean = true,
@@ -53,10 +54,8 @@ public fun Modifier.basisClickable(
     shape: Shape? = null,
     onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit,
-): Modifier {
-    val indication = createBasisIndication(shape = shape)
-
-    val clickableModifier =
+): Modifier =
+    basisInteractionCore(enabled = enabled, shape = shape) { indication ->
         if (onLongClick != null) {
             Modifier.combinedClickable(
                 interactionSource = interactionSource,
@@ -78,20 +77,7 @@ public fun Modifier.basisClickable(
                 onClick = onClick,
             )
         }
-
-    val focusRingModifier =
-        if (enabled) {
-            Modifier.basisFocusRing(shape = shape ?: RectangleShape)
-        } else {
-            Modifier
-        }
-
-    return this
-        .basisModifier()
-        .then(focusRingModifier)
-        .then(clickableModifier)
-        .basisMinTouchTarget()
-}
+    }
 
 /**
  * Configures the element to be clickable with Basis indication, semantics, and minimum touch target.
@@ -104,6 +90,7 @@ public fun Modifier.basisClickable(
  * @param onClick Callback invoked when the element is clicked.
  * @return Configured [Modifier].
  */
+@Composable
 @OptIn(ExperimentalFoundationApi::class)
 public fun Modifier.basisClickable(
     enabled: Boolean = true,
