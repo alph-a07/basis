@@ -8,11 +8,12 @@ import kotlinx.serialization.json.Json
  */
 internal object ComponentMetadataCatalog {
 
+    private val jsonCodec = Json { ignoreUnknownKeys = true }
+
     fun buildAnatomy(id: String, projectRoot: File? = null): AnatomyDoc {
         val root = projectRoot ?: resolveProjectRoot(File("."))
         val anatomyFile = File(root, "docs/docs-site/public/assets/components/$id/anatomy.json")
         if (anatomyFile.exists()) {
-            val jsonCodec = Json { ignoreUnknownKeys = true }
             val doc = jsonCodec.decodeFromString<AnatomyDoc>(anatomyFile.readText())
 
             return doc

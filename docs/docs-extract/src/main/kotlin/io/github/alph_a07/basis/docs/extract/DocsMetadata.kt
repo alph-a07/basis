@@ -129,13 +129,15 @@ public data class DocsMetadata(
     ): TokenPathMetadata? = tokenPaths.firstOrNull { it.enumName == enumName }
 
     public companion object {
+        private val json = Json { ignoreUnknownKeys = false }
+
         /** Reads the metadata emitted into the `basis-theme` KSP output directory. */
         public fun load(file: File): DocsMetadata {
             require(file.exists()) {
                 "Missing docs metadata at ${file.absolutePath}. Run ./gradlew :basis-theme:kspCommonMainKotlinMetadata."
             }
 
-            return Json { ignoreUnknownKeys = false }.decodeFromString(serializer(), file.readText())
+            return json.decodeFromString(serializer(), file.readText())
         }
 
         /** Loads the metadata for the module that contains [start]. */
