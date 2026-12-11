@@ -1,3 +1,5 @@
+import groovy.json.JsonSlurper
+import java.io.File
 import java.util.Properties
 
 plugins {
@@ -41,6 +43,10 @@ android {
     }
 }
 
+composeCompiler {
+    stabilityConfigurationFiles.add(layout.projectDirectory.file("compose-stability.conf"))
+}
+
 kotlin {
     explicitApi()
 }
@@ -58,10 +64,9 @@ dependencies {
     implementation(libs.compose.ui.text.google.fonts)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.material)
 
     lintChecks(project(":basis-lint"))
-    implementation(project(":basis-theme"))
+    api(project(":basis-theme"))
 
     testImplementation(libs.kotlin.test)
     testImplementation(libs.junit)
@@ -74,55 +79,5 @@ dependencies {
     debugImplementation(libs.compose.ui.test.manifest)
 }
 
-val syncComponentScreenshotsTask =
-    tasks.register<Exec>("syncComponentScreenshots") {
-        group = "documentation"
-        description =
-            "Pulls rendered component screenshots and anatomy metadata from the connected device into docs assets."
-        val androidComponents =
-            project.extensions.getByType(
-                com.android.build.api.variant.LibraryAndroidComponentsExtension::class.java,
-            )
-        val adbProvider = androidComponents.sdkComponents.adb
-        val targetDir = rootProject.layout.projectDirectory.dir("docs/docs-site/public/assets/components")
-        val componentProvider = providers.gradleProperty("component")
-
-        isIgnoreExitValue = true
-
-        doFirst {
-            val baseDir = targetDir.asFile
-            baseDir.mkdirs()
-            val adbExec = adbProvider.get().asFile.absolutePath
-            executable = adbExec
-
-            val envSerial = System.getenv("ANDROID_SERIAL")
-            val targetSerial =
-                if (!envSerial.isNullOrBlank()) {
-                    envSerial
-                } else {
-                    try {
-                        val proc = ProcessBuilder(adbExec, "devices").start()
-                        val text = proc.inputStream.bufferedReader().readText()
-                        proc.waitFor()
-                        text.lines()
-                            .drop(1)
-                            .map { it.trim() }
-                            .firstOrNull { it.endsWith("device") && !it.startsWith("List of") }
-                            ?.split("\\s+".toRegex())
-                            ?.firstOrNull()
-                    } catch (_: Exception) {
-                        null
-                    }
-                }
-
-            val prefixArgs = if (targetSerial != null) listOf("-s", targetSerial) else emptyList()
-            val component = componentProvider.orNull
-            if (component != null) {
-                val compDir = baseDir.resolve(component)
-                compDir.mkdirs()
-                setArgs(prefixArgs + listOf("pull", "/sdcard/Download/screenshots/$component/.", compDir.absolutePath))
-            } else {
-                setArgs(prefixArgs + listOf("pull", "/sdcard/Download/screenshots/.", baseDir.absolutePath))
-            }
-        }
-    }
+apply(from = rootProject.file("gradle/verify-identifier-parity.gradle.kts"))
+apply(from = rootProject.file("gradle/sync-screenshots.gradle.kts"))
