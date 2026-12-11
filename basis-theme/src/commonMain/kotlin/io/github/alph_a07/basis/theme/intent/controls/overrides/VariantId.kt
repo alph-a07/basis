@@ -1,5 +1,6 @@
 package io.github.alph_a07.basis.theme.intent.controls.overrides
 
+import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId.Companion.of
 import kotlinx.serialization.Serializable
 
 /**
@@ -13,6 +14,7 @@ import kotlinx.serialization.Serializable
  *
  * @property name Normalized lowercase variant entry name.
  */
+@ConsistentCopyVisibility
 @Serializable
 public data class VariantId internal constructor(
     public val name: String,
