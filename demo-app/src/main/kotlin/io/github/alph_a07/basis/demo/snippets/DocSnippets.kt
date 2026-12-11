@@ -26,10 +26,9 @@ import io.github.alph_a07.basis.theme.intent.MoodKnobs
 import io.github.alph_a07.basis.theme.intent.MoodPreset
 import io.github.alph_a07.basis.theme.intent.ProductDomain
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverride
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentRule
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentStylePatch
-import io.github.alph_a07.basis.theme.intent.controls.overrides.UniversalStylePatch
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.resolve
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
@@ -91,7 +90,7 @@ public fun QuickstartApp() {
             ) {
                 BasicText(
                     text = "Get Started",
-                    style = BasisTheme.typography.content.level1,
+                    style = BasisTheme.typography.content.level1.copy(color = BasisTheme.colors.content.inverse),
                 )
             }
         }
@@ -218,18 +217,12 @@ public val CustomInteractiveIntent: BasisIntent =
             ControlIntent(
                 components =
                     ComponentOverrides(
-                        byComponent =
-                            mapOf(
-                                ComponentId.Interactive to
-                                    ComponentOverride(
-                                        all =
-                                            ComponentStylePatch(
-                                                universal =
-                                                    UniversalStylePatch(
-                                                        radius = RadiusTokenPath.Level2,
-                                                    ),
-                                            ),
-                                    ),
+                        rules =
+                            listOf(
+                                ComponentRule(
+                                    component = ComponentId.Surface,
+                                    patch = ComponentStylePatch(radius = RadiusTokenPath.Level2),
+                                ),
                             ),
                     ),
             ),
