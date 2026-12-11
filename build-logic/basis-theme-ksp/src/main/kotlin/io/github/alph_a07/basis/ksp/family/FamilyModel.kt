@@ -5,6 +5,7 @@ internal object TokenValueTypes {
     val nouns: Map<String, String> =
         mapOf(
             "io.github.alph_a07.basis.theme.core.color.Oklch" to "token",
+            "io.github.alph_a07.basis.theme.core.color.OklchGradient" to "gradient",
             "io.github.alph_a07.basis.theme.tokens.typography.TypeRole" to "role",
             "io.github.alph_a07.basis.theme.core.DpValue" to "level",
             "io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec" to "spec",
