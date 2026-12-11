@@ -70,7 +70,7 @@
                     "h": 255.0
                 },
                 "strong": {
-                    "l": 0.66,
+                    "l": 0.62000006,
                     "c": 0.015,
                     "h": 255.0
                 },
@@ -227,7 +227,7 @@
                         {
                             "color": {
                                 "l": 1.0,
-                                "c": 0.0075,
+                                "c": 1.5814305E-5,
                                 "h": 255.0
                             },
                             "offset": 1.0
@@ -513,8 +513,8 @@
                 "level5": 72.0
             },
             "control": {
-                "level1": 48.0,
-                "level2": 48.0,
+                "level1": 32.0,
+                "level2": 40.0,
                 "level3": 48.0,
                 "level4": 56.0,
                 "level5": 64.0
@@ -640,7 +640,7 @@
                     "h": 255.0
                 },
                 "content": {
-                    "l": 0.91999996,
+                    "l": 0.92,
                     "c": 0.03,
                     "h": 255.0
                 },
@@ -1066,8 +1066,8 @@
                 "level5": 72.0
             },
             "control": {
-                "level1": 48.0,
-                "level2": 48.0,
+                "level1": 32.0,
+                "level2": 40.0,
                 "level3": 48.0,
                 "level4": 56.0,
                 "level5": 64.0
@@ -1148,20 +1148,20 @@
                 "enforced": "255"
             },
             {
-                "path": "size.control.level1",
+                "path": "color.border.strong",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "32",
-                "enforced": "48"
+                "message": "Contrast floor 3 applied by lifting lightness.",
+                "requested": "3",
+                "enforced": "3.0514"
             },
             {
-                "path": "size.control.level2",
+                "path": "color.border.strong",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "40",
-                "enforced": "48"
+                "message": "Contrast floor 3 applied by lifting lightness.",
+                "requested": "3",
+                "enforced": "3.0522"
             },
             {
                 "path": "typography.structure.level5",
@@ -1210,22 +1210,6 @@
                 "message": "Text size raised to the minimum readable size.",
                 "requested": "9.5663",
                 "enforced": "11"
-            },
-            {
-                "path": "size.control.level1",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "32",
-                "enforced": "48"
-            },
-            {
-                "path": "size.control.level2",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "40",
-                "enforced": "48"
             },
             {
                 "path": "typography.structure.level5",

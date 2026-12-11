@@ -70,7 +70,7 @@
                     "h": 260.0
                 },
                 "strong": {
-                    "l": 0.66,
+                    "l": 0.62000006,
                     "c": 0.025987498,
                     "h": 260.0
                 },
@@ -87,7 +87,7 @@
                     "h": 257.5
                 },
                 "content": {
-                    "l": 0.19982386,
+                    "l": 0.20532262,
                     "c": 0.054326247,
                     "h": 260.0
                 },
@@ -219,16 +219,16 @@
                         {
                             "color": {
                                 "l": 0.98,
-                                "c": 0.012375,
-                                "h": 257.5
+                                "c": 0.009423159,
+                                "h": 260.0
                             },
                             "offset": 0.0
                         },
                         {
                             "color": {
                                 "l": 1.0,
-                                "c": 0.012375,
-                                "h": 257.5
+                                "c": 1.5555817E-5,
+                                "h": 260.0
                             },
                             "offset": 1.0
                         }
@@ -513,8 +513,8 @@
                 "level5": 72.0
             },
             "control": {
-                "level1": 48.0,
-                "level2": 48.0,
+                "level1": 32.0,
+                "level2": 40.0,
                 "level3": 48.0,
                 "level4": 56.0,
                 "level5": 64.0
@@ -648,7 +648,7 @@
                     "h": 257.5
                 },
                 "content": {
-                    "l": 0.9722382,
+                    "l": 0.9626154,
                     "c": 0.054326247,
                     "h": 260.0
                 },
@@ -780,16 +780,16 @@
                         {
                             "color": {
                                 "l": 0.16,
-                                "c": 0.012375,
-                                "h": 257.5
+                                "c": 0.013581562,
+                                "h": 260.0
                             },
                             "offset": 0.0
                         },
                         {
                             "color": {
                                 "l": 0.22,
-                                "c": 0.012375,
-                                "h": 257.5
+                                "c": 0.013581562,
+                                "h": 260.0
                             },
                             "offset": 1.0
                         }
@@ -1074,8 +1074,8 @@
                 "level5": 72.0
             },
             "control": {
-                "level1": 48.0,
-                "level2": 48.0,
+                "level1": 32.0,
+                "level2": 40.0,
                 "level3": 48.0,
                 "level4": 56.0,
                 "level5": 64.0
@@ -1164,20 +1164,20 @@
                 "enforced": "257.5"
             },
             {
-                "path": "size.control.level1",
+                "path": "color.border.strong",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "32",
-                "enforced": "48"
+                "message": "Contrast floor 3 applied by lifting lightness.",
+                "requested": "3",
+                "enforced": "3.0526"
             },
             {
-                "path": "size.control.level2",
+                "path": "color.border.strong",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "40",
-                "enforced": "48"
+                "message": "Contrast floor 3 applied by lifting lightness.",
+                "requested": "3",
+                "enforced": "3.0536"
             },
             {
                 "path": "typography.structure.level3",
@@ -1250,22 +1250,6 @@
                 "message": "Text size raised to the minimum readable size.",
                 "requested": "8.5786",
                 "enforced": "11"
-            },
-            {
-                "path": "size.control.level1",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "32",
-                "enforced": "48"
-            },
-            {
-                "path": "size.control.level2",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "40",
-                "enforced": "48"
             },
             {
                 "path": "typography.structure.level3",

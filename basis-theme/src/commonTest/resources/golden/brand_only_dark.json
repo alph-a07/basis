@@ -88,7 +88,7 @@
                     "h": 263.70953
                 },
                 "content": {
-                    "l": 0.91999996,
+                    "l": 0.9200001,
                     "c": 0.03,
                     "h": 255.0
                 },
@@ -514,8 +514,8 @@
                 "level5": 72.0
             },
             "control": {
-                "level1": 48.0,
-                "level2": 48.0,
+                "level1": 32.0,
+                "level2": 40.0,
                 "level3": 48.0,
                 "level4": 56.0,
                 "level5": 64.0
@@ -602,22 +602,6 @@
                 "status": "Honored",
                 "message": "Color tokens derived from mood, brand, and domain signals.",
                 "enforced": "255"
-            },
-            {
-                "path": "size.control.level1",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "32",
-                "enforced": "48"
-            },
-            {
-                "path": "size.control.level2",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "40",
-                "enforced": "48"
             },
             {
                 "path": "typography.structure.level5",

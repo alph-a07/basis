@@ -70,7 +70,7 @@
                     "h": 255.0
                 },
                 "strong": {
-                    "l": 0.66,
+                    "l": 0.62000006,
                     "c": 0.015,
                     "h": 255.0
                 },
@@ -227,7 +227,7 @@
                         {
                             "color": {
                                 "l": 1.0,
-                                "c": 0.0075,
+                                "c": 1.5814305E-5,
                                 "h": 255.0
                             },
                             "offset": 1.0
@@ -513,8 +513,8 @@
                 "level5": 72.0
             },
             "control": {
-                "level1": 48.0,
-                "level2": 48.0,
+                "level1": 32.0,
+                "level2": 40.0,
                 "level3": 48.0,
                 "level4": 56.0,
                 "level5": 64.0
@@ -579,12 +579,12 @@
             },
             "content": {
                 "default": {
-                    "l": 0.6099997,
+                    "l": 0.2,
                     "c": 0.03,
                     "h": 255.0
                 },
                 "muted": {
-                    "l": 0.4899997,
+                    "l": 0.6999999,
                     "c": 0.03,
                     "h": 255.0
                 },
@@ -596,12 +596,12 @@
             },
             "icon": {
                 "default": {
-                    "l": 0.92999995,
+                    "l": 0.61000025,
                     "c": 0.035,
                     "h": 255.0
                 },
                 "muted": {
-                    "l": 0.4899997,
+                    "l": 0.5500001,
                     "c": 0.035,
                     "h": 255.0
                 },
@@ -640,7 +640,7 @@
                     "h": 255.0
                 },
                 "content": {
-                    "l": 0.91999996,
+                    "l": 0.92,
                     "c": 0.03,
                     "h": 255.0
                 },
@@ -652,8 +652,8 @@
             },
             "focus": {
                 "ring": {
-                    "l": 1.0,
-                    "c": 1.5814418E-5,
+                    "l": 0.6500003,
+                    "c": 0.034120616,
                     "h": 255.0
                 }
             },
@@ -1066,8 +1066,8 @@
                 "level5": 72.0
             },
             "control": {
-                "level1": 48.0,
-                "level2": 48.0,
+                "level1": 32.0,
+                "level2": 40.0,
                 "level3": 48.0,
                 "level4": 56.0,
                 "level5": 64.0
@@ -1148,20 +1148,20 @@
                 "enforced": "255"
             },
             {
-                "path": "size.control.level1",
+                "path": "color.border.strong",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "32",
-                "enforced": "48"
+                "message": "Contrast floor 3 could not be met without moving a Control-locked token.",
+                "requested": "3",
+                "enforced": "3.0514"
             },
             {
-                "path": "size.control.level2",
+                "path": "color.border.strong",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "40",
-                "enforced": "48"
+                "message": "Contrast floor 3 applied by lifting lightness.",
+                "requested": "3",
+                "enforced": "3.0522"
             },
             {
                 "path": "typography.structure.level5",
@@ -1215,41 +1215,49 @@
                 "path": "color.content.default",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Contrast floor 4.5 applied by lifting lightness.",
+                "message": "Contrast floor 4.5 could not be fully met; best-effort achieved 1.0458.",
                 "requested": "4.5",
-                "enforced": "4.5739"
+                "enforced": "1.0458"
+            },
+            {
+                "path": "color.content.default",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Contrast floor 4.5 could not be fully met; best-effort achieved 1.1214.",
+                "requested": "4.5",
+                "enforced": "1.1214"
             },
             {
                 "path": "color.focus.ring",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Contrast floor 3 could not be fully met; best-effort achieved 1.0589.",
+                "message": "Contrast floor 3 could not be met without moving a Control-locked token.",
                 "requested": "3",
-                "enforced": "1.0589"
+                "enforced": "3.0487"
             },
             {
-                "path": "color.content.muted",
+                "path": "color.icon.default",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Separation constraint applied to preserve hierarchy between content.default and content.muted.",
-                "requested": "0.7",
-                "enforced": "0.49"
+                "message": "Contrast floor 4.5 could not be met without moving a Control-locked token.",
+                "requested": "4.5",
+                "enforced": "4.5739"
             },
             {
-                "path": "size.control.level1",
+                "path": "color.icon.default",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "32",
-                "enforced": "48"
+                "message": "Contrast floor 4.5 applied by lifting lightness.",
+                "requested": "4.5",
+                "enforced": "4.5747"
             },
             {
-                "path": "size.control.level2",
+                "path": "color.icon.muted",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Control size raised to the minimum touch target.",
-                "requested": "40",
-                "enforced": "48"
+                "message": "Contrast floor 4.5 could not be met without moving a Control-locked token.",
+                "requested": "4.5",
+                "enforced": "4.5739"
             },
             {
                 "path": "typography.structure.level5",
