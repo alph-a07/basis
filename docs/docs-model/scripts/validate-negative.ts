@@ -24,7 +24,7 @@ async function main() {
       states: [{ id: 'enabled', name: 'Enabled' }],
     },
     api: { signatures: [], samples: [] },
-    overrides: { universalFields: [], matrix: [] },
+    overrides: { fields: [], matrix: [] },
     accessibility: {
       role: 'Button',
       touchTarget: { minWidthDp: 48, minHeightDp: 48, enforced: true },
@@ -55,10 +55,10 @@ async function main() {
     {
       name: 'invented-override-field',
       type: 'components',
-      expectedErrorSnippet: "Override universalField 'inventedMagicGlow' does not exist",
+      expectedErrorSnippet: "Override field 'inventedMagicGlow' does not exist",
       doc: createDoc({
         overrides: {
-          universalFields: ['inventedMagicGlow'],
+          fields: ['inventedMagicGlow'],
           matrix: [],
         },
       }),
@@ -83,7 +83,7 @@ async function main() {
       expectedErrorSnippet: "Matrix variant 'nonExistentVariant' does not exist",
       doc: createDoc({
         overrides: {
-          universalFields: [],
+          fields: [],
           matrix: [
             {
               variant: 'nonExistentVariant',

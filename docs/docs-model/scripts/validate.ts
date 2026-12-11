@@ -58,7 +58,7 @@ async function main() {
   let componentsDoc: any;
   if (fs.existsSync(componentsPath)) {
     componentsDoc = JSON.parse(fs.readFileSync(componentsPath, 'utf-8'));
-    const result = validator.validateComponents(componentsDoc, patchVocabDoc);
+    const result = validator.validateComponents(componentsDoc, patchVocabDoc, intentDoc);
     if (!result.ok) {
       console.error(`❌ Validation failed for ${componentsPath}:`);
       result.errors.forEach((e) => console.error(`   ${e}`));

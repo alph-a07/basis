@@ -286,8 +286,26 @@ export class SemanticValidator {
     return { ok: errors.length === 0, errors };
   }
 
-  validateComponents(doc: any, patchVocabDoc?: any): ValidationResult {
-    return this.validateEntryCatalog(doc, 'components', 'components', patchVocabDoc);
+  validateComponents(doc: any, patchVocabDoc?: any, intentDoc?: any): ValidationResult {
+    const result = this.validateEntryCatalog(doc, 'components', 'components', patchVocabDoc);
+    this.checkComponentIdParity(doc, intentDoc, result.errors);
+    result.ok = result.errors.length === 0;
+    return result;
+  }
+
+  // Strict 1:1 parity between ComponentId entries (intent.json) and published components.
+  private checkComponentIdParity(doc: any, intentDoc: any, errors: string[]): void {
+    const componentIds: any[] | undefined = intentDoc?.control?.components?.components;
+    if (!Array.isArray(componentIds) || !Array.isArray(doc?.components)) return;
+    const declared = componentIds.map((c: any) => String(c.id).toLowerCase());
+    const published = doc.components.map((c: any) => String(c.id).toLowerCase());
+    const missing = declared.filter((id: string) => !published.includes(id));
+    const phantom = published.filter((id: string) => !declared.includes(id));
+    if (missing.length > 0 || phantom.length > 0) {
+      errors.push(
+        `[semantic] ComponentId <-> components.json parity violated: missing=[${missing.join(', ')}] phantom=[${phantom.join(', ')}]`
+      );
+    }
   }
 
   validateModifiers(doc: any, patchVocabDoc?: any): ValidationResult {
@@ -311,27 +329,25 @@ export class SemanticValidator {
 
     this.checkMajorVersion(doc.schemaVersion, schemaName, errors);
 
-    const validUniversalFields = patchVocabDoc
-      ? new Set(patchVocabDoc.universalFields.map((f: any) => f.name))
+    const validPatchFields = patchVocabDoc
+      ? new Set(patchVocabDoc.fields.map((f: any) => f.name))
       : new Set([
           'surface', 'content', 'border', 'radius', 'typography',
-          'padding', 'gap', 'depth', 'prominence', 'treatment'
+          'padding', 'gap', 'depth'
         ]);
 
     const validExtraFamilies = patchVocabDoc
       ? new Map(patchVocabDoc.extraFamilies.map((ef: any) => [ef.family, new Set(ef.fields.map((f: any) => f.name))]))
-      : new Map([
-          ['Surface', new Set(['depth', 'borderWidth'])],
-          ['Icon', new Set(['size'])],
-          ['Divider', new Set(['thickness'])],
-          ['Interactive', new Set(['motion'])],
-          ['Spacer', new Set(['size'])],
-        ]);
+      : new Map([]);
+
+    const validTokenPaths: Set<string> | null = patchVocabDoc
+      ? new Set((patchVocabDoc.pathTypes || []).flatMap((pt: any) => pt.ladder || []))
+      : null;
 
     const entries = doc[arrayKey];
     if (Array.isArray(entries)) {
       for (const comp of entries) {
-        this.validateComponentSemantic(comp, validUniversalFields, validExtraFamilies as any, errors);
+        this.validateComponentSemantic(comp, validPatchFields, validExtraFamilies as any, validTokenPaths, errors);
       }
     }
 
@@ -340,8 +356,9 @@ export class SemanticValidator {
 
   private validateComponentSemantic(
     comp: any,
-    validUniversalFields: Set<string>,
+    validPatchFields: Set<string>,
     extraFamilyFields: Map<string, Set<string>>,
+    validTokenPaths: Set<string> | null,
     errors: string[]
   ) {
     const id = comp.id || 'unknown';
@@ -416,11 +433,11 @@ export class SemanticValidator {
     }
 
     // 6. Overrides fields existence in vocabulary
-    if (comp.overrides?.universalFields) {
-      for (const field of comp.overrides.universalFields) {
-        if (!validUniversalFields.has(field)) {
+    if (comp.overrides?.fields) {
+      for (const field of comp.overrides.fields) {
+        if (!validPatchFields.has(field)) {
           errors.push(
-            `[semantic] ${id}: Override universalField '${field}' does not exist in patch-vocabulary.json`
+            `[semantic] ${id}: Override field '${field}' does not exist in patch-vocabulary.json`
           );
         }
       }
@@ -431,6 +448,17 @@ export class SemanticValidator {
         errors.push(
           `[semantic] ${id}: Override extraFamily '${comp.overrides.extraFamily}' is not recognized`
         );
+      }
+    }
+
+    // 7. Design-token usage must reference generated token paths
+    if (validTokenPaths && comp.overview?.tokens) {
+      for (const token of comp.overview.tokens) {
+        if (!validTokenPaths.has(token.path)) {
+          errors.push(
+            `[semantic] ${id}: Token usage path '${token.path}' does not exist in patch-vocabulary.json token paths`
+          );
+        }
       }
     }
   }
