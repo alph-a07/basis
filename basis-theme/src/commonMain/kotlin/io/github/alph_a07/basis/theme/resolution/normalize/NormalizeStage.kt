@@ -16,7 +16,6 @@ internal object NormalizeStage {
     fun process(intent: BasisIntent): ResolutionContext {
         val normalized = normalizeIntent(intent)
         val baseTables = BaseTables.get()
-        val lockedPaths = normalized.control?.tokens?.paths?.keys ?: emptySet()
         val targets = normalized.control?.mode?.targets ?: setOf(ThemeMode.Light, ThemeMode.Dark)
         val modes = targets.toList()
 
@@ -25,7 +24,6 @@ internal object NormalizeStage {
             normalized = normalized,
             modes = modes,
             baseTables = baseTables,
-            lockedPaths = lockedPaths,
         )
     }
 }

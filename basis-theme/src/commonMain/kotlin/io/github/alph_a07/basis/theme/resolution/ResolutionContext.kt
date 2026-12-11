@@ -18,15 +18,21 @@ import io.github.alph_a07.basis.theme.tokens.color.BrandColors
  * @property normalized Validated and converted intent.
  * @property modes Target theme modes to generate.
  * @property baseTables Versioned base tables.
- * @property lockedPaths Set of dotted token paths locked by Control.
+ * @property lockedPathsByMode Dotted token paths locked by Control, scoped per mode so a
+ * Light-only lock never leaks into Dark (or the reverse).
  */
 internal class ResolutionContext(
     val intent: BasisIntent,
     val normalized: NormalizedIntent,
     val modes: List<ThemeMode>,
     val baseTables: BaseSchema,
-    val lockedPaths: Set<String>,
 ) {
+    /** Mutable per-mode lock sets, filled by the control stage as overrides are applied. */
+    val lockedPathsByMode: MutableMap<ThemeMode, MutableSet<String>> = mutableMapOf()
+
+    /** Returns the (creating if absent) lock set for [mode]. */
+    fun lockedPathsFor(mode: ThemeMode): MutableSet<String> = lockedPathsByMode.getOrPut(mode) { mutableSetOf() }
+
     /** Unified theme profile combining visual style, structural biases, and behavioral influences. */
     var profile: ThemeProfile = ThemeProfile.NEUTRAL
 
