@@ -2,38 +2,9 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "ec43a688624d92e27abb171c4aaf12233d9c8485"
+    "commit": "f3fd30f3f0dd46f5dacea02ff019ef1b9796324e"
   },
-  "universalFields": [
-    {
-      "name": "prominence",
-      "type": "enum",
-      "typeName": "ProminenceTier",
-      "summary": "Hierarchy tier of the component instance.",
-      "values": [
-        "Primary",
-        "Secondary",
-        "Tertiary",
-        "Quiet"
-      ],
-      "since": "",
-      "deprecated": ""
-    },
-    {
-      "name": "treatment",
-      "type": "enum",
-      "typeName": "Treatment",
-      "summary": "Visual treatment family of the component instance.",
-      "values": [
-        "Fill",
-        "Outline",
-        "Soft",
-        "Ghost",
-        "Inverse"
-      ],
-      "since": "",
-      "deprecated": ""
-    },
+  "fields": [
     {
       "name": "surface",
       "type": "tokenPath",
@@ -99,96 +70,7 @@
       "deprecated": ""
     }
   ],
-  "extraFamilies": [
-    {
-      "family": "Divider",
-      "summary": "Divider-family fields beyond the universal patch.",
-      "fields": [
-        {
-          "name": "thickness",
-          "type": "tokenPath",
-          "pathType": "SpacingTokenPath",
-          "summary": "Divider stroke thickness path.",
-          "since": "",
-          "deprecated": ""
-        }
-      ],
-      "since": "",
-      "deprecated": ""
-    },
-    {
-      "family": "Icon",
-      "summary": "Icon-family fields beyond the universal patch.",
-      "fields": [
-        {
-          "name": "size",
-          "type": "tokenPath",
-          "pathType": "IconSizeTokenPath",
-          "summary": "Icon size level path from the theme size ladder.",
-          "since": "",
-          "deprecated": ""
-        }
-      ],
-      "since": "",
-      "deprecated": ""
-    },
-    {
-      "family": "Interactive",
-      "summary": "Interactive affordance fields beyond the universal patch.",
-      "fields": [
-        {
-          "name": "motion",
-          "type": "tokenPath",
-          "pathType": "MotionTokenPath",
-          "summary": "Motion purpose path for interaction indication.",
-          "since": "",
-          "deprecated": ""
-        }
-      ],
-      "since": "",
-      "deprecated": ""
-    },
-    {
-      "family": "Spacer",
-      "summary": "Spacer-family fields beyond the universal patch.",
-      "fields": [
-        {
-          "name": "size",
-          "type": "tokenPath",
-          "pathType": "SpacingTokenPath",
-          "summary": "Spacing ladder path defining the default spacer extent.",
-          "since": "",
-          "deprecated": ""
-        }
-      ],
-      "since": "",
-      "deprecated": ""
-    },
-    {
-      "family": "Surface",
-      "summary": "Surface-family fields beyond the universal patch.",
-      "fields": [
-        {
-          "name": "depth",
-          "type": "tokenPath",
-          "pathType": "DepthTokenPath",
-          "summary": "Depth level path defining elevation and shadow.",
-          "since": "",
-          "deprecated": ""
-        },
-        {
-          "name": "borderWidth",
-          "type": "tokenPath",
-          "pathType": "SpacingTokenPath",
-          "summary": "Border stroke thickness path.",
-          "since": "",
-          "deprecated": ""
-        }
-      ],
-      "since": "",
-      "deprecated": ""
-    }
-  ],
+  "extraFamilies": [],
   "pathTypes": [
     {
       "pathType": "IconSizeTokenPath",
@@ -204,6 +86,19 @@
       "deprecated": ""
     },
     {
+      "pathType": "AvatarSizeTokenPath",
+      "prefix": "size.avatar",
+      "ladder": [
+        "size.avatar.level1",
+        "size.avatar.level2",
+        "size.avatar.level3",
+        "size.avatar.level4",
+        "size.avatar.level5"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
       "pathType": "ControlSizeTokenPath",
       "prefix": "size.control",
       "ladder": [
@@ -212,6 +107,17 @@
         "size.control.level3",
         "size.control.level4",
         "size.control.level5"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "pathType": "DotSizeTokenPath",
+      "prefix": "size.dot",
+      "ladder": [
+        "size.dot.level1",
+        "size.dot.level2",
+        "size.dot.level3"
       ],
       "since": "",
       "deprecated": ""
@@ -304,6 +210,16 @@
         "color.brand.secondary",
         "color.brand.tertiary",
         "color.brand.quaternary"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "pathType": "GradientTokenPath",
+      "prefix": "color.gradient",
+      "ladder": [
+        "color.gradient.brand",
+        "color.gradient.surface"
       ],
       "since": "",
       "deprecated": ""

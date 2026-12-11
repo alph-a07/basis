@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "ec43a688624d92e27abb171c4aaf12233d9c8485"
+    "commit": "f3fd30f3f0dd46f5dacea02ff019ef1b9796324e"
   },
   "components": [
     {
@@ -15,9 +15,9 @@
         "addedIn": "0.1.0"
       },
       "summary": "Renders a foundational surface container with semantic presentation styling.",
-      "description": "Renders a foundational surface container with semantic presentation styling. Coordinates corner shape, background fill, boundary border, elevation depth shadow, and ambient [LocalBasisContentColor] for descendant content.",
+      "description": "Renders a foundational surface container with semantic presentation styling. Coordinates corner shape, background fill, boundary border, elevation depth shadow, and ambient [LocalBasisContentColor] for descendant content. Styling comes from the pre-resolved component table compiled during theme resolution; this composable never re-runs rule resolution.",
       "package": "io.github.alph_a07.basis.components.surface",
-      "sourceUrl": "https://github.com/alph-a07/basis/blob/ec43a688624d92e27abb171c4aaf12233d9c8485/basis-components/src/main/kotlin/io/github/alph_a07/basis/components/surface/BasisSurface.kt",
+      "sourceUrl": "https://github.com/alph-a07/basis/blob/f3fd30f3f0dd46f5dacea02ff019ef1b9796324e/basis-components/src/main/kotlin/io/github/alph_a07/basis/components/surface/BasisSurface.kt",
       "overview": {
         "quickStartSample": "BasisSurface(\n    variant = SurfaceVariant.Elevated,\n) {\n    BasicText(\"Elevated Surface\")\n}",
         "anatomy": {
@@ -98,34 +98,72 @@
           {
             "id": "default",
             "name": "Default",
-            "description": "Standard primary surface background resolving to BasisColorTokens.Surface.default without elevation shadow or boundary stroke."
+            "description": "Primary surface background without elevation."
           },
           {
             "id": "elevated",
             "name": "Elevated",
-            "description": "Raised surface resolving to BasisColorTokens.Surface.raised with BasisDepthTokens.raised drop shadow, used for cards, sheets, and modal dialogs."
+            "description": "Raised surface with elevation depth and shadow."
           },
           {
             "id": "recessed",
             "name": "Recessed",
-            "description": "Sunken surface resolving to BasisColorTokens.Surface.dim, inset into the background to visually group subordinate content or form input wells."
+            "description": "Recessed or sunken surface background."
           },
           {
             "id": "outlined",
             "name": "Outlined",
-            "description": "Bounded surface resolving to BasisColorTokens.Surface.default with a 1dp subtle boundary stroke (BasisBorderTokens.subtle), without elevation shadow."
+            "description": "Outlined surface with a visible boundary stroke."
           },
           {
             "id": "inverse",
             "name": "Inverse",
-            "description": "High-contrast inverted surface resolving to BasisColorTokens.Surface.inverse paired with BasisColorTokens.Text.inverse, used for snackbars and banners."
+            "description": "High-contrast inverse surface pairing with inverse content colors."
           }
         ],
         "states": [
           {
-            "id": "resting",
-            "name": "Resting",
-            "description": "Default visual presentation state. BasisSurface is a structural layout primitive; apply Modifier.basisClickable or Modifier.basisSelectable for interaction feedback."
+            "id": "default",
+            "name": "Default",
+            "description": "Default resting state."
+          }
+        ],
+        "tokens": [
+          {
+            "path": "color.border.default",
+            "summary": "Standard border."
+          },
+          {
+            "path": "color.content.default",
+            "summary": "Primary text on surfaces."
+          },
+          {
+            "path": "color.content.inverse",
+            "summary": "Text on [SurfaceColors.inverse]."
+          },
+          {
+            "path": "color.surface.default",
+            "summary": "Primary background."
+          },
+          {
+            "path": "color.surface.elevated",
+            "summary": "Raised background above [default]."
+          },
+          {
+            "path": "color.surface.inverse",
+            "summary": "High-inversion surface pairing with `content.inverse`."
+          },
+          {
+            "path": "color.surface.recessed",
+            "summary": "Sunken background below [default]."
+          },
+          {
+            "path": "depth.level1",
+            "summary": ""
+          },
+          {
+            "path": "radius.level2",
+            "summary": ""
           }
         ],
         "gallery": []
@@ -134,7 +172,7 @@
         "signatures": [
           {
             "name": "BasisSurface",
-            "declaration": "@Composable\npublic fun BasisSurface(\n    modifier: Modifier = Modifier,\n    variant: SurfaceVariant = SurfaceVariant.Default,\n    shape: Shape = BasisSurfaceDefaults.shape(variant),\n    color: Color = Color.Unspecified,\n    contentColor: Color = Color.Unspecified,\n    border: BorderStroke? = null,\n    depth: DepthSpec? = null,\n    clip: Boolean = true,\n    content: @Composable () -> Unit\n): Unit",
+            "declaration": "@Composable\npublic fun BasisSurface(\n    modifier: Modifier = Modifier,\n    variant: SurfaceVariant = SurfaceVariant.Default,\n    shape: Shape? = null,\n    color: Color = Color.Unspecified,\n    contentColor: Color = Color.Unspecified,\n    border: BorderStroke? = null,\n    depth: DepthSpec? = null,\n    clip: Boolean = true,\n    content: @Composable () -> Unit\n): Unit",
             "parameters": [
               {
                 "name": "modifier",
@@ -152,9 +190,9 @@
               },
               {
                 "name": "shape",
-                "type": "Shape",
-                "defaultValue": "BasisSurfaceDefaults.shape(variant)",
-                "description": "Corner [Shape] conforming to the surface container.",
+                "type": "Shape?",
+                "defaultValue": "null",
+                "description": "Corner [Shape] conforming to the surface container, or null to use the resolved radius (falling back to the default surface shape).",
                 "optional": true
               },
               {
@@ -200,7 +238,7 @@
               }
             ],
             "returnType": "Unit",
-            "kdoc": "/**\n * Renders a foundational surface container with semantic presentation styling.\n *\n * Coordinates corner shape, background fill, boundary border, elevation depth shadow, and\n * ambient [LocalBasisContentColor] for descendant content.\n *\n * @param modifier Composable [Modifier] applied to the outer container.\n * @param variant Semantic presentation variant defining surface and content styling.\n * @param shape Corner [Shape] conforming to the surface container.\n * @param color Explicit background fill color overriding variant styling when specified.\n * @param contentColor Explicit content color overriding variant styling when specified.\n * @param border Boundary [BorderStroke] framing the perimeter of the surface container.\n * @param depth Elevation [DepthSpec] casting ambient shadow beneath the surface container.\n * @param clip Whether to clip container children to [shape]. Defaults to true.\n * @param content Composable slot hosted within the surface container.\n */"
+            "kdoc": "/**\n * Renders a foundational surface container with semantic presentation styling.\n *\n * Coordinates corner shape, background fill, boundary border, elevation depth shadow, and\n * ambient [LocalBasisContentColor] for descendant content. Styling comes from the pre-resolved\n * component table compiled during theme resolution; this composable never re-runs rule resolution.\n *\n * @param modifier Composable [Modifier] applied to the outer container.\n * @param variant Semantic presentation variant defining surface and content styling.\n * @param shape Corner [Shape] conforming to the surface container, or null to use the resolved\n * radius (falling back to the default surface shape).\n * @param color Explicit background fill color overriding variant styling when specified.\n * @param contentColor Explicit content color overriding variant styling when specified.\n * @param border Boundary [BorderStroke] framing the perimeter of the surface container.\n * @param depth Elevation [DepthSpec] casting ambient shadow beneath the surface container.\n * @param clip Whether to clip container children to [shape]. Defaults to true.\n * @param content Composable slot hosted within the surface container.\n */"
           }
         ],
         "samples": [
@@ -213,14 +251,13 @@
         ]
       },
       "overrides": {
-        "universalFields": [
+        "fields": [
           "surface",
           "content",
           "border",
           "radius",
           "depth"
         ],
-        "extraFamily": "Surface",
         "matrix": []
       },
       "accessibility": {

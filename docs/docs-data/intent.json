@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "ec43a688624d92e27abb171c4aaf12233d9c8485"
+    "commit": "f3fd30f3f0dd46f5dacea02ff019ef1b9796324e"
   },
   "identity": {
     "presence": [
@@ -387,7 +387,7 @@
       {
         "id": "tokens",
         "label": "Tokens",
-        "summary": "Sparse typed token overrides mirroring the token tree; [TokenOverrides.paths] is the secondary path-map form for codegen and migrations.",
+        "summary": "Canonical flat dotted-path token overrides; see [TokenOverrides].",
         "type": "TokenOverrides?",
         "defaultValue": "null",
         "since": "",
@@ -396,7 +396,7 @@
       {
         "id": "components",
         "label": "Components",
-        "summary": "Per-component, variant, and state style patches.",
+        "summary": "Ordered per-component style rules; see [ComponentOverrides].",
         "type": "ComponentOverrides?",
         "defaultValue": "null",
         "since": "",
@@ -405,7 +405,7 @@
       {
         "id": "mode",
         "label": "Mode",
-        "summary": "Preferred color mode and which modes are generated.",
+        "summary": "Color modes generated for the resolved theme.",
         "type": "ModeControl?",
         "defaultValue": "null",
         "since": "",
@@ -431,22 +431,6 @@
       }
     ],
     "mode": {
-      "preferred": [
-        {
-          "id": "Light",
-          "label": "Light",
-          "summary": "Light appearance.",
-          "since": "",
-          "deprecated": ""
-        },
-        {
-          "id": "Dark",
-          "label": "Dark",
-          "summary": "Dark appearance.",
-          "since": "",
-          "deprecated": ""
-        }
-      ],
       "targets": [
         {
           "id": "Light",
@@ -464,15 +448,6 @@
         }
       ],
       "fields": [
-        {
-          "id": "preferred",
-          "label": "Preferred",
-          "summary": "Mode the host application leans toward; a pairing hint, not a filter.",
-          "type": "ThemeMode?",
-          "defaultValue": "null",
-          "since": "",
-          "deprecated": ""
-        },
         {
           "id": "targets",
           "label": "Targets",
@@ -587,9 +562,9 @@
         {
           "id": "paths",
           "label": "Paths",
-          "summary": "Secondary path to override tokens keyed by dotted string, e.g. `\"color.surface.default\"` to [OverrideValue.Color].",
+          "summary": "Dotted token path to override value pairs; unlisted tokens keep derived values.",
           "type": "Map",
-          "defaultValue": "default",
+          "defaultValue": "emptyMap()",
           "since": "",
           "deprecated": ""
         }
@@ -598,11 +573,11 @@
     "components": {
       "fields": [
         {
-          "id": "byComponent",
-          "label": "By Component",
-          "summary": "Patches per component id, e.g. [ComponentId.Surface].",
-          "type": "Map",
-          "defaultValue": "emptyMap()",
+          "id": "rules",
+          "label": "Rules",
+          "summary": "Component rules in declaration order.",
+          "type": "List",
+          "defaultValue": "emptyList()",
           "since": "",
           "deprecated": ""
         }
@@ -614,39 +589,55 @@
           "summary": "Structural surface container.",
           "since": "",
           "deprecated": ""
-        },
+        }
+      ],
+      "states": [
         {
-          "id": "Interactive",
-          "label": "Interactive",
-          "summary": "Foundational interactive container.",
+          "id": "Default",
+          "label": "Default",
+          "summary": "Default resting state.",
           "since": "",
           "deprecated": ""
         },
         {
-          "id": "Text",
-          "label": "Text",
-          "summary": "Typography component.",
+          "id": "Pressed",
+          "label": "Pressed",
+          "summary": "Active press interaction state.",
           "since": "",
           "deprecated": ""
         },
         {
-          "id": "Icon",
-          "label": "Icon",
-          "summary": "Icon component.",
+          "id": "Focused",
+          "label": "Focused",
+          "summary": "Focus interaction state.",
           "since": "",
           "deprecated": ""
         },
         {
-          "id": "Divider",
-          "label": "Divider",
-          "summary": "Visual horizontal or vertical separator.",
+          "id": "Hovered",
+          "label": "Hovered",
+          "summary": "Pointer hover interaction state.",
           "since": "",
           "deprecated": ""
         },
         {
-          "id": "Spacer",
-          "label": "Spacer",
-          "summary": "Empty layout spacing component.",
+          "id": "Dragged",
+          "label": "Dragged",
+          "summary": "Dragged interaction state.",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "Disabled",
+          "label": "Disabled",
+          "summary": "Disabled non-interactive state.",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "Selected",
+          "label": "Selected",
+          "summary": "Selected or checked state.",
           "since": "",
           "deprecated": ""
         }
