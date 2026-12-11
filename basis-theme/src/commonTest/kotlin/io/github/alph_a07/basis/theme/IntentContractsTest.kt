@@ -27,24 +27,16 @@ import io.github.alph_a07.basis.theme.intent.controls.MotionConstraint
 import io.github.alph_a07.basis.theme.intent.controls.TouchTargetConstraint
 import io.github.alph_a07.basis.theme.intent.controls.TypographyConstraints
 import io.github.alph_a07.basis.theme.intent.controls.WeightClamp
-import io.github.alph_a07.basis.theme.intent.controls.overrides.BaseVariant
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ColorTokenOverrides
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentExtraPatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverride
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentRule
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentStylePatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.DepthSpecPatch
-import io.github.alph_a07.basis.theme.intent.controls.overrides.LevelSpacingOverrides
 import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideMode
 import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ProminenceTier
 import io.github.alph_a07.basis.theme.intent.controls.overrides.StateId
-import io.github.alph_a07.basis.theme.intent.controls.overrides.SurfaceColorOverrides
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
-import io.github.alph_a07.basis.theme.intent.controls.overrides.Treatment
-import io.github.alph_a07.basis.theme.intent.controls.overrides.UniversalStylePatch
-import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantStateKey
+import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId
 import io.github.alph_a07.basis.theme.intent.dedupedCandidates
 import io.github.alph_a07.basis.theme.intent.excessSupportingColorCount
 import io.github.alph_a07.basis.theme.intent.hasPresenceWithoutBrand
@@ -52,6 +44,7 @@ import io.github.alph_a07.basis.theme.intent.isWellFormed
 import io.github.alph_a07.basis.theme.intent.violatingKnobs
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
@@ -64,6 +57,12 @@ import kotlin.test.assertTrue
 
 private val INTER: FontFamilyRef = FontFamilyRef.Catalog(GoogleFontId("inter"))
 private val ROBOTO: FontFamilyRef = FontFamilyRef.Catalog(GoogleFontId("roboto"))
+
+/** Stand-in component variant enum for typed [VariantId] selector tests. */
+private enum class TestVariant {
+    Filled,
+    Outlined,
+}
 
 internal class IntentContractsTest {
     @Test
@@ -88,7 +87,7 @@ internal class IntentContractsTest {
                         interactions = setOf(InteractionPattern.DataNavigation),
                     ),
             )
-        val control = BasisIntent(control = ControlIntent(mode = ModeControl(preferred = ThemeMode.Dark)))
+        val control = BasisIntent(control = ControlIntent(mode = ModeControl(targets = setOf(ThemeMode.Dark))))
 
         assertNull(identity.mood)
         assertNull(mood.identity)
@@ -186,41 +185,33 @@ internal class IntentContractsTest {
     fun controlShellsCarryOverridesAndDeepTypeLocks() {
         val patch =
             ComponentStylePatch(
-                universal =
-                    UniversalStylePatch(
-                        prominence = ProminenceTier.Primary,
-                        treatment = Treatment.Fill,
-                        surface = ColorTokenPath.SurfaceDefault,
-                    ),
-                extra = ComponentExtraPatch.Surface(depth = DepthTokenPath.Level2),
+                surface = ColorTokenPath.SurfaceDefault,
+                depth = DepthTokenPath.Level2,
             )
-        val key = VariantStateKey(BaseVariant.Primary, StateId.Pressed)
-        val overrideSet =
-            ComponentOverride(
-                all = patch,
-                byVariant = mapOf(BaseVariant.Primary to patch),
-                byState = mapOf(StateId.Pressed to patch),
-                byVariantState = mapOf(key to patch),
+        val rule =
+            ComponentRule(
+                component = ComponentId.Surface,
+                variant = VariantId.of(TestVariant.Filled),
+                state = StateId.Pressed,
+                patch = patch,
             )
-        val components = ComponentOverrides(byComponent = mapOf(ComponentId.Surface to overrideSet))
-        assertEquals(overrideSet, components.byComponent[ComponentId.Surface])
-        assertEquals(patch, overrideSet.byVariantState[key])
-        assertEquals(patch, overrideSet.all)
+        val components = ComponentOverrides(rules = listOf(rule))
+        assertEquals(listOf(rule), components.rules)
+        assertEquals(patch, components.rules.single().patch)
         assertEquals("color.surface.default", ColorTokenPath.SurfaceDefault.path)
         assertEquals("depth.level2", DepthTokenPath.Level2.path)
 
         val tokens =
-            TokenOverrides(
-                color =
-                    ColorTokenOverrides(
-                        surface = SurfaceColorOverrides(default = OverrideMode.Both(Oklch(0.98f, 0.01f, 255f))),
-                    ),
-                spacing = LevelSpacingOverrides(level4 = DpValue(20f)),
-            )
-        assertEquals(OverrideMode.Both(Oklch(0.98f, 0.01f, 255f)), tokens.color?.surface?.default)
-        assertEquals(DpValue(20f), tokens.spacing?.level4)
-        assertNull(tokens.radius)
+            TokenOverrides.build {
+                color(ColorTokenPath.SurfaceDefault, OverrideMode.Both(Oklch(0.98f, 0.01f, 255f)))
+
+                spacing(SpacingTokenPath.Level4, DpValue(20f))
+            }
         assertEquals(2, tokens.paths.size)
+        assertEquals(
+            OverrideValue.Color(OverrideMode.Both(Oklch(0.98f, 0.01f, 255f))),
+            tokens.paths["color.surface.default"],
+        )
         assertEquals(OverrideValue.Dp(DpValue(20f)), tokens.paths["spacing.level4"])
 
         val fromPaths =
@@ -248,17 +239,30 @@ internal class IntentContractsTest {
     fun modeScopedOverridesExpressAllFourStates() {
         val light = Oklch(0.98f, 0.01f, 255f)
         val dark = Oklch(0.16f, 0.02f, 255f)
-        val surface =
-            SurfaceColorOverrides(
-                default = OverrideMode.Both(light),
-                elevated = OverrideMode.LightOnly(light),
-                recessed = OverrideMode.DarkOnly(dark),
-                inverse = OverrideMode.Split(light = light, dark = dark),
-            )
-        assertEquals(OverrideMode.Both(light), surface.default)
-        assertEquals(OverrideMode.LightOnly(light), surface.elevated)
-        assertEquals(OverrideMode.DarkOnly(dark), surface.recessed)
-        assertEquals(OverrideMode.Split(light, dark), surface.inverse)
+        val tokens =
+            TokenOverrides.build {
+                color(ColorTokenPath.SurfaceDefault, OverrideMode.Both(light))
+                color(ColorTokenPath.SurfaceElevated, OverrideMode.LightOnly(light))
+                color(ColorTokenPath.SurfaceRecessed, OverrideMode.DarkOnly(dark))
+
+                color(ColorTokenPath.SurfaceInverse, OverrideMode.Split(light = light, dark = dark))
+            }
+        assertEquals(
+            OverrideValue.Color(OverrideMode.Both(light)),
+            tokens.paths["color.surface.default"],
+        )
+        assertEquals(
+            OverrideValue.Color(OverrideMode.LightOnly(light)),
+            tokens.paths["color.surface.elevated"],
+        )
+        assertEquals(
+            OverrideValue.Color(OverrideMode.DarkOnly(dark)),
+            tokens.paths["color.surface.recessed"],
+        )
+        assertEquals(
+            OverrideValue.Color(OverrideMode.Split(light, dark)),
+            tokens.paths["color.surface.inverse"],
+        )
 
         val depth = DepthSpecPatch(elevation = DpValue(4f), shadowAlpha = OverrideMode.Split(0.2f, 0.4f))
         assertEquals(OverrideMode.Split(0.2f, 0.4f), depth.shadowAlpha)

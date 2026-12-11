@@ -23,7 +23,7 @@ class ColorEnforcementTest {
         val minRatio = 4.5f
 
         assertTrue(meetsContrast(fg, bg, minRatio))
-        val result = repairContrast(fg, bg, minRatio, isDark = true, backgroundLocked = false)
+        val result = repairContrast(fg, bg, minRatio, backgroundLocked = false)
 
         assertEquals(fg, result.foreground)
         assertEquals(bg, result.background)
@@ -36,7 +36,7 @@ class ColorEnforcementTest {
         val minRatio = 4.5f
 
         assertFalse(meetsContrast(fg, bg, minRatio))
-        val result = repairContrast(fg, bg, minRatio, isDark = true, backgroundLocked = false)
+        val result = repairContrast(fg, bg, minRatio, backgroundLocked = false)
 
         assertTrue(meetsContrast(result.foreground, result.background, minRatio))
         assertEquals(bg, result.background)
@@ -49,10 +49,10 @@ class ColorEnforcementTest {
         val bg = Oklch(l = 0.52f, c = 0.05f, h = 250f)
         val extremeRatio = 20f
 
-        val resultLocked = repairContrast(fg, bg, extremeRatio, isDark = true, backgroundLocked = true)
+        val resultLocked = repairContrast(fg, bg, extremeRatio, backgroundLocked = true)
         assertEquals(bg, resultLocked.background)
 
-        val resultUnlocked = repairContrast(fg, bg, extremeRatio, isDark = true, backgroundLocked = false)
+        val resultUnlocked = repairContrast(fg, bg, extremeRatio, backgroundLocked = false)
         assertTrue(resultUnlocked.background.l < bg.l)
     }
 
@@ -102,7 +102,7 @@ class ColorEnforcementTest {
             requireNotNull(fg)
             requireNotNull(bg)
 
-            val minRatio = if (fgToken == ColorTokenPath.FocusRing) 3f else 4.5f
+            val minRatio = contrastPair.customMinRatio ?: 4.5f
             assertTrue(
                 contrastRatio(fg, bg) >= minRatio,
                 "Pair ${contrastPair.foregroundPath} on ${contrastPair.backgroundPath} below ratio",
@@ -116,7 +116,7 @@ class ColorEnforcementTest {
         val bg = Oklch(l = 0.52f, c = 0.05f, h = 250f)
         val impossibleRatio = 20f
 
-        val result = repairContrast(fg, bg, impossibleRatio, isDark = true, backgroundLocked = true)
+        val result = repairContrast(fg, bg, impossibleRatio, backgroundLocked = true)
         assertFalse(result.ratioMet)
         assertTrue(result.achievedRatio > 0f)
         assertTrue(result.achievedRatio < impossibleRatio)

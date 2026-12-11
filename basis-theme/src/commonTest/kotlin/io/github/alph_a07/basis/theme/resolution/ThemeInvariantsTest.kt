@@ -125,7 +125,8 @@ class ThemeInvariantsTest {
         val foreground = theme.color.resolveColor(contrastPair.foregroundPath) ?: return null
         val background = theme.color.resolveColor(contrastPair.backgroundPath) ?: return null
         val floor =
-            if (contrastPair.foregroundPath == ColorTokenPath.FocusRing.path) FOCUS_MIN_CONTRAST else minContrast
+            contrastPair.customMinRatio
+                ?: if (contrastPair.foregroundPath == ColorTokenPath.FocusRing.path) FOCUS_MIN_CONTRAST else minContrast
         val achieved = contrastRatio(foreground, background)
 
         return if (achieved < floor) {

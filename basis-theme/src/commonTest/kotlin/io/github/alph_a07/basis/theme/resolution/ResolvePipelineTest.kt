@@ -21,21 +21,20 @@ import io.github.alph_a07.basis.theme.intent.controls.ContrastConstraint
 import io.github.alph_a07.basis.theme.intent.controls.ModeControl
 import io.github.alph_a07.basis.theme.intent.controls.MotionConstraint
 import io.github.alph_a07.basis.theme.intent.controls.TouchTargetConstraint
-import io.github.alph_a07.basis.theme.intent.controls.overrides.BaseVariant
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverride
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentRule
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentStylePatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ProminenceTier
 import io.github.alph_a07.basis.theme.intent.controls.overrides.StateId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
-import io.github.alph_a07.basis.theme.intent.controls.overrides.Treatment
-import io.github.alph_a07.basis.theme.intent.controls.overrides.UniversalStylePatch
+import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId
 import io.github.alph_a07.basis.theme.resolution.constants.BaseTables
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.resolveIn
 import io.github.alph_a07.basis.theme.tokens.typography.CustomFontKey
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
@@ -353,7 +352,12 @@ class ResolvePipelineTest {
         assertNotNull(light)
         val ratio = contrastRatio(light.color.content.default, light.color.surface.default)
         assertTrue(ratio >= 7f, "contrast ratio $ratio must meet 7.0 floor")
-        assertTrue(light.size.control.level1.value >= 48f, "control size must meet touch floor")
+        // Visual control sizes are never raised to the touch floor; the floor is enforced as
+        // expanded hit bounds at runtime, so sizes match the unconstrained resolution.
+        val unconstrained =
+            resolve(BasisIntent(identity = IdentityIntent(brandColor = ColorSpec.Hex("#F4D03F")))).light
+        assertNotNull(unconstrained)
+        assertNear(unconstrained.size.control.level1.value, light.size.control.level1.value, "visual control size")
         assertTrue(pair.report.entries.any { it.status == ReportStatus.OverriddenByConstraint })
     }
 
@@ -363,7 +367,6 @@ class ResolvePipelineTest {
             ControlIntent(
                 mode =
                     ModeControl(
-                        preferred = ThemeMode.Dark,
                         targets = setOf(ThemeMode.Light, ThemeMode.Dark),
                     ),
             )
@@ -422,7 +425,14 @@ class ResolvePipelineTest {
         assertNear(16f, spacing.level4.value, "dense spacing level4")
         assertNear(2f, radius.level1.value, "dense radius level1")
         assertNear(4f, radius.level2.value, "dense radius level2")
-        assertTrue(light.size.control.level1.value >= 44f, "control size meets touch target constraint")
+        // The touch-target constraint does not raise visual control sizes.
+        val unconstrained = resolve(BasisIntent(control = ControlIntent(tokens = denseOverrides))).light
+        assertNotNull(unconstrained)
+        assertNear(
+            unconstrained.size.control.level1.value,
+            light.size.control.level1.value,
+            "visual control size",
+        )
 
         assertEquals(ReportStatus.Absent, pair.report.entries.first { it.path == "mood" }.status)
         assertEquals(ReportStatus.Absent, pair.report.entries.first { it.path == "domain" }.status)
@@ -430,42 +440,40 @@ class ResolvePipelineTest {
 
     @Test
     fun componentFamilyPrefsConfiguredWithoutInstanceLevelContamination() {
-        val surfaceId = ComponentId.Surface
-        val primaryVariant = BaseVariant.Primary
-        val pressedState = StateId.Pressed
-
-        val allPatch =
-            ComponentStylePatch(
-                universal =
-                    UniversalStylePatch(
-                        prominence = ProminenceTier.Primary,
-                        treatment = Treatment.Fill,
-                        radius = RadiusTokenPath.Level2,
-                    ),
-            )
-        val variantPatch =
-            ComponentStylePatch(
-                universal = UniversalStylePatch(prominence = ProminenceTier.Primary),
-            )
-        val statePatch =
-            ComponentStylePatch(
-                universal = UniversalStylePatch(surface = ColorTokenPath.SurfaceElevated),
-            )
-        val componentOverride =
-            ComponentOverride(
-                all = allPatch,
-                byVariant = mapOf(primaryVariant to variantPatch),
-                byState = mapOf(pressedState to statePatch),
-            )
         val componentOverrides =
             ComponentOverrides(
-                byComponent = mapOf(surfaceId to componentOverride),
+                rules =
+                    listOf(
+                        ComponentRule(
+                            component = ComponentId.Surface,
+                            patch = ComponentStylePatch(radius = RadiusTokenPath.Level2),
+                        ),
+                        ComponentRule(
+                            component = ComponentId.Surface,
+                            variant = VariantId.of(TestSurfaceVariant.Primary),
+                            patch = ComponentStylePatch(padding = SpacingTokenPath.Level2),
+                        ),
+                        ComponentRule(
+                            component = ComponentId.Surface,
+                            state = StateId.Pressed,
+                            patch = ComponentStylePatch(surface = ColorTokenPath.SurfaceElevated),
+                        ),
+                    ),
             )
         val pair = resolve(BasisIntent(control = ControlIntent(components = componentOverrides)))
 
-        assertNotNull(pair.light)
-        assertNotNull(pair.dark)
-        assertEquals(RadiusTokenPath.Level2, componentOverrides.byComponent[surfaceId]?.all?.universal?.radius)
+        val light = pair.light
+        val dark = pair.dark
+        assertNotNull(light)
+        assertNotNull(dark)
+
+        val radius = light.components.lookup(ComponentId.Surface)?.radius
+        assertNotNull(radius)
+        assertEquals(RadiusTokenPath.Level2.resolveIn(light.radius), radius)
+
+        val pressedSurface =
+            light.components.lookup(ComponentId.Surface, TestSurfaceVariant.Primary, StateId.Pressed)?.surface
+        assertEquals(ColorTokenPath.SurfaceElevated.resolveIn(light.color), pressedSurface)
     }
 
     @Test
@@ -495,7 +503,14 @@ class ResolvePipelineTest {
         val light = pair.light
         assertNotNull(light)
         assertTrue(contrastRatio(light.color.content.default, light.color.surface.default) >= 4.5f)
-        assertTrue(light.size.control.level1.value >= 44f)
+        // The touch-target constraint does not raise visual control sizes.
+        val unconstrained = resolve(intent.copy(control = ControlIntent())).light
+        assertNotNull(unconstrained)
+        assertNear(
+            unconstrained.size.control.level1.value,
+            light.size.control.level1.value,
+            "visual control size",
+        )
         assertTrue(light.color.surface.default.l > 0.9f, "subtle presence keeps clean default surface")
     }
 
@@ -551,20 +566,19 @@ class ResolvePipelineTest {
     }
 
     @Test
-    fun touchFloorRepairsSmallControls() {
+    fun touchFloorDoesNotRaiseVisualControlSizes() {
         val constraints = ConstraintsControl(minTouchTarget = TouchTargetConstraint(DpValue(56f)))
         val pair = resolve(BasisIntent(control = ControlIntent(constraints = constraints)))
+        val unconstrained = resolve(BasisIntent())
 
-        pair.light?.size?.control?.let { controls ->
-            listOf(controls.level1, controls.level2, controls.level3, controls.level4, controls.level5)
-                .forEach { assertTrue(it.value >= 56f, "control ${it.value} below the touch floor") }
-        }
-
+        assertEquals(constraints, pair.light?.constraints)
+        assertEquals(unconstrained.light?.size, pair.light?.size)
+        assertEquals(unconstrained.dark?.size, pair.dark?.size)
         assertTrue(
-            pair.report.entries.any {
+            pair.report.entries.none {
                 it.status == ReportStatus.OverriddenByConstraint && it.path.startsWith("size.control")
             },
-            "expected an override entry for the raised control sizes",
+            "visual control sizes must not be raised to the touch floor",
         )
     }
 
@@ -629,4 +643,9 @@ class ResolvePipelineTest {
     private companion object {
         private const val NEUTRAL_HUE_TARGET: Float = 255f
     }
+}
+
+/** Stand-in surface variant enum for typed [VariantId] selector tests. */
+private enum class TestSurfaceVariant {
+    Primary,
 }
