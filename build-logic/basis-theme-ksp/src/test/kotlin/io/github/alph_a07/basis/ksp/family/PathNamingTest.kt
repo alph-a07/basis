@@ -21,11 +21,14 @@ internal class PathNamingTest {
         assertEquals("MotionTokenPath", enumNameFor("MotionTokens"))
         assertEquals("IconSizeTokenPath", enumNameFor("IconSizes"))
         assertEquals("ControlSizeTokenPath", enumNameFor("ControlSizes"))
+        assertEquals("AvatarSizeTokenPath", enumNameFor("AvatarSizes"))
+        assertEquals("DotSizeTokenPath", enumNameFor("DotSizes"))
+        assertEquals("GradientTokenPath", enumNameFor("GradientColors"))
     }
 
     @Test
     fun enumNameRejectsUnknownSuffixes() {
-        assertFailsWith<IllegalStateException> { enumNameFor("GradientColors") }
+        assertFailsWith<IllegalStateException> { enumNameFor("GradientSpec") }
     }
 
     @Test
