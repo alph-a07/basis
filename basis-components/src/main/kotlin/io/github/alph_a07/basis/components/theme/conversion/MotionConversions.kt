@@ -2,6 +2,7 @@ package io.github.alph_a07.basis.components.theme.conversion
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -12,6 +13,7 @@ import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.TweenSpec
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
@@ -30,14 +32,18 @@ import io.github.alph_a07.basis.theme.tokens.motion.MotionTokens
 /**
  * Maps a [MotionSpec] to a Compose [FiniteAnimationSpec].
  *
- * [EasingKind.Spring] produces a [SpringSpec] using [toSpringSpec]; all other easing families
- * produce a [TweenSpec] via [toTweenSpec].
+ * [EasingKind.Spring] produces a [SpringSpec] using [toSpringSpec]; a zero duration produces
+ * a [snap] spec carrying the start delay (the reduced-motion collapse shape); all other
+ * easing families produce a [TweenSpec] via [toTweenSpec].
  *
  * @param T The type of value being animated.
  * @return Mapped finite animation specification.
  */
-public fun <T> MotionSpec.toFiniteAnimationSpec(): FiniteAnimationSpec<T> =
-    if (easing == EasingKind.Spring) toSpringSpec() else toTweenSpec()
+public fun <T> MotionSpec.toFiniteAnimationSpec(): FiniteAnimationSpec<T> = when {
+    easing == EasingKind.Spring -> toSpringSpec()
+    duration.milliseconds == 0L -> snap(delayMillis = delay.milliseconds.toInt())
+    else -> toTweenSpec()
+}
 
 /**
  * Maps a [MotionSpec] to a Compose [AnimationSpec].
@@ -52,22 +58,32 @@ public fun <T> MotionSpec.toFiniteAnimationSpec(): FiniteAnimationSpec<T> =
 public fun <T> MotionSpec.toAnimationSpec(): AnimationSpec<T> = toFiniteAnimationSpec()
 
 /**
- * Maps a [MotionSpec] explicitly to a Compose [TweenSpec].
+ * Maps a [MotionSpec] explicitly to a finite animation specification.
+ *
+ * A zero-duration spec maps to [snap] carrying the start delay instead of a zero-length
+ * tween, so reduced-motion collapses settle immediately after any declared delay.
  *
  * @param T The type of value being animated.
- * @return Mapped tween animation specification.
+ * @return Mapped finite animation specification.
  */
-public fun <T> MotionSpec.toTweenSpec(): TweenSpec<T> = tween(
-    durationMillis = duration.milliseconds.toInt(),
-    delayMillis = delay.milliseconds.toInt(),
-    easing = easing.toEasing(),
-)
+public fun <T> MotionSpec.toTweenSpec(): FiniteAnimationSpec<T> =
+    if (duration.milliseconds == 0L) {
+        snap(delayMillis = delay.milliseconds.toInt())
+    } else {
+        tween(
+            durationMillis = duration.milliseconds.toInt(),
+            delayMillis = delay.milliseconds.toInt(),
+            easing = easing.toEasing(),
+        )
+    }
 
 /**
  * Maps a [MotionSpec] explicitly to a Compose [SpringSpec].
  *
  * When [spring] parameters are present on this spec, they are used; otherwise default Compose
- * spring parameters are used.
+ * spring parameters are used. Compose spring specs carry no start-delay parameter, so a
+ * non-zero [delay] is not representable here and is documented as dropped for spring specs;
+ * duration and easing likewise do not constrain a spring.
  *
  * @param T The type of value being animated.
  * @return Mapped spring animation specification.
@@ -115,7 +131,7 @@ public fun <T> MotionTokenPath.toAnimationSpec(
 public fun EasingKind.toEasing(): Easing = when (this) {
     EasingKind.Linear -> LinearEasing
     EasingKind.Standard -> FastOutSlowInEasing
-    EasingKind.Emphasized -> FastOutSlowInEasing
+    EasingKind.Emphasized -> CubicBezierEasing(EMPHASIZED_X1, 0f, 0f, 1f)
     EasingKind.Decelerate -> LinearOutSlowInEasing
     EasingKind.Accelerate -> FastOutLinearInEasing
     EasingKind.Spring -> FastOutSlowInEasing
@@ -161,10 +177,10 @@ public fun animateBasisColorAsState(
     label: String = "BasisColorAnimation",
     finishedListener: ((Color) -> Unit)? = null,
 ): State<Color> {
-    val motion = BasisTheme.current.theme.motion
+    val locals = BasisTheme.motion
     val spec =
-        remember(motion, purpose) {
-            purpose.toFiniteAnimationSpec<Color>(motion)
+        remember(locals, purpose) {
+            finiteSpec<Color>(locals, purpose)
         }
 
     return animateColorAsState(
@@ -192,10 +208,10 @@ public fun animateBasisDpAsState(
     label: String = "BasisDpAnimation",
     finishedListener: ((Dp) -> Unit)? = null,
 ): State<Dp> {
-    val motion = BasisTheme.current.theme.motion
+    val locals = BasisTheme.motion
     val spec =
-        remember(motion, purpose) {
-            purpose.toFiniteAnimationSpec<Dp>(motion)
+        remember(locals, purpose) {
+            finiteSpec<Dp>(locals, purpose)
         }
 
     return animateDpAsState(
@@ -223,10 +239,10 @@ public fun animateBasisFloatAsState(
     label: String = "BasisFloatAnimation",
     finishedListener: ((Float) -> Unit)? = null,
 ): State<Float> {
-    val motion = BasisTheme.current.theme.motion
+    val locals = BasisTheme.motion
     val spec =
-        remember(motion, purpose) {
-            purpose.toFiniteAnimationSpec<Float>(motion)
+        remember(locals, purpose) {
+            finiteSpec<Float>(locals, purpose)
         }
 
     return animateFloatAsState(
@@ -238,21 +254,31 @@ public fun animateBasisFloatAsState(
 }
 
 /**
- * Resolves a [TweenSpec] from the active [BasisTheme] ambient for [purpose].
+ * Resolves a finite animation specification from the active [BasisTheme] motion locals for
+ * [purpose].
+ *
+ * Reduced-motion enforcement collapses spatial specs to zero duration in the theme, which
+ * [BasisMotionLocals] already carries as snap specs; a non-finite emphasis spec falls back
+ * to [snap] instead.
  *
  * @param T The animated value type.
  * @param purpose Semantic motion purpose path. Defaults to [MotionTokenPath.StateTransition].
- * @return A Compose [TweenSpec] configured with the theme's motion parameters.
+ * @return A Compose finite animation specification configured with the theme's parameters.
  */
 @Composable
 public fun <T> basisTween(
     purpose: MotionTokenPath = MotionTokenPath.StateTransition,
-): TweenSpec<T> {
-    val motion = BasisTheme.current.theme.motion
-    val motionSpec = motion.spec(purpose)
+): FiniteAnimationSpec<T> {
+    val locals = BasisTheme.motion
 
-    return remember(motionSpec) { motionSpec.toTweenSpec() }
+    return remember(locals, purpose) { finiteSpec(locals, purpose) }
 }
+
+@Suppress("UNCHECKED_CAST")
+private fun <T> finiteSpec(
+    locals: BasisMotionLocals,
+    purpose: MotionTokenPath,
+): FiniteAnimationSpec<T> = locals.specFor(purpose) as? FiniteAnimationSpec<T> ?: snap()
 
 internal fun MotionTokens.toBasisMotionLocals(): BasisMotionLocals = BasisMotionLocals(
     feedback = feedback.toFiniteAnimationSpec(),
@@ -262,3 +288,6 @@ internal fun MotionTokens.toBasisMotionLocals(): BasisMotionLocals = BasisMotion
     reposition = reposition.toFiniteAnimationSpec(),
     emphasis = emphasis.toAnimationSpec(),
 )
+
+/** Control-point x of the emphasized cubic-bezier, matching the CSS/DG4 `(0.2, 0, 0, 1)` curve. */
+private const val EMPHASIZED_X1: Float = 0.2f
