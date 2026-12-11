@@ -10,7 +10,7 @@ tasks.register("verifyIdentifierParity") {
     group = "verification"
     description =
         "Fails when ComponentId, StateId, or per-component variant enums drift from " +
-            "@BasisComponentDoc ids or generated docs JSON."
+        "@BasisComponentDoc ids or generated docs JSON."
 
     val mainSourcesPath = layout.projectDirectory.dir("src/main/kotlin").asFile.absolutePath
     val rootPath = rootProject.projectDir.absolutePath
@@ -123,7 +123,7 @@ tasks.register("verifyIdentifierParity") {
         val patchVocabulary = slurper.parse(File(patchVocabularyPath)) as Map<*, *>
         val validTokenPaths =
             (patchVocabulary["pathTypes"] as List<*>)
-                .flatMap { (it as Map<*, *> )["ladder"] as List<*> }
+                .flatMap { (it as Map<*, *>)["ladder"] as List<*> }
                 .map { it.toString() }
                 .toSet()
 
@@ -162,19 +162,22 @@ tasks.register("verifyIdentifierParity") {
             val docId =
                 docIdPattern.find(content)?.groupValues?.get(1)
                     ?: fail("${file.name} carries no @BasisComponentDoc id.")
-            val entry = published[docId]
-                ?: fail(
-                    "Component '$docId' (${file.name}) is missing from components.json. " +
-                        "Regenerate docs JSON (./gradlew :docs:docs-extract:generateDocsJson).",
-                )
+            val entry =
+                published[docId]
+                    ?: fail(
+                        "Component '$docId' (${file.name}) is missing from components.json. " +
+                            "Regenerate docs JSON (./gradlew :docs:docs-extract:generateDocsJson).",
+                    )
 
+            val statesArg = Regex("""states\s*=\s*\[([^\]]*)]""").find(content)?.groupValues?.get(1)
             val declaredStates =
-                Regex("""states\s*=\s*\[([^\]]*)]""").find(content)?.groupValues?.get(1)
-                    ?.let { arg ->
-                        Regex("""StateId\.(\w+)""").findAll(arg)
-                            .map { it.groupValues[1].lowercase() }
-                            .toSet()
-                    } ?: emptySet()
+                if (statesArg == null) {
+                    emptySet()
+                } else {
+                    Regex("""StateId\.(\w+)""").findAll(statesArg)
+                        .map { it.groupValues[1].lowercase() }
+                        .toSet()
+                }
 
             if (entry.second != declaredStates) {
                 fail(

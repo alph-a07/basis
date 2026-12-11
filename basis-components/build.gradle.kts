@@ -1,11 +1,11 @@
-import groovy.json.JsonSlurper
-import java.io.File
 import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.compose.compiler)
     id("detekt-conventions")
+    id("sync-screenshots")
+    id("verify-identifier-parity")
     id("ktlint-conventions")
     alias(libs.plugins.binary.compatibility.validator)
     alias(libs.plugins.android.bcv.bridge)
@@ -78,6 +78,3 @@ dependencies {
     androidTestImplementation(libs.compose.ui.test.junit4)
     debugImplementation(libs.compose.ui.test.manifest)
 }
-
-apply(from = rootProject.file("gradle/verify-identifier-parity.gradle.kts"))
-apply(from = rootProject.file("gradle/sync-screenshots.gradle.kts"))
