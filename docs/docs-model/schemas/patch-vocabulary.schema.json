@@ -6,7 +6,7 @@
     "schemaVersion",
     "provenance",
     "source",
-    "universalFields",
+    "fields",
     "extraFamilies",
     "pathTypes"
   ],
@@ -32,7 +32,7 @@
       },
       "additionalProperties": false
     },
-    "universalFields": {
+    "fields": {
       "type": "array",
       "items": {
         "type": "object",

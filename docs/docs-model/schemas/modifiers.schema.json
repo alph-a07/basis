@@ -324,6 +324,24 @@
                   "additionalProperties": false
                 }
               },
+              "tokens": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
               "gallery": {
                 "type": "array",
                 "items": {
@@ -472,7 +490,7 @@
             "type": "object",
             "required": [],
             "properties": {
-              "universalFields": {
+              "fields": {
                 "type": "array",
                 "items": {
                   "type": "string"
