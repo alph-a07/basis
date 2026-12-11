@@ -1,5 +1,6 @@
 package io.github.alph_a07.basis.components.theme.conversion
 
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -68,7 +69,7 @@ class MotionConversionsTest {
 
         assertTrue(stringSpec is TweenSpec<String>)
 
-        assertEquals(150, stringSpec.durationMillis)
+        assertEquals(150, (stringSpec as TweenSpec<String>).durationMillis)
     }
 
     @Test
@@ -81,10 +82,12 @@ class MotionConversionsTest {
             )
         val tweenSpec = spec.toTweenSpec<Dp>()
 
-        assertEquals(300, tweenSpec.durationMillis)
-        assertEquals(75, tweenSpec.delay)
+        assertTrue(tweenSpec is TweenSpec<Dp>)
+        val tween = tweenSpec as TweenSpec<Dp>
+        assertEquals(300, tween.durationMillis)
+        assertEquals(75, tween.delay)
 
-        assertEquals(LinearOutSlowInEasing, tweenSpec.easing)
+        assertEquals(LinearOutSlowInEasing, tween.easing)
     }
 
     @Test
@@ -121,7 +124,7 @@ class MotionConversionsTest {
     fun toEasing_allEasingKindVariants_produceExpectedComposeEasing() {
         assertEquals(LinearEasing, EasingKind.Linear.toEasing())
         assertEquals(FastOutSlowInEasing, EasingKind.Standard.toEasing())
-        assertEquals(FastOutSlowInEasing, EasingKind.Emphasized.toEasing())
+        assertEquals(CubicBezierEasing(0.2f, 0f, 0f, 1f), EasingKind.Emphasized.toEasing())
         assertEquals(LinearOutSlowInEasing, EasingKind.Decelerate.toEasing())
         assertEquals(FastOutLinearInEasing, EasingKind.Accelerate.toEasing())
 

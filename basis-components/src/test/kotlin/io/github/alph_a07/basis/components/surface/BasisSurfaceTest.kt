@@ -1,30 +1,25 @@
 package io.github.alph_a07.basis.components.surface
 
 import io.github.alph_a07.basis.theme.intent.BasisIntent
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentExtraPatch
+import io.github.alph_a07.basis.theme.intent.ControlIntent
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverride
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentRule
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentStylePatch
-import io.github.alph_a07.basis.theme.intent.controls.overrides.UniversalStylePatch
-import io.github.alph_a07.basis.theme.resolution.component.resolveComponentStyle
+import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId
 import io.github.alph_a07.basis.theme.resolution.resolve
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
-import io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.resolveIn
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
 import org.junit.Test
 
 /**
  * Unit tests for [BasisSurface] and [SurfaceVariant].
  */
 class BasisSurfaceTest {
-
-    private val resolvedTheme = resolve(BasisIntent()).light!!
 
     @Test
     fun surfaceVariant_allVariantsExposed() {
@@ -37,7 +32,7 @@ class BasisSurfaceTest {
                 SurfaceVariant.Inverse,
             )
 
-        assertEquals(expected, SurfaceVariant.entries)
+        assertEquals(expected, SurfaceVariant.entries.toList())
     }
 
     @Test
@@ -50,88 +45,71 @@ class BasisSurfaceTest {
     }
 
     @Test
-    fun surfaceStyleResolution_withOverrides_resolvesUniversalAndExtra() {
-        val surfaceExtra =
-            ComponentExtraPatch.Surface(
-                depth = DepthTokenPath.Level2,
-                borderWidth = SpacingTokenPath.Level3,
-            )
-        val universalPatch =
-            UniversalStylePatch(
-                surface = ColorTokenPath.SurfaceElevated,
-                content = ColorTokenPath.ContentDefault,
-                radius = RadiusTokenPath.Level4,
-            )
+    fun surfaceStyleResolution_withRules_resolvesPinnedFields() {
         val overrides =
             ComponentOverrides(
-                byComponent =
-                    mapOf(
-                        ComponentId.Surface to
-                            ComponentOverride(
-                                all =
-                                    ComponentStylePatch(
-                                        universal = universalPatch,
-                                        extra = surfaceExtra,
-                                    ),
-                            ),
+                rules =
+                    listOf(
+                        ComponentRule(
+                            component = ComponentId.Surface,
+                            patch =
+                                ComponentStylePatch(
+                                    surface = ColorTokenPath.SurfaceElevated,
+                                    content = ColorTokenPath.ContentDefault,
+                                    radius = RadiusTokenPath.Level4,
+                                    depth = DepthTokenPath.Level2,
+                                ),
+                        ),
                     ),
             )
+        val theme =
+            resolve(BasisIntent(control = ControlIntent(components = overrides))).light!!
 
-        val resolved =
-            resolveComponentStyle(
-                id = ComponentId.Surface,
-                variant = SurfaceVariant.Default,
-                overrides = overrides,
-                theme = resolvedTheme,
-            )
+        val resolved = theme.components.lookup(ComponentId.Surface, SurfaceVariant.Default)
 
+        assertNotNull(resolved)
         assertEquals(
-            ColorTokenPath.SurfaceElevated.resolveIn(resolvedTheme.color),
-            resolved.universal.surface,
+            ColorTokenPath.SurfaceElevated.resolveIn(theme.color),
+            resolved.surface,
         )
         assertEquals(
-            ColorTokenPath.ContentDefault.resolveIn(resolvedTheme.color),
-            resolved.universal.content,
+            ColorTokenPath.ContentDefault.resolveIn(theme.color),
+            resolved.content,
         )
         assertEquals(
-            RadiusTokenPath.Level4.resolveIn(resolvedTheme.radius),
-            resolved.universal.radius,
+            RadiusTokenPath.Level4.resolveIn(theme.radius),
+            resolved.radius,
         )
-        assertNotNull(resolved.extra)
-        assertTrue(resolved.extra is ComponentExtraPatch.Surface)
-        val extra = resolved.extra as ComponentExtraPatch.Surface
-        assertEquals(DepthTokenPath.Level2, extra.depth)
-        assertEquals(SpacingTokenPath.Level3, extra.borderWidth)
+        assertEquals(
+            DepthTokenPath.Level2.resolveIn(theme.depth),
+            resolved.depth,
+        )
     }
 
     @Test
-    fun surfaceStyleResolution_recessedVariantOverride_resolvesCorrectly() {
-        val recessedPatch =
-            ComponentStylePatch(
-                universal = UniversalStylePatch(surface = ColorTokenPath.SurfaceRecessed),
-            )
+    fun surfaceStyleResolution_recessedVariantRule_resolvesCorrectly() {
         val overrides =
             ComponentOverrides(
-                byComponent =
-                    mapOf(
-                        ComponentId.Surface to
-                            ComponentOverride(
-                                byVariant = mapOf(SurfaceVariant.Recessed to recessedPatch),
-                            ),
+                rules =
+                    listOf(
+                        ComponentRule(
+                            component = ComponentId.Surface,
+                            variant = VariantId.of(SurfaceVariant.Recessed),
+                            patch = ComponentStylePatch(surface = ColorTokenPath.SurfaceRecessed),
+                        ),
                     ),
             )
+        val theme =
+            resolve(BasisIntent(control = ControlIntent(components = overrides))).light!!
 
-        val resolved =
-            resolveComponentStyle(
-                id = ComponentId.Surface,
-                variant = SurfaceVariant.Recessed,
-                overrides = overrides,
-                theme = resolvedTheme,
-            )
+        val resolved = theme.components.lookup(ComponentId.Surface, SurfaceVariant.Recessed)
 
+        assertNotNull(resolved)
         assertEquals(
-            ColorTokenPath.SurfaceRecessed.resolveIn(resolvedTheme.color),
-            resolved.universal.surface,
+            ColorTokenPath.SurfaceRecessed.resolveIn(theme.color),
+            resolved.surface,
         )
+        // No general rule was declared, so other variants resolve to nothing.
+        assertEquals(null, theme.components.lookup(ComponentId.Surface, SurfaceVariant.Default))
     }
 }

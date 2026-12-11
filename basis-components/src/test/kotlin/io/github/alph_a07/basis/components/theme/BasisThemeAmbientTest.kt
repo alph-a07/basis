@@ -4,12 +4,13 @@ import io.github.alph_a07.basis.components.theme.conversion.toBasisColorLocals
 import io.github.alph_a07.basis.components.theme.conversion.toBasisMotionLocals
 import io.github.alph_a07.basis.components.theme.conversion.toBasisTypographyLocals
 import io.github.alph_a07.basis.components.theme.font.FontFamilyRegistry
+import io.github.alph_a07.basis.components.theme.locals.BasisComponentLocals
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.intent.controls.TouchTargetConstraint
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
 import io.github.alph_a07.basis.theme.resolution.resolve
+import io.github.alph_a07.basis.theme.tokens.components.ResolvedComponentTable
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -44,11 +45,10 @@ internal class BasisThemeAmbientTest {
     }
 
     private fun createAmbient(constraints: ConstraintsControl): BasisThemeAmbient = BasisThemeAmbient(
-        theme = resolvedTheme,
         colors = resolvedTheme.color.toBasisColorLocals(),
         typography =
             resolvedTheme.typography.toBasisTypographyLocals(
-                resolvedTheme.color,
+                resolvedTheme.color.toBasisColorLocals(),
                 FontFamilyRegistry.Default,
             ),
         spacing = resolvedTheme.spacing,
@@ -56,8 +56,7 @@ internal class BasisThemeAmbientTest {
         depth = resolvedTheme.depth,
         size = resolvedTheme.size,
         motion = resolvedTheme.motion.toBasisMotionLocals(),
-        componentOverrides = ComponentOverrides(),
-        report = null,
+        components = BasisComponentLocals(ResolvedComponentTable()),
         constraints = constraints,
     )
 }

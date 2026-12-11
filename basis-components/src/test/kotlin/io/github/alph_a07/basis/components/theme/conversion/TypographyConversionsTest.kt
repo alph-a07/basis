@@ -42,9 +42,9 @@ class TypographyConversionsTest {
         )
 
     @Test
-    fun toTextStyle_withColorTokens_mapsPropertiesCorrectly() {
+    fun toTextStyle_fromResolvedThemeColor_mapsPropertiesCorrectly() {
         val theme = resolve(BasisIntent()).light!!
-        val textStyle = role.toTextStyle(theme.color, registry)
+        val textStyle = role.toTextStyle(theme.color.toBasisColorLocals(), registry)
 
         assertEquals(customFamily, textStyle.fontFamily)
         assertEquals(700, textStyle.fontWeight?.weight)
@@ -70,7 +70,7 @@ class TypographyConversionsTest {
         val theme = resolve(BasisIntent()).light!!
 
         assertFailsWith<IllegalStateException> {
-            unregisteredRole.toTextStyle(theme.color, FontFamilyRegistry.Empty)
+            unregisteredRole.toTextStyle(theme.color.toBasisColorLocals(), FontFamilyRegistry.Empty)
         }
     }
 
@@ -90,17 +90,29 @@ class TypographyConversionsTest {
         assertEquals(locals.content.inverse, inverseRole.toTextStyle(locals, registry).color)
         assertEquals(explicitOklch.toColor(), explicitRole.toTextStyle(locals, registry).color)
 
-        assertEquals(theme.color.content.default.toColor(), defaultRole.toTextStyle(theme.color, registry).color)
-        assertEquals(theme.color.content.muted.toColor(), mutedRole.toTextStyle(theme.color, registry).color)
-        assertEquals(theme.color.content.inverse.toColor(), inverseRole.toTextStyle(theme.color, registry).color)
+        assertEquals(
+            theme.color.content.default.toColor(),
+            defaultRole.toTextStyle(theme.color.toBasisColorLocals(), registry).color,
+        )
+        assertEquals(
+            theme.color.content.muted.toColor(),
+            mutedRole.toTextStyle(theme.color.toBasisColorLocals(), registry).color,
+        )
+        assertEquals(
+            theme.color.content.inverse.toColor(),
+            inverseRole.toTextStyle(theme.color.toBasisColorLocals(), registry).color,
+        )
 
-        assertEquals(explicitOklch.toColor(), explicitRole.toTextStyle(theme.color, registry).color)
+        assertEquals(
+            explicitOklch.toColor(),
+            explicitRole.toTextStyle(theme.color.toBasisColorLocals(), registry).color,
+        )
     }
 
     @Test
     fun toTextStyle_respectsSystemFontScale_usesSpAndEmUnits() {
         val theme = resolve(BasisIntent()).light!!
-        val textStyle = role.toTextStyle(theme.color, registry)
+        val textStyle = role.toTextStyle(theme.color.toBasisColorLocals(), registry)
 
         assertEquals(TextUnitType.Sp, textStyle.fontSize.type)
         assertEquals(20f, textStyle.fontSize.value)
@@ -116,7 +128,7 @@ class TypographyConversionsTest {
     @Test
     fun toTextStyle_fontScaleSimulation_scalesSpFontSizeProportionally() {
         val theme = resolve(BasisIntent()).light!!
-        val textStyle = role.toTextStyle(theme.color, registry)
+        val textStyle = role.toTextStyle(theme.color.toBasisColorLocals(), registry)
 
         val density100 = Density(density = 2f, fontScale = 1.0f)
         val density150 = Density(density = 2f, fontScale = 1.5f)
@@ -136,7 +148,7 @@ class TypographyConversionsTest {
     @Test
     fun toTextStyle_fontWeightAdjustment_supportsSystemBoldShifts() {
         val theme = resolve(BasisIntent()).light!!
-        val textStyle = role.toTextStyle(theme.color, registry)
+        val textStyle = role.toTextStyle(theme.color.toBasisColorLocals(), registry)
 
         assertNotNull(textStyle.fontWeight)
         assertEquals(700, textStyle.fontWeight!!.weight)
@@ -152,37 +164,37 @@ class TypographyConversionsTest {
         val theme = resolve(BasisIntent()).light!!
         val locals = theme.color.toBasisColorLocals()
 
-        val typographyLocalsFromTokens = theme.typography.toBasisTypographyLocals(theme.color, registry)
+        val typographyLocalsConverted = theme.typography.toBasisTypographyLocals(locals, registry)
         val typographyLocalsFromLocals = theme.typography.toBasisTypographyLocals(locals, registry)
 
-        assertNotNull(typographyLocalsFromTokens.structure.level1)
-        assertNotNull(typographyLocalsFromTokens.structure.level2)
-        assertNotNull(typographyLocalsFromTokens.structure.level3)
-        assertNotNull(typographyLocalsFromTokens.structure.level4)
-        assertNotNull(typographyLocalsFromTokens.structure.level5)
-        assertNotNull(typographyLocalsFromTokens.structure.level6)
+        assertNotNull(typographyLocalsConverted.structure.level1)
+        assertNotNull(typographyLocalsConverted.structure.level2)
+        assertNotNull(typographyLocalsConverted.structure.level3)
+        assertNotNull(typographyLocalsConverted.structure.level4)
+        assertNotNull(typographyLocalsConverted.structure.level5)
+        assertNotNull(typographyLocalsConverted.structure.level6)
 
-        assertNotNull(typographyLocalsFromTokens.content.level1)
-        assertNotNull(typographyLocalsFromTokens.content.level2)
-        assertNotNull(typographyLocalsFromTokens.content.level3)
-        assertNotNull(typographyLocalsFromTokens.content.level4)
-        assertNotNull(typographyLocalsFromTokens.content.level5)
+        assertNotNull(typographyLocalsConverted.content.level1)
+        assertNotNull(typographyLocalsConverted.content.level2)
+        assertNotNull(typographyLocalsConverted.content.level3)
+        assertNotNull(typographyLocalsConverted.content.level4)
+        assertNotNull(typographyLocalsConverted.content.level5)
 
-        assertNotNull(typographyLocalsFromTokens.metadata.level1)
-        assertNotNull(typographyLocalsFromTokens.metadata.level2)
-        assertNotNull(typographyLocalsFromTokens.metadata.level3)
+        assertNotNull(typographyLocalsConverted.metadata.level1)
+        assertNotNull(typographyLocalsConverted.metadata.level2)
+        assertNotNull(typographyLocalsConverted.metadata.level3)
 
         assertEquals(
-            typographyLocalsFromTokens.structure.level1.fontSize,
+            typographyLocalsConverted.structure.level1.fontSize,
             typographyLocalsFromLocals.structure.level1.fontSize,
         )
         assertEquals(
-            typographyLocalsFromTokens.content.level1.fontSize,
+            typographyLocalsConverted.content.level1.fontSize,
             typographyLocalsFromLocals.content.level1.fontSize,
         )
 
         assertEquals(
-            typographyLocalsFromTokens.metadata.level1.fontSize,
+            typographyLocalsConverted.metadata.level1.fontSize,
             typographyLocalsFromLocals.metadata.level1.fontSize,
         )
     }
