@@ -2,12 +2,16 @@ package io.github.alph_a07.basis.docs.extract
 
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.color.Oklch
+import io.github.alph_a07.basis.theme.core.color.OklchGradient
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.resolution.resolve
+import io.github.alph_a07.basis.theme.tokens.core.AvatarSizeTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ControlSizeTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.DotSizeTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.GradientTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.IconSizeTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.MotionTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
@@ -20,7 +24,7 @@ import io.github.alph_a07.basis.theme.tokens.typography.TypeRole
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 
 /**
  * Extracts the resolved token catalog from the KSP token path metadata and the default resolution.
@@ -89,6 +93,11 @@ public class TokensExtractor(
                     it.path == path
                 }?.resolveIn(theme.color)?.let(::colorValue)
 
+            "GradientTokenPath" ->
+                GradientTokenPath.entries.firstOrNull {
+                    it.path == path
+                }?.resolveIn(theme.color.gradient)?.let(::gradientValue)
+
             "SpacingTokenPath" ->
                 SpacingTokenPath.entries.firstOrNull {
                     it.path == path
@@ -108,6 +117,16 @@ public class TokensExtractor(
                 ControlSizeTokenPath.entries.firstOrNull {
                     it.path == path
                 }?.resolveIn(theme.size.control)?.let(::dpValue)
+
+            "AvatarSizeTokenPath" ->
+                AvatarSizeTokenPath.entries.firstOrNull {
+                    it.path == path
+                }?.resolveIn(theme.size.avatar)?.let(::dpValue)
+
+            "DotSizeTokenPath" ->
+                DotSizeTokenPath.entries.firstOrNull {
+                    it.path == path
+                }?.resolveIn(theme.size.dot)?.let(::dpValue)
 
             "DepthTokenPath" ->
                 DepthTokenPath.entries.firstOrNull {
@@ -133,6 +152,23 @@ public class TokensExtractor(
             put("c", JsonPrimitive(color.c))
 
             put("h", JsonPrimitive(color.h))
+        }
+
+    private fun gradientValue(gradient: OklchGradient) =
+        buildJsonObject {
+            put("direction", JsonPrimitive(gradient.direction.name))
+
+            putJsonArray("stops") {
+                gradient.stops.forEach { stop ->
+                    add(
+                        buildJsonObject {
+                            put("offset", JsonPrimitive(stop.offset))
+
+                            put("color", colorValue(stop.color))
+                        },
+                    )
+                }
+            }
         }
 
     private fun dpValue(value: DpValue) = JsonPrimitive(value.value)

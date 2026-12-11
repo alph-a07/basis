@@ -57,7 +57,7 @@ public data class KnobMetadata(
     val deprecated: String = "",
 )
 
-/** One patch field on `UniversalStylePatch` or a `ComponentExtraPatch` family. */
+/** One patch field on `ComponentStylePatch`. */
 @Serializable
 public data class PatchFieldMetadata(
     val name: String,
@@ -68,7 +68,7 @@ public data class PatchFieldMetadata(
     val deprecated: String = "",
 )
 
-/** One component extra patch family extending universal styling. */
+/** One component extra patch family extending the flat patch. */
 @Serializable
 public data class ExtraFamilyMetadata(
     val family: String,
@@ -81,7 +81,7 @@ public data class ExtraFamilyMetadata(
 /** Patch vocabulary of the KSP docs metadata. */
 @Serializable
 public data class PatchMetadata(
-    val universalFields: List<PatchFieldMetadata>,
+    val fields: List<PatchFieldMetadata>,
     val extraFamilies: List<ExtraFamilyMetadata>,
 )
 

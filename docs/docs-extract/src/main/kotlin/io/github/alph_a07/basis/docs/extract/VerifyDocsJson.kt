@@ -2,14 +2,16 @@ package io.github.alph_a07.basis.docs.extract
 
 import java.io.File
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 
 /**
  * Entrypoint that verifies generated docs JSON matches the tracked copies.
  *
- * `source.commit` is ignored because it changes on every commit while every other field must match
- * exactly.
+ * `source.commit` and the commit hash embedded in `sourceUrl` values are ignored because they
+ * change on every commit while every other field must match exactly.
  */
 public fun main(args: Array<String>) {
     require(args.size == EXPECTED_ARGUMENT_COUNTS.first || args.size == EXPECTED_ARGUMENT_COUNTS.second) {
@@ -23,7 +25,8 @@ public fun main(args: Array<String>) {
 }
 
 /**
- * Verifies generated docs JSON (and optional schemas) against tracked copies, ignoring `source.commit`.
+ * Verifies generated docs JSON (and optional schemas) against tracked copies, ignoring volatile
+ * commit stamps (`source.commit` and `sourceUrl` commit hashes).
  *
  * @throws IllegalStateException When any generated document is missing or differs from tracked.
  */
@@ -33,7 +36,7 @@ public fun verifyDocsJson(
     schemasGeneratedDir: File? = null,
     schemasTrackedDir: File? = null,
 ) {
-    var problems = verifyDocuments(generatedDir, trackedDir)
+    val problems = verifyDocuments(generatedDir, trackedDir).toMutableList()
 
     if (schemasGeneratedDir != null && schemasTrackedDir != null) {
         problems += verifyDocuments(schemasGeneratedDir, schemasTrackedDir, SCHEMAS)
@@ -92,12 +95,21 @@ private fun compareDocuments(
 
 private fun JsonElement.withoutCommit(): JsonElement =
     when (this) {
+        is JsonArray -> JsonArray(map { it.withoutCommit() })
+
         is JsonObject ->
             JsonObject(
                 entries
                     .filter { (key, _) -> key != COMMIT_KEY }
                     .associate { (key, value) ->
-                        key to (if (key == SOURCE_KEY) value.withoutCommit() else value)
+                        val normalized =
+                            if (key == SOURCE_URL_KEY && value is JsonPrimitive) {
+                                JsonPrimitive(value.content.replace(BLOB_COMMIT_REGEX, "/blob/<commit>/"))
+                            } else {
+                                value.withoutCommit()
+                            }
+
+                        key to normalized
                     },
             )
 
@@ -129,7 +141,8 @@ private val jsonCodec =
     }
 
 private const val COMMIT_KEY = "commit"
-private const val SOURCE_KEY = "source"
+private const val SOURCE_URL_KEY = "sourceUrl"
+private val BLOB_COMMIT_REGEX = Regex("/blob/[0-9a-f]{7,40}/")
 private const val MAX_DIFF_LINES = 20
 private val EXPECTED_ARGUMENT_COUNTS = 2 to 4
 private const val SCHEMAS_GENERATED_INDEX = 2

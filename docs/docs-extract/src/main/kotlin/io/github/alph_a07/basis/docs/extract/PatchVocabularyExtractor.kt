@@ -20,44 +20,42 @@ public class PatchVocabularyExtractor(
      * @return Fully populated [PatchVocabularyDocument].
      */
     public fun extract(commit: String): PatchVocabularyDocument {
-        val universalFile = File(overridesSourceDir, "UniversalStylePatch.kt")
-        val extraFile = File(overridesSourceDir, "ComponentExtraPatch.kt")
+        val patchFile = File(overridesSourceDir, "ComponentStylePatch.kt")
 
-        require(universalFile.exists()) { "Missing UniversalStylePatch.kt in $overridesSourceDir" }
-        require(extraFile.exists()) { "Missing ComponentExtraPatch.kt in $overridesSourceDir" }
+        require(patchFile.exists()) { "Missing ComponentStylePatch.kt in $overridesSourceDir" }
 
         return PatchVocabularyDocument(
             schemaVersion = "0.2.0",
             provenance = "generated",
             source = SourceCommit(commit = commit),
-            universalFields = extractUniversalFields(universalFile.readText()),
+            fields = extractPatchFields(patchFile.readText()),
             extraFamilies = extractExtraFamilies(),
             pathTypes = extractPathTypes(),
         )
     }
 
-    private fun extractUniversalFields(source: String): List<UniversalFieldDoc> {
-        val classKdoc = source.substringBefore("public data class UniversalStylePatch").substringAfterLast("/**")
+    private fun extractPatchFields(source: String): List<PatchFieldDoc> {
+        val classKdoc = source.substringBefore("public data class ComponentStylePatch").substringAfterLast("/**")
         val propTags = KDocParser.parsePropertyTags(classKdoc)
 
-        val fields = metadata.patches.universalFields.map { field -> universalField(field, propTags) }
+        val fields = metadata.patches.fields.map { field -> patchField(field, propTags) }
 
-        require(fields.isNotEmpty()) { "Docs metadata declares no universal patch fields." }
+        require(fields.isNotEmpty()) { "Docs metadata declares no patch fields." }
 
         return fields
     }
 
-    private fun universalField(
+    private fun patchField(
         field: PatchFieldMetadata,
         propTags: Map<String, String>,
-    ): UniversalFieldDoc {
+    ): PatchFieldDoc {
         val summary =
             field.summary.ifBlank {
                 propTags[field.name]?.let { KDocParser.extractFirstSentence(it) }.orEmpty()
             }
 
         if (field.kind == "enum") {
-            return UniversalFieldDoc(
+            return PatchFieldDoc(
                 name = field.name,
                 type = "enum",
                 typeName = field.typeName,
@@ -72,7 +70,7 @@ public class PatchVocabularyExtractor(
             metadata.tokenPathsByEnum(field.typeName)?.enumName
                 ?: error("Docs metadata is missing token path family '${field.typeName}' for '${field.name}'.")
 
-        return UniversalFieldDoc(
+        return PatchFieldDoc(
             name = field.name,
             type = "tokenPath",
             pathType = pathType,
@@ -90,13 +88,10 @@ public class PatchVocabularyExtractor(
         return vocabulary.entries.map { it.id }
     }
 
-    private fun extractExtraFamilies(): List<ExtraFamilyDoc> {
-        val families = metadata.patches.extraFamilies.map { family -> extraFamily(family) }
-
-        require(families.isNotEmpty()) { "Docs metadata declares no component extra patch families." }
-
-        return families
-    }
+    private fun extractExtraFamilies(): List<ExtraFamilyDoc> =
+        // The flat patch schema declares no extra families; the section is emitted empty so
+        // additive family extensions later stay schema-compatible.
+        metadata.patches.extraFamilies.map { family -> extraFamily(family) }
 
     private fun extraFamily(family: ExtraFamilyMetadata): ExtraFamilyDoc =
         ExtraFamilyDoc(

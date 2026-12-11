@@ -185,13 +185,11 @@ public data class ControlDoc(
 /**
  * Mode control documentation model.
  *
- * @property preferred Choices for preferred theme mode.
  * @property targets Choices for target theme modes to deliver.
  * @property fields Descriptors for mode control fields.
  */
 @Serializable
 public data class ModeControlDoc(
-    public val preferred: List<ChoiceDoc>,
     public val targets: List<ChoiceDoc>,
     public val fields: List<FieldDoc>,
 )
@@ -231,9 +229,11 @@ public data class TokenControlDoc(
  *
  * @property fields Descriptors for component override fields.
  * @property components Foundational component family choices.
+ * @property states Interaction state choices.
  */
 @Serializable
 public data class ComponentControlDoc(
     public val fields: List<FieldDoc>,
     public val components: List<ChoiceDoc>,
+    public val states: List<ChoiceDoc>,
 )

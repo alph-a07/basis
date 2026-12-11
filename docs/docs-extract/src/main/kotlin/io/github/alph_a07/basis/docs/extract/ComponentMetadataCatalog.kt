@@ -113,72 +113,14 @@ internal object ComponentMetadataCatalog {
                 ),
         )
 
-    fun buildVariants(id: String): List<VariantDoc> =
-        when (id) {
-            "surface" ->
-                listOf(
-                    VariantDoc(
-                        id = "default",
-                        name = "Default",
-                        description =
-                            "Standard primary surface background resolving to BasisColorTokens.Surface.default " +
-                                "without elevation shadow or boundary stroke.",
-                    ),
-                    VariantDoc(
-                        id = "elevated",
-                        name = "Elevated",
-                        description =
-                            "Raised surface resolving to BasisColorTokens.Surface.raised with " +
-                                "BasisDepthTokens.raised drop shadow, used for cards, sheets, and modal dialogs.",
-                    ),
-                    VariantDoc(
-                        id = "recessed",
-                        name = "Recessed",
-                        description =
-                            "Sunken surface resolving to BasisColorTokens.Surface.dim, inset into the background " +
-                                "to visually group subordinate content or form input wells.",
-                    ),
-                    VariantDoc(
-                        id = "outlined",
-                        name = "Outlined",
-                        description =
-                            "Bounded surface resolving to BasisColorTokens.Surface.default with a 1dp subtle " +
-                                "boundary stroke (BasisBorderTokens.subtle), without elevation shadow.",
-                    ),
-                    VariantDoc(
-                        id = "inverse",
-                        name = "Inverse",
-                        description =
-                            "High-contrast inverted surface resolving to BasisColorTokens.Surface.inverse " +
-                                "paired with BasisColorTokens.Text.inverse, used for snackbars and banners.",
-                    ),
-                )
-            else -> emptyList()
-        }
-
-    fun buildStates(id: String): List<StateDoc> =
-        when (id) {
-            "surface" ->
-                listOf(
-                    StateDoc(
-                        id = "resting",
-                        name = "Resting",
-                        description =
-                            "Default visual presentation state. BasisSurface is a structural layout primitive; " +
-                                "apply Modifier.basisClickable or Modifier.basisSelectable for interaction feedback.",
-                    ),
-                )
-            else -> emptyList()
-        }
-
     fun buildOverrides(id: String): OverridesDoc =
         when (id) {
             "surface" ->
                 OverridesDoc(
-                    universalFields = listOf("surface", "content", "border", "radius", "depth"),
-                    extraFamily = "Surface",
+                    fields = listOf("surface", "content", "border", "radius", "depth"),
                     matrix = emptyList(),
                 )
+
             else -> OverridesDoc()
         }
 

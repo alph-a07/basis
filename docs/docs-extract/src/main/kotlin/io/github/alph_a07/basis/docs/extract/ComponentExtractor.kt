@@ -11,6 +11,7 @@ internal data class ParsedComponentDocAnnotation(
     val role: String,
     val minTouchTargetDp: Int,
     val respectsReducedMotion: Boolean,
+    val states: List<String>,
     val quickStartSample: String,
 )
 
@@ -22,6 +23,10 @@ internal data class ParsedComponentDocAnnotation(
 public class ComponentExtractor(
     private val componentsDir: File,
 ) {
+
+    private val metadata: DocsMetadata? by lazy {
+        runCatching { DocsMetadata.loadFor(componentsDir) }.getOrNull()
+    }
 
     /**
      * Extracts all component documentation entries found in [componentsDir].
@@ -92,8 +97,9 @@ public class ComponentExtractor(
                                 docAnnotation.id,
                                 resolveProjectRoot(componentsDir),
                             ),
-                        variants = ComponentMetadataCatalog.buildVariants(docAnnotation.id),
-                        states = ComponentMetadataCatalog.buildStates(docAnnotation.id),
+                        variants = extractVariants(file, className),
+                        states = extractStates(docAnnotation.states),
+                        tokens = extractTokenUsages(content),
                         gallery = ComponentMetadataCatalog.buildGallery(docAnnotation.id),
                     ),
                 api = buildComponentApiDoc(docAnnotation, className, content),
@@ -102,6 +108,126 @@ public class ComponentExtractor(
             )
 
         return entry
+    }
+
+    /**
+     * Generates variant docs from the component's `<Name>Variant` enum source beside it.
+     *
+     * Entry names and KDoc descriptions come straight from the enum, so published variants
+     * cannot drift from the code. A component without a variant enum declares no variants.
+     */
+    private fun extractVariants(
+        componentFile: File,
+        className: String,
+    ): List<VariantDoc> {
+        val variantFile = File(componentFile.parentFile, "${className.removePrefix("Basis")}Variant.kt")
+        if (!variantFile.exists()) {
+            return emptyList()
+        }
+
+        return parseEnumEntries(variantFile).map { (name, description) ->
+            require(description.isNotBlank()) {
+                "Variant entry '$name' in ${variantFile.name} lacks a KDoc description."
+            }
+
+            VariantDoc(id = name.lowercase(), name = name, description = description)
+        }
+    }
+
+    /**
+     * Generates state docs by resolving the states declared on `@BasisComponentDoc` against
+     * the `StateId` enum source in basis-theme.
+     */
+    private fun extractStates(supportedStateNames: List<String>): List<StateDoc> {
+        if (supportedStateNames.isEmpty()) {
+            return emptyList()
+        }
+
+        val entries = parseEnumEntries(stateFile())
+
+        return supportedStateNames.map { stateName ->
+            val description =
+                entries[stateName] ?: error("StateId.$stateName not found in StateId.kt")
+
+            StateDoc(id = stateName.lowercase(), name = stateName, description = description)
+        }
+    }
+
+    private fun stateFile(): File = File(
+        resolveProjectRoot(componentsDir),
+        "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides/StateId.kt",
+    )
+
+    /** Parses enum entries and their KDoc first sentences from an enum source file. */
+    private fun parseEnumEntries(enumFile: File): Map<String, String> {
+        require(enumFile.exists()) { "Missing enum source ${enumFile.path}" }
+
+        val body =
+            enumFile.readText()
+                .substringAfter("enum class")
+                .substringAfter("{")
+                .substringBeforeLast("}")
+        val entryPattern = Regex("""(?s)/\*\*(.*?)\*/\s*(?:@\w+\s*)*([A-Z]\w*)\s*(?:\(|,|$)""")
+
+        return entryPattern.findAll(body).associate { match ->
+            val doc = match.groupValues[1]
+            val name = match.groupValues[2]
+            val description =
+                KDocParser.extractFirstSentence(
+                    doc.lines().joinToString(" ") {
+                        it.trim().removePrefix("*").trim()
+                    },
+                )
+
+            name to description
+        }
+    }
+
+    /**
+     * Generates design-token usage from the component source's `BasisTheme` accessor chains.
+     *
+     * The Compose locals mirror the token tree, so `BasisTheme.colors.surface.default` in code
+     * is the `color.surface.default` token by construction. Derived paths are validated
+     * against the generated token ladders when metadata is available.
+     */
+    private fun extractTokenUsages(content: String): List<TokenUsageDoc> {
+        val code = content.replace(Regex("""/\*[\s\S]*?\*/"""), " ")
+        val accessorPattern =
+            Regex("""BasisTheme\.(colors|typography|spacing|radius|depth|size|motion)((?:\.\w+)+)""")
+        val candidates =
+            accessorPattern.findAll(code).map { match ->
+                val root = match.groupValues[1]
+                val prefix = if (root == "colors") "color" else root
+
+                "$prefix.${match.groupValues[2].trimStart('.')}"
+            }.toSortedSet()
+
+        if (candidates.isEmpty()) {
+            return emptyList()
+        }
+
+        val ladders = metadata?.tokenPaths.orEmpty()
+        val validPaths = ladders.flatMap { it.paths }.toSet()
+        val summaries = ladders.flatMap { it.tokens }.associate { it.path to it.summary }
+        // Accessor chains may continue past the token leaf (`.toDp()`, `.copy(…)`); resolve
+        // each candidate to its longest prefix that is a generated token path.
+        val paths =
+            candidates.map { candidate ->
+                var resolved = candidate
+                while (resolved.isNotEmpty() && resolved !in validPaths) {
+                    resolved = resolved.substringBeforeLast('.', missingDelimiterValue = "")
+                }
+
+                resolved.ifEmpty { candidate }
+            }.toSortedSet()
+
+        return paths.map { path ->
+            if (metadata != null) {
+                require(path in validPaths) { "Component references unknown token path '$path'." }
+            }
+
+            TokenUsageDoc(path = path, summary = summaries[path].orEmpty())
+        }
     }
 
     private fun buildComponentApiDoc(
@@ -274,10 +400,19 @@ private fun parseComponentDocAnnotation(content: String): ParsedComponentDocAnno
             role = role,
             minTouchTargetDp = minTouchTargetDp,
             respectsReducedMotion = respectsReducedMotion,
+            states = parseAnnotationStates(annotationBody),
             quickStartSample = quickStartSample,
         )
 
     return parsed
+}
+
+private fun parseAnnotationStates(annotationBody: String): List<String> {
+    val statesArg =
+        Regex("""states\s*=\s*\[([^]]*)]""").find(annotationBody)?.groupValues?.get(1)
+            ?: return emptyList()
+
+    return Regex("""StateId\.(\w+)""").findAll(statesArg).map { it.groupValues[1] }.toList()
 }
 
 private fun extractAnnotationBody(content: String): String {

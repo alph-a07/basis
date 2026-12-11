@@ -76,7 +76,20 @@ public data class OverviewDoc(
     val anatomy: AnatomyDoc,
     val variants: List<VariantDoc> = emptyList(),
     val states: List<StateDoc> = emptyList(),
+    val tokens: List<TokenUsageDoc> = emptyList(),
     val gallery: List<GalleryEntry> = emptyList(),
+)
+
+/**
+ * One design token a component is built from, resolved from its `BasisTheme` accessor usage.
+ *
+ * @property path Stable dotted token path, e.g. `color.surface.default`.
+ * @property summary First-sentence KDoc summary of the token leaf, when documented.
+ */
+@Serializable
+public data class TokenUsageDoc(
+    val path: String,
+    val summary: String = "",
 )
 
 /**
@@ -209,7 +222,7 @@ public data class SampleDoc(
  */
 @Serializable
 public data class OverridesDoc(
-    val universalFields: List<String> = emptyList(),
+    val fields: List<String> = emptyList(),
     val extraFamily: String? = null,
     val matrix: List<MatrixEntryDoc> = emptyList(),
 )

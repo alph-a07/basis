@@ -3,13 +3,14 @@ package io.github.alph_a07.basis.docs.extract
 import kotlinx.serialization.Serializable
 
 /**
- * Root documentation model for patch vocabulary covering universal fields, extra families, and token ladders.
+ * Root documentation model for patch vocabulary covering patch fields, extra families, and token ladders.
  *
  * @property schemaVersion Semantic version of the vocabulary schema.
  * @property provenance Origin tag indicating document provenance.
  * @property source Git provenance tracking commit metadata.
- * @property universalFields Fields common to the majority of components.
- * @property extraFamilies Family-specific patch fields extending universal styling.
+ * @property fields Fields common to the majority of components.
+ * @property extraFamilies Family-specific patch fields extending the flat patch; empty while
+ * the patch schema stays flat.
  * @property pathTypes Available token path types and their closed ladder of valid dotted paths.
  */
 @Serializable
@@ -17,15 +18,15 @@ public data class PatchVocabularyDocument(
     public val schemaVersion: String,
     public val provenance: String,
     public val source: SourceCommit,
-    public val universalFields: List<UniversalFieldDoc>,
+    public val fields: List<PatchFieldDoc>,
     public val extraFamilies: List<ExtraFamilyDoc>,
     public val pathTypes: List<PathTypeDoc>,
 )
 
 /**
- * Descriptor for one universal styling field.
+ * Descriptor for one style patch field.
  *
- * @property name Field property name matching UniversalStylePatch.
+ * @property name Field property name matching ComponentStylePatch.
  * @property type Field classification ("enum" or "tokenPath").
  * @property typeName Kotlin type identifier if an enum.
  * @property summary First-sentence KDoc documentation summary.
@@ -35,7 +36,7 @@ public data class PatchVocabularyDocument(
  * @property deprecated Deprecation notice or version when deprecated, if any.
  */
 @Serializable
-public data class UniversalFieldDoc(
+public data class PatchFieldDoc(
     public val name: String,
     public val type: String,
     public val typeName: String? = null,

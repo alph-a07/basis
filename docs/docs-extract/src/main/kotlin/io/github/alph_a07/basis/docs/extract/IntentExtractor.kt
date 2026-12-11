@@ -79,7 +79,6 @@ public class IntentExtractor(
             fields = metadata.fields("ControlIntent", propTags, defaults = controlDefaults),
             mode =
                 ModeControlDoc(
-                    preferred = metadata.choices("ThemeMode"),
                     targets = metadata.choices("ThemeMode"),
                     fields = fieldsFor("ModeControl", File(intentSourceDir, "controls/ModeControl.kt")),
                 ),
@@ -104,6 +103,7 @@ public class IntentExtractor(
                             File(intentSourceDir, "controls/overrides/ComponentOverrides.kt"),
                         ),
                     components = metadata.choices("ComponentId"),
+                    states = metadata.choices("StateId"),
                 ),
         )
     }
