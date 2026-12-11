@@ -69,7 +69,7 @@ class MotionConversionsTest {
 
         assertTrue(stringSpec is TweenSpec<String>)
 
-        assertEquals(150, (stringSpec as TweenSpec<String>).durationMillis)
+        assertEquals(150, stringSpec.durationMillis)
     }
 
     @Test
@@ -83,11 +83,10 @@ class MotionConversionsTest {
         val tweenSpec = spec.toTweenSpec<Dp>()
 
         assertTrue(tweenSpec is TweenSpec<Dp>)
-        val tween = tweenSpec as TweenSpec<Dp>
-        assertEquals(300, tween.durationMillis)
-        assertEquals(75, tween.delay)
+        assertEquals(300, tweenSpec.durationMillis)
+        assertEquals(75, tweenSpec.delay)
 
-        assertEquals(LinearOutSlowInEasing, tween.easing)
+        assertEquals(LinearOutSlowInEasing, tweenSpec.easing)
     }
 
     @Test
