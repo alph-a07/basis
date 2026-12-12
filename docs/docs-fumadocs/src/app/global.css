@@ -1,3 +1,51 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+@import '../styles/basis-theme.css';
+
+/*
+ * Theme bridge (M2): Fumadocs chrome colors resolve from the generated `--d-*` variables that
+ * `basis-theme` resolves (and contrast-enforces) for the docs intent — no hand-picked hexes.
+ * The `--d-*` values themselves switch under `.dark`, so one mapping serves both modes.
+ */
+@theme {
+  --color-fd-background: var(--d-color-surface-default);
+  --color-fd-foreground: var(--d-color-content-default);
+  --color-fd-muted: var(--d-color-surface-recessed);
+  --color-fd-muted-foreground: var(--d-color-content-muted);
+  --color-fd-popover: var(--d-color-surface-elevated);
+  --color-fd-popover-foreground: var(--d-color-content-default);
+  --color-fd-card: var(--d-color-surface-elevated);
+  --color-fd-card-foreground: var(--d-color-content-default);
+  --color-fd-border: var(--d-color-border-default);
+  --color-fd-primary: var(--d-color-surface-inverse);
+  --color-fd-primary-foreground: var(--d-color-content-inverse);
+  --color-fd-secondary: var(--d-color-surface-recessed);
+  --color-fd-secondary-foreground: var(--d-color-content-default);
+  --color-fd-accent: var(--d-color-surface-recessed);
+  --color-fd-accent-foreground: var(--d-color-content-default);
+  --color-fd-ring: var(--d-color-focus-ring);
+}
+
+.dark {
+  --color-fd-background: var(--d-color-surface-default);
+  --color-fd-foreground: var(--d-color-content-default);
+  --color-fd-muted: var(--d-color-surface-recessed);
+  --color-fd-muted-foreground: var(--d-color-content-muted);
+  --color-fd-popover: var(--d-color-surface-elevated);
+  --color-fd-popover-foreground: var(--d-color-content-default);
+  --color-fd-card: var(--d-color-surface-elevated);
+  --color-fd-card-foreground: var(--d-color-content-default);
+  --color-fd-border: var(--d-color-border-default);
+  --color-fd-primary: var(--d-color-surface-inverse);
+  --color-fd-primary-foreground: var(--d-color-content-inverse);
+  --color-fd-secondary: var(--d-color-surface-recessed);
+  --color-fd-secondary-foreground: var(--d-color-content-default);
+  --color-fd-accent: var(--d-color-surface-recessed);
+  --color-fd-accent-foreground: var(--d-color-content-default);
+  --color-fd-ring: var(--d-color-focus-ring);
+}
+
+:root {
+  --fd-layout-width: 1400px;
+}

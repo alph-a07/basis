@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "predev": "node scripts/generate-theme.mjs",
     "build": "next build",
-    "typecheck": "tsc --noEmit"
+    "prebuild": "node scripts/generate-theme.mjs",
+    "typecheck": "tsc --noEmit",
+    "check:theme": "node scripts/generate-theme.mjs && node scripts/check-theme-contrast.mjs"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
