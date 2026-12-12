@@ -15,24 +15,25 @@ import androidx.compose.ui.unit.dp
 import io.github.alph_a07.basis.components.annotation.BasisComponentDoc
 import io.github.alph_a07.basis.components.modifiers.basisSurface
 import io.github.alph_a07.basis.components.theme.BasisTheme
-import io.github.alph_a07.basis.components.theme.conversion.toComposeUniversalStyle
+import io.github.alph_a07.basis.components.theme.conversion.ComposedStyle
+import io.github.alph_a07.basis.components.theme.conversion.toComposedStyle
 import io.github.alph_a07.basis.components.theme.conversion.toDp
 import io.github.alph_a07.basis.components.theme.locals.LocalBasisContentColor
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentExtraPatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
-import io.github.alph_a07.basis.theme.resolution.component.resolveComponentStyle as resolveThemeComponentStyle
-import io.github.alph_a07.basis.theme.tokens.core.resolveIn
+import io.github.alph_a07.basis.theme.intent.controls.overrides.StateId
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
 
 /**
  * Renders a foundational surface container with semantic presentation styling.
  *
  * Coordinates corner shape, background fill, boundary border, elevation depth shadow, and
- * ambient [LocalBasisContentColor] for descendant content.
+ * ambient [LocalBasisContentColor] for descendant content. Styling comes from the pre-resolved
+ * component table compiled during theme resolution; this composable never re-runs rule resolution.
  *
  * @param modifier Composable [Modifier] applied to the outer container.
  * @param variant Semantic presentation variant defining surface and content styling.
- * @param shape Corner [Shape] conforming to the surface container.
+ * @param shape Corner [Shape] conforming to the surface container, or null to use the resolved
+ * radius (falling back to the default surface shape).
  * @param color Explicit background fill color overriding variant styling when specified.
  * @param contentColor Explicit content color overriding variant styling when specified.
  * @param border Boundary [BorderStroke] framing the perimeter of the surface container.
@@ -52,12 +53,13 @@ import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
             ") {\n" +
             "    BasicText(\"Elevated Surface\")\n" +
             "}",
+    states = [StateId.Default],
 )
 @Composable
 public fun BasisSurface(
     modifier: Modifier = Modifier,
     variant: SurfaceVariant = SurfaceVariant.Default,
-    shape: Shape = BasisSurfaceDefaults.shape(variant),
+    shape: Shape? = null,
     color: Color = Color.Unspecified,
     contentColor: Color = Color.Unspecified,
     border: BorderStroke? = null,
@@ -65,30 +67,19 @@ public fun BasisSurface(
     clip: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    val currentTheme = BasisTheme.current.theme
-    val overrides = BasisTheme.componentOverrides
+    val components = BasisTheme.components
+    val colors = BasisTheme.colors
+    val fontRegistry = BasisTheme.fontRegistry
     val resolvedStyle =
-        remember(variant, currentTheme, overrides) {
-            val style =
-                resolveThemeComponentStyle(
-                    id = ComponentId.Surface,
-                    variant = variant,
-                    overrides = overrides,
-                    theme = currentTheme,
-                )
-            val universal = style.universal.toComposeUniversalStyle(currentTheme)
-            val extra = style.extra as? ComponentExtraPatch.Surface
-
-            Pair(universal, extra)
+        remember(variant, components, colors, fontRegistry) {
+            components.lookup(ComponentId.Surface, variant)?.toComposedStyle(colors, fontRegistry) ?: ComposedStyle()
         }
-    val resolvedUniversal = resolvedStyle.first
-    val resolvedExtra = resolvedStyle.second
 
-    val surfaceColor = resolveSurfaceColor(color, variant, resolvedUniversal.surface)
-    val effectiveContentColor = resolveContentColor(contentColor, variant, resolvedUniversal.content)
-    val resolvedBorder = resolveBorder(border, variant, resolvedUniversal.border, resolvedExtra)
-    val depthSpec = resolveDepth(depth, variant, resolvedUniversal.depth, resolvedExtra)
-    val effectiveShape = resolveShape(shape, resolvedUniversal.radius)
+    val surfaceColor = resolveSurfaceColor(color, variant, resolvedStyle.surface)
+    val effectiveContentColor = resolveContentColor(contentColor, variant, resolvedStyle.content)
+    val resolvedBorder = resolveBorder(border, variant, resolvedStyle.border)
+    val depthSpec = resolveDepth(depth, variant, resolvedStyle.depth)
+    val effectiveShape = resolveShape(shape, variant, resolvedStyle.radius)
 
     CompositionLocalProvider(LocalBasisContentColor provides effectiveContentColor) {
         Box(
@@ -133,18 +124,12 @@ private fun resolveBorder(
     border: BorderStroke?,
     variant: SurfaceVariant,
     universal: Color?,
-    extra: ComponentExtraPatch.Surface?,
 ): BorderStroke? {
     if (border != null) {
         return border
     }
     if (universal != null) {
-        val width =
-            extra?.borderWidth?.let {
-                it.resolveIn(BasisTheme.current.theme.spacing).toDp()
-            } ?: 1.dp
-
-        return BorderStroke(width, universal)
+        return BorderStroke(1.dp, universal)
     }
 
     return BasisSurfaceDefaults.border(variant)
@@ -156,23 +141,20 @@ private fun resolveDepth(
     depth: DepthSpec?,
     variant: SurfaceVariant,
     universal: DepthSpec?,
-    extra: ComponentExtraPatch.Surface?,
-): DepthSpec? {
-    if (depth != null) {
-        return depth
+): DepthSpec? =
+    depth ?: universal ?: BasisSurfaceDefaults.depth(variant)
+
+@Composable
+@ReadOnlyComposable
+private fun resolveShape(shape: Shape?, variant: SurfaceVariant, radius: androidx.compose.ui.unit.Dp?): Shape {
+    if (shape != null) {
+        return shape
     }
-
-    return extra?.depth?.let { it.resolveIn(BasisTheme.current.theme.depth) }
-        ?: universal
-        ?: BasisSurfaceDefaults.depth(variant)
-}
-
-private fun resolveShape(shape: Shape, radius: androidx.compose.ui.unit.Dp?): Shape {
     if (radius != null) {
         return RoundedCornerShape(radius)
     }
 
-    return shape
+    return BasisSurfaceDefaults.shape(variant)
 }
 
 /**

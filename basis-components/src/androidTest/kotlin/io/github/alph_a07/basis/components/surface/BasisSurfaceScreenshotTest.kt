@@ -58,7 +58,7 @@ class BasisSurfaceScreenshotTest {
                         description =
                             "Boundary stroke configured via border to frame and delineate the surface canvas.",
                         tag = "surface_container",
-                        direction = ArrowDirection.Right,
+                        arrowDirection = ArrowDirection.Right,
                         param = "border",
                         optional = true,
                         type = AnatomyPartType.Arrow,
@@ -82,7 +82,7 @@ class BasisSurfaceScreenshotTest {
                         description =
                             "Drop shadow and ambient elevation configured via depth to convey surface hierarchy.",
                         tag = "surface_container",
-                        direction = ArrowDirection.Bottom,
+                        arrowDirection = ArrowDirection.Bottom,
                         param = "depth",
                         optional = true,
                         type = AnatomyPartType.Arrow,

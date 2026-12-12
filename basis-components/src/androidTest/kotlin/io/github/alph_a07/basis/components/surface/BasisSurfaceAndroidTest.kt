@@ -12,10 +12,9 @@ import io.github.alph_a07.basis.components.theme.locals.LocalBasisContentColor
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.ControlIntent
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
-import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverride
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentRule
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentStylePatch
-import io.github.alph_a07.basis.theme.intent.controls.overrides.UniversalStylePatch
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -106,18 +105,12 @@ class BasisSurfaceAndroidTest {
 
         val overrides =
             ComponentOverrides(
-                byComponent =
-                    mapOf(
-                        ComponentId.Surface to
-                            ComponentOverride(
-                                all =
-                                    ComponentStylePatch(
-                                        universal =
-                                            UniversalStylePatch(
-                                                content = ColorTokenPath.ContentInverse,
-                                            ),
-                                    ),
-                            ),
+                rules =
+                    listOf(
+                        ComponentRule(
+                            component = ComponentId.Surface,
+                            patch = ComponentStylePatch(content = ColorTokenPath.ContentInverse),
+                        ),
                     ),
             )
 
