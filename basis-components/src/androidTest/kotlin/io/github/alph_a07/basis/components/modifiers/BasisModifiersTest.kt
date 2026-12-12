@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -16,6 +18,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.isOn
@@ -25,6 +28,7 @@ import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import io.github.alph_a07.basis.components.theme.BasisTheme
 import io.github.alph_a07.basis.components.theme.locals.LocalBasisContentColor
@@ -98,7 +102,7 @@ class BasisModifiersTest {
     }
 
     @Test
-    fun basisMinTouchTarget_expandsSmallElementToMinimum48dp() {
+    fun basisMinTouchTarget_smallElement_visualLayoutUnchangedAt24dp() {
         composeRule.setContent {
             Box(
                 modifier =
@@ -109,9 +113,40 @@ class BasisModifiersTest {
             )
         }
 
+        // Hit bounds expand to 48.dp; the visual layout bounds stay exactly 24.dp.
+
         composeRule.onNodeWithTag("small-box")
-            .assertWidthIsEqualTo(48.dp)
-            .assertHeightIsEqualTo(48.dp)
+            .assertWidthIsEqualTo(24.dp)
+            .assertHeightIsEqualTo(24.dp)
+    }
+
+    @Test
+    fun basisMinTouchTarget_hitBoundsExpandBeyondVisualSize() {
+        var clicks = 0
+
+        composeRule.setContent {
+            BasisTheme(intent = BasisIntent(), useDarkTheme = false) {
+                Box(modifier = Modifier.size(48.dp)) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .align(Alignment.Center)
+                                .testTag("hit-box")
+                                .size(24.dp)
+                                .basisMinTouchTarget(24.dp)
+                                .basisClickable { clicks++ },
+                    )
+                }
+            }
+        }
+
+        // Visual bounds are 12.dp..36.dp inside the 48.dp parent. The point 10.dp above-left of
+        // the visual top-left is outside the visual box but inside the 48.dp hit bounds, and the
+        // explicit 24.dp call-site request must clamp up to the 48.dp floor for this to register.
+        composeRule.onNodeWithTag("hit-box")
+            .performTouchInput { click(Offset(-10.dp.toPx(), -10.dp.toPx())) }
+
+        assertEquals(1, clicks)
     }
 
     @Test
@@ -139,9 +174,11 @@ class BasisModifiersTest {
             }
         }
 
+        // The 56.dp theme constraint expands hit bounds only; visual layout stays 20.dp.
+
         composeRule.onNodeWithTag("constrained-box")
-            .assertWidthIsEqualTo(56.dp)
-            .assertHeightIsEqualTo(56.dp)
+            .assertWidthIsEqualTo(20.dp)
+            .assertHeightIsEqualTo(20.dp)
     }
 
     @Test
@@ -202,9 +239,12 @@ class BasisModifiersTest {
 
         assertEquals(1, clickCount)
 
+        // basisClickable's bundled touch-target floor expands hit bounds to 48.dp;
+        // the visual layout size stays exactly 32.dp.
+
         composeRule.onNodeWithTag("clickable-box")
-            .assertWidthIsEqualTo(48.dp)
-            .assertHeightIsEqualTo(48.dp)
+            .assertWidthIsEqualTo(32.dp)
+            .assertHeightIsEqualTo(32.dp)
     }
 
     @Test
