@@ -33,9 +33,7 @@ import io.github.alph_a07.basis.components.annotation.BasisModifierDoc
 import io.github.alph_a07.basis.components.theme.locals.LocalBasisContentColor
 import io.github.alph_a07.basis.components.theme.locals.LocalBasisTheme
 import io.github.alph_a07.basis.theme.intent.controls.overrides.Treatment
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
@@ -119,7 +117,6 @@ internal object BasisIndicationDefaults {
     val FocusStrokeWidth: Dp = 2.dp
     const val PRESS_IN_MS: Int = 45
     const val PRESS_OUT_MS: Int = 140
-    const val MIN_TAP_HOLD_MS: Long = 75L
     const val HOVER_IN_MS: Int = 60
     const val HOVER_OUT_MS: Int = 100
     const val FOCUS_IN_MS: Int = 80
@@ -151,9 +148,10 @@ private class BasisIndicationNode(
     private val bounded: Boolean,
 ) : Modifier.Node(), DrawModifierNode, CompositionLocalConsumerModifierNode {
 
-    private val hoverAlpha = Animatable(0f)
-    private val focusAlpha = Animatable(0f)
-    private val pressAlpha = Animatable(0f)
+    // Allocated lazily on first interaction of each channel, never eagerly at attach time.
+    private var hoverAlpha: Animatable<Float, AnimationVector1D>? = null
+    private var focusAlpha: Animatable<Float, AnimationVector1D>? = null
+    private var pressAlpha: Animatable<Float, AnimationVector1D>? = null
 
     private var pressAlphaJob: Job? = null
     private var hoverAlphaJob: Job? = null
@@ -163,6 +161,18 @@ private class BasisIndicationNode(
     private var cachedOutlineSize: Size = Size.Unspecified
     private var cachedOutlineLayoutDirection: LayoutDirection? = null
     private var cachedPath: Path? = null
+    private var cachedDensity: Float = Float.NaN
+    private var cachedHoverStroke: Stroke? = null
+    private var cachedFocusStroke: Stroke? = null
+
+    private fun hoverAlphaOrCreate(): Animatable<Float, AnimationVector1D> =
+        hoverAlpha ?: Animatable(0f).also { hoverAlpha = it }
+
+    private fun focusAlphaOrCreate(): Animatable<Float, AnimationVector1D> =
+        focusAlpha ?: Animatable(0f).also { focusAlpha = it }
+
+    private fun pressAlphaOrCreate(): Animatable<Float, AnimationVector1D> =
+        pressAlpha ?: Animatable(0f).also { pressAlpha = it }
 
     private val isReducedMotion: Boolean
         get() = currentValueOf(LocalBasisTheme)?.constraints?.motion?.preferReducedMotion == true
@@ -180,24 +190,20 @@ private class BasisIndicationNode(
             is PressInteraction -> handlePress(interaction)
 
             is HoverInteraction.Enter ->
-                launchAlphaAnimation(
-                    hoverAlpha,
+                launchHoverAnimation(
                     BasisIndicationDefaults.HOVERED_ALPHA,
                     BasisIndicationDefaults.HOVER_IN_MS,
                 )
 
-            is HoverInteraction.Exit ->
-                launchAlphaAnimation(hoverAlpha, 0f, BasisIndicationDefaults.HOVER_OUT_MS)
+            is HoverInteraction.Exit -> launchHoverAnimation(0f, BasisIndicationDefaults.HOVER_OUT_MS)
 
             is FocusInteraction.Focus ->
-                launchAlphaAnimation(
-                    focusAlpha,
+                launchFocusAnimation(
                     BasisIndicationDefaults.FOCUSED_ALPHA,
                     BasisIndicationDefaults.FOCUS_IN_MS,
                 )
 
-            is FocusInteraction.Unfocus ->
-                launchAlphaAnimation(focusAlpha, 0f, BasisIndicationDefaults.FOCUS_OUT_MS)
+            is FocusInteraction.Unfocus -> launchFocusAnimation(0f, BasisIndicationDefaults.FOCUS_OUT_MS)
         }
     }
 
@@ -209,45 +215,23 @@ private class BasisIndicationNode(
                 pressAlphaJob =
                     coroutineScope.launch {
                         animateAlpha(
-                            animatable = pressAlpha,
+                            animatable = pressAlphaOrCreate(),
                             targetAlpha = BasisIndicationDefaults.PRESSED_ALPHA,
                             duration = BasisIndicationDefaults.PRESS_IN_MS,
                         )
                     }
             }
 
-            is PressInteraction.Release -> {
-                val currentJob = pressAlphaJob
-
-                pressAlphaJob =
-                    coroutineScope.launch {
-                        currentJob?.join()
-
-                        if (pressAlpha.value < BasisIndicationDefaults.PRESSED_ALPHA) {
-                            animateAlpha(
-                                animatable = pressAlpha,
-                                targetAlpha = BasisIndicationDefaults.PRESSED_ALPHA,
-                                duration = BasisIndicationDefaults.PRESS_IN_MS,
-                            )
-                        }
-
-                        delay(BasisIndicationDefaults.MIN_TAP_HOLD_MS.milliseconds)
-
-                        animateAlpha(
-                            animatable = pressAlpha,
-                            targetAlpha = 0f,
-                            duration = BasisIndicationDefaults.PRESS_OUT_MS,
-                        )
-                    }
-            }
-
-            is PressInteraction.Cancel -> {
+            is PressInteraction.Release, is PressInteraction.Cancel -> {
+                // Release immediately from the current alpha: no join, no hold delay.
                 pressAlphaJob?.cancel()
 
+                val target = pressAlphaOrCreate()
+
                 pressAlphaJob =
                     coroutineScope.launch {
                         animateAlpha(
-                            animatable = pressAlpha,
+                            animatable = target,
                             targetAlpha = 0f,
                             duration = BasisIndicationDefaults.PRESS_OUT_MS,
                         )
@@ -256,24 +240,26 @@ private class BasisIndicationNode(
         }
     }
 
-    private fun launchAlphaAnimation(
-        animatable: Animatable<Float, AnimationVector1D>,
+    private fun launchHoverAnimation(
         targetAlpha: Float,
         duration: Int,
     ) {
-        when (animatable) {
-            hoverAlpha -> {
-                hoverAlphaJob?.cancel()
+        hoverAlphaJob?.cancel()
 
-                hoverAlphaJob = coroutineScope.launch { animateAlpha(animatable, targetAlpha, duration) }
-            }
+        val target = hoverAlphaOrCreate()
 
-            focusAlpha -> {
-                focusAlphaJob?.cancel()
+        hoverAlphaJob = coroutineScope.launch { animateAlpha(target, targetAlpha, duration) }
+    }
 
-                focusAlphaJob = coroutineScope.launch { animateAlpha(animatable, targetAlpha, duration) }
-            }
-        }
+    private fun launchFocusAnimation(
+        targetAlpha: Float,
+        duration: Int,
+    ) {
+        focusAlphaJob?.cancel()
+
+        val target = focusAlphaOrCreate()
+
+        focusAlphaJob = coroutineScope.launch { animateAlpha(target, targetAlpha, duration) }
     }
 
     private suspend fun animateAlpha(
@@ -295,11 +281,11 @@ private class BasisIndicationNode(
         }
     }
 
-    private fun resolveIndicationColor(): Color {
+    private fun resolveIndicationColor(
+        ambient: io.github.alph_a07.basis.components.theme.BasisThemeAmbient?,
+        ambientContent: Color,
+    ): Color {
         if (color.isSpecified) return color
-
-        val ambient = currentValueOf(LocalBasisTheme)
-        val ambientContent = currentValueOf(LocalBasisContentColor)
 
         return when (treatment) {
             Treatment.Inverse -> ambient?.colors?.content?.inverse ?: Color.White
@@ -384,20 +370,45 @@ private class BasisIndicationNode(
         }
     }
 
+    private fun ContentDrawScope.hoverStroke(): Stroke {
+        if (cachedDensity != density) {
+            cachedDensity = density
+            cachedHoverStroke = null
+
+            cachedFocusStroke = null
+        }
+
+        return cachedHoverStroke
+            ?: Stroke(width = BasisIndicationDefaults.HoverStrokeWidth.toPx()).also { cachedHoverStroke = it }
+    }
+
+    private fun ContentDrawScope.focusStroke(): Stroke {
+        if (cachedDensity != density) {
+            cachedDensity = density
+            cachedHoverStroke = null
+
+            cachedFocusStroke = null
+        }
+
+        return cachedFocusStroke
+            ?: Stroke(width = BasisIndicationDefaults.FocusStrokeWidth.toPx()).also { cachedFocusStroke = it }
+    }
+
     override fun ContentDrawScope.draw() {
         drawContent()
 
-        val pAlpha = pressAlpha.value
-        val hAlpha = hoverAlpha.value
-        val fAlpha = focusAlpha.value
+        val pAlpha = pressAlpha?.value ?: 0f
+        val hAlpha = hoverAlpha?.value ?: 0f
+        val fAlpha = focusAlpha?.value ?: 0f
 
         if (pAlpha <= 0f && hAlpha <= 0f && fAlpha <= 0f) return
 
         val outline = obtainOutline()
 
         withIndicationClip(outline) {
-            val resolvedColor = resolveIndicationColor()
+            // One ambient read per draw pass, shared by color resolution and the focus ring.
             val ambient = currentValueOf(LocalBasisTheme)
+            val resolvedColor = resolveIndicationColor(ambient, currentValueOf(LocalBasisContentColor))
 
             if (pAlpha > 0f) {
                 val fillColor = resolvedColor.copy(alpha = pAlpha)
@@ -410,25 +421,25 @@ private class BasisIndicationNode(
             }
 
             if (hAlpha > 0f) {
-                val strokePx = BasisIndicationDefaults.HoverStrokeWidth.toPx()
                 val hoverColor = resolvedColor.copy(alpha = hAlpha)
+                val stroke = hoverStroke()
 
                 if (outline != null) {
-                    drawOutline(outline = outline, color = hoverColor, style = Stroke(width = strokePx))
+                    drawOutline(outline = outline, color = hoverColor, style = stroke)
                 } else {
-                    drawRect(color = hoverColor, style = Stroke(width = strokePx))
+                    drawRect(color = hoverColor, style = stroke)
                 }
             }
 
             if (fAlpha > 0f) {
-                val strokePx = BasisIndicationDefaults.FocusStrokeWidth.toPx()
                 val focusBaseColor = ambient?.colors?.focus?.ring ?: resolvedColor
                 val focusColor = focusBaseColor.copy(alpha = fAlpha)
+                val stroke = focusStroke()
 
                 if (outline != null) {
-                    drawOutline(outline = outline, color = focusColor, style = Stroke(width = strokePx))
+                    drawOutline(outline = outline, color = focusColor, style = stroke)
                 } else {
-                    drawRect(color = focusColor, style = Stroke(width = strokePx))
+                    drawRect(color = focusColor, style = stroke)
                 }
             }
         }
