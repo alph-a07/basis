@@ -2,6 +2,7 @@ package io.github.alph_a07.basis.theme.resolution.base
 
 import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.core.format.formatDeterministic
+import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.resolution.ResolutionContext
 import io.github.alph_a07.basis.theme.resolution.ThemeDraft
 import io.github.alph_a07.basis.theme.resolution.constants.NEUTRAL_HUE_DEGREES
@@ -64,6 +65,7 @@ internal object BaseStage {
                 motion = tables.motion,
                 neutralHue = neutralHue,
                 brandTints = brandTints,
+                constraints = context.normalized.control?.constraints ?: ConstraintsControl(),
             )
     }
 

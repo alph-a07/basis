@@ -1,8 +1,10 @@
 package io.github.alph_a07.basis.theme.resolution
 
 import io.github.alph_a07.basis.theme.core.ThemeMode
+import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.resolution.identity.BrandTints
 import io.github.alph_a07.basis.theme.tokens.color.ColorTokens
+import io.github.alph_a07.basis.theme.tokens.components.ResolvedComponentTable
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
 import io.github.alph_a07.basis.theme.tokens.motion.MotionTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthTokens
@@ -27,6 +29,8 @@ import io.github.alph_a07.basis.theme.tokens.typography.TypographyTokens
  * @property motion Motion purposes after duration scaling.
  * @property neutralHue Mode-specific synthesized neutral hue in OKLCH degrees.
  * @property brandTints Mode-specific brand tint strengths applied during color derivation.
+ * @property components Pre-compiled component styles, filled by the component stage.
+ * @property constraints Hard constraints carried through to the emitted theme.
  */
 internal data class ThemeDraft(
     val mode: ThemeMode,
@@ -39,6 +43,8 @@ internal data class ThemeDraft(
     val motion: MotionTokens,
     val neutralHue: Float = 0f,
     val brandTints: BrandTints? = null,
+    val components: ResolvedComponentTable = ResolvedComponentTable(),
+    val constraints: ConstraintsControl = ConstraintsControl(),
 ) {
     /** Freezes this draft tree into the emitted theme for its mode. */
     fun toResolvedTheme(): ResolvedTheme = ResolvedTheme(
@@ -50,5 +56,7 @@ internal data class ThemeDraft(
         depth = depth,
         size = size,
         motion = motion,
+        components = components,
+        constraints = constraints,
     )
 }
