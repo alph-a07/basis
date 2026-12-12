@@ -1,0 +1,12 @@
+# Next.js build output
+.next/
+out/
+
+# Generated docs content (scripts/generate-reference.mjs)
+content/docs/components/
+
+# Generated Basis theme CSS (scripts/generate-theme.mjs)
+src/styles/basis-theme.css
+
+next-env.d.ts
+*.tsbuildinfo
