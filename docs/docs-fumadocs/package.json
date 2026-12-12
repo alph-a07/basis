@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "predev": "node scripts/generate-theme.mjs",
+    "predev": "node scripts/generate-theme.mjs && node scripts/generate-reference.mjs",
     "build": "next build",
-    "prebuild": "node scripts/generate-theme.mjs",
+    "prebuild": "node scripts/generate-theme.mjs && node scripts/generate-reference.mjs",
+    "generate:reference": "node scripts/generate-reference.mjs",
     "typecheck": "tsc --noEmit",
+    "test": "node scripts/generate-reference.test.mjs",
     "check:theme": "node scripts/generate-theme.mjs && node scripts/check-theme-contrast.mjs"
   },
   "devDependencies": {
