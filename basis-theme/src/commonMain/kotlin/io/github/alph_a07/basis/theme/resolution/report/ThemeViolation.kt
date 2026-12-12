@@ -22,3 +22,22 @@ public data class ThemeViolation(
 public fun ResolutionReport.violations(): List<ThemeViolation> = entries
     .filter { it.status == ReportStatus.Rejected }
     .map { ThemeViolation(path = it.path, message = it.message) }
+
+/**
+ * Fails when this report carries any [ReportStatus.ContrastViolation] entry.
+ *
+ * Intended for CI gates and tests that must not ship a dual-pinned component pair below its
+ * contrast floor.
+ *
+ * @throws IllegalStateException When at least one contrast violation is present; the message
+ * lists every violating path with its achieved and requested ratios.
+ */
+public fun ResolutionReport.assertNoContrastViolations() {
+    val violations = entries.filter { it.status == ReportStatus.ContrastViolation }
+    check(violations.isEmpty()) {
+        "Contrast violations present: " +
+            violations.joinToString("; ") { violation ->
+                "${violation.path} achieved ${violation.enforced} below floor ${violation.requested}"
+            }
+    }
+}

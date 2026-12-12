@@ -62,6 +62,9 @@ public enum class ReportStatus {
     /** Dropped with a reason, e.g. unknown path or invalid color. */
     Rejected,
 
+    /** Dual-pinned component contrast pair below its floor; neither side may move. */
+    ContrastViolation,
+
     /** No input present; the stage filled a default. */
     Absent,
 }

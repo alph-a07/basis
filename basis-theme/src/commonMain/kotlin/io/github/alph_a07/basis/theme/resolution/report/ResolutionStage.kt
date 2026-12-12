@@ -32,6 +32,12 @@ public enum class ResolutionStage {
     /** Hard-constraint enforcement. */
     Enforce,
 
+    /** Component rule compilation into the resolved component table. */
+    Component,
+
+    /** Component foreground/background contrast enforcement. */
+    ComponentContrast,
+
     /** Final emit. */
     Emit,
 }
