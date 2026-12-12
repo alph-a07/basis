@@ -4,6 +4,10 @@ out/
 
 # Generated docs content (scripts/generate-reference.mjs)
 content/docs/components/
+content/docs/modifiers/
+content/docs/tokens.mdx
+content/docs/intent.mdx
+content/docs/patch-vocabulary.mdx
 
 # Generated Basis theme CSS (scripts/generate-theme.mjs)
 src/styles/basis-theme.css

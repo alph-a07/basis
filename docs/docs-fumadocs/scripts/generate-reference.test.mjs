@@ -1,6 +1,6 @@
 /**
  * Generator test: builds the reference pages into a temp directory from the real
- * `docs/docs-data/components.json`, asserts the surface page snapshot facts, and verifies the
+ * `docs/docs-data/*.json` files, asserts generated page facts, and verifies the
  * missing-sidecar failure mode.
  */
 import assert from 'node:assert/strict';
@@ -17,10 +17,11 @@ const sidecarsDir = path.resolve(__dirname, '../../docs-model/sidecars');
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'basis-reference-'));
 try {
-  const pageIds = generateReference({ dataDir, outDir: tmpDir, sidecarsDir });
-  assert.deepEqual(pageIds, ['surface']);
+  const generated = generateReference({ dataDir, outDir: tmpDir, sidecarsDir });
+  assert.deepEqual(generated.components, ['surface']);
+  assert.equal(generated.modifiers.length, 13);
 
-  const page = fs.readFileSync(path.join(tmpDir, 'surface.mdx'), 'utf-8');
+  const page = fs.readFileSync(path.join(tmpDir, 'components', 'surface.mdx'), 'utf-8');
   assert.match(page, /title: "BasisSurface"/);
   assert.match(page, /import \{ ApiTable \} from '@\/components\/reference\/ApiTable';/);
   assert.match(page, /"name":"variant"/);
@@ -28,14 +29,28 @@ try {
   assert.match(page, /<Sample id=\{"annotation_surface"\} \/>/);
   assert.match(page, /## Accessibility/);
 
-  const meta = JSON.parse(fs.readFileSync(path.join(tmpDir, 'meta.json'), 'utf-8'));
+  const meta = JSON.parse(fs.readFileSync(path.join(tmpDir, 'components', 'meta.json'), 'utf-8'));
   assert.deepEqual(meta.pages, ['surface']);
 
-  // Missing-sidecar failure mode: every implemented component needs a sidecar.
+  const modifierPage = fs.readFileSync(path.join(tmpDir, 'modifiers', 'basis-border.mdx'), 'utf-8');
+  assert.match(modifierPage, /title: "basisBorder"/);
+  assert.match(modifierPage, /<Sample id=\{"annotation_basis_border"\} \/>/);
+
+  const tokensPage = fs.readFileSync(path.join(tmpDir, 'tokens.mdx'), 'utf-8');
+  assert.match(tokensPage, /"path":"color\.surface\.default"/);
+
+  const intentPage = fs.readFileSync(path.join(tmpDir, 'intent.mdx'), 'utf-8');
+  assert.match(intentPage, /## mood presets/);
+  assert.match(intentPage, /"name":"brandColor"/);
+
+  const patchPage = fs.readFileSync(path.join(tmpDir, 'patch-vocabulary.mdx'), 'utf-8');
+  assert.match(patchPage, /"name":"surface"/);
+
+  // Missing-sidecar failure mode: every implemented entry needs a sidecar.
   const emptySidecars = fs.mkdtempSync(path.join(os.tmpdir(), 'basis-sidecars-'));
   assert.throws(
     () => generateReference({ dataDir, outDir: path.join(tmpDir, 'x'), sidecarsDir: emptySidecars }),
-    /Missing sidecar\(s\) for implemented component\(s\): surface/,
+    /Missing sidecar\(s\) for implemented entries: surface, /,
   );
 
   // Prose escaping: bracketed KDoc references must not become MDX links.
