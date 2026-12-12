@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.text.font.FontFamily
+import io.github.alph_a07.basis.components.theme.conversion.toBasisColorLocals
 import io.github.alph_a07.basis.components.theme.font.FontFamilyRegistry
 import io.github.alph_a07.basis.components.theme.font.fontRegistry
 import io.github.alph_a07.basis.components.theme.locals.BasisColorLocals
@@ -72,7 +73,11 @@ class BasisThemeTest {
 
         assertNotNull(ambient)
         assertNotNull(pair.light)
-        assertEquals(ambient.theme.mode, pair.light!!.mode, "Light mode must be selected when useDarkTheme = false")
+        assertEquals(
+            pair.light!!.color.toBasisColorLocals(),
+            ambient.colors,
+            "Light tree must be selected when useDarkTheme = false",
+        )
     }
 
     @Test
@@ -88,7 +93,11 @@ class BasisThemeTest {
 
         assertNotNull(ambient)
         assertNotNull(pair.dark)
-        assertEquals(ambient.theme.mode, pair.dark!!.mode, "Dark mode must be selected when useDarkTheme = true")
+        assertEquals(
+            pair.dark!!.color.toBasisColorLocals(),
+            ambient.colors,
+            "Dark tree must be selected when useDarkTheme = true",
+        )
     }
 
     @Test
@@ -123,7 +132,11 @@ class BasisThemeTest {
         }
 
         assertNotNull(ambient)
-        assertEquals(ThemeMode.Light, ambient.theme.mode, "Must fallback to Light when dark is not available")
+        assertEquals(
+            pair.light!!.color.toBasisColorLocals(),
+            ambient.colors,
+            "Must fallback to Light when dark is not available",
+        )
     }
 
     @Test
@@ -145,45 +158,39 @@ class BasisThemeTest {
         }
 
         assertNotNull(ambient)
-        assertEquals(ThemeMode.Dark, ambient.theme.mode, "Must fallback to Dark when light is not available")
+        assertEquals(
+            pair.dark!!.color.toBasisColorLocals(),
+            ambient.colors,
+            "Must fallback to Dark when light is not available",
+        )
     }
 
     @Test
     fun basisTheme_withReport_exposesDiagnostics() {
         val pair = resolve(BasisIntent())
-        var ambient: BasisThemeAmbient? = null
         var accessorReport: ResolutionReport? = null
 
         composeRule.setContent {
             BasisTheme(theme = pair.light!!, report = pair.report) {
-                ambient = BasisTheme.current
-
-                accessorReport = BasisTheme.report
+                accessorReport = BasisTheme.diagnostics?.report
             }
         }
 
-        assertNotNull(ambient)
-        assertNotNull(ambient.report, "Report must be forwarded when provided")
-        assertEquals(pair.report, accessorReport, "BasisTheme.report must expose the forwarded diagnostics")
+        assertEquals(pair.report, accessorReport, "Diagnostics must expose the forwarded report")
     }
 
     @Test
     fun basisTheme_withoutReport_reportIsNull() {
         val pair = resolve(BasisIntent())
-        var ambient: BasisThemeAmbient? = null
         var accessorReport: ResolutionReport? = pair.report
 
         composeRule.setContent {
             BasisTheme(theme = pair.light!!) {
-                ambient = BasisTheme.current
-
-                accessorReport = BasisTheme.report
+                accessorReport = BasisTheme.diagnostics?.report
             }
         }
 
-        assertNotNull(ambient)
-        assertEquals(null, ambient.report, "Report must be null when not passed through")
-        assertEquals(null, accessorReport, "BasisTheme.report must be null when not provided")
+        assertEquals(null, accessorReport, "Diagnostics report must be null when not provided")
     }
 
     @Test
@@ -193,7 +200,7 @@ class BasisThemeTest {
 
         composeRule.setContent {
             BasisTheme(pair = pair, useDarkTheme = false) {
-                reportedViaAccessor = BasisTheme.report
+                reportedViaAccessor = BasisTheme.diagnostics?.report
             }
         }
 
@@ -204,25 +211,27 @@ class BasisThemeTest {
     @Test
     fun nestedBasisTheme_replacesAmbientForSubtree() {
         val pair = resolve(BasisIntent())
-        var outerModeBefore: ThemeMode? = null
-        var innerMode: ThemeMode? = null
-        var outerModeAfter: ThemeMode? = null
+        var outerColorsBefore: BasisColorLocals? = null
+        var innerColors: BasisColorLocals? = null
+        var outerColorsAfter: BasisColorLocals? = null
 
         composeRule.setContent {
             BasisTheme(theme = pair.light!!) {
-                outerModeBefore = BasisTheme.current.theme.mode
+                outerColorsBefore = BasisTheme.current.colors
 
                 BasisTheme(theme = pair.dark!!) {
-                    innerMode = BasisTheme.current.theme.mode
+                    innerColors = BasisTheme.current.colors
                 }
 
-                outerModeAfter = BasisTheme.current.theme.mode
+                outerColorsAfter = BasisTheme.current.colors
             }
         }
 
-        assertEquals(pair.light!!.mode, outerModeBefore, "Outer ambient must be light before inner block")
-        assertEquals(pair.dark!!.mode, innerMode, "Inner ambient must be replaced by dark")
-        assertEquals(pair.light!!.mode, outerModeAfter, "Outer ambient must remain light after inner block")
+        val lightColors = pair.light!!.color.toBasisColorLocals()
+        val darkColors = pair.dark!!.color.toBasisColorLocals()
+        assertEquals(lightColors, outerColorsBefore, "Outer ambient must be light before inner block")
+        assertEquals(darkColors, innerColors, "Inner ambient must be replaced by dark")
+        assertEquals(lightColors, outerColorsAfter, "Outer ambient must remain light after inner block")
     }
 
     @Test
