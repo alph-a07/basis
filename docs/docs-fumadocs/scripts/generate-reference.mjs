@@ -34,7 +34,7 @@ export function findMissingSidecars(entries, sidecarsDir) {
   return entries.filter((entry) => entry.kind === 'component' || entry.kind === 'modifier').filter((entry) => !sidecarExists(entry, sidecarsDir)).map((entry) => entry.id);
 }
 
-export function buildEntryPage(entry, sample) {
+export function buildEntryPage(entry, sample, patchDoc) {
   const lines = [];
   lines.push('---');
   lines.push(`title: ${JSON.stringify(entry.name)}`);
@@ -42,7 +42,37 @@ export function buildEntryPage(entry, sample) {
   lines.push('---');
   lines.push('');
   lines.push("import { ApiTable } from '@/components/reference/ApiTable';");
+
+  const lifecycle = entry.lifecycle ?? {};
+  const deprecatedReason =
+    typeof lifecycle.deprecated === 'string' && lifecycle.deprecated ? lifecycle.deprecated : null;
+  const isDeprecated = deprecatedReason !== null || lifecycle.status === 'deprecated';
+  if (lifecycle.addedIn || isDeprecated) {
+    lines.push("import { DeprecatedBadge, SinceBadge } from '@/components/reference/Badges';");
+  }
+  const variants = entry.overview?.variants ?? [];
+  const states = entry.overview?.states ?? [];
+  if (variants.length > 0) {
+    lines.push("import { VariantsMatrix } from '@/components/reference/VariantsMatrix';");
+  }
+  if (states.length > 0) {
+    lines.push("import { StatesList } from '@/components/reference/StatesList';");
+  }
+  const overrideFields = entry.overrides?.fields ?? [];
+  if (overrideFields.length > 0) {
+    lines.push("import { OverridesTable } from '@/components/reference/OverridesTable';");
+  }
   lines.push('');
+
+  if (lifecycle.addedIn) {
+    lines.push(`<SinceBadge version={${JSON.stringify(lifecycle.addedIn)}} />`);
+  }
+  if (isDeprecated) {
+    lines.push(`<DeprecatedBadge${deprecatedReason ? ` reason={${JSON.stringify(deprecatedReason)}}` : ''} />`);
+  }
+  if (lifecycle.addedIn || isDeprecated) {
+    lines.push('');
+  }
   lines.push('## Overview');
   lines.push('');
   lines.push(escapeMdxProse(entry.description ?? entry.summary ?? ''));
@@ -59,15 +89,35 @@ export function buildEntryPage(entry, sample) {
     lines.push('');
   }
 
-  const fields = entry.overrides?.fields ?? [];
-  if (fields.length > 0) {
+  if (variants.length > 0) {
+    lines.push('## Variants');
+    lines.push('');
+    lines.push(
+      `<VariantsMatrix variants={${JSON.stringify(variants)}} states={${JSON.stringify(states)}} matrix={${JSON.stringify(entry.overrides?.matrix ?? [])}} />`,
+    );
+    lines.push('');
+  }
+
+  if (states.length > 0) {
+    lines.push('## States');
+    lines.push('');
+    lines.push(`<StatesList states={${JSON.stringify(states)}} />`);
+    lines.push('');
+  }
+
+  if (overrideFields.length > 0) {
+    const patchFieldsByName = new Map((patchDoc?.fields ?? []).map((field) => [field.name, field]));
+    const enrichedFields = overrideFields.map((name) => {
+      const patchField = patchFieldsByName.get(name);
+      return {
+        name,
+        type: patchField?.pathType ? `${patchField.type} (${patchField.pathType})` : (patchField?.type ?? 'tokenPath'),
+        summary: patchField?.summary ?? null,
+      };
+    });
     lines.push('## Overridable Tokens');
     lines.push('');
-    lines.push('Token families this entry consumes through `BasisTheme`, overridable via intent:');
-    lines.push('');
-    for (const field of fields) {
-      lines.push(`- \`${field}\``);
-    }
+    lines.push(`<OverridesTable fields={${JSON.stringify(enrichedFields)}} />`);
     lines.push('');
   }
 
@@ -262,7 +312,7 @@ export function generateReference({ dataDir, outDir, sidecarsDir }) {
     const entryDir = path.join(outDir, folder);
     fs.mkdirSync(entryDir, { recursive: true });
     const sample = samples.find((candidate) => candidate.owningComponent === entry.id);
-    fs.writeFileSync(path.join(entryDir, `${entry.id}.mdx`), buildEntryPage(entry, sample), 'utf-8');
+    fs.writeFileSync(path.join(entryDir, `${entry.id}.mdx`), buildEntryPage(entry, sample, patchDoc), 'utf-8');
     generated[folder].push(entry.id);
   }
 

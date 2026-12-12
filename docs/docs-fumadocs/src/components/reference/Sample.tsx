@@ -18,6 +18,26 @@ interface SampleEntry {
 const samples = samplesData.samples as SampleEntry[];
 const byId = new Map(samples.map((sample) => [sample.id, sample]));
 
+/**
+ * Keeps only imports the sample source actually references (plus wildcards), so the rendered
+ * snippet is not buried under the source file's full import block. Copying still yields a
+ * self-contained snippet.
+ */
+function referencedImports(imports: string[], source: string): string[] {
+  return imports.filter((line) => {
+    const match = /^\s*import\s+([\w.]+)(?:\s+as\s+\w+)?\s*$/.exec(line);
+    if (!match) {
+      return true;
+    }
+    const path = match[1];
+    if (path.endsWith('.*')) {
+      return true;
+    }
+    const simpleName = path.split('.').pop() ?? path;
+    return source.includes(simpleName);
+  });
+}
+
 export function Sample({ id }: { id: string }) {
   const sample = byId.get(id);
   if (!sample) {
@@ -26,9 +46,8 @@ export function Sample({ id }: { id: string }) {
     );
   }
 
-  const code = [...(sample.imports ?? []), ...(sample.imports?.length ? ['', sample.source] : [sample.source])].join(
-    '\n',
-  );
+  const imports = referencedImports(sample.imports ?? [], sample.source);
+  const code = [...imports, ...(imports.length ? ['', sample.source] : [sample.source])].join('\n');
 
   return (
     <figure className="my-4">

@@ -5,6 +5,8 @@
  * embeds the `signatures` array from `docs/docs-data/components.json` verbatim — this component
  * never hardcodes parameter facts.
  */
+import { DeprecatedBadge, SinceBadge } from './Badges';
+import { KdocText } from './KdocText';
 
 export interface ApiParameter {
   name: string;
@@ -12,6 +14,8 @@ export interface ApiParameter {
   defaultValue?: string | null;
   description?: string | null;
   optional?: boolean;
+  since?: string | null;
+  deprecated?: string | null;
 }
 
 export interface ApiSignature {
@@ -34,7 +38,19 @@ function ParameterRows({ parameters }: { parameters: ApiParameter[] }) {
           <td className="px-3 py-2 font-mono text-[0.85em] whitespace-nowrap text-fd-muted-foreground">
             {param.defaultValue ?? '—'}
           </td>
-          <td className="px-3 py-2 text-fd-muted-foreground">{param.description ?? ''}</td>
+          <td className="px-3 py-2 text-fd-muted-foreground">
+            {param.description ? <KdocText text={param.description} /> : ''}
+            {param.since ? (
+              <span className="ml-2 align-middle">
+                <SinceBadge version={param.since} />
+              </span>
+            ) : null}
+            {param.deprecated ? (
+              <span className="ml-2 align-middle">
+                <DeprecatedBadge reason={typeof param.deprecated === 'string' && param.deprecated !== 'true' ? param.deprecated : null} />
+              </span>
+            ) : null}
+          </td>
         </tr>
       ))}
     </>

@@ -4,12 +4,16 @@
  * (colors, type roles, motion specs) are shown as compact JSON.
  */
 
+import { DeprecatedBadge, SinceBadge } from './Badges';
+
 export interface TokenEntry {
   path: string;
   family?: string;
   valueType?: string;
   defaultLight?: unknown;
   defaultDark?: unknown;
+  since?: string;
+  deprecated?: string;
 }
 
 function formatValue(value: unknown): string {
@@ -38,7 +42,19 @@ export function TokensTable({ tokens }: { tokens: TokenEntry[] }) {
         <tbody>
           {tokens.map((token) => (
             <tr key={token.path} className="border-t border-fd-border align-top">
-              <td className="px-3 py-2 font-mono text-[0.85em] whitespace-nowrap text-fd-foreground">{token.path}</td>
+              <td className="px-3 py-2 font-mono text-[0.85em] whitespace-nowrap text-fd-foreground">
+                {token.path}
+                {token.since ? (
+                  <span className="ml-2 align-middle">
+                    <SinceBadge version={token.since} />
+                  </span>
+                ) : null}
+                {token.deprecated ? (
+                  <span className="ml-2 align-middle">
+                    <DeprecatedBadge reason={token.deprecated} />
+                  </span>
+                ) : null}
+              </td>
               <td className="px-3 py-2 font-mono text-[0.85em] whitespace-nowrap text-fd-muted-foreground">
                 {token.family ?? '—'}
               </td>

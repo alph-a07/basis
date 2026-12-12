@@ -27,6 +27,13 @@ try {
   assert.match(page, /"name":"variant"/);
   assert.match(page, /"type":"SurfaceVariant"/);
   assert.match(page, /<Sample id=\{"annotation_surface"\} \/>/);
+  assert.match(page, /<SinceBadge version=\{"0\.1\.0"\} \/>/);
+  assert.match(page, /## Variants/);
+  assert.match(page, /<VariantsMatrix/);
+  assert.match(page, /## States/);
+  assert.match(page, /<StatesList/);
+  assert.match(page, /## Overridable Tokens/);
+  assert.match(page, /<OverridesTable/);
   assert.match(page, /## Accessibility/);
 
   const meta = JSON.parse(fs.readFileSync(path.join(tmpDir, 'components', 'meta.json'), 'utf-8'));
