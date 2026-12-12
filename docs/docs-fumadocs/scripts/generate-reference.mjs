@@ -24,7 +24,7 @@ export function findMissingSidecars(components, sidecarsDir) {
     .filter((id) => !fs.existsSync(path.join(sidecarsDir, `${id}.sidecar.mdx`)));
 }
 
-export function buildComponentPage(component) {
+export function buildComponentPage(component, sample) {
   const lines = [];
   lines.push('---');
   lines.push(`title: ${JSON.stringify(component.name)}`);
@@ -41,6 +41,13 @@ export function buildComponentPage(component) {
   lines.push('');
   lines.push(`<ApiTable signatures={${JSON.stringify(component.api?.signatures ?? [])}} />`);
   lines.push('');
+
+  if (sample) {
+    lines.push('## Sample');
+    lines.push('');
+    lines.push(`<Sample id={${JSON.stringify(sample.id)}} />`);
+    lines.push('');
+  }
 
   const fields = component.overrides?.fields ?? [];
   if (fields.length > 0) {
@@ -77,6 +84,7 @@ export function buildComponentPage(component) {
 
 export function generateReference({ dataDir, outDir, sidecarsDir }) {
   const componentsDoc = JSON.parse(fs.readFileSync(path.join(dataDir, 'components.json'), 'utf-8'));
+  const samplesDoc = JSON.parse(fs.readFileSync(path.join(dataDir, 'samples.json'), 'utf-8'));
 
   const missingSidecars = findMissingSidecars(componentsDoc.components, sidecarsDir);
   if (missingSidecars.length > 0) {
@@ -93,7 +101,8 @@ export function generateReference({ dataDir, outDir, sidecarsDir }) {
     if (component.kind !== 'component') {
       continue;
     }
-    fs.writeFileSync(path.join(outDir, `${component.id}.mdx`), buildComponentPage(component), 'utf-8');
+    const sample = (samplesDoc.samples ?? []).find((entry) => entry.owningComponent === component.id);
+    fs.writeFileSync(path.join(outDir, `${component.id}.mdx`), buildComponentPage(component, sample), 'utf-8');
     pageIds.push(component.id);
   }
 

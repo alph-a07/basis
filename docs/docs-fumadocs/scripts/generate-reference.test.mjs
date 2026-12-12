@@ -25,6 +25,7 @@ try {
   assert.match(page, /import \{ ApiTable \} from '@\/components\/reference\/ApiTable';/);
   assert.match(page, /"name":"variant"/);
   assert.match(page, /"type":"SurfaceVariant"/);
+  assert.match(page, /<Sample id="annotation_surface" \/>/);
   assert.match(page, /## Accessibility/);
 
   const meta = JSON.parse(fs.readFileSync(path.join(tmpDir, 'meta.json'), 'utf-8'));
