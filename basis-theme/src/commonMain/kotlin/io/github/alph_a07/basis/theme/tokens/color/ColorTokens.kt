@@ -138,6 +138,7 @@ public data class StatusColors(
  * @property brand Brand gradient derived from brand anchors.
  * @property surface Subtle surface gradient from `surface.default` to `surface.elevated`.
  */
+@BasisTokenPathFamily(prefix = "color.gradient", kind = "gradient token")
 @Serializable
 public data class GradientColors(
     public val brand: OklchGradient,

@@ -9,9 +9,11 @@ import kotlinx.serialization.Serializable
 public data class SizeTokens(
     @BasisTokenPathFamily(prefix = "size.icon", kind = "icon size level")
     public val icon: IconSizes,
+    @BasisTokenPathFamily(prefix = "size.avatar", kind = "avatar size level")
     public val avatar: AvatarSizes,
     @BasisTokenPathFamily(prefix = "size.control", kind = "control size level")
     public val control: ControlSizes,
+    @BasisTokenPathFamily(prefix = "size.dot", kind = "dot size level")
     public val dot: DotSizes,
 )
 
