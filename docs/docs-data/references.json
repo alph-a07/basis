@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "f3fd30f3f0dd46f5dacea02ff019ef1b9796324e"
+    "commit": "5a752e419678cb5361a3d37b875cca6e033c4356"
   },
   "references": [
     {
@@ -34,6 +34,18 @@
       "kind": "internal",
       "href": "/docs/components/surface",
       "title": "BasisSurface component"
+    },
+    {
+      "symbol": "BasisSurfaceDefaults",
+      "kind": "internal",
+      "href": "/docs/components/surface/api",
+      "title": "BasisSurfaceDefaults"
+    },
+    {
+      "symbol": "BasisSurfaceDefaults.shape",
+      "kind": "internal",
+      "href": "/docs/components/surface/api",
+      "title": "BasisSurfaceDefaults.shape"
     },
     {
       "symbol": "BasisTheme",
@@ -508,6 +520,18 @@
       "kind": "internal",
       "href": "/docs/theming/customize-components",
       "title": "OverrideValue.Color"
+    },
+    {
+      "symbol": "PointerInputModifierNode",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/input/PointerInputModifierNode",
+      "title": "androidx.compose.ui.input.PointerInputModifierNode"
+    },
+    {
+      "symbol": "PointerInputModifierNode.touchBoundsExpansion",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/input/PointerInputModifierNode#touchBoundsExpansion()",
+      "title": "PointerInputModifierNode.touchBoundsExpansion"
     },
     {
       "symbol": "ProductDomain",

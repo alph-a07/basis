@@ -147,6 +147,11 @@ public object ReferenceExtractor {
         catalog: MutableMap<String, ReferenceEntryDoc>,
     ) {
         val defaultsPrefix = "${component.name}Defaults"
+        // Registered unconditionally: prefix resolution covers qualified member references
+        // (e.g. BasisSurfaceDefaults.shape) even when no parameter default uses them.
+        catalog[defaultsPrefix] =
+            ReferenceEntryDoc(defaultsPrefix, ReferenceKind.Internal, apiHref, defaultsPrefix)
+
         val defaultExpressions =
             component.api.signatures.flatMap { signature ->
                 signature.parameters.mapNotNull { it.defaultValue }
@@ -157,8 +162,6 @@ public object ReferenceExtractor {
 
             if (callMatch != null && callMatch.groupValues[1] == defaultsPrefix) {
                 val qualifiedMember = "$defaultsPrefix.${callMatch.groupValues[2]}"
-                catalog[defaultsPrefix] =
-                    ReferenceEntryDoc(defaultsPrefix, ReferenceKind.Internal, apiHref, defaultsPrefix)
 
                 catalog[qualifiedMember] =
                     ReferenceEntryDoc(qualifiedMember, ReferenceKind.Internal, apiHref, qualifiedMember)
@@ -175,13 +178,12 @@ public object ReferenceExtractor {
         when (element) {
             is JsonObject ->
                 element.forEach { (key, value) ->
-                    when {
-                        key == DIAGRAM_KEY -> Unit
-
-                        key in PROSE_KEYS && value is JsonPrimitive && value.isString ->
+                    when (key) {
+                        DIAGRAM_KEY -> Unit
+                        in PROSE_KEYS if value is JsonPrimitive && value.isString ->
                             checkKdocText("$path.$key", value.content, catalog, missing)
 
-                        key in PARAMETERS_AND_FIELDS_KEYS && value is JsonArray ->
+                        in PARAMETERS_AND_FIELDS_KEYS if value is JsonArray ->
                             value.forEachIndexed { index, item ->
                                 if (item is JsonObject) {
                                     val itemName = (item["name"] as? JsonPrimitive)?.content ?: index.toString()

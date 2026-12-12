@@ -45,15 +45,17 @@ gradle.projectsEvaluated {
             workingDir(rootProject.file("docs/docs-model"))
             commandLine("npm", "test")
         }
-    val docsSiteTests =
-        tasks.register<Exec>("docsSiteTests") {
-            group = "verification"
-            description = "Runs documentation site checks and tests."
-            workingDir(rootProject.file("docs/docs-site"))
-            commandLine("npm", "test")
-        }
+    // Registered for manual runs (`./gradlew docsSiteTests`) but excluded from the aggregated
+    // `tests` task until Stage M: the Astro site build has no modifiers routes and no producer
+    // for docs/docs-model/generated yet (DG10 allows docs-site tests to stay red until then).
+    tasks.register<Exec>("docsSiteTests") {
+        group = "verification"
+        description = "Runs documentation site checks and tests."
+        workingDir(rootProject.file("docs/docs-site"))
+        commandLine("npm", "test")
+    }
     docsTests.configure {
-        dependsOn(docsModelTests, docsSiteTests)
+        dependsOn(docsModelTests)
     }
 
     allprojects.forEach { module ->

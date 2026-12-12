@@ -33,7 +33,7 @@ import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
  * @param modifier Composable [Modifier] applied to the outer container.
  * @param variant Semantic presentation variant defining surface and content styling.
  * @param shape Corner [Shape] conforming to the surface container, or null to use the resolved
- * radius (falling back to the default surface shape).
+ * radius (falling back to [BasisSurfaceDefaults.shape]).
  * @param color Explicit background fill color overriding variant styling when specified.
  * @param contentColor Explicit content color overriding variant styling when specified.
  * @param border Boundary [BorderStroke] framing the perimeter of the surface container.

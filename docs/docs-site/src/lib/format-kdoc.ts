@@ -190,6 +190,17 @@ export function formatTypeExpression(expression: string | null | undefined): str
     });
   }
 
+  // Qualified members of known symbols (e.g. BasisSurfaceDefaults.shape(...)) resolve by
+  // prefix when no exact entry exists, mirroring the extractor's prefix resolution.
+  processed = processed.replace(/\b[A-Z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+\b/g, (token) => {
+    if (!resolveSymbolInfo(token)) {
+      return token;
+    }
+    const idx = tokens.length;
+    tokens.push(renderSymbolTag(token));
+    return `__TYPE_TOKEN_${idx}__`;
+  });
+
   processed = escapeHtml(processed);
   for (let i = 0; i < tokens.length; i++) {
     processed = processed.replace(`__TYPE_TOKEN_${i}__`, tokens[i]);

@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "f3fd30f3f0dd46f5dacea02ff019ef1b9796324e"
+    "commit": "5a752e419678cb5361a3d37b875cca6e033c4356"
   },
   "samples": [
     {
@@ -350,7 +350,7 @@
     },
     {
       "id": "annotation_basis_min_touch_target",
-      "source": "Box(\n    modifier = Modifier\n        .size(24.dp)\n        .basisMinTouchTarget()\n        .basisClickable { /* action */ }\n) {\n    BasicText(\"Close\")\n}",
+      "source": "// Visual size stays 24.dp; the hit target expands to at least 48.dp.\nBox(\n    modifier = Modifier\n        .size(24.dp)\n        .basisMinTouchTarget()\n        .basisClickable { /* action */ }\n) {\n    BasicText(\"Close\")\n}",
       "imports": [
         "import androidx.compose.foundation.BorderStroke",
         "import androidx.compose.foundation.interaction.MutableInteractionSource",

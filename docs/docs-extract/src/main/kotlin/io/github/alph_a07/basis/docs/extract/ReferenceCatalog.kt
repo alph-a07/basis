@@ -26,6 +26,12 @@ internal object ReferenceCatalog {
                 "/docs/theming/set-brand",
                 "BasisTheme.colors.border",
             ),
+            internalRef("BasisSurfaceDefaults", "/docs/components/surface/api", "BasisSurfaceDefaults"),
+            internalRef(
+                "BasisSurfaceDefaults.shape",
+                "/docs/components/surface/api",
+                "BasisSurfaceDefaults.shape",
+            ),
             internalRef("SurfaceVariant", "/docs/components/surface/api", "SurfaceVariant"),
             internalRef(
                 "SurfaceVariant.Default",
@@ -205,6 +211,16 @@ internal object ReferenceCatalog {
                 "androidx.compose.foundation.BorderStroke",
             ),
             externalRef("Modifier", "$ANDROID_COMPOSE_DOCS/ui/Modifier", "androidx.compose.ui.Modifier"),
+            externalRef(
+                "PointerInputModifierNode",
+                "$ANDROID_COMPOSE_DOCS/ui/input/PointerInputModifierNode",
+                "androidx.compose.ui.input.PointerInputModifierNode",
+            ),
+            externalRef(
+                "PointerInputModifierNode.touchBoundsExpansion",
+                "$ANDROID_COMPOSE_DOCS/ui/input/PointerInputModifierNode#touchBoundsExpansion()",
+                "PointerInputModifierNode.touchBoundsExpansion",
+            ),
             externalRef("Brush", "$ANDROID_COMPOSE_DOCS/ui/graphics/Brush", "androidx.compose.ui.graphics.Brush"),
             externalRef(
                 "SolidColor",
