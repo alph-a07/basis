@@ -5,6 +5,7 @@ import io.github.alph_a07.basis.theme.core.SpValue
 import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.Oklch
+import io.github.alph_a07.basis.theme.intent.BasisEnvironment
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.intent.ControlIntent
@@ -31,6 +32,7 @@ import io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath
 data class CorpusCase(
     val id: String,
     val intent: BasisIntent,
+    val environment: BasisEnvironment = BasisEnvironment.DEFAULT,
 )
 
 object ParityCorpus {
@@ -98,6 +100,20 @@ object ParityCorpus {
                             tactile = TactileFeel.Subtle,
                         ),
                 ),
+            )
+
+        // 5b. Environment variations
+        list +=
+            CorpusCase(
+                "environment_high_contrast",
+                BasisIntent(),
+                environment = BasisEnvironment(highContrast = true),
+            )
+        list +=
+            CorpusCase(
+                "environment_reduced_motion",
+                BasisIntent(),
+                environment = BasisEnvironment(reducedMotion = true),
             )
 
         // 6. Brand Colors

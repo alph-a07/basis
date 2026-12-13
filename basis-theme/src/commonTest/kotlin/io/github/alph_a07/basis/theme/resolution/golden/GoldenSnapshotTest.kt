@@ -34,7 +34,7 @@ class GoldenSnapshotTest {
         val mismatches = mutableListOf<String>()
 
         for (goldenCase in canonicalCases) {
-            val pair = resolve(goldenCase.intent)
+            val pair = resolve(goldenCase.intent, goldenCase.environment)
             val actualJson = json.encodeToString(pair)
 
             if (updateMode()) {

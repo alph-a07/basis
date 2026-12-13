@@ -17,7 +17,7 @@ class ParityCorpusTest {
                 "Missing parity golden for case '${case.id}'. Run ./gradlew :basis-theme:updateGolden"
             }
 
-            val pair = resolve(case.intent)
+            val pair = resolve(case.intent, case.environment)
             val actual = captureThemeSnapshot(pair)
 
             if (expected != actual) {

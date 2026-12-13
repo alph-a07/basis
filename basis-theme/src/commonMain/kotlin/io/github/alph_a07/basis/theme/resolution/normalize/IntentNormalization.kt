@@ -4,6 +4,8 @@ import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.gamutMapped
 import io.github.alph_a07.basis.theme.core.color.toOklchOrNull
+import io.github.alph_a07.basis.theme.core.format.formatDeterministic
+import io.github.alph_a07.basis.theme.intent.BasisEnvironment
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
@@ -19,15 +21,20 @@ import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
  * Validates and converts intent before base token initialization and mode resolution.
  *
  * @param intent Consumer intent, every axis optional.
+ * @param environment Host environment supplied alongside the intent.
  * @return Normalized intent plus diagnostics for every rejected or adjusted input.
  */
-internal fun normalizeIntent(intent: BasisIntent): NormalizedIntent {
+internal fun normalizeIntent(
+    intent: BasisIntent,
+    environment: BasisEnvironment,
+): NormalizedIntent {
     val entries = mutableListOf<ReportEntry>()
     val identity = intent.identity ?: IdentityIntent()
     val brand = identity.brandColor.toOklch(BRAND_COLOR_PATH, entries)
 
     entries += presenceReportEntries(identity)
     entries += designReportEntries(intent.design != null)
+    entries += environmentReportEntries(environment)
 
     return NormalizedIntent(
         brandColor = brand,
@@ -55,6 +62,30 @@ private fun supportingColors(identity: IdentityIntent, entries: MutableList<Repo
 
     return converted
 }
+
+private fun environmentReportEntries(environment: BasisEnvironment): List<ReportEntry> {
+    val specified = environment != BasisEnvironment.DEFAULT
+
+    return listOf(
+        ReportEntry(
+            path = ENVIRONMENT_PATH,
+            stage = ResolutionStage.Normalize,
+            status = if (specified) ReportStatus.Honored else ReportStatus.Absent,
+            message =
+                if (specified) {
+                    "Host environment applied to resolution."
+                } else {
+                    "No environment signal; default environment values apply."
+                },
+            enforced = if (specified) environmentSummary(environment) else null,
+        ),
+    )
+}
+
+private fun environmentSummary(environment: BasisEnvironment): String =
+    "darkTheme=${environment.darkTheme}, highContrast=${environment.highContrast}, " +
+        "fontScale=${formatDeterministic(environment.fontScale)}, reducedMotion=${environment.reducedMotion}, " +
+        "dynamicColor=${environment.dynamicColor}"
 
 private fun designReportEntries(specified: Boolean): List<ReportEntry> = listOf(
     ReportEntry(
@@ -136,3 +167,6 @@ private const val PRESENCE_PATH: String = "identity.presence"
 
 /** Report path of the design axis. */
 private const val DESIGN_PATH: String = "design"
+
+/** Report path of the host environment. */
+private const val ENVIRONMENT_PATH: String = "environment"

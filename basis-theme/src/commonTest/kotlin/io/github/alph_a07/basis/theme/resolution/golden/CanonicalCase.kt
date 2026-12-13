@@ -11,6 +11,7 @@ import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.motion.EasingKind
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
+import io.github.alph_a07.basis.theme.intent.BasisEnvironment
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.ControlIntent
 import io.github.alph_a07.basis.theme.intent.DensityFeel
@@ -36,10 +37,12 @@ import io.github.alph_a07.basis.theme.tokens.typography.TypeRole
  *
  * @property id Stable golden file stem and mismatch label.
  * @property intent Consumer intent under test.
+ * @property environment Host environment supplied alongside the intent.
  */
 internal data class CanonicalCase(
     val id: String,
     val intent: BasisIntent,
+    val environment: BasisEnvironment = BasisEnvironment.DEFAULT,
 )
 
 /** Canonical intents every cross-corpus suite must resolve identically on JVM and JS. */
@@ -96,6 +99,17 @@ internal val canonicalCases: List<CanonicalCase> =
         ),
 
         CanonicalCase("all_pinned", allPinnedIntent()),
+
+        CanonicalCase(
+            "environment_high_contrast",
+            BasisIntent(),
+            environment = BasisEnvironment(highContrast = true),
+        ),
+        CanonicalCase(
+            "environment_reduced_motion",
+            BasisIntent(),
+            environment = BasisEnvironment(reducedMotion = true),
+        ),
 
         CanonicalCase(
             "design_all_feels",

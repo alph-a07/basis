@@ -24,7 +24,7 @@ class ParityGoldenGeneratorTest {
         sb.appendLine("// Neither this file nor the use cases it serves should be written manually.")
         sb.appendLine("internal val PARITY_GOLDENS: Map<String, String> = mapOf(")
         for (case in ParityCorpus.cases) {
-            val pair = resolve(case.intent)
+            val pair = resolve(case.intent, case.environment)
             val snapshot = captureThemeSnapshot(pair)
             sb.appendLine("    \"${case.id}\" to \"\"\"$snapshot\"\"\".trimIndent(),")
         }

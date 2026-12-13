@@ -1,6 +1,7 @@
 package io.github.alph_a07.basis.theme.resolution
 
 import io.github.alph_a07.basis.theme.core.ThemeMode
+import io.github.alph_a07.basis.theme.intent.BasisEnvironment
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.resolution.constants.BaseSchema
 import io.github.alph_a07.basis.theme.resolution.derive.DerivationWeights
@@ -15,6 +16,7 @@ import io.github.alph_a07.basis.theme.tokens.color.BrandColors
  * Single context holding inputs, stage processing state, per-mode drafts, and diagnostics.
  *
  * @property intent Unvalidated consumer intent.
+ * @property environment Host environment supplied alongside the intent.
  * @property normalized Validated and converted intent.
  * @property modes Target theme modes to generate.
  * @property baseTables Versioned base tables.
@@ -23,6 +25,7 @@ import io.github.alph_a07.basis.theme.tokens.color.BrandColors
  */
 internal class ResolutionContext(
     val intent: BasisIntent,
+    val environment: BasisEnvironment,
     val normalized: NormalizedIntent,
     val modes: List<ThemeMode>,
     val baseTables: BaseSchema,

@@ -5,6 +5,7 @@ import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.contrastRatio
 import io.github.alph_a07.basis.theme.core.motion.EasingKind
+import io.github.alph_a07.basis.theme.intent.BasisEnvironment
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.intent.ControlIntent
@@ -621,6 +622,47 @@ class ResolvePipelineTest {
         val pair = resolve(BasisIntent(control = ControlIntent(tokens = overrides)))
 
         assertNear(20f, pair.light?.spacing?.level4?.value, "overridden spacing level4")
+    }
+
+    @Test
+    fun environmentReducedMotionCollapsesSpatialMotion() {
+        val pair = resolve(BasisIntent(), BasisEnvironment(reducedMotion = true))
+
+        val light = pair.light
+        assertNotNull(light)
+        assertEquals(0L, light.motion.expansion.duration.milliseconds)
+        assertEquals(0L, light.motion.transformation.duration.milliseconds)
+        assertTrue(light.motion.feedback.duration.milliseconds > 0L, "feedback keeps a short fade")
+    }
+
+    @Test
+    fun environmentHighContrastRaisesContrastFloor() {
+        val pair = resolve(BasisIntent(), BasisEnvironment(highContrast = true))
+
+        val light = pair.light
+        assertNotNull(light)
+        assertTrue(
+            contrastRatio(light.color.content.default, light.color.surface.default) >= 6.9f,
+            "high contrast environment must repair body text to the 7.0 floor",
+        )
+    }
+
+    @Test
+    fun environmentFontScaleDoesNotBakeIntoTokens() {
+        val scaled = resolve(BasisIntent(), BasisEnvironment(fontScale = 1.5f))
+        val plain = resolve(BasisIntent())
+
+        val plainContent = plain.light?.typography?.content
+        val scaledContent = scaled.light?.typography?.content
+        val plainSize = plainContent?.level1?.size
+        val scaledSize = scaledContent?.level1?.size
+
+        assertEquals(
+            plainSize,
+            scaledSize,
+            "fontScale is applied by the host render density, not baked into sp tokens",
+        )
+        assertEquals(ReportStatus.Honored, scaled.report.entries.first { it.path == "environment" }.status)
     }
 
     private fun assertNear(expected: Float, actual: Float?, label: String = "") {

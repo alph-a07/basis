@@ -25,8 +25,8 @@ class ThemeInterchangeTest {
                 "Intent structural mismatch for case '${case.id}'.",
             )
 
-            val originalResolved = resolve(case.intent)
-            val decodedResolved = resolve(decodedIntent)
+            val originalResolved = resolve(case.intent, case.environment)
+            val decodedResolved = resolve(decodedIntent, case.environment)
 
             assertEquals(
                 captureThemeSnapshot(originalResolved),
@@ -39,7 +39,7 @@ class ThemeInterchangeTest {
     @Test
     fun roundTripsEntireParityCorpusResolutionReports() {
         for (case in ParityCorpus.cases) {
-            val originalPair = resolve(case.intent)
+            val originalPair = resolve(case.intent, case.environment)
             val encodedReport = ThemeInterchange.encodeReport(originalPair.report)
             val decodedReport = ThemeInterchange.decodeReport(encodedReport)
 
@@ -56,7 +56,7 @@ class ThemeInterchangeTest {
         var foundViolations = false
 
         for (case in ParityCorpus.cases) {
-            val pair = resolve(case.intent)
+            val pair = resolve(case.intent, case.environment)
             val violations = pair.report.violations()
 
             if (violations.isNotEmpty()) {

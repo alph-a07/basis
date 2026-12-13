@@ -1,11 +1,18 @@
 package io.github.alph_a07.basis.components.theme
 
+import android.content.res.Configuration
+import android.os.Build
+import android.provider.Settings
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.alph_a07.basis.components.modifiers.createBasisIndication
@@ -22,6 +29,7 @@ import io.github.alph_a07.basis.components.theme.locals.BasisMotionLocals
 import io.github.alph_a07.basis.components.theme.locals.BasisTypographyLocals
 import io.github.alph_a07.basis.components.theme.locals.LocalBasisDiagnostics
 import io.github.alph_a07.basis.components.theme.locals.LocalBasisTheme
+import io.github.alph_a07.basis.theme.intent.BasisEnvironment
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionReport
@@ -128,6 +136,10 @@ public fun BasisTheme(
  * @param intent Design intent; defaults to empty [BasisIntent] which yields a coherent
  * default theme.
  * @param useDarkTheme Whether to select the dark tree; defaults to [isSystemInDarkTheme].
+ * Ignored when [environment] is supplied explicitly; the environment's dark-theme flag then
+ * selects the tree.
+ * @param environment Host environment for resolution; when null, the system environment is
+ * read from the current configuration and density.
  * @param fontRegistry Registry mapping font references to Compose font families. Defaults to
  * [FontFamilyRegistry.Default].
  * @param content Composable subtree under the theme ambient.
@@ -136,16 +148,48 @@ public fun BasisTheme(
 public fun BasisTheme(
     intent: BasisIntent = BasisIntent(),
     useDarkTheme: Boolean = isSystemInDarkTheme(),
+    environment: BasisEnvironment? = null,
     fontRegistry: FontFamilyRegistry = FontFamilyRegistry.Default,
     content: @Composable () -> Unit,
 ) {
-    val pair = remember(intent) { resolve(intent) }
+    val resolvedEnvironment = environment ?: systemEnvironment()
+    val pair = remember(intent, resolvedEnvironment) { resolve(intent, resolvedEnvironment) }
 
     BasisTheme(
         pair = pair,
-        useDarkTheme = useDarkTheme,
+        useDarkTheme = if (environment != null) resolvedEnvironment.darkTheme else useDarkTheme,
         fontRegistry = fontRegistry,
         content = content,
+    )
+}
+
+/**
+ * Reads the host [BasisEnvironment] from the current Android configuration and density.
+ *
+ * High contrast requires API 36; below it the flag stays `false`. Reduced motion follows the
+ * animator duration scale setting (`0` means animations are disabled by the host).
+ */
+@Composable
+private fun systemEnvironment(): BasisEnvironment {
+    val configuration = LocalConfiguration.current
+    val context = LocalContext.current
+    val resolver = context.contentResolver
+    val accessibility = context.getSystemService(AccessibilityManager::class.java)
+
+    val darkTheme =
+        configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+            Configuration.UI_MODE_NIGHT_YES
+    val highContrast =
+        Build.VERSION.SDK_INT >= HIGH_CONTRAST_TEXT_API && accessibility?.isHighContrastTextEnabled == true
+    val animatorScale = Settings.Global.getString(resolver, Settings.Global.ANIMATOR_DURATION_SCALE)
+    val reducedMotion = animatorScale?.toFloatOrNull() == 0f
+
+    return BasisEnvironment(
+        darkTheme = darkTheme,
+        highContrast = highContrast,
+        fontScale = LocalDensity.current.fontScale,
+        reducedMotion = reducedMotion,
+        dynamicColor = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
     )
 }
 
@@ -280,3 +324,6 @@ private fun selectTheme(pair: ResolvedThemePair, useDarkTheme: Boolean): Resolve
         ?: error("ResolvedThemePair requires at least one mode.")
 
 private val DEFAULT_MIN_TOUCH_TARGET_DP: Dp = 48.dp
+
+/** API level that added `AccessibilityManager.isHighContrastTextEnabled`. */
+private const val HIGH_CONTRAST_TEXT_API: Int = 36

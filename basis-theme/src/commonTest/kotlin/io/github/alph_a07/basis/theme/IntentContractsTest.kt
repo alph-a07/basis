@@ -5,6 +5,7 @@ import io.github.alph_a07.basis.theme.core.FontWeightValue
 import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.Oklch
+import io.github.alph_a07.basis.theme.intent.BasisEnvironment
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.intent.ControlIntent
@@ -52,6 +53,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
 
 private val INTER: FontFamilyRef = FontFamilyRef.Catalog(GoogleFontId("inter"))
 private val ROBOTO: FontFamilyRef = FontFamilyRef.Catalog(GoogleFontId("roboto"))
@@ -256,5 +258,17 @@ internal class IntentContractsTest {
         val scoped = OverrideValue.Color(OverrideMode.DarkOnly(dark))
 
         assertEquals(OverrideMode.DarkOnly(dark), scoped.value)
+    }
+
+    @Test
+    fun serializedIntentContainsNoEnvironmentFields() {
+        val json = Json.encodeToString(BasisIntent.serializer(), BasisIntent())
+
+        assertFalse(json.contains("darkTheme"))
+        assertFalse(json.contains("highContrast"))
+        assertFalse(json.contains("fontScale"))
+        assertFalse(json.contains("reducedMotion"))
+        assertFalse(json.contains("dynamicColor"))
+        assertEquals(BasisEnvironment.DEFAULT, BasisEnvironment())
     }
 }

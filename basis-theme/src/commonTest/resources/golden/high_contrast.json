@@ -1132,6 +1132,12 @@
                 "message": "No design signal; centered default feels apply."
             },
             {
+                "path": "environment",
+                "stage": "Normalize",
+                "status": "Absent",
+                "message": "No environment signal; default environment values apply."
+            },
+            {
                 "path": "typography.structure",
                 "stage": "Fonts",
                 "status": "Absent",

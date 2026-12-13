@@ -162,7 +162,7 @@ public final class io/github/alph_a07/basis/components/theme/BasisThemeAmbient {
 }
 
 public final class io/github/alph_a07/basis/components/theme/BasisThemeKt {
-	public static final fun BasisTheme (Lio/github/alph_a07/basis/theme/intent/BasisIntent;ZLio/github/alph_a07/basis/components/theme/font/FontFamilyRegistry;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun BasisTheme (Lio/github/alph_a07/basis/theme/intent/BasisIntent;ZLio/github/alph_a07/basis/theme/intent/BasisEnvironment;Lio/github/alph_a07/basis/components/theme/font/FontFamilyRegistry;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun BasisTheme (Lio/github/alph_a07/basis/theme/tokens/core/ResolvedTheme;Lio/github/alph_a07/basis/components/theme/font/FontFamilyRegistry;Lio/github/alph_a07/basis/theme/resolution/report/ResolutionReport;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun BasisTheme (Lio/github/alph_a07/basis/theme/tokens/core/ResolvedThemePair;ZLio/github/alph_a07/basis/components/theme/font/FontFamilyRegistry;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
