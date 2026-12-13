@@ -1,0 +1,46 @@
+---
+title: How Basis picks colors
+description: Learn how Basis models color in the OKLCH color space to ensure predictable contrast and readable text across all hues.
+---
+
+Basis models all theme colors in the **OKLCH** color space (lightness, chroma, hue). This ensures
+uniform perceived brightness across all hues, keeping text legible in both light and dark modes.
+
+## The flaw in traditional HSL
+
+In legacy design systems, themes are often calculated using standard HSL. However, the human
+visual system is significantly more sensitive to green and yellow wavelengths than to blue
+wavelengths:
+
+| Color | Nominal HSL value | Perceived lightness (OKLCH L) | White text contrast |
+| :--- | :--- | :--- | :--- |
+| **Pure yellow** | `hsl(60, 100%, 50%)` | **0.97** (nearly white) | 1.1:1 *(illegible)* |
+| **Pure blue** | `hsl(240, 100%, 50%)` | **0.45** (dark navy) | 8.5:1 *(legible)* |
+
+Because HSL models both colors as having "50% lightness", automated systems relying on HSL often
+place unreadable white text on bright yellow buttons.
+
+## Why yellow brands still get readable text
+
+OKLCH models lightness according to human eye physiology:
+
+- **`L` (lightness)** — directly reflects human brightness perception. A color at `L = 0.70`
+  appears equally bright whether it is yellow, green, or blue.
+- **`C` (chroma)** — color saturation, starting from neutral gray at `0.0`.
+- **`H` (hue)** — angular position on the color wheel (0° to 360°).
+
+Basis handles contrast through two mechanisms:
+
+1. **Surface fills with paired content** — when a high-lightness brand color (such as yellow) is
+   used as a fill, Basis detects that white text fails the contrast floor and pairs the surface
+   with dark content text, satisfying the at-least 4.5:1 requirement.
+2. **Foreground text and icons** — when brand-colored text or icons sit on standard surface
+   backgrounds, Basis adjusts lightness (raising or lowering `L`) until the contrast floor is
+   satisfied, while keeping the hue unchanged.
+
+## Gamut mapping and clipping
+
+Some vivid OKLCH coordinates fall outside standard sRGB display limits. Rather than allowing
+colors to clip arbitrarily — which causes unpredictable hue shifts — Basis applies gamut mapping
+that preserves hue angle and lightness while scaling back chroma to fit safely within sRGB
+boundaries.

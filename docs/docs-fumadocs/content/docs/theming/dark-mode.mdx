@@ -1,0 +1,58 @@
+---
+title: Support dark mode
+description: Render dark and light modes with tonal elevation steps and a user-facing theme setting.
+---
+
+Basis follows the system dark setting by default. Pin it, or let users choose.
+
+## 1. Primary mechanism: `useDarkTheme`
+
+The `useDarkTheme` parameter on `BasisTheme` selects which resolved token tree is injected into
+the theme ambient. By default it reads the system setting, adapting automatically to the device:
+
+<Sample id="support_dark_mode" />
+
+### Resolution targets vs. runtime presentation
+
+- **`ControlIntent.mode`** — configured during intent creation. Defines which mode token trees
+  the resolver generates; by default both light and dark.
+- **`useDarkTheme`** — configured at runtime in Compose. Selects which resolved tree is actively
+  presented to the user.
+
+## 2. Letting users choose
+
+Map a user preference directly to `useDarkTheme`:
+
+<Sample id="dark_mode_user_setting" />
+
+To pin a specific mode programmatically:
+
+<Sample id="dark_mode_pinned" />
+
+## 3. Surface lightness steps
+
+Shadows are hard to see on dark backgrounds, so dark surfaces step up in lightness instead.
+Basis assigns distinct OKLCH lightness levels per surface role. Current defaults:
+
+| Surface token | Light L | Dark L | Role |
+| :--- | :---: | :---: | :--- |
+| `color.surface.recessed` | <Fact path="color.surface.recessed" mode="light" field="l" /> | <Fact path="color.surface.recessed" mode="dark" field="l" /> | Sunken backgrounds, scroll troughs, search fields |
+| `color.surface.default` | <Fact path="color.surface.default" mode="light" field="l" /> | <Fact path="color.surface.default" mode="dark" field="l" /> | Main screen canvas, window backgrounds |
+| `color.surface.elevated` | <Fact path="color.surface.elevated" mode="light" field="l" /> | <Fact path="color.surface.elevated" mode="dark" field="l" /> | Cards, dialogs, bottom sheets |
+| `color.surface.inverse` | <Fact path="color.surface.inverse" mode="light" field="l" /> | <Fact path="color.surface.inverse" mode="dark" field="l" /> | High-inversion containers, snackbars, toasts |
+
+## 4. Focus and selection contrast
+
+Focus ring contrast of at least 3:1 against surface and canvas is checked during resolution.
+Selection tints use lightness offsets that preserve body text legibility (at least 4.5:1).
+
+## Verify the result
+
+Toggle dark mode in your Android emulator (or set `useDarkTheme = true`). Your screen canvas
+transitions to the dark surface default and cards lift to the dark elevated step, providing
+distinct visual elevation without drop shadows.
+
+## Next step
+
+Override token paths on specific components in
+[Customize components](/docs/theming/customize-components).

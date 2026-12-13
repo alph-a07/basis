@@ -47,6 +47,8 @@ process(
     '```',
     '',
     'Add it to `build.gradle.kts` (see `settings.gradle.kts`).',
+    '',
+    'OKLCH components `L`, `C`, and `H` plus treatment `Fill` are fine here.',
   ].join('\n'),
 );
 

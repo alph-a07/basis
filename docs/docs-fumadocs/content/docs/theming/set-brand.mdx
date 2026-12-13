@@ -1,0 +1,57 @@
+---
+title: Set your brand color
+description: Configure your primary brand color to generate accessible foreground, background, selection, and focus tokens across light and dark modes.
+---
+
+Pass one `ColorSpec` and get verified brand, selection, and focus tokens across both light and
+dark themes — no manual palette math required.
+
+## 1. Declare your brand color
+
+Pass an `IdentityIntent` to `BasisIntent` specifying your brand color and desired presence:
+
+<Sample id="set_brand_intent" />
+
+## 2. Configure brand presence
+
+The `presence` parameter determines how prominently your brand hue tints surfaces and components:
+
+| Presence | Behavior |
+| :--- | :--- |
+| **`BrandPresence.Subtle`** | Brand color reaches selection highlights, focus indicators, and gradient accents only. Surfaces remain neutral. |
+| **`BrandPresence.Balanced`** | *(Default)* Subtle surface treatments with brand fills applied to primary calls to action. |
+| **`BrandPresence.Strong`** | Balanced rules plus elevated surface tint and stronger active borders. |
+| **`BrandPresence.Dominant`** | Balanced rules plus a noticeable brand tint across default surface backgrounds. |
+
+## 3. Omitting the brand color
+
+When `brandColor` is `null`:
+
+- **`deriveColors = true`** *(default)*: Basis synthesizes a neutral palette informed by your mood
+  and domain signals.
+- **`deriveColors = false`**: Basis produces a fully achromatic theme (chroma `0.0`), delivering
+  neutral grays across all token roles.
+
+## 4. Supporting colors and color intake
+
+Specify secondary anchors using `supportingColors` (up to 3 are honored; extras are rejected
+during normalization).
+
+Colors are supplied using `ColorSpec`:
+
+- **`ColorSpec.Hex(value)`** — hex string with or without a leading `#`, e.g. `"#0284C7"`.
+- **`ColorSpec.Argb(argb)`** — packed 32-bit integer in `0xAARRGGBB` format.
+- **`ColorSpec.Hsl(h, s, l, a)`** — hue in degrees (0–360), saturation and lightness in 0–1.
+
+## Verify the result
+
+Run your app in the emulator or preview and focus an interactive element with the keyboard. You
+should see a focus ring using `BasisTheme.colors.focus.ring` anchored to your brand hue,
+maintaining at least 3:1 contrast against the background surface.
+
+The full field list lives in the [Intent Reference](/docs/intent).
+
+## Next step
+
+Tune density, contrast, and layout styling for your application in
+[Choose a mood and domain](/docs/theming/mood-domain).

@@ -1,0 +1,67 @@
+---
+title: Customize components
+description: Override token paths per component family, theme-wide, through ordered component rules.
+---
+
+Declare component rules on `ControlIntent` to override border radius, padding, colors, and more
+across an entire component family — without breaking theme inheritance.
+
+## 1. Configure component rules
+
+Rules are an ordered list on `ComponentOverrides`. Each rule targets a component, optionally a
+variant (`VariantId`) and an interaction state (`StateId`), and carries a flat
+`ComponentStylePatch` whose fields reference token paths:
+
+<Sample id="customize_components" />
+
+Every patch field is a token-path reference, so overrides adapt automatically between light and
+dark modes. The full field list lives in the [Patch Vocabulary](/docs/patch-vocabulary).
+
+## 2. Rule precedence
+
+When resolving styles for a component, rules apply from least to most specific, and later rules
+win per field:
+
+1. **All rules for the component** — no variant or state.
+2. **State rules** — a specific `StateId` (for example `Pressed` or `Disabled`).
+3. **Variant rules** — a specific variant of the component.
+4. **Variant-and-state rules** — the most specific combination.
+
+Rules with equal specificity apply in declaration order; conflicting rules are reported in the
+resolution report instead of silently overriding each other. Resolution runs inside theme
+resolution (after contrast enforcement), so component-level color pairs are validated and
+repaired against the same contrast floors as theme tokens — a rule that pins both a surface and
+its content color below the floor surfaces a contrast violation in the report.
+
+Per-instance call-site parameters still win over every rule: to style a single instance instead
+of a family, pass modifiers directly at the call site or wrap the subtree in a localized
+`BasisTheme`.
+
+Component overrides preserve the 48dp minimum touch target floor (`basisMinTouchTarget`) and
+automatic content color propagation (`LocalBasisContentColor`) unless explicitly replaced.
+
+## 3. Component families
+
+Rules target a `ComponentId`. Today only `ComponentId.Surface` is implemented; further entries
+are added in lockstep with their components as they ship. When a family is overridden, its
+variants and states are listed on its generated reference page — see
+[BasisSurface](/docs/components/surface).
+
+## 4. Visual treatments for indication
+
+The `Treatment` enum describes how indication highlights adapt to their container — `Fill`
+(solid brand or role fill), `Outline` (transparent body bounded by a stroke), `Soft`
+(low-chroma tinted background), `Ghost` (borderless, background-free target), and `Inverse`
+(inverted high-contrast highlight). Treatments apply to indication modifiers; they are not patch
+outputs.
+
+## Verify the result
+
+Apply a radius override to `ComponentId.Surface` in your `BasisIntent` and inspect a surface in
+your preview: every surface adopts the overridden corner radius theme-wide, while touch targets
+and contrast ratios remain intact.
+
+## Next step
+
+Verify your theme intent and audit contrast ratios in unit tests with
+[Check your theme in CI](/docs/theming/check-theme-ci).

@@ -94,7 +94,9 @@ export function findSsotViolations(tree, allowlists) {
       // Dotted lowercase tokens are only symbol-like when they start with a known token
       // family; file names such as `build.gradle.kts` are not identifiers.
       const dottedTokenPath = token.includes('.') && TOKEN_FAMILIES.has(token.split('.')[0]);
-      if (identifierShaped && (/^[A-Z]/.test(token) || dottedTokenPath)) {
+      // Single-character tokens (e.g. OKLCH components `L`, `C`, `H`) are variables, not symbols.
+      const looksLikeSymbol = token.length > 1 && (/^[A-Z]/.test(token) || dottedTokenPath);
+      if (identifierShaped && looksLikeSymbol) {
         const firstSegment = token.split('.')[0];
         // Single-segment tokens also resolve via a qualified symbol's last segment
         // (e.g. `None` via Role.None), mirroring member-only references in prose.

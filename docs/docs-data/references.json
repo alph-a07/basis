@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "5a752e419678cb5361a3d37b875cca6e033c4356"
+    "commit": "e1f106b0df13acadfee92dc9bd89c4fc8d0136b7"
   },
   "references": [
     {
@@ -202,6 +202,18 @@
       "kind": "internal",
       "href": "/docs/theming/customize-components",
       "title": "ComponentOverrides"
+    },
+    {
+      "symbol": "ComponentRule",
+      "kind": "internal",
+      "href": "/docs/patch-vocabulary",
+      "title": "ComponentRule"
+    },
+    {
+      "symbol": "ComponentStylePatch",
+      "kind": "internal",
+      "href": "/docs/patch-vocabulary",
+      "title": "ComponentStylePatch"
     },
     {
       "symbol": "Composable",
@@ -540,10 +552,34 @@
       "title": "ProductDomain"
     },
     {
+      "symbol": "RadiusTokenPath",
+      "kind": "internal",
+      "href": "/docs/tokens",
+      "title": "RadiusTokenPath"
+    },
+    {
       "symbol": "RectangleShape",
       "kind": "external",
       "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/RectangleShape",
       "title": "androidx.compose.ui.graphics.RectangleShape"
+    },
+    {
+      "symbol": "ReportStatus",
+      "kind": "internal",
+      "href": "/docs/theming/check-theme-ci",
+      "title": "ReportStatus"
+    },
+    {
+      "symbol": "ResolutionReport",
+      "kind": "internal",
+      "href": "/docs/theming/check-theme-ci",
+      "title": "ResolutionReport"
+    },
+    {
+      "symbol": "ResolvedThemePair",
+      "kind": "internal",
+      "href": "/docs/theming/check-theme-ci",
+      "title": "ResolvedThemePair"
     },
     {
       "symbol": "Role",
@@ -630,6 +666,12 @@
       "title": "androidx.compose.ui.graphics.SolidColor"
     },
     {
+      "symbol": "StateId",
+      "kind": "internal",
+      "href": "/docs/intent",
+      "title": "StateId"
+    },
+    {
       "symbol": "String",
       "kind": "external",
       "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-string/",
@@ -714,6 +756,36 @@
       "title": "Treatment visual archetype"
     },
     {
+      "symbol": "Treatment.Fill",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "Treatment.Fill"
+    },
+    {
+      "symbol": "Treatment.Ghost",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "Treatment.Ghost"
+    },
+    {
+      "symbol": "Treatment.Inverse",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "Treatment.Inverse"
+    },
+    {
+      "symbol": "Treatment.Outline",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "Treatment.Outline"
+    },
+    {
+      "symbol": "Treatment.Soft",
+      "kind": "internal",
+      "href": "/docs/theming/customize-components",
+      "title": "Treatment.Soft"
+    },
+    {
       "symbol": "TypographyConstraints",
       "kind": "internal",
       "href": "/docs/theming/intent-reference#controlintent",
@@ -736,6 +808,12 @@
       "kind": "external",
       "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-unit/",
       "title": "kotlin.Unit"
+    },
+    {
+      "symbol": "VariantId",
+      "kind": "internal",
+      "href": "/docs/patch-vocabulary",
+      "title": "VariantId"
     },
     {
       "symbol": "basisBorder",

@@ -1,0 +1,71 @@
+---
+title: Check your theme in CI
+description: Validate theme intent correctness and contrast compliance in automated unit tests.
+---
+
+Run pure Kotlin unit tests on your theme intent during CI to catch invalid hex colors, rejected
+override paths, and constraint adjustments before they reach a device.
+
+## 1. Run resolution in unit tests
+
+`basis-theme` is a pure Kotlin multiplatform engine. You can resolve and inspect your theme in
+standard JVM unit tests — no Android emulator or device required. Pinned values are never
+mutated by enforcement: when a constraint conflicts with a pin, resolution reports a violation
+instead of changing your value.
+
+<Sample id="check_theme_ci" />
+
+## 2. Inspecting the resolution report
+
+`resolve(intent)` returns a `ResolvedThemePair` alongside a diagnostic `ResolutionReport`
+containing entries that explain every adjustment:
+
+| Property | Type | Description |
+| :--- | :--- | :--- |
+| **`path`** | `String` | Path of the property evaluated, e.g. `identity.brandColor` |
+| **`stage`** | `String` | Pipeline stage that produced the entry |
+| **`status`** | `ReportStatus` | Diagnostic outcome of the evaluation |
+| **`message`** | `String` | Human-readable explanation of any adjustments made |
+
+### ReportStatus values
+
+- **`ReportStatus.Honored`** — input was valid and applied as specified.
+- **`ReportStatus.Modulated`** — input was applied with adjustment (for example, a duplicate pin
+  winning over a candidate).
+- **`ReportStatus.OverriddenByConstraint`** — input was modified by an accessibility or physical
+  constraint (for example, lightness lifted to meet at least 4.5:1 contrast).
+- **`ReportStatus.Rejected`** — input was invalid (for example, a malformed hex color or a
+  non-existent token path) and discarded in favor of defaults.
+
+For component pairs where both sides are pinned and contrast still fails, the report carries
+contrast violations you can assert on directly:
+
+```kotlin
+report.assertNoContrastViolations()
+```
+
+## 3. Enforcement policies
+
+Choose a CI gating policy based on your stability requirements:
+
+**Strict rejection gating (default):** assert that no entries were rejected. This guarantees
+invalid hex codes or non-existent token paths fail your build immediately.
+
+**Constraint enforcement gating:** also check for overridden entries to catch inputs where the
+engine had to lift or clamp values to meet accessibility floors.
+
+## Verify the test
+
+Pass an invalid hex code into your test intent and run:
+
+```bash
+./gradlew test
+```
+
+You should see the test fail listing `identity.brandColor` under rejected inputs, confirming the
+CI gate is active.
+
+## Next step
+
+Explore the color science behind the contrast guarantees in
+[How Basis picks colors](/docs/theming/color-science).
