@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "e1f106b0df13acadfee92dc9bd89c4fc8d0136b7"
+    "commit": "bff738fd63a1d1727b05bf6405e84ef6e4b1f29c"
   },
   "references": [
     {
@@ -16,6 +16,12 @@
       "kind": "external",
       "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/Alignment#Center()",
       "title": "Alignment.Center"
+    },
+    {
+      "symbol": "AssetFont",
+      "kind": "internal",
+      "href": "/docs/intent",
+      "title": "AssetFont"
     },
     {
       "symbol": "Balanced",
@@ -318,6 +324,12 @@
       "title": "FontControl"
     },
     {
+      "symbol": "FontFamilyRegistry",
+      "kind": "internal",
+      "href": "/docs/intent",
+      "title": "FontFamilyRegistry"
+    },
+    {
       "symbol": "IdentityIntent",
       "kind": "internal",
       "href": "/docs/theming/intent-reference#identityintent",
@@ -570,6 +582,30 @@
       "title": "ReportStatus"
     },
     {
+      "symbol": "ReportStatus.Honored",
+      "kind": "internal",
+      "href": "/docs/theming/check-theme-ci",
+      "title": "ReportStatus.Honored"
+    },
+    {
+      "symbol": "ReportStatus.Modulated",
+      "kind": "internal",
+      "href": "/docs/theming/check-theme-ci",
+      "title": "ReportStatus.Modulated"
+    },
+    {
+      "symbol": "ReportStatus.OverriddenByConstraint",
+      "kind": "internal",
+      "href": "/docs/theming/check-theme-ci",
+      "title": "ReportStatus.OverriddenByConstraint"
+    },
+    {
+      "symbol": "ReportStatus.Rejected",
+      "kind": "internal",
+      "href": "/docs/theming/check-theme-ci",
+      "title": "ReportStatus.Rejected"
+    },
+    {
       "symbol": "ResolutionReport",
       "kind": "internal",
       "href": "/docs/theming/check-theme-ci",
@@ -580,6 +616,12 @@
       "kind": "internal",
       "href": "/docs/theming/check-theme-ci",
       "title": "ResolvedThemePair"
+    },
+    {
+      "symbol": "ResourceFont",
+      "kind": "internal",
+      "href": "/docs/intent",
+      "title": "ResourceFont"
     },
     {
       "symbol": "Role",
@@ -700,6 +742,12 @@
       "kind": "internal",
       "href": "/docs/components/surface/api",
       "title": "SurfaceVariant.Default"
+    },
+    {
+      "symbol": "TextStyle",
+      "kind": "external",
+      "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/text/TextStyle",
+      "title": "androidx.compose.ui.text.TextStyle"
     },
     {
       "symbol": "TextUnit",
