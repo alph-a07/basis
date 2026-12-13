@@ -116,6 +116,10 @@ Modules (module-level only; see `build-logic` / `settings.gradle.kts` for exact 
 - `basis-lint`: Kotlin JVM, detekt rules (`io.github.alph-a07:basis-detekt-rules`); custom ruleset at
   `config/detekt/detekt.yml`.
 - `docs-runtime`: Kotlin Multiplatform (`kotlin.multiplatform`), docs theme resolution and CSS emission.
+- `docs/docs-data` + `docs/docs-extract` + `docs/docs-model`: generated docs data contract (JSON from Kotlin
+  sources), extractor pipeline (`generateDocsJson` / `verifyDocsJson`), and schema validators + sidecars.
+- `docs/docs-fumadocs`: Next.js + Fumadocs static site (`@basis/docs-fumadocs`) — generated reference pages
+  from `docs/docs-data`, narrative content, Studio workbench, static search, and `llms.txt` surfaces.
 - `demo-app`: Android application (`android.application`), Compose compiler, namespace `io.github.alph_a07.basis.demo`;
   SDK `compileSdk = 37`, `minSdk = 24`, `targetSdk = 36`.
 - `build-logic`: convention plugins (`verify-all-conventions`, `detekt-conventions`, `ktlint-conventions`).

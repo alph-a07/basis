@@ -3,12 +3,11 @@
   "private": true,
   "workspaces": [
     "docs/docs-model",
-    "docs/docs-site",
     "docs/docs-fumadocs"
   ],
   "scripts": {
-    "build": "npm run build --workspace docs-site",
-    "check": "npm run check --workspace docs-site",
+    "build": "npm run build --workspace @basis/docs-fumadocs",
+    "check": "npm run typecheck --workspace @basis/docs-fumadocs",
     "test": "npm run test --workspaces"
   }
 }

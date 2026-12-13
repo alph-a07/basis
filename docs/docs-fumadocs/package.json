@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "predev": "node scripts/generate-theme.mjs && node scripts/generate-reference.mjs && node scripts/copy-runtime.mjs",
-    "build": "next build",
+    "build": "next build && node scripts/write-redirects.mjs",
     "prebuild": "node scripts/generate-theme.mjs && node scripts/generate-reference.mjs && node scripts/copy-runtime.mjs",
     "generate:reference": "node scripts/generate-reference.mjs",
     "typecheck": "tsc --noEmit",

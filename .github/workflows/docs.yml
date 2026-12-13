@@ -52,34 +52,26 @@ jobs:
       - name: Generate docs JSON documents
         run: ./gradlew :docs:docs-extract:generateDocsJson
 
-      - name: Generate docs-model TypeScript types
-        run: npm run generate:types --workspace @basis/docs-model
+      - name: Typecheck Fumadocs site
+        run: npm run typecheck --workspace @basis/docs-fumadocs
 
-      - name: Generate fonts catalog
-        run: npm run generate:fonts-catalog --workspace docs-site
-
-      - name: Typecheck Astro docs site
-        run: npm run check --workspace docs-site
+      - name: Build Fumadocs site (static export)
+        run: npm run build --workspace @basis/docs-fumadocs
 
       - name: Run documentation test aggregate
         run: ./gradlew docsTests
 
-      - name: Verify specimen token variables and contracts
-        run: |
-          npm run check:specimens --workspace docs-site
-          npm run test:specimens --workspace docs-site
-
-      - name: Upload Pagefind and site build artifact
+      - name: Upload site build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: docs-site-dist
-          path: docs/docs-site/dist/
+          name: docs-fumadocs-dist
+          path: docs/docs-fumadocs/out/
 
       - name: Upload GitHub Pages artifact
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/docs-site/dist/
+          path: docs/docs-fumadocs/out/
 
       - name: Deploy GitHub Pages Preview
         id: deployment

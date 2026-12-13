@@ -12,7 +12,7 @@ tasks.register<Exec>("syncComponentScreenshots") {
         "Pulls rendered component screenshots and anatomy metadata from the connected device into docs assets."
 
     val targetDirPath =
-        rootProject.layout.projectDirectory.dir("docs/docs-site/public/assets/components").asFile.absolutePath
+        rootProject.layout.projectDirectory.dir("docs/docs-fumadocs/public/assets/components").asFile.absolutePath
     val componentValue = providers.gradleProperty("component").orNull
     val sdkDirPath =
         sequenceOf(

@@ -14,7 +14,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 
 // Fixed docs intent: empty intent, fully achromatic (deriveColors = false).
-// Mirrors docs/docs-site/src/config/docs-intent.ts.
+// Mirrors the intent the Astro site used for its chrome theme.
 const docsIntent = {
   identity: {
     deriveColors: false,

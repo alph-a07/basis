@@ -119,7 +119,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: component-screenshots
-          path: docs/docs-site/public/assets/components/
+          path: docs/docs-fumadocs/public/assets/components/
 
       - name: Upload benchmark outputs
         if: always()

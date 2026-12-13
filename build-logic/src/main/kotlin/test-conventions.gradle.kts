@@ -45,17 +45,18 @@ gradle.projectsEvaluated {
             workingDir(rootProject.file("docs/docs-model"))
             commandLine("npm", "test")
         }
-    // Registered for manual runs (`./gradlew docsSiteTests`) but excluded from the aggregated
-    // `tests` task until Stage M: the Astro site build has no modifiers routes and no producer
-    // for docs/docs-model/generated yet (DG10 allows docs-site tests to stay red until then).
-    tasks.register<Exec>("docsSiteTests") {
-        group = "verification"
-        description = "Runs documentation site checks and tests."
-        workingDir(rootProject.file("docs/docs-site"))
-        commandLine("npm", "test")
-    }
+    // Fumadocs site tests (generator, SSoT lint, ported Studio suite). The build needs the
+    // compiled docs-runtime JS artifact, so it depends on the JS library distribution task.
+    val docsSiteTests =
+        tasks.register<Exec>("docsSiteTests") {
+            group = "verification"
+            description = "Runs documentation site checks and tests."
+            workingDir(rootProject.file("docs/docs-fumadocs"))
+            commandLine("npm", "test")
+            dependsOn(project(":docs-runtime").tasks.named("compileKotlinJs"))
+        }
     docsTests.configure {
-        dependsOn(docsModelTests)
+        dependsOn(docsModelTests, docsSiteTests)
     }
 
     allprojects.forEach { module ->
