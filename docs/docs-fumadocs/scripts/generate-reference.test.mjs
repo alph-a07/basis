@@ -38,10 +38,19 @@ try {
   assert.match(page, /## Accessibility/);
 
   const meta = JSON.parse(fs.readFileSync(path.join(tmpDir, 'components', 'meta.json'), 'utf-8'));
-  assert.deepEqual(meta.pages, ['surface']);
+  assert.deepEqual(meta.pages, ['index', 'surface']);
+  assert.match(page, /\| Field \| Value \|/);
+  assert.match(page, /<KdocText text=/);
+
+  const componentsIndex = fs.readFileSync(path.join(tmpDir, 'components', 'index.mdx'), 'utf-8');
+  assert.match(componentsIndex, /<Card title=\{"BasisSurface"\} href=\{"\/docs\/components\/surface"\}/);
 
   const modifierPage = fs.readFileSync(path.join(tmpDir, 'modifiers', 'basis-border.mdx'), 'utf-8');
   assert.match(modifierPage, /title: "basisBorder"/);
+  assert.match(
+    modifierPage,
+    /description: "Applies a border stroke with a specified color, width, and shape\."/,
+  );
   assert.match(modifierPage, /<Sample id=\{"annotation_basis_border"\} \/>/);
 
   const tokensPage = fs.readFileSync(path.join(tmpDir, 'tokens.mdx'), 'utf-8');
@@ -61,14 +70,15 @@ try {
     /Missing sidecar\(s\) for implemented entries: surface, /,
   );
 
-  // Prose escaping: bracketed KDoc references must not become MDX links.
+  // Overview descriptions render through KdocText (bracket refs stay inside the JSON string
+  // prop, where the component resolves them to links) instead of raw MDX prose.
   const componentsDoc = JSON.parse(fs.readFileSync(path.join(dataDir, 'components.json'), 'utf-8'));
   const synthetic = {
     ...componentsDoc.components[0],
     description: 'Sets [LocalBasisContentColor] for {descendants}.',
   };
   const syntheticPage = buildComponentPage(synthetic);
-  assert.match(syntheticPage, /\\\[LocalBasisContentColor\\\]/);
+  assert.match(syntheticPage, /<KdocText text=\{"Sets \[LocalBasisContentColor\] for \{descendants\}\."\} \/>/);
 
   console.log('generate-reference tests passed');
 } finally {

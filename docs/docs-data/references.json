@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "bff738fd63a1d1727b05bf6405e84ef6e4b1f29c"
+    "commit": "75c5602bcb16c90b9a3a2ed8ddd04230587a277a"
   },
   "references": [
     {
@@ -32,7 +32,7 @@
     {
       "symbol": "BasisIntent",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference",
+      "href": "/docs/intent",
       "title": "BasisIntent root declaration"
     },
     {
@@ -44,13 +44,13 @@
     {
       "symbol": "BasisSurfaceDefaults",
       "kind": "internal",
-      "href": "/docs/components/surface/api",
+      "href": "/docs/components/surface",
       "title": "BasisSurfaceDefaults"
     },
     {
       "symbol": "BasisSurfaceDefaults.shape",
       "kind": "internal",
-      "href": "/docs/components/surface/api",
+      "href": "/docs/components/surface",
       "title": "BasisSurfaceDefaults.shape"
     },
     {
@@ -230,13 +230,13 @@
     {
       "symbol": "ConstraintsControl",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#controlintent",
+      "href": "/docs/intent#control-constraints",
       "title": "ConstraintsControl"
     },
     {
       "symbol": "ConstraintsControl.minTouchTarget",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#controlintent",
+      "href": "/docs/intent#control-constraints",
       "title": "ConstraintsControl.minTouchTarget"
     },
     {
@@ -248,13 +248,13 @@
     {
       "symbol": "ContrastConstraint",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#controlintent",
+      "href": "/docs/intent#control-constraints",
       "title": "ContrastConstraint"
     },
     {
       "symbol": "ControlIntent",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#controlintent",
+      "href": "/docs/intent#control",
       "title": "ControlIntent"
     },
     {
@@ -320,7 +320,7 @@
     {
       "symbol": "FontControl",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#controlintent",
+      "href": "/docs/intent#control-fonts",
       "title": "FontControl"
     },
     {
@@ -332,7 +332,7 @@
     {
       "symbol": "IdentityIntent",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#identityintent",
+      "href": "/docs/intent#identity",
       "title": "IdentityIntent"
     },
     {
@@ -350,7 +350,7 @@
     {
       "symbol": "InteractionPattern",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#interactionpattern",
+      "href": "/docs/intent#domain-interactions",
       "title": "InteractionPattern"
     },
     {
@@ -398,13 +398,13 @@
     {
       "symbol": "MinMaxLevels",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#controlintent",
+      "href": "/docs/intent#control-constraints",
       "title": "MinMaxLevels"
     },
     {
       "symbol": "ModeControl",
       "kind": "internal",
-      "href": "/docs/theming/dark-mode",
+      "href": "/docs/intent#control-mode",
       "title": "ModeControl"
     },
     {
@@ -512,19 +512,19 @@
     {
       "symbol": "MoodKnobs",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#moodknobs",
+      "href": "/docs/intent#mood-knobs",
       "title": "MoodKnobs"
     },
     {
       "symbol": "MoodPreset",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#moodpreset",
+      "href": "/docs/intent#mood-presets",
       "title": "MoodPreset"
     },
     {
       "symbol": "MotionConstraint",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#controlintent",
+      "href": "/docs/intent#control-constraints",
       "title": "MotionConstraint"
     },
     {
@@ -560,7 +560,7 @@
     {
       "symbol": "ProductDomain",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#productdomain",
+      "href": "/docs/intent#domain-domains",
       "title": "ProductDomain"
     },
     {
@@ -734,13 +734,13 @@
     {
       "symbol": "SurfaceVariant",
       "kind": "internal",
-      "href": "/docs/components/surface/api",
+      "href": "/docs/components/surface",
       "title": "SurfaceVariant"
     },
     {
       "symbol": "SurfaceVariant.Default",
       "kind": "internal",
-      "href": "/docs/components/surface/api",
+      "href": "/docs/components/surface",
       "title": "SurfaceVariant.Default"
     },
     {
@@ -794,7 +794,7 @@
     {
       "symbol": "TouchTargetConstraint",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#controlintent",
+      "href": "/docs/intent#control-constraints",
       "title": "TouchTargetConstraint"
     },
     {
@@ -836,13 +836,13 @@
     {
       "symbol": "TypographyConstraints",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#controlintent",
+      "href": "/docs/intent#control-constraints",
       "title": "TypographyConstraints"
     },
     {
       "symbol": "TypographyIdentity",
       "kind": "internal",
-      "href": "/docs/theming/intent-reference#typographyidentity",
+      "href": "/docs/intent#identity",
       "title": "TypographyIdentity"
     },
     {

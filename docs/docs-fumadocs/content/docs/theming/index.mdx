@@ -1,0 +1,24 @@
+---
+title: Theming
+description: Shape your theme from intent — brand color, mood, dark mode, and per-component overrides.
+---
+
+Basis themes are declared as intent and resolved into tokens. This section walks through each
+input, in the order most apps need them:
+
+- [Set your brand color](/docs/theming/set-brand) — one `ColorSpec` in, a full accessible palette
+  across light and dark out.
+- [Choose a mood and domain](/docs/theming/mood-domain) — presets and knobs for density,
+  roundness, contrast, and motion, plus product-domain blending.
+- [Support dark mode](/docs/theming/dark-mode) — system default, user choice, or pinned; tonal
+  surface steps instead of shadows.
+- [Customize components](/docs/theming/customize-components) — ordered per-family rules that
+  override token paths theme-wide, validated during resolution.
+- [Check your theme in CI](/docs/theming/check-theme-ci) — resolve in unit tests and gate on the
+  resolution report.
+- [How Basis picks colors](/docs/theming/color-science) — the OKLCH model behind the contrast
+  guarantees.
+
+Every field, preset, knob, and enum entry is listed in the generated
+[Intent Reference](/docs/intent); every resolved token path with its light and dark defaults is
+in the [Token Catalogue](/docs/tokens).

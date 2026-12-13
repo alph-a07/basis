@@ -24,6 +24,31 @@ function escapeMdxProse(text) {
     .replace(/([[\]`{}<>])/g, '\\$1');
 }
 
+/** Strips KDoc bracket references for plain-text contexts (frontmatter, card descriptions). */
+function cleanSummary(text) {
+  return String(text ?? '').replace(/\[([^\]]+)\]/g, '$1');
+}
+
+export function buildFolderIndex({ title, description, entries, basePath }) {
+  const lines = [];
+  lines.push('---');
+  lines.push(`title: ${JSON.stringify(title)}`);
+  lines.push(`description: ${JSON.stringify(description)}`);
+  lines.push('---');
+  lines.push('');
+  lines.push("import { Card, Cards } from 'fumadocs-ui/components/card';");
+  lines.push('');
+  lines.push('<Cards>');
+  for (const entry of entries) {
+    lines.push(
+      `<Card title={${JSON.stringify(entry.name)}} href={${JSON.stringify(`${basePath}/${entry.id}`)}} description={${JSON.stringify(cleanSummary(entry.summary))}} />`,
+    );
+  }
+  lines.push('</Cards>');
+  lines.push('');
+  return `${lines.join('\n')}\n`;
+}
+
 export function sidecarExists(entry, sidecarsDir) {
   const candidates =
     entry.kind === 'modifier' ? [`${entry.id}.sidecar.mdx`, `basis-${entry.id}.sidecar.mdx`] : [`${entry.id}.sidecar.mdx`];
@@ -43,7 +68,7 @@ export function buildEntryPage(entry, sample, patchDoc) {
   const lines = [];
   lines.push('---');
   lines.push(`title: ${JSON.stringify(entry.name)}`);
-  lines.push(`description: ${JSON.stringify(entry.summary ?? '')}`);
+  lines.push(`description: ${JSON.stringify(cleanSummary(entry.summary))}`);
   if (lifecycle.addedIn) {
     lines.push(`addedIn: ${JSON.stringify(lifecycle.addedIn)}`);
   }
@@ -53,6 +78,7 @@ export function buildEntryPage(entry, sample, patchDoc) {
   lines.push('---');
   lines.push('');
   lines.push("import { ApiTable } from '@/components/reference/ApiTable';");
+  lines.push("import { KdocText } from '@/components/reference/KdocText';");
   const variants = entry.overview?.variants ?? [];
   const states = entry.overview?.states ?? [];
   if (variants.length > 0) {
@@ -83,12 +109,12 @@ export function buildEntryPage(entry, sample, patchDoc) {
     metadataRows.push(`| Source | [${escapeMdxProse(sourceFile)}](${entry.sourceUrl}) |`);
   }
   if (metadataRows.length > 0) {
-    lines.push('| | |');
+    lines.push('| Field | Value |');
     lines.push('| --- | --- |');
     lines.push(...metadataRows);
     lines.push('');
   }
-  lines.push(escapeMdxProse(entry.description ?? entry.summary ?? ''));
+  lines.push(`<KdocText text={${JSON.stringify(entry.description ?? entry.summary ?? '')}} />`);
   lines.push('');
   lines.push('## API');
   lines.push('');
@@ -329,14 +355,36 @@ export function generateReference({ dataDir, outDir, sidecarsDir }) {
     generated[folder].push(entry.id);
   }
 
+  const componentEntries = componentsDoc.components.filter((entry) => entry.kind === 'component');
+  const modifierEntries = modifiersDoc.modifiers.filter((entry) => entry.kind === 'modifier');
+  fs.writeFileSync(
+    path.join(outDir, 'components', 'index.mdx'),
+    buildFolderIndex({
+      title: 'Components',
+      description: 'Implemented Basis components and their generated API reference.',
+      entries: componentEntries,
+      basePath: '/docs/components',
+    }),
+    'utf-8',
+  );
+  fs.writeFileSync(
+    path.join(outDir, 'modifiers', 'index.mdx'),
+    buildFolderIndex({
+      title: 'Modifiers',
+      description: 'Foundation modifiers and their generated API reference.',
+      entries: modifierEntries,
+      basePath: '/docs/modifiers',
+    }),
+    'utf-8',
+  );
   fs.writeFileSync(
     path.join(outDir, 'components', 'meta.json'),
-    `${JSON.stringify({ title: 'Components', pages: generated.components }, null, 2)}\n`,
+    `${JSON.stringify({ title: 'Components', pages: ['index', ...generated.components] }, null, 2)}\n`,
     'utf-8',
   );
   fs.writeFileSync(
     path.join(outDir, 'modifiers', 'meta.json'),
-    `${JSON.stringify({ title: 'Modifiers', pages: generated.modifiers }, null, 2)}\n`,
+    `${JSON.stringify({ title: 'Modifiers', pages: ['index', ...generated.modifiers] }, null, 2)}\n`,
     'utf-8',
   );
   fs.writeFileSync(path.join(outDir, 'tokens.mdx'), buildTokensPage(tokensDoc.tokens ?? []), 'utf-8');

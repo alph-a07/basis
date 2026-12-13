@@ -1,4 +1,4 @@
 {
   "title": "Theming",
-  "pages": ["set-brand", "mood-domain", "dark-mode", "customize-components", "check-theme-ci", "color-science"]
+  "pages": ["index", "set-brand", "mood-domain", "dark-mode", "customize-components", "check-theme-ci", "color-science"]
 }

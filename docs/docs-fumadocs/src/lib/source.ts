@@ -1,4 +1,5 @@
 import { loader } from 'fumadocs-core/source';
+import { applyMdxPreset } from 'fumadocs-mdx/config';
 import { defineDocs } from 'fumadocs-mdx/macro';
 import rehypeSlug from 'rehype-slug';
 
@@ -44,10 +45,12 @@ const ssotLint = createSsotLintPlugin({
 const docs = defineDocs({
   dir: 'content/docs',
   docs: {
-    mdxOptions: {
+    // applyMdxPreset keeps the default preset (incl. GFM tables); collection-level
+    // mdxOptions without it would drop every default plugin.
+    mdxOptions: applyMdxPreset({
       remarkPlugins: [ssotLint],
       rehypePlugins: [rehypeSlug],
-    },
+    }),
   },
 });
 

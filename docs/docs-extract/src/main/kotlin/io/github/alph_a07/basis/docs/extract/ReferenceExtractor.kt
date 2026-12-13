@@ -118,7 +118,7 @@ public object ReferenceExtractor {
                     title = "${component.name} component",
                 )
 
-            registerComponentDefaults(component, "$overviewHref/api", catalog)
+            registerComponentDefaults(component, overviewHref, catalog)
         }
 
         modifiers.forEach { modifier ->

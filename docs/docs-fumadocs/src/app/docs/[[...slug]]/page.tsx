@@ -73,14 +73,14 @@ export default async function Page(props: {
 
   return (
     <DocsPage toc={toc}>
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription>{page.data.description}</DocsDescription>
       {frontmatter?.addedIn || frontmatter?.deprecated ? (
-        <div className="-mt-6 mb-6 flex flex-wrap gap-2">
+        <div className="mb-3 flex flex-wrap gap-2">
           {frontmatter.addedIn ? <SinceBadge version={frontmatter.addedIn} /> : null}
           {frontmatter.deprecated ? <DeprecatedBadge reason={frontmatter.deprecated} /> : null}
         </div>
       ) : null}
+      <DocsTitle>{page.data.title}</DocsTitle>
+      <DocsDescription>{page.data.description}</DocsDescription>
       <DocsBody>
         <MDX components={getMDXComponents()} />
       </DocsBody>

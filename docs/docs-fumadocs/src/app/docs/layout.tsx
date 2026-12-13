@@ -11,7 +11,12 @@ export default function Layout({ children }: { children: ReactNode }) {
       nav={{ title: 'Basis', url: '/' }}
       slots={{ themeSwitch: ThemeToggle }}
       containerProps={{
-        style: { '--fd-layout-width': 'min(1760px, 100dvw)' } as CSSProperties,
+        // Hug the left edge: the grid's 1fr spacer absorbs leftover width on the right only,
+        // instead of centering the container and pushing the sidebar inward on wide screens.
+        style: {
+          '--fd-layout-width': 'min(1760px, 100dvw)',
+          marginInlineStart: '0px',
+        } as CSSProperties,
       }}
     >
       {children}

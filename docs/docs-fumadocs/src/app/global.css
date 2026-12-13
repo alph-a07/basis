@@ -50,3 +50,15 @@
   /* Fallback; the docs container overrides this inline (see app/docs/layout.tsx). */
   --fd-layout-width: min(1760px, 100dvw);
 }
+
+/*
+ * The custom compact theme toggle renders inside Fumadocs' default switch wrapper (a wide
+ * bordered bar meant for the segmented control). Strip that bar when it hosts our toggle so
+ * only the compact button itself shows.
+ */
+div:has(> .basis-theme-toggle) {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
