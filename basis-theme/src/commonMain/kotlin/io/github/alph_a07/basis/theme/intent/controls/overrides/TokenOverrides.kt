@@ -49,7 +49,7 @@ public data class TokenOverrides(
          *
          * ```
          * val overrides = TokenOverrides.fromPaths(
-         *     "color.surface.default" to OverrideValue.Color(OverrideMode.Both(Oklch(0.5f, 0.1f, 0.2f))),
+         *     "color.surface.default" to OverrideValue.Color(ColorSpec.Hex("#6750A4")),
          *     "typography.structure.level1" to OverrideValue.TypographyPatch(TypeRolePatch()),
          *     "spacing.level3" to OverrideValue.Dp(DpValue(16f)),
          *     "depth.level2" to OverrideValue.DepthPatch(DepthSpecPatch()),

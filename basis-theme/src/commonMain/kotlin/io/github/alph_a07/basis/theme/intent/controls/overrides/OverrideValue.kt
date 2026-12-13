@@ -1,6 +1,7 @@
 package io.github.alph_a07.basis.theme.intent.controls.overrides
 
 import io.github.alph_a07.basis.theme.core.DpValue
+import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.OklchGradient
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
@@ -16,19 +17,29 @@ import kotlinx.serialization.Serializable
 public sealed interface OverrideValue {
 
     /**
-     * Mode-scoped OKLCH color token replacement.
+     * Mode-scoped color token replacement in any intake color space.
+     *
+     * The [ColorSpec] is converted to OKLCH and gamut-mapped during application; malformed
+     * specs are rejected with a report entry and leave the token unchanged.
      *
      * @property value Replacement color, scoped to one or both generated modes.
      */
     @Serializable
-    public data class Color(public val value: OverrideMode<Oklch>) : OverrideValue {
+    public data class Color(public val value: OverrideMode<ColorSpec>) : OverrideValue {
 
         /**
          * Builds a replacement applied to every generated mode.
          *
          * @param value Replacement color shared by both modes.
          */
-        public constructor(value: Oklch) : this(OverrideMode.Both(value))
+        public constructor(value: ColorSpec) : this(OverrideMode.Both(value))
+
+        /**
+         * Builds a replacement applied to every generated mode.
+         *
+         * @param value Replacement color shared by both modes.
+         */
+        public constructor(value: Oklch) : this(OverrideMode.Both<ColorSpec>(value))
     }
 
     /**
@@ -55,6 +66,25 @@ public sealed interface OverrideValue {
      */
     @Serializable
     public data class Dp(public val value: DpValue) : OverrideValue
+
+    /**
+     * Unit-float token replacement for alpha-style token paths.
+     *
+     * Prepared for float-valued token families; paths without a float consumer report the
+     * override as rejected until a consuming family exists.
+     *
+     * @property value Replacement magnitude, scoped to one or both generated modes.
+     */
+    @Serializable
+    public data class Float(public val value: OverrideMode<kotlin.Float>) : OverrideValue {
+
+        /**
+         * Builds a replacement applied to every generated mode.
+         *
+         * @param value Replacement magnitude shared by both modes.
+         */
+        public constructor(value: kotlin.Float) : this(OverrideMode.Both(value))
+    }
 
     /**
      * Whole-role typography replacement (full composite).
@@ -89,12 +119,20 @@ public sealed interface OverrideValue {
     public data class MotionPatch(public val value: MotionSpecPatch) : OverrideValue
 
     /**
-     * Depth level replacement (full spec).
+     * Mode-scoped depth level replacement (full spec).
      *
-     * @property value Replacement elevation spec.
+     * @property value Replacement elevation spec, scoped to one or both generated modes.
      */
     @Serializable
-    public data class Depth(public val value: DepthSpec) : OverrideValue
+    public data class Depth(public val value: OverrideMode<DepthSpec>) : OverrideValue {
+
+        /**
+         * Builds a replacement applied to every generated mode.
+         *
+         * @param value Replacement elevation spec shared by both modes.
+         */
+        public constructor(value: DepthSpec) : this(OverrideMode.Both(value))
+    }
 
     /**
      * Partial depth level replacement (patch).

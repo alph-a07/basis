@@ -1,6 +1,7 @@
 package io.github.alph_a07.basis.theme.intent.controls.overrides
 
 import io.github.alph_a07.basis.theme.core.DpValue
+import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.OklchGradient
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
@@ -41,7 +42,33 @@ public class TokenOverridesScope internal constructor() {
         token: ColorTokenPath,
         value: OverrideMode<Oklch>,
     ) {
+        paths[token.path] = OverrideValue.Color(value.asColorSpecMode())
+    }
+
+    /**
+     * Overrides one color token with a mode-scoped intake [value] in any color space.
+     *
+     * @param token Color token to replace.
+     * @param value Mode-scoped replacement color.
+     */
+    public fun colorSpec(
+        token: ColorTokenPath,
+        value: OverrideMode<ColorSpec>,
+    ) {
         paths[token.path] = OverrideValue.Color(value)
+    }
+
+    /**
+     * Overrides one color token in every generated mode with an intake [value].
+     *
+     * @param token Color token to replace.
+     * @param value Replacement color shared by both modes.
+     */
+    public fun colorSpec(
+        token: ColorTokenPath,
+        value: ColorSpec,
+    ) {
+        colorSpec(token, OverrideMode.Both(value))
     }
 
     /**
@@ -185,6 +212,19 @@ public class TokenOverridesScope internal constructor() {
     }
 
     /**
+     * Replaces one depth level wholesale with a mode-scoped [value].
+     *
+     * @param token Depth level to replace.
+     * @param value Mode-scoped replacement elevation spec.
+     */
+    public fun depth(
+        token: DepthTokenPath,
+        value: OverrideMode<DepthSpec>,
+    ) {
+        paths[token.path] = OverrideValue.Depth(value)
+    }
+
+    /**
      * Patches one depth level; only non-null patch fields are applied.
      *
      * @param token Depth level to patch.
@@ -261,4 +301,12 @@ public class TokenOverridesScope internal constructor() {
     ) {
         paths[path] = value
     }
+}
+
+/** Widens every scoped OKLCH replacement to the [ColorSpec] intake type. */
+private fun OverrideMode<Oklch>.asColorSpecMode(): OverrideMode<ColorSpec> = when (this) {
+    is OverrideMode.Both -> OverrideMode.Both(value)
+    is OverrideMode.LightOnly -> OverrideMode.LightOnly(value)
+    is OverrideMode.DarkOnly -> OverrideMode.DarkOnly(value)
+    is OverrideMode.Split -> OverrideMode.Split(light, dark)
 }

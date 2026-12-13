@@ -3,12 +3,14 @@ package io.github.alph_a07.basis.theme.resolution.control
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.core.color.gamutMapped
+import io.github.alph_a07.basis.theme.core.color.toOklchOrNull
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.core.motion.copyWithPatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.DepthSpecPatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.MotionSpecPatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TypeRolePatch
+import io.github.alph_a07.basis.theme.intent.isWellFormed
 import io.github.alph_a07.basis.theme.resolution.ThemeDraft
 import io.github.alph_a07.basis.theme.resolution.report.ReportEntry
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
@@ -92,6 +94,7 @@ private fun applyPath(
     is OverrideValue.Dp -> applyDpPath(draft, path, value, ctx)
     is OverrideValue.Depth -> applyDepthPath(draft, path, value, ctx)
     is OverrideValue.DepthPatch -> applyDepthPatchPath(draft, path, value, ctx)
+    is OverrideValue.Float -> applyFloatPath(draft, path, value, ctx)
     is OverrideValue.Motion -> applyMotionPath(draft, path, value, ctx)
     is OverrideValue.MotionPatch -> applyMotionPatchPath(draft, path, value, ctx)
     is OverrideValue.Typography -> applyTypographyPath(draft, path, value, ctx)
@@ -117,9 +120,22 @@ private fun applyColorPath(
         return draft
     }
 
+    val converted = resolved.toOklchOrNull()
+    if (!resolved.isWellFormed() || converted == null) {
+        ctx.entries +=
+            ReportEntry(
+                path = path,
+                stage = ResolutionStage.Control,
+                status = ReportStatus.Rejected,
+                message = "Color override could not be interpreted and was rejected.",
+                requested = resolved.toString(),
+            )
+        return draft
+    }
+
     // Record the locked path and ensure the color is gamut-mapped
     ctx.lockedPaths += path
-    val gamutMapped = resolved.gamutMapped()
+    val gamutMapped = converted.gamutMapped()
 
     return draft.copy(color = draft.color.replaceToken(token, gamutMapped))
 }
@@ -216,6 +232,7 @@ private fun applyDpPath(
     return draft
 }
 
+@Suppress("ReturnCount")
 private fun applyDepthPath(
     draft: ThemeDraft,
     path: String,
@@ -228,8 +245,33 @@ private fun applyDepthPath(
         return draft
     }
 
+    val resolved = value.value.forMode(ctx.mode)
+    if (resolved == null) {
+        ctx.entries += skippedPath(path)
+        return draft
+    }
+
     ctx.lockedPaths += path
-    return draft.copy(depth = replaceDepth(draft.depth, token, value.value))
+    return draft.copy(depth = replaceDepth(draft.depth, token, resolved))
+}
+
+@Suppress("ReturnCount")
+private fun applyFloatPath(
+    draft: ThemeDraft,
+    path: String,
+    value: OverrideValue.Float,
+    ctx: OverrideApplicationContext,
+): ThemeDraft {
+    ctx.entries +=
+        ReportEntry(
+            path = path,
+            stage = ResolutionStage.Control,
+            status = ReportStatus.Rejected,
+            message = "Float override has no consuming token path yet and was rejected.",
+            requested = value.value.toString(),
+        )
+
+    return draft
 }
 
 private fun applyDepthPatchPath(
