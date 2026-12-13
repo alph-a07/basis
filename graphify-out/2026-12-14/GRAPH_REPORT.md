@@ -1,22 +1,22 @@
-# Graph Report - basis  (2026-12-13)
+# Graph Report - basis  (2026-12-14)
 
 ## Corpus Check
-- 478 files · ~400,932 words
+- 480 files · ~401,815 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 35 file(s) not represented in the graph (top: (none) 13, .xml 6, .properties 4)
 
 ## Summary
-- 3900 nodes · 8484 edges · 350 communities (192 shown, 158 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 531 edges (avg confidence: 0.88)
+- 3918 nodes · 8538 edges · 345 communities (187 shown, 158 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 539 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3e24c6fa`
+- Built from commit: `ab18e82f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- FontWeightValue
+- TypeRole
 - MotionConversions.kt
 - RadiusTokens
 - BasisIntent
@@ -25,12 +25,12 @@
 - IdentityIntent
 - test
 - properties
-- .buildComponentDocEntry
+- ComponentExtractor.kt
 - ref_panes_editortab_js
 - ResolutionStage
 - sidecar.schema.json
-- BasisIndicationNode
 - IndicationModifier.kt
+- BasisTheme
 - responsive.test.ts
 - ref_scene_sceneframe_js
 - Contributing Guide
@@ -44,28 +44,28 @@
 - mood_preset_profiles
 - docs_docs_site_src_studio_scene_tokenindex
 - IntentDocModels.kt
-- DesignIntent
+- design-feel.mdx
 - ref_shell_controlpanel_js
-- ComponentDocEntry
+- ReferenceEntryDoc
 - ColorBases.kt
 - properties
 - generate-reference.mjs
-- ThemeMode
+- ResolutionContext
 - items
 - DpValue
 - ColorConversions.kt
 - StateId
 - docs-model/package.json
 - StudioApp.tsx
-- BasisSurface.kt
+- DepthSpec
 - PathOverrideApplication.kt
 - ComponentsDocModels.kt
 - StudioIntentStore
-- TokenFormatting.kt
+- formatDeterministic
 - ResolvedStyle
 - BasisComponentLocals
 - [[...slug]]/page.tsx
-- ResolvedTheme
+- TokensExtractor.kt
 - NeutralTargets.kt
 - FontCatalogDerivation.kt
 - SemanticValidator
@@ -75,20 +75,20 @@
 - resolveProjectRoot
 - DocsMetadataProcessor.kt
 - items
-- ref_node_path
+- ThemeMode
 - compilerOptions
-- FontAssignment.kt
+- .assignMultiple
 - BlankLineBeforeLastStatement.kt
 - PatchVocabularyExtractor
 - properties
-- FontFamilyRegistry
+- BasisTheme.kt
 - source.ts
 - properties
 - properties
 - docs-fumadocs/package.json
 - additionalProperties
-- ComponentAnatomyHarness
-- ControlIntent
+- ComponentAnatomyHarness.kt
+- ComponentStylePatch
 - typographyexpressiveness01
 - BrandPresence
 - ThemeInterchange
@@ -97,24 +97,24 @@
 - docs_docs_model_types_index_choicedoc
 - types/index.ts
 - editorSupport.test.ts
-- file
-- BasisTheme
+- verify-identifier-parity.gradle.kts
+- Box
 - ssot-lint.test.mjs
 - .get
 - WalkFailure
 - overrides
 - DerivationWeights
-- DepthSpec
+- DocSnippets.kt
 - devDependencies
 - detekt-conventions.gradle.kts
-- GoogleFontDownloader.kt
+- Added
 - Basis Create Component
 - resolveClient.ts
 - items
 - DocsMetadataModel.kt
 - Config
 - OklchGamut.kt
-- app/layout.tsx
+- opengraph-image.tsx
 - DerivationWeights.kt
 - LifecycleConsistencyTest
 - domain_blend_weight
@@ -126,7 +126,7 @@
 - properties
 - SchemaGenerator.kt
 - properties
-- KDocParser
+- loadFontFamilyFromResource
 - ResolvedThemePair
 - docs_docs_site_src_components_specimens_index_buttonspecimen
 - Oklch
@@ -137,15 +137,15 @@
 - generate-theme.mjs
 - basis-npm-runner.mjs
 - generate_ci_report.py
-- llms.ts
+- .migrate
 - Basis
-- TokenSequence
+- generate_font_catalog.py
 - properties
 - Restrict Tracking Issues Workflow
-- dependencies
+- .buildComponentDocEntry
 - VersionCatalogUsage
 - BlankLineBeforeLastStatementTest
-- formatDeterministic
+- OklchConversion.kt
 - react
 - ComponentExtractor
 - TokenContractsTest.kt
@@ -159,17 +159,17 @@
 - docs_docs_site_src_studio_fonts_fonts_catalog
 - Typography.tsx
 - ref_previews_previewdispatcher_js
-- TokensExtractor
+- ResolvedTheme
 - BlankLineBeforeReturnTest
 - loader.ts
-- TypeRole
+- TypeRolePatch
 - supportingColors
 - components.schema.json
 - modifiers.schema.json
-- scope-check.test.ts
-- captureThemeSnapshot
+- AssetFont.kt
+- FontAssignment.kt
 - docs_docs_site_src_generated_snippets
-- ApiTable.tsx
+- KdocText.tsx
 - source
 - properties
 - BasisStartupBenchmark.kt
@@ -178,38 +178,38 @@
 - FontCatalogEntry
 - package.json
 - basisSelectable
-- basisToggleable
+- Choice.tsx
 - CategoricalStrategy
 - items
-- ref_node_url
+- ref_node_path
 - docs_docs_site_src_generated_version
 - source
 - TestSurfaceVariant
-- Added
+- [0.1.0] - 2026-10-29
 - GoogleFontsCategory
 - dark-mode.mdx
 - basisSurface
 - properties
 - properties
 - properties
-- ScalarEnforcement.kt
-- BasisTheme.kt
-- Sample.tsx
+- Color.tsx
+- BasisThemeAmbient
+- v0.1.0
 - BlankLineBeforeReturn.kt
 - MandatoryBracesTest
-- dp
+- BorderModifierTest
 - BasisTokenPathFamilyProcessorProvider.kt
 - properties
-- basisInteractionCore
+- basisToggleable
 - docs_docs_site_src_studio_scene_tokenindex_getconsumersfortoken
 - BasisIssueRegistry.kt
 - VerifyDocsJson.kt
 - FontFamilyRef
 - overrides
-- basisFocusRing
-- copy-runtime.mjs
+- basisClickable
+- SurfaceModifierTest
 - TouchTargetModifierTest
-- ComponentStage.kt
+- ComponentRule
 - ref_astro_content
 - .decode
 - source
@@ -220,25 +220,23 @@
 - ladder
 - current
 - MotionTokens
-- scripts
+- BasisThemeAmbientTest
 - jsTest/kotlin/io/github/alph_a07/basis/theme/resolution/golden/GoldenFileAccess.kt
 - EasingKind
 - Lifecycle.kt
 - ktlint-conventions.gradle.kts
 - jvmTest/kotlin/io/github/alph_a07/basis/theme/resolution/golden/GoldenFileAccess.kt
 - check-theme-ci.mdx
-- opengraph-image.tsx
 - encodedefault
 - transient
 - IntentContractsTest
-- NeutralTone
+- NormalizedIntent.kt
 - compatibility.mdx
 - commit-msg
 - pre-commit
 - pre-push
 - avatarsizes
 - pathType
-- Treatment
 - basis_theme_src_main_kotlin_io_github_alph_a07_basis_theme_resolution_domain_priorseed_priorgain
 - bordercolors
 - brandcolors
@@ -346,20 +344,17 @@
 - truststrictness01
 - warm_hue_anchor
 - warmth_hue_range
-- TypeColorRef
-- BaseModifierTest.kt
-- TokenContractsTest
 - loadFontCatalogEntries
 - TestVariant
 
 ## God Nodes (most connected - your core abstractions)
-1. `BasisIntent` - 170 edges
-2. `resolve()` - 137 edges
+1. `BasisIntent` - 178 edges
+2. `resolve()` - 139 edges
 3. `BasisTheme()` - 100 edges
 4. `Oklch` - 96 edges
 5. `DpValue` - 93 edges
-6. `FontFamilyRef` - 50 edges
-7. `IdentityIntent` - 48 edges
+6. `IdentityIntent` - 51 edges
+7. `FontFamilyRef` - 50 edges
 8. `DesignIntent` - 46 edges
 9. `GoogleFontId` - 46 edges
 10. `ThemeMode` - 41 edges
@@ -371,9 +366,9 @@
   docs/docs-fumadocs/content/docs/getting-started/index.mdx → basis-components/src/main/kotlin/io/github/alph_a07/basis/components/theme/BasisTheme.kt
 - `Verify the installation` --references--> `BasisTheme()`  [INFERRED]
   docs/docs-fumadocs/content/docs/getting-started/installation.mdx → basis-components/src/main/kotlin/io/github/alph_a07/basis/components/theme/BasisTheme.kt
-- `2. Access semantic tokens` --references--> `BasisTheme()`  [INFERRED]
-  docs/docs-fumadocs/content/docs/getting-started/quickstart.mdx → basis-components/src/main/kotlin/io/github/alph_a07/basis/components/theme/BasisTheme.kt
 - `1. Wrap Your App in `BasisTheme`` --references--> `BasisTheme()`  [INFERRED]
+  README.md → basis-components/src/main/kotlin/io/github/alph_a07/basis/components/theme/BasisTheme.kt
+- `2. Express Design Intent` --references--> `BasisTheme()`  [INFERRED]
   README.md → basis-components/src/main/kotlin/io/github/alph_a07/basis/components/theme/BasisTheme.kt
 
 ## Import Cycles
@@ -384,79 +379,79 @@
 - **Contribution Governance and Automated Workflow Triage** — github_workflows_branch_name_lint_workflow, github_workflows_pr_title_lint_workflow, github_workflows_label_pull_requests_workflow, github_pull_request_template_pr_template [INFERRED]
 - **Continuous Verification and Quality Gate Pipeline** — github_workflows_ci_ci_pipeline, contributing_verify_all, config_detekt_detekt_configuration, contributing_binary_compatibility_validation [INFERRED]
 
-## Communities (350 total, 158 thin omitted)
+## Communities (345 total, 158 thin omitted)
 
-### Community 0 - "FontWeightValue"
-Cohesion: 0.19
-Nodes (25): EmValue, FontWeightValue, LineHeightValue, SpValue, baseTypographyTokens(), BaseTypeMetrics, deriveTypographyTokens(), enforceTypographyConstraints() (+17 more)
+### Community 0 - "TypeRole"
+Cohesion: 0.14
+Nodes (34): EmValue, FontWeightValue, LineHeightValue, SpValue, FontFeatureSpec, WeightClamp, baseTypographyTokens(), BaseTypeMetrics (+26 more)
 
 ### Community 1 - "MotionConversions.kt"
 Cohesion: 0.13
 Nodes (31): animatecolorasstate, animatedpasstate, animatefloatasstate, AnimationSpec, animateBasisColorAsState(), animateBasisDpAsState(), animateBasisFloatAsState(), basisTween() (+23 more)
 
 ### Community 2 - "RadiusTokens"
-Cohesion: 0.17
-Nodes (22): baseDepthTokens(), baseRadiusTokens(), baseSizeTokens(), baseSpacingTokens(), deriveDepthTokens(), deriveRadiusTokens(), deriveSizeTokens(), deriveSpacingTokens() (+14 more)
+Cohesion: 0.14
+Nodes (24): baseDepthTokens(), baseRadiusTokens(), baseSizeTokens(), baseSpacingTokens(), deriveDepthTokens(), deriveRadiusTokens(), deriveSizeTokens(), deriveSpacingTokens() (+16 more)
 
 ### Community 3 - "BasisIntent"
-Cohesion: 0.09
-Nodes (9): TypographyConversionsTest, BasisIntent, resolve(), ColorDerivationGateTest, ResolvePipelineTest, verifyThemeInCi(), 1. Configure design feels, Next step (+1 more)
+Cohesion: 0.08
+Nodes (10): BasisSurfaceTest, TypographyConversionsTest, contrastRatio(), BasisIntent, ComponentOverrides, resolve(), ColorDerivationGateTest, ResolvePipelineTest (+2 more)
 
 ### Community 4 - "ControlPanel.tsx"
-Cohesion: 0.13
-Nodes (24): RailCategory, Choice(), ChoiceProps, JsonEditor(), JsonEditorProps, MultiChoice(), MultiChoiceProps, ControlChoice (+16 more)
+Cohesion: 0.15
+Nodes (21): DESIGN_FEEL_ORDER, FEEL_ICONS, RAIL_CATEGORIES, RailCategory, RailCategoryMeta, JsonEditor(), JsonEditorProps, ControlDefinition (+13 more)
 
 ### Community 5 - "SpOnlyFontSizeDetector.kt"
 Cohesion: 0.06
 Nodes (28): Detector, Issue, SpOnlyFontSizeDetector, UElementHandler, Detector, Issue, SpOnlyFontSizeDetectorTest, category (+20 more)
 
 ### Community 6 - "IdentityIntent"
-Cohesion: 0.15
-Nodes (5): GoogleFontDownloaderTest, IdentityIntent, TypographyIdentity, GoogleFontId, FontAssignmentTest
+Cohesion: 0.11
+Nodes (10): DesignIntent, IdentityIntent, TypographyIdentity, GoogleFontCatalog, GoogleFontId, FontAssignmentTest, content_affinity_floor, metadata_affinity_pool_floor (+2 more)
 
 ### Community 7 - "test"
 Cohesion: 0.12
-Nodes (15): abs, assertequals, assertfailswith, assertfalse, assertnotequals, assertnotnull, asserttrue, ClipModifierTest (+7 more)
+Nodes (11): abs, assertequals, assertfailswith, assertfalse, assertis, asserttrue, experimentalserializationapi, file (+3 more)
 
 ### Community 8 - "properties"
 Cohesion: 0.05
 Nodes (38): additionalProperties, type, type, type, items, type, additionalProperties, properties (+30 more)
 
-### Community 9 - ".buildComponentDocEntry"
-Cohesion: 0.11
-Nodes (23): extractAnnotationBody(), extractClassKDoc(), extractClassSignature(), extractConcatenatedString(), extractFactorySignatures(), findMatchingCloseParen(), parseAnnotationStates(), parseComponentDocAnnotation() (+15 more)
+### Community 9 - "ComponentExtractor.kt"
+Cohesion: 0.17
+Nodes (13): extractAnnotationBody(), extractClassKDoc(), extractClassSignature(), extractConcatenatedString(), extractFactorySignatures(), findMatchingCloseParen(), parseAnnotationStates(), parseComponentDocAnnotation() (+5 more)
 
 ### Community 11 - "ResolutionStage"
-Cohesion: 0.15
-Nodes (12): ResolutionStage, Base, Component, ComponentContrast, Control, Derive, Design, Emit (+4 more)
+Cohesion: 0.13
+Nodes (18): MinMaxLevels, effectiveMotionConstraint(), clamped(), clampRadius(), clampSpacing(), ReportEntry, ResolutionStage, Base (+10 more)
 
 ### Community 12 - "sidecar.schema.json"
 Cohesion: 0.05
 Nodes (42): additionalProperties, properties, required, type, additionalProperties, format, type, description (+34 more)
 
-### Community 13 - "BasisIndicationNode"
-Cohesion: 0.14
-Nodes (14): Animatable, AnimationVector1D, BasisIndicationNode, androidx, CompositionLocalConsumerModifierNode, DrawModifierNode, Node, Outline (+6 more)
+### Community 13 - "IndicationModifier.kt"
+Cohesion: 0.07
+Nodes (38): Animatable, AnimationVector1D, basisIndication(), BasisIndicationNode, BasisIndicationNodeFactory, createBasisIndication(), androidx, CompositionLocalConsumerModifierNode (+30 more)
 
-### Community 14 - "IndicationModifier.kt"
+### Community 14 - "BasisTheme"
 Cohesion: 0.14
-Nodes (17): basisIndication(), BasisIndicationNodeFactory, createBasisIndication(), Modifier, Shape, IndicationModifierTest, clippath, cliprect (+9 more)
+Nodes (8): BasisThemeTest, SampleThemedComponent(), BasisTheme(), ResolutionReport, 1. Wrap your hierarchy in BasisTheme, 2. Access semantic tokens, Next step, Verify the result
 
 ### Community 15 - "responsive.test.ts"
-Cohesion: 0.10
-Nodes (20): resolvePath(), DESIGN_FEEL_ORDER, FEEL_ICONS, NOT_VISUAL_ALLOWLIST, RAIL_CATEGORIES, RailCategoryMeta, STARTER_INTENTS, StarterIntent (+12 more)
+Cohesion: 0.12
+Nodes (15): resolvePath(), STARTER_INTENTS, StarterIntent, TopBar(), TopBarProps, __dirname, distDir, fintechStarter (+7 more)
 
 ### Community 17 - "Contributing Guide"
 Cohesion: 0.12
 Nodes (19): AGENTS Coding Guide, Compliance Verification Gate, Conflict Resolution Policy, KDoc Documentation Standards, Basis Modular Architecture, Basis Public API Conventions, Testing Tasks & Execution, Basis Custom Detekt Ruleset (+11 more)
 
 ### Community 18 - "serialize.ts"
-Cohesion: 0.12
-Nodes (20): loadIntentDoc(), Color(), ColorProps, ColorList(), ColorListProps, setByPointer(), setRec(), ColorSpecInput (+12 more)
+Cohesion: 0.17
+Nodes (16): loadIntentDoc(), buildControlRegistry(), ControlKind, ControlMutation, setByPointer(), setRec(), ComponentRuleInput, deserializeIntent() (+8 more)
 
 ### Community 19 - "MotionSpec"
-Cohesion: 0.22
-Nodes (8): MotionConversionsTest, DurationValue, copyWithPatch(), MotionSpec, SpringParams, MotionSpecPatch, biased(), roundtoint
+Cohesion: 0.25
+Nodes (7): MotionConversionsTest, DurationValue, copyWithPatch(), MotionSpec, SpringParams, MotionSpecPatch, biased()
 
 ### Community 20 - "verify-all-conventions.gradle.kts"
 Cohesion: 0.06
@@ -468,27 +463,27 @@ Nodes (34): additionalProperties, type, type, additionalProperties, properties, 
 
 ### Community 23 - "IntentContractsTest.kt"
 Cohesion: 0.09
-Nodes (38): assertnull, ConstraintsControl, ContrastConstraint, MotionConstraint, TouchTargetConstraint, TypographyConstraints, FontControl, ModeControl (+30 more)
+Nodes (36): assertnull, ControlIntent, ConstraintsControl, ContrastConstraint, MotionConstraint, TouchTargetConstraint, TypographyConstraints, FontControl (+28 more)
 
 ### Community 24 - "BasisModifierDoc"
-Cohesion: 0.11
-Nodes (17): BasisModifierDoc, basisModifier(), Modifier, basisClearAndSetSemantics(), Modifier, basisClip(), Modifier, Shape (+9 more)
+Cohesion: 0.08
+Nodes (22): BasisModifierDoc, basisModifier(), Modifier, basisClearAndSetSemantics(), Modifier, basisClip(), Modifier, Shape (+14 more)
 
 ### Community 27 - "IntentDocModels.kt"
-Cohesion: 0.11
-Nodes (17): ComponentControlDoc, ConstraintsControlDoc, ControlDoc, DesignDoc, FieldDoc, FontControlDoc, IdentityDoc, IntentDocument (+9 more)
+Cohesion: 0.08
+Nodes (22): LifecycleDoc, ChoiceDoc, ComponentControlDoc, ConstraintsControlDoc, ControlDoc, DesignDoc, FieldDoc, FontControlDoc (+14 more)
 
-### Community 28 - "DesignIntent"
-Cohesion: 0.14
-Nodes (7): DesignIntent, GoogleFontCatalog, content_affinity_floor, 2. Decision guide, metadata_affinity_pool_floor, structure_affinity_floor, top_candidate_pool_size
+### Community 28 - "design-feel.mdx"
+Cohesion: 0.40
+Nodes (4): 1. Configure design feels, 2. Decision guide, Next step, Verify the result
 
-### Community 30 - "ComponentDocEntry"
-Cohesion: 0.11
-Nodes (14): ComponentDocEntry, main(), ReferenceCatalog, JsonElement, JsonObject, ReferenceExtractor, ReferenceEntryDoc, ReferenceKind (+6 more)
+### Community 30 - "ReferenceEntryDoc"
+Cohesion: 0.12
+Nodes (11): ReferenceCatalog, JsonElement, JsonObject, ReferenceExtractor, ReferenceEntryDoc, ReferenceKind, External, Internal (+3 more)
 
 ### Community 31 - "ColorBases.kt"
-Cohesion: 0.18
-Nodes (21): base_brand_chroma, safeOklch(), baseBorderColors(), baseColorTokens(), baseContentColors(), baseIconColors(), baseSelectionColors(), baseStatus() (+13 more)
+Cohesion: 0.16
+Nodes (23): base_brand_chroma, safeOklch(), baseBorderColors(), baseColorTokens(), baseContentColors(), baseIconColors(), baseSelectionColors(), baseStatus() (+15 more)
 
 ### Community 32 - "properties"
 Cohesion: 0.12
@@ -498,9 +493,9 @@ Nodes (17): type, type, type, properties, type, type, type, description (+9 more
 Cohesion: 0.16
 Nodes (20): buildComponentPage, buildEntryPage(), buildFolderIndex(), buildIntentPage(), buildPatchVocabularyPage(), buildTokensPage(), cleanSummary(), collectIntentSections() (+12 more)
 
-### Community 34 - "ThemeMode"
-Cohesion: 0.07
-Nodes (24): ThemeMode, Dark, Light, BaseStage, BaseTables, ControlStage, forMode(), T (+16 more)
+### Community 34 - "ResolutionContext"
+Cohesion: 0.14
+Nodes (9): BaseStage, FontStage, TypographyTokenPath, ResolvedFonts, FontAssignmentReport, ReportEntry, ReportEntry, ResolutionContext (+1 more)
 
 ### Community 35 - "items"
 Cohesion: 0.17
@@ -508,7 +503,7 @@ Nodes (12): items, type, additionalProperties, required, type, properties, compo
 
 ### Community 36 - "DpValue"
 Cohesion: 0.07
-Nodes (22): Consumer API surface, PaddingModifierTest, DpConversionsTest, DpValue, Both, DarkOnly, T, LightOnly (+14 more)
+Nodes (19): Consumer API surface, PaddingModifierTest, DpConversionsTest, DpValue, DepthSpecPatch, AvatarSizeTokenPath, ColorTokenPath, ControlSizeTokenPath (+11 more)
 
 ### Community 38 - "ColorConversions.kt"
 Cohesion: 0.09
@@ -516,47 +511,51 @@ Nodes (13): toBasisColorLocals(), toBasisStatusColors(), toColor(), BasisBorderC
 
 ### Community 39 - "StateId"
 Cohesion: 0.12
-Nodes (23): Guarantees, ComponentId, Surface, StateId, Default, Disabled, Dragged, Focused (+15 more)
+Nodes (22): Guarantees, ComponentId, Surface, StateId, Default, Disabled, Dragged, Focused (+14 more)
 
 ### Community 40 - "docs-model/package.json"
-Cohesion: 0.10
-Nodes (20): description, devDependencies, ajv, ajv-formats, json-schema-to-typescript, tsx, @types/node, typescript (+12 more)
+Cohesion: 0.07
+Nodes (27): description, devDependencies, ajv, ajv-formats, json-schema-to-typescript, tsx, @types/node, typescript (+19 more)
 
 ### Community 41 - "StudioApp.tsx"
-Cohesion: 0.08
-Nodes (21): docs_docs_data_intent, buildControlRegistry(), SceneFrame(), ControlPanel(), RightPane(), Stage(), StageProps, StudioSuccessResult (+13 more)
-
-### Community 42 - "BasisSurface.kt"
 Cohesion: 0.12
-Nodes (22): BasisSurfaceAndroidTest, BasisComponentDoc, BasisSurface(), BasisSurfaceDefaults, androidx, BorderStroke, Modifier, Shape (+14 more)
+Nodes (14): docs_docs_data_intent, SceneFrame(), ControlPanel(), RightPane(), Stage(), StageProps, StudioSuccessResult, ErrorBoundaryProps (+6 more)
+
+### Community 42 - "DepthSpec"
+Cohesion: 0.08
+Nodes (27): BasisSurfaceAndroidTest, BasisComponentDoc, BasisSurface(), BasisSurfaceDefaults, androidx, BorderStroke, Modifier, Shape (+19 more)
 
 ### Community 43 - "PathOverrideApplication.kt"
-Cohesion: 0.13
-Nodes (42): Depth, DepthPatch, Gradient, Motion, MotionPatch, OverrideValue, Typography, TypographyPatch (+34 more)
+Cohesion: 0.14
+Nodes (39): Depth, DepthPatch, Gradient, Motion, MotionPatch, OverrideValue, Typography, TypographyPatch (+31 more)
 
 ### Community 44 - "ComponentsDocModels.kt"
-Cohesion: 0.13
-Nodes (17): extractPackageName(), ComponentMetadataCatalog, AccessibilityDoc, AccessibilityReport, AnatomyDoc, ComponentsDocument, GalleryEntry, GeometryRect (+9 more)
+Cohesion: 0.12
+Nodes (20): extractPackageName(), ComponentMetadataCatalog, AccessibilityDoc, AccessibilityReport, AnatomyDoc, ApiDoc, ComponentsDocument, GalleryEntry (+12 more)
 
 ### Community 45 - "StudioIntentStore"
 Cohesion: 0.23
 Nodes (3): StudioIntentStore, testLocality(), main()
 
-### Community 46 - "TokenFormatting.kt"
-Cohesion: 0.22
-Nodes (14): extractTokenMap(), extractTokenMetadata(), putTypographyProperties(), formatColor(), formatDepth(), formatDp(), formatEasing(), formatFontFamily() (+6 more)
+### Community 46 - "formatDeterministic"
+Cohesion: 0.12
+Nodes (19): formatDeterministic(), formatFractional(), formatSpecial(), NumberFormattingTest, extractTokenMap(), extractTokenMetadata(), putTypographyProperties(), formatColor() (+11 more)
 
 ### Community 47 - "ResolvedStyle"
-Cohesion: 0.30
+Cohesion: 0.27
 Nodes (7): ComponentContrastStage, ContrastKind, Border, Content, ContrastValidation, ReportEntry, ResolvedStyle
 
-### Community 49 - "[[...slug]]/page.tsx"
-Cohesion: 0.18
-Nodes (14): docs_docs_data_tokens, deriveTocFromSource(), Page(), DeprecatedBadge(), SinceBadge(), byPath, Fact(), formatValue() (+6 more)
+### Community 48 - "BasisComponentLocals"
+Cohesion: 0.27
+Nodes (3): BasisComponentLocals, immutable, objects
 
-### Community 50 - "ResolvedTheme"
-Cohesion: 0.14
-Nodes (16): avatarsizetokenpath, FontFeatureSpec, WeightClamp, resolveStyle(), ResolvedTheme, controlsizetokenpath, depthtokenpath, emitPairCss() (+8 more)
+### Community 49 - "[[...slug]]/page.tsx"
+Cohesion: 0.08
+Nodes (29): docs_docs_data_samples, docs_docs_data_tokens, deriveTocFromSource(), Page(), docs_docs_fumadocs_src_app_global, Layout(), metadata, ApiParameter (+21 more)
+
+### Community 50 - "TokensExtractor.kt"
+Cohesion: 0.27
+Nodes (12): avatarsizetokenpath, colortokenpath, controlsizetokenpath, depthtokenpath, dotsizetokenpath, iconsizetokenpath, motiontokenpath, putjsonarray (+4 more)
 
 ### Community 51 - "NeutralTargets.kt"
 Cohesion: 0.09
@@ -572,19 +571,19 @@ Nodes (3): SemanticValidator, main(), main()
 
 ### Community 54 - "FocusRingModifier.kt"
 Cohesion: 0.13
-Nodes (15): FocusRingElement, FocusRingModifierNode, CompositionLocalConsumerModifierNode, DrawModifierNode, ModifierNodeElement, Node, contentdrawscope, currentvalueof (+7 more)
+Nodes (16): basisFocusRing(), FocusRingElement, FocusRingModifierNode, CompositionLocalConsumerModifierNode, DrawModifierNode, Modifier, ModifierNodeElement, Node (+8 more)
 
 ### Community 55 - "TouchTargetModifier.kt"
-Cohesion: 0.13
-Nodes (17): CompositionLocalConsumerModifierNode, Modifier, ModifierNodeElement, Node, TouchTargetElement, TouchTargetModifierNode, Constraints, dptouchboundsexpansion (+9 more)
+Cohesion: 0.11
+Nodes (20): 5. Modifier composition, basisMinTouchTarget(), CompositionLocalConsumerModifierNode, Modifier, ModifierNodeElement, Node, TouchTargetElement, TouchTargetModifierNode (+12 more)
 
 ### Community 56 - "BasisEnvironment"
-Cohesion: 0.12
-Nodes (23): Argb, ColorSpec, Hex, Hsl, BasisEnvironment, dedupedCandidates(), hasPresenceWithoutBrand(), isWellFormed() (+15 more)
+Cohesion: 0.08
+Nodes (33): Argb, ColorSpec, Hex, Hsl, BasisEnvironment, dedupedCandidates(), hasPresenceWithoutBrand(), isWellFormed() (+25 more)
 
 ### Community 57 - "resolveProjectRoot"
 Cohesion: 0.09
-Nodes (17): ClassMetadata, DocsMetadata, EntryMetadata, EnumMetadata, PatchFieldMetadata, PatchMetadata, PropertyMetadata, TokenLeafMetadata (+9 more)
+Nodes (18): ClassMetadata, DocsMetadata, EntryMetadata, EnumMetadata, PatchFieldMetadata, PatchMetadata, PropertyMetadata, TokenLeafMetadata (+10 more)
 
 ### Community 58 - "DocsMetadataProcessor.kt"
 Cohesion: 0.19
@@ -594,17 +593,17 @@ Nodes (15): BasisTokenPathFamilyProcessor, KSAnnotated, KSAnnotation, KSClassDec
 Cohesion: 0.20
 Nodes (10): items, type, additionalProperties, properties, required, type, type, fields (+2 more)
 
-### Community 60 - "ref_node_path"
-Cohesion: 0.27
-Nodes (4): ValidationResult, json-schema-to-typescript, ref_node_fs, ref_node_path
+### Community 60 - "ThemeMode"
+Cohesion: 0.11
+Nodes (13): ThemeMode, Dark, Light, Both, DarkOnly, T, LightOnly, OverrideMode (+5 more)
 
 ### Community 61 - "compilerOptions"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowJs, esModuleInterop, forceConsistentCasingInFileNames, incremental, isolatedModules, jsx, lib (+11 more)
 
-### Community 62 - "FontAssignment.kt"
-Cohesion: 0.24
-Nodes (11): axis, AssignedLadders, CandidateAssigner, candidateEntry(), fallbackEntry(), ReportEntry, pinned(), resolveLadderFallback() (+3 more)
+### Community 62 - ".assignMultiple"
+Cohesion: 0.50
+Nodes (4): AssignedLadders, CandidateAssigner, candidateEntry(), ReportEntry
 
 ### Community 63 - "BlankLineBeforeLastStatement.kt"
 Cohesion: 0.20
@@ -618,13 +617,13 @@ Nodes (10): ExtraFamilyMetadata, ExtraFamilyDoc, PatchFieldDoc, PatchVocabularyE
 Cohesion: 0.18
 Nodes (11): additionalProperties, properties, required, type, anatomy, gallery, overview, quickStartSample (+3 more)
 
-### Community 66 - "FontFamilyRegistry"
-Cohesion: 0.06
-Nodes (39): AssetManager, ComposedStyle, toComposedStyle(), toBasisContentType(), toBasisMetadataType(), toBasisStructureType(), toBasisTypographyLocals(), toTextStyle() (+31 more)
+### Community 66 - "BasisTheme.kt"
+Cohesion: 0.08
+Nodes (25): accessibilitymanager, systemEnvironment(), toBasisContentType(), toBasisMetadataType(), toBasisStructureType(), toBasisTypographyLocals(), toTextStyle(), BasisColorLocals (+17 more)
 
 ### Community 67 - "source.ts"
-Cohesion: 0.14
-Nodes (13): docs_docs_data_components, docs_docs_data_modifiers, dynamic, GET, Layout(), ThemeToggle(), searchAPI, docs (+5 more)
+Cohesion: 0.09
+Nodes (17): docs_docs_data_components, docs_docs_data_modifiers, dynamic, GET, Layout(), dynamic, dynamic, dynamic (+9 more)
 
 ### Community 68 - "properties"
 Cohesion: 0.22
@@ -635,28 +634,24 @@ Cohesion: 0.13
 Nodes (15): anyOf, anyOf, additionalProperties, properties, required, type, anyOf, anyOf (+7 more)
 
 ### Community 70 - "docs-fumadocs/package.json"
-Cohesion: 0.11
-Nodes (16): config, withMDX, tsx, @types/node, typescript, name, private, type (+8 more)
+Cohesion: 0.07
+Nodes (26): config, withMDX, dependencies, codemirror, @codemirror/lang-json, fumadocs-core, fumadocs-mdx, fumadocs-ui (+18 more)
 
 ### Community 71 - "additionalProperties"
 Cohesion: 0.16
 Nodes (19): items, type, additionalProperties, required, type, items, type, items (+11 more)
 
-### Community 72 - "ComponentAnatomyHarness"
-Cohesion: 0.22
-Nodes (9): AnatomyPartSpec, ArrowCalculationContext, ArrowPoints, ComponentAnatomyHarness, ByteArray, BasisSurfaceScreenshotTest, Bitmap, Density (+1 more)
-
-### Community 73 - "ControlIntent"
-Cohesion: 0.25
-Nodes (6): BasisSurfaceTest, ControlIntent, ComponentOverrides, ComponentRule, ComponentStylePatch, ComponentStyleResolutionTest
+### Community 72 - "ComponentAnatomyHarness.kt"
+Cohesion: 0.08
+Nodes (27): asandroidbitmap, AnatomyPartSpec, AnatomyPartType, Arrow, ArrowDirection, Bottom, Left, Right (+19 more)
 
 ### Community 75 - "BrandPresence"
-Cohesion: 0.24
-Nodes (8): BrandPresence, Balanced, Dominant, Strong, Subtle, inferPresenceFromChroma(), resolveBrandTints(), PresenceChromaInferenceTest
+Cohesion: 0.18
+Nodes (10): BrandPresence, Balanced, Dominant, Strong, Subtle, brandAnchors(), inferPresenceFromChroma(), resolveBrandTints() (+2 more)
 
 ### Community 76 - "ThemeInterchange"
-Cohesion: 0.09
-Nodes (18): Json, ResolutionReport, ThemeInterchange, ResolutionReport, assertNoContrastViolations(), ThemeViolation, violations(), ThemeInterchangeTest (+10 more)
+Cohesion: 0.10
+Nodes (18): Json, ResolutionReport, ThemeInterchange, assertNoContrastViolations(), ThemeViolation, violations(), ThemeInterchangeTest, emitPairCss() (+10 more)
 
 ### Community 77 - ".emit"
 Cohesion: 0.23
@@ -674,21 +669,17 @@ Nodes (16): ref_components, ref_intent, ref_modifiers, ref_patch_vocabulary, ref
 Cohesion: 0.08
 Nodes (30): jsonCompletionSource(), KOTLIN_KEYWORDS, kotlinLanguage, PropertyDescriptor, SCHEMA_PROPERTIES, SCHEMA_VALUES, studioHighlightStyle, studioSyntaxHighlighting (+22 more)
 
-### Community 82 - "file"
-Cohesion: 0.13
-Nodes (12): add, buildjsonarray, buildjsonobject, Json, main(), resolveOutputDir(), writeDocument(), experimentalserializationapi (+4 more)
-
-### Community 83 - "BasisTheme"
-Cohesion: 0.07
-Nodes (20): 3. Architecture & Dependency Flow, BasisModifiersTest, Box, BasisThemeTest, SampleThemedComponent(), BasisTheme(), ResolutionReport, column (+12 more)
+### Community 83 - "Box"
+Cohesion: 0.15
+Nodes (3): BasisModifiersTest, Box, Bundle
 
 ### Community 84 - "ssot-lint.test.mjs"
 Cohesion: 0.16
 Nodes (14): createSsotLintPlugin(), findSsotViolations(), checkValue(), walk(), resolvesByPrefix(), resolvesTokenPath(), allowlists, dataDir (+6 more)
 
 ### Community 85 - ".get"
-Cohesion: 0.20
-Nodes (4): BaseNeutrals, BaseSchema, BaseStatus, BaseTablesTest
+Cohesion: 0.21
+Nodes (3): BaseNeutrals, BaseSchema, BaseTablesTest
 
 ### Community 86 - "WalkFailure"
 Cohesion: 0.26
@@ -702,9 +693,9 @@ Nodes (8): additionalProperties, properties, required, type, extraFamily, fields
 Cohesion: 0.36
 Nodes (14): deriveColorTokens(), deriveFocus(), deriveBorders(), deriveContents(), deriveIcons(), deriveSelection(), deriveStatus(), deriveSurfaces() (+6 more)
 
-### Community 89 - "DepthSpec"
-Cohesion: 0.15
-Nodes (6): resolveDepth(), DepthConversionsTest, DepthSpecPatch, scaled(), copyWithPatch(), DepthSpec
+### Community 89 - "DocSnippets.kt"
+Cohesion: 0.11
+Nodes (19): column, AppThemeMode, Dark, Light, System, BasisButton(), DarkModeApp(), Modifier (+11 more)
 
 ### Community 90 - "devDependencies"
 Cohesion: 0.12
@@ -714,17 +705,17 @@ Nodes (16): devDependencies, axe-core, jsdom, rehype-slug, remark-mdx, remark-pa
 Cohesion: 0.10
 Nodes (13): applicationextension, DirectoryProperty, RegularFileProperty, SyncBaselineProfileTask, applyJvmRelease(), javaReleaseOf(), resolveJvmTargetFrom(), CompileOptions (+5 more)
 
-### Community 92 - "GoogleFontDownloader.kt"
-Cohesion: 0.29
-Nodes (7): CacheKey, GoogleFontDownloader, FontFamily, FontWeight, concurrenthashmap, font, googlefont
+### Community 92 - "Added"
+Cohesion: 0.14
+Nodes (9): CacheKey, GoogleFontDownloader, FontFamily, FontWeight, GoogleFontDownloaderTest, Added, concurrenthashmap, font (+1 more)
 
 ### Community 93 - "Basis Create Component"
-Cohesion: 0.10
-Nodes (20): 0. Verification & Tooling Targets, 10. Sign-off gates, 12. Report, 1. Plan before code (Docs-First & Zero Phantom Components), 2. Naming and declaration, 4. Tokens, 7. Public API rules, 8. Accessibility, motion, state (+12 more)
+Cohesion: 0.09
+Nodes (23): 0. Verification & Tooling Targets, 10. Sign-off gates, 12. Report, 1. Plan before code (Docs-First & Zero Phantom Components), 2. Naming and declaration, 3. Architecture & Dependency Flow, 4. Tokens, 6. Component style resolution & variants (+15 more)
 
 ### Community 94 - "resolveClient.ts"
 Cohesion: 0.06
-Nodes (33): INDEXED_TOKEN_COUNT, SELECTOR_TOKENS, TOKEN_INDEX, TokenConsumer, getByPointer(), JsonPointerPath, pointerToSegments(), StoreListener (+25 more)
+Nodes (34): NOT_VISUAL_ALLOWLIST, INDEXED_TOKEN_COUNT, SELECTOR_TOKENS, TOKEN_INDEX, TokenConsumer, getByPointer(), JsonPointerPath, pointerToSegments() (+26 more)
 
 ### Community 95 - "items"
 Cohesion: 0.25
@@ -742,17 +733,17 @@ Nodes (6): assertthat, BasisRuleSetProvider, Config, lint, RuleSet, RuleSetProvi
 Cohesion: 0.19
 Nodes (10): LinearSrgb, gamutMapped(), hueTowards(), isInGamut(), mixOklch(), relativeLuminance(), shiftHue(), toLinearSrgb() (+2 more)
 
-### Community 99 - "app/layout.tsx"
-Cohesion: 0.16
-Nodes (9): docs_docs_fumadocs_src_app_global, Layout(), metadata, RUNTIME_FILES, StaticSearchDialog(), docs_docs_fumadocs_src_styles_studio, docs_docs_fumadocs_src_styles_studio_scene, fumadocs-ui (+1 more)
+### Community 99 - "opengraph-image.tsx"
+Cohesion: 0.14
+Nodes (8): alt, contentType, dynamic, size, RUNTIME_FILES, docs_docs_fumadocs_src_styles_studio, docs_docs_fumadocs_src_styles_studio_scene, next
 
 ### Community 100 - "DerivationWeights.kt"
-Cohesion: 0.09
-Nodes (32): atan2, argbToOklch(), hexToOklch(), hslToOklch(), hueSector(), srgbToOklch(), toLinear(), toOklchOrNull() (+24 more)
+Cohesion: 0.13
+Nodes (18): DerivationConstants, calculateAccentChroma(), calculateDepthScale(), calculateDerivationWeights(), calculateEmphasisBoost(), calculateLightnessDelta(), calculateWeightBias(), lerp() (+10 more)
 
 ### Community 103 - "GoldenSnapshotTest.kt"
-Cohesion: 0.17
-Nodes (10): goldenDir(), readGolden(), updateMode(), writeGolden(), GoldenSnapshotTest, JsonElement, JsonObject, JsonArray (+2 more)
+Cohesion: 0.18
+Nodes (9): goldenDir(), readGolden(), updateMode(), writeGolden(), GoldenSnapshotTest, JsonElement, JsonObject, JsonArray (+1 more)
 
 ### Community 104 - "SampleExtractor"
 Cohesion: 0.15
@@ -775,20 +766,24 @@ Cohesion: 0.17
 Nodes (11): additionalProperties, properties, provenance, schemaVersion, enum, type, required, $schema (+3 more)
 
 ### Community 109 - "SchemaGenerator.kt"
-Cohesion: 0.20
-Nodes (13): main(), JsonElement, JsonObject, primitive(), primitiveTypeName(), provenanceSchema(), SchemaGenerator, SchemaGeneratorTest (+5 more)
+Cohesion: 0.13
+Nodes (21): add, buildjsonarray, buildjsonobject, Json, main(), resolveOutputDir(), writeDocument(), main() (+13 more)
 
 ### Community 110 - "properties"
 Cohesion: 0.11
 Nodes (19): type, type, properties, type, type, deprecated, family, name (+11 more)
 
-### Community 111 - "KDocParser"
-Cohesion: 0.19
-Nodes (5): LifecycleDoc, ChoiceDoc, RangeDoc, IntentMetadata, KDocParser
+### Community 111 - "loadFontFamilyFromResource"
+Cohesion: 0.25
+Nodes (9): FontFamily, FontStyle, FontWeight, loadFontFamilyFromResource(), registerResource(), ResourceFont, ResourceFontTest, fontres (+1 more)
+
+### Community 112 - "ResolvedThemePair"
+Cohesion: 0.13
+Nodes (10): selectTheme(), ContrastPair, ownedContrastPairs(), ResolvedThemePair, ParityCorpusTest, captureThemeSnapshot(), formatFontRef(), ThemeInvariantsTest (+2 more)
 
 ### Community 114 - "Oklch"
 Cohesion: 0.11
-Nodes (23): ColorConversionsTest, Oklch, contrastRatio(), achievableContrast(), ContrastPair, ContrastRepairResult, enforceContentHierarchy(), enforceContrast() (+15 more)
+Nodes (19): ColorConversionsTest, Oklch, achievableContrast(), ContrastRepairResult, enforceContentHierarchy(), enforceContrast(), ReportEntry, liftLightness() (+11 more)
 
 ### Community 115 - "LifecycleConsistency"
 Cohesion: 0.36
@@ -815,16 +810,20 @@ Cohesion: 0.11
 Nodes (15): ref_node_child_process, ansi, args, child, commandArgs, diagnostics, duration, frames (+7 more)
 
 ### Community 121 - "generate_ci_report.py"
-Cohesion: 0.09
-Nodes (28): argparse, BytesIO, csv, glob, gzip, os, pathlib, re (+20 more)
+Cohesion: 0.18
+Nodes (16): argparse, glob, pathlib, re, generate_html_report(), generate_markdown_report(), main(), parse_api_surface() (+8 more)
 
-### Community 122 - "llms.ts"
-Cohesion: 0.21
-Nodes (4): dynamic, dynamic, dynamic, llmsInstance
+### Community 122 - ".migrate"
+Cohesion: 0.23
+Nodes (6): IntentMigrationOutcome, IntentMigrator, ReportEntry, Migrated, UnsupportedVersion, IntentMigratorTest
 
 ### Community 123 - "Basis"
 Cohesion: 0.18
 Nodes (11): 1. Wrap Your App in `BasisTheme`, 2. Express Design Intent, Basis, Consuming Design Tokens, Contributing, Example: Building a Custom Themed Card & Button, Features, Foundation Modifiers (+3 more)
+
+### Community 124 - "generate_font_catalog.py"
+Cohesion: 0.16
+Nodes (13): BytesIO, csv, gzip, io, os, canonical_id(), main(), Generates the vendored Google Fonts catalog binary asset for basis-theme.… (+5 more)
 
 ### Community 125 - "properties"
 Cohesion: 0.12
@@ -834,9 +833,9 @@ Nodes (17): type, type, type, properties, type, type, type, description (+9 more
 Cohesion: 0.23
 Nodes (12): Report or Request Issue Template, Issue Auto-Labeling Workflow, Atom UI Concept, New Atom Issue Template, Component UI Concept, New Component Issue Template, Molecule UI Concept, New Molecule Issue Template (+4 more)
 
-### Community 127 - "dependencies"
-Cohesion: 0.20
-Nodes (10): dependencies, codemirror, @codemirror/lang-json, fumadocs-core, fumadocs-mdx, fumadocs-ui, next, next-themes (+2 more)
+### Community 127 - ".buildComponentDocEntry"
+Cohesion: 0.30
+Nodes (9): ComponentDocEntry, defaultQuickStart(), extractA11yChecks(), extractKeyboardNavigation(), extractSampleCode(), ModifierExtractor, ParsedDocAnnotation, ParsedFunction (+1 more)
 
 ### Community 128 - "VersionCatalogUsage"
 Cohesion: 0.19
@@ -846,21 +845,21 @@ Nodes (5): Rule, VersionCatalogUsage, VersionCatalogUsageTest, KtBinaryExpressio
 Cohesion: 0.12
 Nodes (5): BlankLineBeforeLastStatement, KtElement, Rule, BlankLineBeforeLastStatementTest, KtFile
 
-### Community 130 - "formatDeterministic"
-Cohesion: 0.23
-Nodes (5): formatDeterministic(), formatFractional(), formatSpecial(), NumberFormattingTest, roundtolong
+### Community 130 - "OklchConversion.kt"
+Cohesion: 0.29
+Nodes (11): atan2, argbToOklch(), hexToOklch(), hslToOklch(), hueSector(), srgbToOklch(), toLinear(), toOklchOrNull() (+3 more)
 
 ### Community 131 - "react"
-Cohesion: 0.10
-Nodes (19): AnnotateOverlay(), AnnotateOverlayProps, PinData, SceneApp(), SceneAppProps, SceneTab, SceneFrameProps, ActivityScreen() (+11 more)
+Cohesion: 0.09
+Nodes (21): AnnotateOverlay(), AnnotateOverlayProps, PinData, SceneApp(), SceneAppProps, SceneTab, SceneFrameProps, ActivityScreen() (+13 more)
 
 ### Community 132 - "ComponentExtractor"
 Cohesion: 0.20
 Nodes (5): ComponentExtractor, extractClassName(), StateDoc, VariantDoc, ComponentExtractorTest
 
 ### Community 133 - "TokenContractsTest.kt"
-Cohesion: 0.19
-Nodes (25): GradientDirection, AngleDeg, Horizontal, Vertical, OklchGradient, OklchStop, deriveGradients(), deriveHarmonicQuaternary() (+17 more)
+Cohesion: 0.15
+Nodes (27): GradientDirection, AngleDeg, Horizontal, Vertical, OklchGradient, OklchStop, deriveGradients(), deriveHarmonicQuaternary() (+19 more)
 
 ### Community 134 - "Dp"
 Cohesion: 0.18
@@ -875,12 +874,12 @@ Cohesion: 0.29
 Nodes (6): Basis Architecture, Build-time plane detail — generation + guards, Components runtime detail — `basis-components`, Module map, Overview, Theme engine detail — `basis-theme`
 
 ### Community 137 - "serializable"
-Cohesion: 0.12
-Nodes (4): BasisTokenPathFamily, jvminline, of, serializable
+Cohesion: 0.10
+Nodes (9): BasisTokenPathFamily, ContentDefault, ContentInverse, ContentMuted, Explicit, TypeColorRef, jvminline, of (+1 more)
 
 ### Community 138 - "BasisModifiersTest.kt"
 Cohesion: 0.05
-Nodes (47): alignment, AppCompatActivity, asandroidbitmap, assert, assertheightisequalto, assertisdisplayed, assertisnotenabled, assertwidthisequalto (+39 more)
+Nodes (45): alignment, AppCompatActivity, assert, assertheightisequalto, assertisdisplayed, assertisnotenabled, assertnotequals, assertnotnull (+37 more)
 
 ### Community 139 - "scripts"
 Cohesion: 0.20
@@ -894,17 +893,17 @@ Nodes (9): buildOverrideValue(), formatOverrideValue(), hexToOklch(), PathMap(),
 Cohesion: 0.29
 Nodes (8): Typography(), TypographyProps, EligibilityResult, evaluateFontEligibility(), FontItem, FONTS_CATALOG, docs_docs_fumadocs_src_studio_fonts_fonts_catalog, FontFamilyRefInput
 
-### Community 144 - "TokensExtractor"
-Cohesion: 0.15
-Nodes (6): TokenDocEntry, TokensDocument, JsonElement, TokensExtractor, TokensExtractorTest, jsonelement
+### Community 144 - "ResolvedTheme"
+Cohesion: 0.10
+Nodes (9): resolveStyle(), ResolvedTheme, TokenDocEntry, TokensDocument, JsonElement, TokensExtractor, TokensExtractorTest, emitThemeCss() (+1 more)
 
 ### Community 146 - "loader.ts"
 Cohesion: 0.27
 Nodes (8): errorListeners, FontLoadErrorListener, injectStylesheet(), loadedUrls, loadFontPreview(), loadFullFont(), loadingPromises, notifyError()
 
-### Community 147 - "TypeRole"
-Cohesion: 0.33
-Nodes (12): TypeRolePatch, TypographyTokenPath, replaceContent(), replaceContentPatch(), replaceMetadata(), replaceMetadataPatch(), replaceRole(), replaceRolePatch() (+4 more)
+### Community 147 - "TypeRolePatch"
+Cohesion: 0.50
+Nodes (7): TypeRolePatch, TypographyTokenPath, replaceContentPatch(), replaceMetadataPatch(), replaceRolePatch(), replaceStructurePatch(), copyWithPatch()
 
 ### Community 148 - "supportingColors"
 Cohesion: 0.29
@@ -918,17 +917,17 @@ Nodes (5): additionalProperties, required, $schema, title, type
 Cohesion: 0.33
 Nodes (5): additionalProperties, required, $schema, title, type
 
-### Community 151 - "scope-check.test.ts"
-Cohesion: 0.20
-Nodes (9): bInShell, dInScene, __dirname, __filename, sceneCss, sceneCssPath, shellCss, shellCssPath (+1 more)
+### Community 151 - "AssetFont.kt"
+Cohesion: 0.38
+Nodes (8): AssetManager, AssetFont, FontFamily, FontStyle, FontWeight, loadFontFamilyFromAssets(), registerAsset(), AssetFontTest
 
-### Community 152 - "captureThemeSnapshot"
-Cohesion: 0.33
-Nodes (4): ParityCorpusTest, captureThemeSnapshot(), formatFontRef(), ParityGoldenGeneratorTest
+### Community 152 - "FontAssignment.kt"
+Cohesion: 0.29
+Nodes (9): axis, fallbackEntry(), pinned(), resolveFontRoles(), resolveLadderFallback(), NormalizedIntent, candidate_expressiveness_weight, default_neutral_score (+1 more)
 
-### Community 154 - "ApiTable.tsx"
-Cohesion: 0.14
-Nodes (11): docs_docs_data_references, ApiParameter, ApiSignature, ApiTable(), bySymbol, KdocText(), ReferenceEntry, resolveReference() (+3 more)
+### Community 154 - "KdocText.tsx"
+Cohesion: 0.24
+Nodes (7): docs_docs_data_references, bySymbol, KdocText(), ReferenceEntry, resolveReference(), StateEntry, VariantEntry
 
 ### Community 155 - "source"
 Cohesion: 0.29
@@ -947,8 +946,8 @@ Cohesion: 0.28
 Nodes (7): blocks, contrastRatio(), cssPath, __dirname, luminance(), oklchToLinearRgb(), PAIRS
 
 ### Community 160 - "FontCatalogEntry"
-Cohesion: 0.31
-Nodes (4): resolveFontRoles(), FontCatalogDerivation, FontCatalogEntry, loadFontCatalogEntries()
+Cohesion: 0.32
+Nodes (3): FontCatalogDerivation, FontCatalogEntry, loadFontCatalogEntries()
 
 ### Community 161 - "package.json"
 Cohesion: 0.25
@@ -958,9 +957,9 @@ Nodes (7): name, private, scripts, build, check, test, workspaces
 Cohesion: 0.33
 Nodes (7): basisSelectable(), Modifier, MutableInteractionSource, Role, Shape, Accessibility, selectable
 
-### Community 163 - "basisToggleable"
-Cohesion: 0.33
-Nodes (7): basisToggleable(), Modifier, MutableInteractionSource, Role, Shape, Accessibility, toggleable
+### Community 163 - "Choice.tsx"
+Cohesion: 0.38
+Nodes (5): Choice(), ChoiceProps, MultiChoice(), MultiChoiceProps, ControlChoice
 
 ### Community 164 - "CategoricalStrategy"
 Cohesion: 0.38
@@ -970,9 +969,9 @@ Nodes (6): categorical(), CategoricalStrategy, AccessibleQualitative, BrandAncho
 Cohesion: 0.17
 Nodes (12): additionalProperties, required, type, items, type, properties, modifiers, provenance (+4 more)
 
-### Community 166 - "ref_node_url"
-Cohesion: 0.14
-Nodes (10): dataDir, __dirname, mappings, outDir, __dirname, __filename, main(), scan() (+2 more)
+### Community 166 - "ref_node_path"
+Cohesion: 0.06
+Nodes (28): copyRuntimeArtifacts(), __dirname, findRuntimeDir(), RUNTIME_JS_FILES, RUNTIME_LIB_DIR, dataDir, __dirname, mappings (+20 more)
 
 ### Community 168 - "source"
 Cohesion: 0.29
@@ -982,12 +981,12 @@ Nodes (7): type, commit, source, additionalProperties, properties, required, typ
 Cohesion: 0.40
 Nodes (5): TestSurfaceVariant, Elevated, Filled, Outlined, Recessed
 
-### Community 170 - "Added"
-Cohesion: 0.11
-Nodes (19): 5. Modifier composition, basisClickable(), Modifier, MutableInteractionSource, Role, Shape, basisMinTouchTarget(), [0.1.0] - 2026-10-29 (+11 more)
+### Community 170 - "[0.1.0] - 2026-10-29"
+Cohesion: 0.33
+Nodes (5): [0.1.0] - 2026-10-29, Changed, Changelog, Fixed, Versioning Policy
 
 ### Community 171 - "GoogleFontsCategory"
-Cohesion: 0.17
+Cohesion: 0.20
 Nodes (7): FontAxis, GoogleFontsCategory, Display, Handwriting, Monospace, SansSerif, Serif
 
 ### Community 172 - "dark-mode.mdx"
@@ -995,8 +994,8 @@ Cohesion: 0.25
 Nodes (7): 1. Primary mechanism: `useDarkTheme`, 2. Letting users choose, 3. Surface lightness steps, 4. Focus and selection contrast, Next step, Resolution targets vs. runtime presentation, Verify the result
 
 ### Community 173 - "basisSurface"
-Cohesion: 0.17
-Nodes (12): background, basisSurface(), BorderStroke, Modifier, Shape, 1. Wrap your hierarchy in BasisTheme, 2. Access semantic tokens, 3. Apply foundation modifiers (+4 more)
+Cohesion: 0.31
+Nodes (7): background, basisSurface(), BorderStroke, Modifier, Shape, Accessibility, shadow
 
 ### Community 174 - "properties"
 Cohesion: 0.20
@@ -1010,25 +1009,21 @@ Nodes (8): additionalProperties, properties, required, type, design, radius, ite
 Cohesion: 0.18
 Nodes (11): additionalProperties, properties, required, type, anatomy, gallery, overview, quickStartSample (+3 more)
 
-### Community 177 - "ScalarEnforcement.kt"
-Cohesion: 0.35
-Nodes (8): 6. Component style resolution & variants, MinMaxLevels, effectiveMotionConstraint(), EnforceStage, clamped(), clampRadius(), clampSpacing(), ReportEntry
+### Community 177 - "Color.tsx"
+Cohesion: 0.38
+Nodes (5): Color(), ColorProps, ColorList(), ColorListProps, ColorSpecInput
 
-### Community 178 - "BasisTheme.kt"
-Cohesion: 0.08
-Nodes (21): accessibilitymanager, G6 Stable API [PUBLIC], readThemeOutside(), BasisDiagnostics, buildAmbient(), requireAmbient(), selectTheme(), systemEnvironment() (+13 more)
+### Community 178 - "BasisThemeAmbient"
+Cohesion: 0.14
+Nodes (8): G6 Stable API [PUBLIC], readThemeOutside(), BasisDiagnostics, buildAmbient(), requireAmbient(), BasisThemeAmbient, providablecompositionlocal, staticcompositionlocalof
 
-### Community 179 - "Sample.tsx"
+### Community 179 - "v0.1.0"
 Cohesion: 0.33
-Nodes (6): docs_docs_data_samples, byId, referencedImports(), Sample(), SampleEntry, samples
+Nodes (5): Changed, Fixed, Next step, v0.1.0, Versioning policy
 
 ### Community 180 - "BlankLineBeforeReturn.kt"
 Cohesion: 0.26
 Nodes (8): BlankLineBeforeReturn, Rule, KtExpression, ktifexpression, KtReturnExpression, kttokens, ktwhenentry, psiwhitespace
-
-### Community 182 - "dp"
-Cohesion: 0.09
-Nodes (13): AnatomyPartType, Arrow, ArrowDirection, Bottom, Left, Right, Top, BorderModifierTest (+5 more)
 
 ### Community 183 - "BasisTokenPathFamilyProcessorProvider.kt"
 Cohesion: 0.53
@@ -1038,37 +1033,33 @@ Nodes (4): BasisTokenPathFamilyProcessorProvider, SymbolProcessor, SymbolProcess
 Cohesion: 0.22
 Nodes (9): additionalProperties, properties, required, type, addedIn, deprecatedIn, deprecationReason, lifecycle (+1 more)
 
-### Community 185 - "basisInteractionCore"
-Cohesion: 0.18
-Nodes (12): basisFocusable(), Modifier, MutableInteractionSource, Shape, basisInteractionCore(), Modifier, Shape, Accessibility (+4 more)
+### Community 185 - "basisToggleable"
+Cohesion: 0.12
+Nodes (19): basisFocusable(), Modifier, MutableInteractionSource, Shape, basisInteractionCore(), Modifier, Shape, basisToggleable() (+11 more)
 
 ### Community 187 - "BasisIssueRegistry.kt"
 Cohesion: 0.60
 Nodes (4): BasisIssueRegistry, current_api, IssueRegistry, Vendor
 
 ### Community 188 - "VerifyDocsJson.kt"
-Cohesion: 0.24
-Nodes (11): 11. Verification, 9. KDoc and documentation sync, compareDocuments(), diff(), JsonElement, main(), verifyDocsJson(), verifyDocument() (+3 more)
+Cohesion: 0.22
+Nodes (12): 11. Verification, 9. KDoc and documentation sync, compareDocuments(), diff(), JsonElement, main(), verifyDocsJson(), verifyDocument() (+4 more)
 
 ### Community 189 - "FontFamilyRef"
-Cohesion: 0.27
-Nodes (7): DefaultFontBias, TypographyTokenPath, ResolvedFonts, NormalizedIntent, Catalog, Custom, FontFamilyRef
+Cohesion: 0.13
+Nodes (14): Builder, FontFamilyRegistry, fontRegistry(), FontFamily, FontFamilyRegistryTest, DefaultFontBias, Catalog, Custom (+6 more)
 
 ### Community 190 - "overrides"
 Cohesion: 0.25
 Nodes (8): additionalProperties, properties, required, type, extraFamily, fields, matrix, overrides
 
-### Community 191 - "basisFocusRing"
-Cohesion: 0.07
-Nodes (24): basisFocusRing(), Modifier, Shape, basisPadding(), Modifier, Added, Changed, Fixed (+16 more)
+### Community 191 - "basisClickable"
+Cohesion: 0.10
+Nodes (19): basisClickable(), Modifier, MutableInteractionSource, Role, Shape, clickable, combinedclickable, How Basis works (+11 more)
 
-### Community 192 - "copy-runtime.mjs"
-Cohesion: 0.33
-Nodes (5): copyRuntimeArtifacts(), __dirname, findRuntimeDir(), RUNTIME_JS_FILES, RUNTIME_LIB_DIR
-
-### Community 194 - "ComponentStage.kt"
-Cohesion: 0.42
-Nodes (6): ComponentStage, contrastPath(), EntryKey, EntryScope, ReportEntry, ResolvedComponentEntry
+### Community 194 - "ComponentRule"
+Cohesion: 0.36
+Nodes (7): ComponentRule, ComponentStage, contrastPath(), EntryKey, EntryScope, ReportEntry, ResolvedComponentEntry
 
 ### Community 196 - ".decode"
 Cohesion: 0.20
@@ -1095,20 +1086,16 @@ Cohesion: 0.53
 Nodes (4): DocsMetadataProcessorProvider, SymbolProcessor, SymbolProcessorEnvironment, SymbolProcessorProvider
 
 ### Community 207 - "MotionTokens"
-Cohesion: 0.36
-Nodes (9): spec(), deriveMotionTokens(), applyDurationBias(), biasedReportEntry(), enforceMotion(), ReportEntry, reducedFeedback(), reducedSpatial() (+1 more)
-
-### Community 208 - "scripts"
-Cohesion: 0.29
-Nodes (7): scripts, check:provenance, generate:types, prebuild, test, validate, validate:negative
+Cohesion: 0.26
+Nodes (10): MotionTokenPath, replaceMotion(), replaceMotionPatch(), applyDurationBias(), biasedReportEntry(), enforceMotion(), ReportEntry, reducedFeedback() (+2 more)
 
 ### Community 209 - "jsTest/kotlin/io/github/alph_a07/basis/theme/resolution/golden/GoldenFileAccess.kt"
 Cohesion: 0.70
 Nodes (4): goldenDir(), readGolden(), updateMode(), writeGolden()
 
 ### Community 210 - "EasingKind"
-Cohesion: 0.25
-Nodes (7): EasingKind, Accelerate, Decelerate, Emphasized, Linear, Spring, Standard
+Cohesion: 0.15
+Nodes (10): spec(), EasingKind, Accelerate, Decelerate, Emphasized, Linear, Spring, Standard (+2 more)
 
 ### Community 213 - "jvmTest/kotlin/io/github/alph_a07/basis/theme/resolution/golden/GoldenFileAccess.kt"
 Cohesion: 0.60
@@ -1118,12 +1105,8 @@ Nodes (3): goldenDir(), readGolden(), writeGolden()
 Cohesion: 0.25
 Nodes (6): 1. Run resolution in unit tests, 2. Inspecting the resolution report, 3. Enforcement policies, Next step, ReportStatus values, Verify the test
 
-### Community 215 - "opengraph-image.tsx"
+### Community 219 - "NormalizedIntent.kt"
 Cohesion: 0.33
-Nodes (4): alt, contentType, dynamic, size
-
-### Community 219 - "NeutralTone"
-Cohesion: 0.40
 Nodes (5): NeutralTone, Auto, Cool, Pure, Warm
 
 ### Community 220 - "compatibility.mdx"
@@ -1134,17 +1117,9 @@ Nodes (4): Android platform matrix, Binary compatibility and public API stabilit
 Cohesion: 0.67
 Nodes (3): anyOf, type, pathType
 
-### Community 226 - "Treatment"
-Cohesion: 0.33
-Nodes (5): Treatment, Fill, Ghost, Inverse, Soft
-
 ### Community 248 - "color-science.mdx"
 Cohesion: 0.50
 Nodes (3): Gamut mapping and clipping, The flaw in traditional HSL, Why yellow brands still get readable text
-
-### Community 345 - "TypeColorRef"
-Cohesion: 0.33
-Nodes (5): ContentDefault, ContentInverse, ContentMuted, Explicit, TypeColorRef
 
 ### Community 348 - "loadFontCatalogEntries"
 Cohesion: 0.67
@@ -1156,20 +1131,20 @@ Nodes (3): TestVariant, Filled, Outlined
 
 ## Knowledge Gaps
 - **714 isolated node(s):** `Arrow`, `Top`, `Bottom`, `Left`, `Right` (+709 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1369 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1370 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **158 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `7. Docs-First & Single-Source-of-Truth Pipeline` connect `StudioApp.tsx` to `VerifyDocsJson.kt`, `responsive.test.ts`?**
-  _High betweenness centrality (0.207) - this node is a cross-community bridge._
-- **Why does `6. Code Snippet Rules` connect `BasisTheme` to `StudioApp.tsx`, `BasisSurface.kt`, `BasisIntent`, `ThemeMode`?**
-  _High betweenness centrality (0.140) - this node is a cross-community bridge._
-- **Why does `Basis Documentation Style Guide` connect `StudioApp.tsx` to `BasisTheme`?**
-  _High betweenness centrality (0.140) - this node is a cross-community bridge._
-- **Are the 10 inferred relationships involving `BasisIntent` (e.g. with `.roundTripPreservesPathsPopulatedFromBuild()` and `Added`) actually correct?**
-  _`BasisIntent` has 10 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `7. Docs-First & Single-Source-of-Truth Pipeline` connect `StudioApp.tsx` to `DocSnippets.kt`, `VerifyDocsJson.kt`, `responsive.test.ts`?**
+  _High betweenness centrality (0.205) - this node is a cross-community bridge._
+- **Why does `6. Code Snippet Rules` connect `DocSnippets.kt` to `DepthSpec`, `BasisIntent`, `ThemeMode`, `BasisTheme`?**
+  _High betweenness centrality (0.144) - this node is a cross-community bridge._
+- **Why does `Basis Documentation Style Guide` connect `DocSnippets.kt` to `StudioApp.tsx`?**
+  _High betweenness centrality (0.143) - this node is a cross-community bridge._
+- **Are the 15 inferred relationships involving `BasisIntent` (e.g. with `.currentVersionPassesThroughUnchanged()` and `.futureVersionFallsBackWithTypedErrorAndReportEntry()`) actually correct?**
+  _`BasisIntent` has 15 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 64 inferred relationships involving `resolve()` (e.g. with `.deriveColorsFalseYieldsAchromaticNeutralsAndBrand()` and `.deriveColorsTruePreservesFallbackHue()`) actually correct?**
   _`resolve()` has 64 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 36 inferred relationships involving `BasisTheme()` (e.g. with `2. Naming and declaration` and `3. Architecture & Dependency Flow`) actually correct?**
