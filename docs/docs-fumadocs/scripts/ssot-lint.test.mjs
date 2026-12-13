@@ -45,6 +45,8 @@ process(
     '```kotlin',
     'val color = BasisTheme.colors.surface.default',
     '```',
+    '',
+    'Add it to `build.gradle.kts` (see `settings.gradle.kts`).',
   ].join('\n'),
 );
 

@@ -20,6 +20,16 @@ const BASIS_IDENTIFIER_RE = /\bBasis[A-Z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)*/g;
 const TOKEN_PATH_RE =
   /\b(?:color|spacing|radius|depth|size|motion|typography|borderWidth)(?:\.[a-z][a-zA-Z0-9]*)+\b/g;
 const COMPONENT_ID_RE = /\bComponentId\.([A-Z][A-Za-z0-9_]*)/g;
+const TOKEN_FAMILIES = new Set([
+  'color',
+  'spacing',
+  'radius',
+  'depth',
+  'size',
+  'motion',
+  'typography',
+  'borderWidth',
+]);
 
 function resolvesByPrefix(candidate, symbolSet) {
   let current = candidate;
@@ -81,7 +91,10 @@ export function findSsotViolations(tree, allowlists) {
     if (nodeType === 'inlineCode') {
       const token = value.trim();
       const identifierShaped = /^[A-Za-z][A-Za-z0-9_.]*$/.test(token);
-      if (identifierShaped && (/^[A-Z]/.test(token) || token.includes('.'))) {
+      // Dotted lowercase tokens are only symbol-like when they start with a known token
+      // family; file names such as `build.gradle.kts` are not identifiers.
+      const dottedTokenPath = token.includes('.') && TOKEN_FAMILIES.has(token.split('.')[0]);
+      if (identifierShaped && (/^[A-Z]/.test(token) || dottedTokenPath)) {
         const firstSegment = token.split('.')[0];
         // Single-segment tokens also resolve via a qualified symbol's last segment
         // (e.g. `None` via Role.None), mirroring member-only references in prose.
