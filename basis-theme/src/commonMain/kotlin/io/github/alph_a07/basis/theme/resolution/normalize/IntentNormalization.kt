@@ -44,7 +44,7 @@ internal fun normalizeIntent(
         design = intent.design ?: DesignIntent(),
         designSpecified = intent.design != null,
         neutralTone = identity.neutralTone,
-        control = intent.control,
+        control = intent.control?.sanitized(entries),
         deriveColors = intent.identity?.deriveColors ?: true,
         entries = entries,
     )

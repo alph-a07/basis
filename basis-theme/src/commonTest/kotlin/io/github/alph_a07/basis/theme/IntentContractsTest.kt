@@ -49,7 +49,6 @@ import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -144,22 +143,22 @@ internal class IntentContractsTest {
     }
 
     @Test
-    fun identifiersValidateShapeAndLadders() {
-        assertFailsWith<IllegalArgumentException> {
-            WeightClamp(min = FontWeightValue(600), max = FontWeightValue(400))
-        }
+    fun identifiersCarryValuesUntilResolution() {
+        val clamp = WeightClamp(min = FontWeightValue(600), max = FontWeightValue(400))
 
-        assertFailsWith<IllegalArgumentException> { FontFeatureSpec(setOf(" ")) }
+        assertEquals(FontWeightValue(600), clamp.min)
+        assertEquals(FontWeightValue(400), clamp.max)
+        assertEquals(setOf(" "), FontFeatureSpec(setOf(" ")).features)
     }
 
     @Test
-    fun hardConstraintsRejectInvalidValues() {
+    fun hardConstraintsCarryValuesUntilNormalization() {
         assertEquals(4.5f, ContrastConstraint(4.5f).minRatio)
-        assertFailsWith<IllegalArgumentException> { ContrastConstraint(0.5f) }
-        assertFailsWith<IllegalArgumentException> { ContrastConstraint(Float.NaN) }
-        assertFailsWith<IllegalArgumentException> { TouchTargetConstraint(DpValue(0f)) }
-        assertFailsWith<IllegalArgumentException> { MinMaxLevels(min = DpValue(16f), max = DpValue(8f)) }
-        assertFailsWith<IllegalArgumentException> { MotionConstraint(maxDurationBias = 2f) }
+        assertEquals(0.5f, ContrastConstraint(0.5f).minRatio)
+        assertTrue(ContrastConstraint(Float.NaN).minRatio.isNaN())
+        assertEquals(DpValue(0f), TouchTargetConstraint(DpValue(0f)).minSize)
+        assertEquals(DpValue(16f), MinMaxLevels(min = DpValue(16f), max = DpValue(8f)).min)
+        assertEquals(2f, MotionConstraint(maxDurationBias = 2f).maxDurationBias)
 
         ConstraintsControl(minContrast = ContrastConstraint(7f), motion = MotionConstraint(preferReducedMotion = true))
     }

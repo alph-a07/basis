@@ -22,6 +22,7 @@ public data class FontControl(
 
 /**
  * Inclusive weight bounds enforced on one typography level; either bound may be omitted.
+ * Inverted bounds are swapped during normalization.
  *
  * @property min Lowest allowed weight, or null for no floor.
  * @property max Highest allowed weight, or null for no ceiling.
@@ -30,27 +31,13 @@ public data class FontControl(
 public data class WeightClamp(
     public val min: FontWeightValue? = null,
     public val max: FontWeightValue? = null,
-) {
-    init {
-        val lower = min?.weight
-        val upper = max?.weight
-
-        require(lower == null || upper == null || lower <= upper) {
-            "WeightClamp.min must be <= max, was $min > $max."
-        }
-    }
-}
+)
 
 /**
  * OpenType feature tags applied to one typography level.
  *
  * @property features Feature tags such as `"tnum"` or `"ss01"`, matched case-insensitively.
+ * Blank tags are filtered out during normalization.
  */
 @Serializable
-public data class FontFeatureSpec(public val features: Set<String>) {
-    init {
-        require(features.none { it.isBlank() }) {
-            "FontFeatureSpec features must not contain blanks."
-        }
-    }
-}
+public data class FontFeatureSpec(public val features: Set<String>)

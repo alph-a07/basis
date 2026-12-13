@@ -6,24 +6,17 @@ import kotlinx.serialization.Serializable
 /**
  * Typed identity of one component variant.
  *
- * Keys are created only from enum entries via [of]: the stored [name] is the entry name
- * normalized to lowercase exactly once at construction, so rule matching is plain equality —
- * no case folding or string repair at lookup time. The constructor is internal because the
- * normalized-name invariant belongs to [of]; deserialization trusts payloads the serializer
- * itself produced.
+ * Keys are created from enum entries via [of], which stores the lowercase entry name. Names
+ * arriving from deserialization are normalized (trimmed, lowercased) during resolution before
+ * rule matching, so matching stays plain equality at lookup time.
  *
- * @property name Normalized lowercase variant entry name.
+ * @property name Variant entry name; normalized to lowercase during resolution.
  */
 @ConsistentCopyVisibility
 @Serializable
 public data class VariantId internal constructor(
     public val name: String,
 ) {
-    init {
-        require(name.isNotBlank() && name == name.lowercase()) {
-            "VariantId name must be non-blank and normalized lowercase, was '$name'."
-        }
-    }
 
     public companion object {
 

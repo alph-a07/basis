@@ -29,39 +29,27 @@ public data class ConstraintsControl(
 )
 
 /**
- * Minimum WCAG-style contrast ratio, `1..21`, enforced during contrast repair.
+ * Minimum WCAG-style contrast ratio, clamped into `1..21` during normalization.
  *
- * @property minRatio Smallest allowed ratio between content and surface luminance.
+ * @property minRatio Smallest allowed ratio between content and surface luminance. Non-finite
+ * values are dropped during normalization; finite out-of-range values are clamped.
  */
 @Serializable
-public data class ContrastConstraint(public val minRatio: Float) {
-    init {
-        require(minRatio.isFinite() && minRatio in MIN_RATIO..MAX_RATIO) {
-            "ContrastConstraint.minRatio must be in $MIN_RATIO..$MAX_RATIO, was $minRatio."
-        }
-    }
-
-    private companion object {
-        private const val MIN_RATIO: Float = 1f
-        private const val MAX_RATIO: Float = 21f
-    }
-}
+public data class ContrastConstraint(public val minRatio: Float)
 
 /**
  * Minimum interactive target size; enforcement grows control sizes rather than adding invisible
  * hit slop.
  *
- * @property minSize Smallest allowed interactive edge length, must be positive.
+ * @property minSize Smallest allowed interactive edge length. Non-positive values are dropped
+ * during normalization; positive values below `48.dp` are raised to the `48.dp` floor.
  */
 @Serializable
-public data class TouchTargetConstraint(public val minSize: DpValue) {
-    init {
-        require(minSize.value > 0f) { "TouchTargetConstraint.minSize must be positive, was $minSize." }
-    }
-}
+public data class TouchTargetConstraint(public val minSize: DpValue)
 
 /**
  * Inclusive min/max clamp applied to one scalar ladder; either bound may be omitted.
+ * Inverted bounds are swapped during normalization.
  *
  * @property min Lower bound in dp, or null for no lower clamp.
  * @property max Upper bound in dp, or null for no upper clamp.
@@ -70,42 +58,21 @@ public data class TouchTargetConstraint(public val minSize: DpValue) {
 public data class MinMaxLevels(
     public val min: DpValue? = null,
     public val max: DpValue? = null,
-) {
-    init {
-        val lower = min?.value
-        val upper = max?.value
-
-        require(lower == null || upper == null || lower <= upper) {
-            "MinMaxLevels.min must be <= max, was $min > $max."
-        }
-    }
-}
+)
 
 /**
  * Motion floors applied during enforcement, after mood and duration scaling.
  *
  * @property preferReducedMotion Collapses spatial motion to zero duration and retains short feedback fade.
  * @property maxDurationBias Bias in `[-1, 1]` capping durations relative to the derived spec;
- * negative shortens, positive extends, null leaves durations untouched.
+ * negative shortens, positive extends, null leaves durations untouched. Finite out-of-range
+ * values are clamped during normalization; non-finite values are dropped.
  */
 @Serializable
 public data class MotionConstraint(
     public val preferReducedMotion: Boolean = false,
     public val maxDurationBias: Float? = null,
-) {
-    init {
-        val bias = maxDurationBias
-
-        require(bias == null || (bias.isFinite() && bias in MIN_BIAS..MAX_BIAS)) {
-            "MotionConstraint.maxDurationBias must be null or in $MIN_BIAS..$MAX_BIAS, was $bias."
-        }
-    }
-
-    private companion object {
-        private const val MIN_BIAS: Float = -1f
-        private const val MAX_BIAS: Float = 1f
-    }
-}
+)
 
 /**
  * Typography floors applied during enforcement.
