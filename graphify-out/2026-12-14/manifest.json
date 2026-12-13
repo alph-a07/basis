@@ -726,9 +726,9 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/ResolutionPipeline.kt": {
-    "mtime": 1797167369.8723457,
-    "seen": 1797188628.8880022,
-    "ast_hash": "6060deb20d705b2fe7d1289fa4138923",
+    "mtime": 1797191319.298167,
+    "seen": 1797191583.7290509,
+    "ast_hash": "d3dcb5822f821fd2cf08071a2490d026",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/ThemeDraft.kt": {
@@ -894,9 +894,9 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/EnforceStage.kt": {
-    "mtime": 1797167369.8724887,
-    "seen": 1797188628.888653,
-    "ast_hash": "3de16275988a1b19291ea76a60c9966d",
+    "mtime": 1797191464.6018655,
+    "seen": 1797191583.7298298,
+    "ast_hash": "19f0cd350495e4f7012ed9d000c04325",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/MotionEnforcement.kt": {
@@ -1008,9 +1008,9 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/report/ResolutionStage.kt": {
-    "mtime": 1797167369.038271,
-    "seen": 1797188628.888923,
-    "ast_hash": "ac6afd08c44e808022de6a9c3d7f73b8",
+    "mtime": 1797191319.2986288,
+    "seen": 1797191583.730562,
+    "ast_hash": "d2f031e28cf48dee72d7f2fdd473c7a6",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/report/ThemeViolation.kt": {
@@ -2178,9 +2178,9 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/component/ComponentStage.kt": {
-    "mtime": 1796844213.365471,
-    "seen": 1797016005.294419,
-    "ast_hash": "1be8ec8fb60516f7e85f1c7849522daf",
+    "mtime": 1797191319.2990584,
+    "seen": 1797191583.72927,
+    "ast_hash": "44f5ced27b74fb52f7c42339d2ea2f4d",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/tokens/components/ResolvedComponentTable.kt": {
@@ -2205,12 +2205,6 @@
     "mtime": 1797189386.3916297,
     "seen": 1797191196.746413,
     "ast_hash": "2ac83df572777cf2c1ad55adca03a3df",
-    "semantic_hash": ""
-  },
-  "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/component/ComponentContrastStage.kt": {
-    "mtime": 1796843896.7888062,
-    "seen": 1797016005.2944179,
-    "ast_hash": "b934611b4826ba2759a8f42d0dbeb16b",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/component/ResolvedStyle.kt": {
