@@ -690,9 +690,9 @@
     "semantic_hash": "988513110d2ac4169307d5c7fe75c0a8"
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides/OverrideValue.kt": {
-    "mtime": 1796755734.0735116,
-    "seen": 1796757013.346713,
-    "ast_hash": "55e0a94cbff4919f5f4e6b0a6c956b64",
+    "mtime": 1797191691.492256,
+    "seen": 1797191990.602946,
+    "ast_hash": "13725047388f7583909dc6937b7bba1b",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides/StateId.kt": {
@@ -702,9 +702,9 @@
     "semantic_hash": "a82bf0d28e73d56ebf7988b79e32eb83"
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides/TokenOverrides.kt": {
-    "mtime": 1796756798.672374,
-    "seen": 1796757013.34674,
-    "ast_hash": "3418242fcf4f203a89d1947ed895ae80",
+    "mtime": 1797191699.7071638,
+    "seen": 1797191990.602976,
+    "ast_hash": "2eff7176340ebea58be7ad83fe8ee9e5",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides/Treatment.kt": {
@@ -834,9 +834,9 @@
     "semantic_hash": "750eca0a23e97af04acf204c3c6f54f7"
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/control/PathOverrideApplication.kt": {
-    "mtime": 1797167369.0360363,
-    "seen": 1797188628.888458,
-    "ast_hash": "75b156862128a217fc13afebbf5a471c",
+    "mtime": 1797191836.445695,
+    "seen": 1797191990.6036239,
+    "ast_hash": "4881ae4b9d80adf75be287dc483cae8a",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ColorDerivation.kt": {
@@ -1158,8 +1158,8 @@
     "semantic_hash": "36a29e151e0b144debffeadb84f14557"
   },
   "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/ResolvePipelineTest.kt": {
-    "mtime": 1797167369.873379,
-    "seen": 1797188628.889556,
+    "mtime": 1797191925.1525784,
+    "seen": 1797191990.605147,
     "ast_hash": "9623df496418efc029b0571c9dd844fe",
     "semantic_hash": ""
   },
@@ -2166,9 +2166,9 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides/TokenOverridesScope.kt": {
-    "mtime": 1796757509.769971,
-    "seen": 1797016005.29416,
-    "ast_hash": "342a22915b4c3bad9ace82592823b173",
+    "mtime": 1797191699.706735,
+    "seen": 1797191990.602977,
+    "ast_hash": "a9ff14cd9ca5a378e2b04b19ff319734",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides/TypeRolePatch.kt": {
@@ -3003,6 +3003,12 @@
     "mtime": 1797189552.5494037,
     "seen": 1797191196.74851,
     "ast_hash": "b81e8afe8fd42b50ae9684e4978b925a",
+    "semantic_hash": ""
+  },
+  "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/OverrideApplicationTest.kt": {
+    "mtime": 1797191836.4461644,
+    "seen": 1797191990.605122,
+    "ast_hash": "6f1f7fa0caa6aa37bf2c4e0ad1cd4167",
     "semantic_hash": ""
   }
 }
