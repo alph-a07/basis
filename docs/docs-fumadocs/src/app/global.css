@@ -47,5 +47,6 @@
 }
 
 :root {
-  --fd-layout-width: 1400px;
+  /* Fallback; the docs container overrides this inline (see app/docs/layout.tsx). */
+  --fd-layout-width: min(1760px, 100dvw);
 }

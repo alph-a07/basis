@@ -27,7 +27,8 @@ try {
   assert.match(page, /"name":"variant"/);
   assert.match(page, /"type":"SurfaceVariant"/);
   assert.match(page, /<Sample id=\{"annotation_surface"\} \/>/);
-  assert.match(page, /<SinceBadge version=\{"0\.1\.0"\} \/>/);
+  assert.match(page, /addedIn: "0\.1\.0"/);
+  assert.match(page, /\| Package \| `io\.github\.alph_a07\.basis\.components\.surface` \|/);
   assert.match(page, /## Variants/);
   assert.match(page, /<VariantsMatrix/);
   assert.match(page, /## States/);

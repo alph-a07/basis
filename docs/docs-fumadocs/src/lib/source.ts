@@ -1,5 +1,6 @@
 import { loader } from 'fumadocs-core/source';
 import { defineDocs } from 'fumadocs-mdx/macro';
+import rehypeSlug from 'rehype-slug';
 
 import { createSsotLintPlugin } from '../../scripts/ssot-lint.mjs';
 import componentsData from '../../../docs-data/components.json';
@@ -45,6 +46,7 @@ const docs = defineDocs({
   docs: {
     mdxOptions: {
       remarkPlugins: [ssotLint],
+      rehypePlugins: [rehypeSlug],
     },
   },
 });

@@ -35,21 +35,24 @@ export function findMissingSidecars(entries, sidecarsDir) {
 }
 
 export function buildEntryPage(entry, sample, patchDoc) {
-  const lines = [];
-  lines.push('---');
-  lines.push(`title: ${JSON.stringify(entry.name)}`);
-  lines.push(`description: ${JSON.stringify(entry.summary ?? '')}`);
-  lines.push('---');
-  lines.push('');
-  lines.push("import { ApiTable } from '@/components/reference/ApiTable';");
-
   const lifecycle = entry.lifecycle ?? {};
   const deprecatedReason =
     typeof lifecycle.deprecated === 'string' && lifecycle.deprecated ? lifecycle.deprecated : null;
   const isDeprecated = deprecatedReason !== null || lifecycle.status === 'deprecated';
-  if (lifecycle.addedIn || isDeprecated) {
-    lines.push("import { DeprecatedBadge, SinceBadge } from '@/components/reference/Badges';");
+
+  const lines = [];
+  lines.push('---');
+  lines.push(`title: ${JSON.stringify(entry.name)}`);
+  lines.push(`description: ${JSON.stringify(entry.summary ?? '')}`);
+  if (lifecycle.addedIn) {
+    lines.push(`addedIn: ${JSON.stringify(lifecycle.addedIn)}`);
   }
+  if (isDeprecated) {
+    lines.push(`deprecated: ${JSON.stringify(deprecatedReason)}`);
+  }
+  lines.push('---');
+  lines.push('');
+  lines.push("import { ApiTable } from '@/components/reference/ApiTable';");
   const variants = entry.overview?.variants ?? [];
   const states = entry.overview?.states ?? [];
   if (variants.length > 0) {
@@ -63,18 +66,28 @@ export function buildEntryPage(entry, sample, patchDoc) {
     lines.push("import { OverridesTable } from '@/components/reference/OverridesTable';");
   }
   lines.push('');
-
-  if (lifecycle.addedIn) {
-    lines.push(`<SinceBadge version={${JSON.stringify(lifecycle.addedIn)}} />`);
-  }
-  if (isDeprecated) {
-    lines.push(`<DeprecatedBadge${deprecatedReason ? ` reason={${JSON.stringify(deprecatedReason)}}` : ''} />`);
-  }
-  if (lifecycle.addedIn || isDeprecated) {
-    lines.push('');
-  }
   lines.push('## Overview');
   lines.push('');
+  const metadataRows = [];
+  if (entry.package) {
+    metadataRows.push(`| Package | \`${entry.package}\` |`);
+  }
+  if (entry.family) {
+    metadataRows.push(`| Family | ${escapeMdxProse(entry.family)} |`);
+  }
+  if (entry.kind) {
+    metadataRows.push(`| Kind | ${escapeMdxProse(entry.kind)} |`);
+  }
+  if (entry.sourceUrl) {
+    const sourceFile = entry.sourceUrl.split('/').pop() ?? entry.sourceUrl;
+    metadataRows.push(`| Source | [${escapeMdxProse(sourceFile)}](${entry.sourceUrl}) |`);
+  }
+  if (metadataRows.length > 0) {
+    lines.push('| | |');
+    lines.push('| --- | --- |');
+    lines.push(...metadataRows);
+    lines.push('');
+  }
   lines.push(escapeMdxProse(entry.description ?? entry.summary ?? ''));
   lines.push('');
   lines.push('## API');

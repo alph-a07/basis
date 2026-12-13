@@ -5,6 +5,8 @@
  * embeds the `signatures` array from `docs/docs-data/components.json` verbatim — this component
  * never hardcodes parameter facts.
  */
+import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
+
 import { DeprecatedBadge, SinceBadge } from './Badges';
 import { KdocText } from './KdocText';
 
@@ -63,9 +65,13 @@ export function ApiTable({ signatures }: { signatures: ApiSignature[] }) {
       {signatures.map((signature, index) => (
         <div key={index} className="overflow-x-auto">
           {signature.declaration ? (
-            <pre className="mb-3 overflow-x-auto rounded-lg border border-fd-border bg-fd-card p-3 font-mono text-[0.8em] text-fd-foreground">
-              {signature.declaration}
-            </pre>
+            <div className="mb-3">
+              <DynamicCodeBlock
+                lang="kotlin"
+                code={signature.declaration}
+                codeblock={{ title: signature.name ?? 'Declaration' }}
+              />
+            </div>
           ) : null}
           <table className="w-full border-collapse rounded-lg border border-fd-border text-sm">
             <thead>
