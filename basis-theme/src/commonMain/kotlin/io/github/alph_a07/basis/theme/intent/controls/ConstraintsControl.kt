@@ -15,7 +15,7 @@ import kotlinx.serialization.Serializable
  * @property size Min/max clamps on the control-size ladder, in dp.
  * @property radius Min/max clamps on the radius ladder, in dp.
  * @property motion Reduced-motion preference and duration bias.
- * @property typography Minimum readable size and font-scale floor.
+ * @property typography Minimum readable size floor.
  */
 @Serializable
 public data class ConstraintsControl(
@@ -111,19 +111,8 @@ public data class MotionConstraint(
  * Typography floors applied during enforcement.
  *
  * @property minReadableSize Smallest allowed rendered text size in sp, or null for the library default.
- * @property scaleFloor Smallest allowed font-scale factor applied by the host, e.g. `1` for no
- * downsizing; null for no floor.
  */
 @Serializable
 public data class TypographyConstraints(
     public val minReadableSize: SpValue? = null,
-    public val scaleFloor: Float? = null,
-) {
-    init {
-        val floor = scaleFloor
-
-        require(floor == null || (floor.isFinite() && floor >= 0f)) {
-            "TypographyConstraints.scaleFloor must be null or finite and >= 0, was $floor."
-        }
-    }
-}
+)

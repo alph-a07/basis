@@ -2,7 +2,6 @@ package io.github.alph_a07.basis.docs.extract
 
 import java.io.File
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /** Guardrail tests for the KSP docs metadata consumed by the extractors. */
@@ -15,7 +14,8 @@ class DocsMetadataTest {
         val names = metadata.classes.map { it.name }.toSet()
 
         assertTrue("BasisIntent" in names, "missing BasisIntent: $names")
-        assertTrue("MoodKnobs" in names, "missing MoodKnobs: $names")
+        assertTrue("DesignIntent" in names, "missing DesignIntent: $names")
+        assertTrue("SupportingColors" in names, "missing SupportingColors: $names")
         assertTrue("ConstraintsControl" in names, "missing ConstraintsControl: $names")
     }
 
@@ -23,7 +23,8 @@ class DocsMetadataTest {
     fun declaresEnumVocabulariesWithEntries() {
         val names = metadata.enums.map { it.name }.toSet()
 
-        assertTrue("MoodPreset" in names, "missing MoodPreset: $names")
+        assertTrue("DensityFeel" in names, "missing DensityFeel: $names")
+        assertTrue("TypographyFeel" in names, "missing TypographyFeel: $names")
         assertTrue("ComponentId" in names, "missing ComponentId: $names")
 
         for (vocabulary in metadata.enums) {
@@ -32,9 +33,7 @@ class DocsMetadataTest {
     }
 
     @Test
-    fun declaresMoodKnobsAndTokenPaths() {
-        assertEquals(8, metadata.knobs.size, "MoodKnobs axis count must match the source")
-
+    fun declaresTokenPaths() {
         val prefixes = metadata.tokenPaths.map { it.prefix }.toSet()
 
         assertTrue("color" in prefixes, "missing color paths: $prefixes")

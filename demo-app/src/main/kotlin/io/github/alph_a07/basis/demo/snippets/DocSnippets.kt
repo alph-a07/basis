@@ -18,13 +18,10 @@ import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.intent.ControlIntent
-import io.github.alph_a07.basis.theme.intent.DomainIntent
+import io.github.alph_a07.basis.theme.intent.DensityFeel
+import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
-import io.github.alph_a07.basis.theme.intent.InteractionPattern
-import io.github.alph_a07.basis.theme.intent.MoodIntent
-import io.github.alph_a07.basis.theme.intent.MoodKnobs
-import io.github.alph_a07.basis.theme.intent.MoodPreset
-import io.github.alph_a07.basis.theme.intent.ProductDomain
+import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentRule
@@ -109,29 +106,20 @@ public val BrandIntent: BasisIntent =
     )
 // endregion set_brand_intent
 
-// region mood_domain_intent
+// region design_intent
 public val FullAppIntent: BasisIntent =
     BasisIntent(
         identity =
             IdentityIntent(
                 brandColor = ColorSpec.Hex("#0284C7"),
             ),
-        mood =
-            MoodIntent(
-                preset = MoodPreset.Professional,
-                knobs =
-                    MoodKnobs(
-                        density = 0.2f,
-                        contrast = 0.15f,
-                    ),
-            ),
-        domain =
-            DomainIntent(
-                domains = setOf(ProductDomain.Productivity),
-                interactions = setOf(InteractionPattern.DataNavigation),
+        design =
+            DesignIntent(
+                density = DensityFeel.Compact,
+                typography = TypographyFeel.Restrained,
             ),
     )
-// endregion mood_domain_intent
+// endregion design_intent
 
 // region support_dark_mode
 @Composable

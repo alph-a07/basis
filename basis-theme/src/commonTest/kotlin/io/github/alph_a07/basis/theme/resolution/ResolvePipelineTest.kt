@@ -8,13 +8,13 @@ import io.github.alph_a07.basis.theme.core.motion.EasingKind
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.intent.ControlIntent
-import io.github.alph_a07.basis.theme.intent.DomainIntent
+import io.github.alph_a07.basis.theme.intent.DensityFeel
+import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
-import io.github.alph_a07.basis.theme.intent.InteractionPattern
-import io.github.alph_a07.basis.theme.intent.MoodIntent
-import io.github.alph_a07.basis.theme.intent.MoodKnobs
-import io.github.alph_a07.basis.theme.intent.MoodPreset
-import io.github.alph_a07.basis.theme.intent.ProductDomain
+import io.github.alph_a07.basis.theme.intent.MotionFeel
+import io.github.alph_a07.basis.theme.intent.RadiusFeel
+import io.github.alph_a07.basis.theme.intent.SupportingColors
+import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.TypographyIdentity
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.intent.controls.ContrastConstraint
@@ -109,7 +109,11 @@ class ResolvePipelineTest {
     fun supportingColorsOnlyTreatsAsAccentAnchorsAndDerivesNeutrals() {
         val identity =
             IdentityIntent(
-                supportingColors = listOf(ColorSpec.Hex("#FF8800"), ColorSpec.Hex("#00AAFF")),
+                supportingColors =
+                    SupportingColors(
+                        secondary = ColorSpec.Hex("#FF8800"),
+                        tertiary = ColorSpec.Hex("#00AAFF"),
+                    ),
             )
         val pair = resolve(BasisIntent(identity = identity))
 
@@ -211,54 +215,53 @@ class ResolvePipelineTest {
     }
 
     @Test
-    fun moodOnlyProjectsOntoModulators() {
-        val calm = resolve(BasisIntent(mood = MoodIntent(preset = MoodPreset.Calm)))
-        val bold = resolve(BasisIntent(mood = MoodIntent(preset = MoodPreset.Bold)))
+    fun designOnlyProjectsOntoModulators() {
+        val spacious =
+            resolve(BasisIntent(design = DesignIntent(density = DensityFeel.Spacious, radius = RadiusFeel.Rounded)))
+        val compact =
+            resolve(BasisIntent(design = DesignIntent(density = DensityFeel.Compact, radius = RadiusFeel.Sharp)))
 
-        val calmLight = calm.light
-        val boldLight = bold.light
-        assertNotNull(calmLight)
-        assertNotNull(boldLight)
-        assertTrue(calmLight.spacing.level4.value > boldLight.spacing.level4.value, "calm spacing airier than bold")
-        assertTrue(calmLight.radius.level4.value > boldLight.radius.level4.value, "calm radius rounder than bold")
+        val spaciousLight = spacious.light
+        val compactLight = compact.light
+        assertNotNull(spaciousLight)
+        assertNotNull(compactLight)
+        assertTrue(spaciousLight.spacing.level4.value > compactLight.spacing.level4.value, "spacious spacing airier")
+        assertTrue(spaciousLight.radius.level4.value > compactLight.radius.level4.value, "rounded radius rounder")
     }
 
     @Test
-    fun fineVibeTweakModulatesAroundAnchorsWithoutTokenWrites() {
-        val baseCalm = resolve(BasisIntent(mood = MoodIntent(preset = MoodPreset.Calm)))
+    fun designFeelTweakModulatesAroundAnchorsWithoutTokenWrites() {
+        val base =
+            resolve(BasisIntent(design = DesignIntent(density = DensityFeel.Spacious, radius = RadiusFeel.Rounded)))
         val tweaked =
-            resolve(
-                BasisIntent(
-                    mood = MoodIntent(preset = MoodPreset.Calm, knobs = MoodKnobs(density = 0.8f, roundness = -0.8f)),
-                ),
-            )
+            resolve(BasisIntent(design = DesignIntent(density = DensityFeel.Compact, radius = RadiusFeel.Sharp)))
 
-        val baseSpacing = baseCalm.light?.spacing?.level4?.value ?: 0f
+        val baseSpacing = base.light?.spacing?.level4?.value ?: 0f
         val tweakedSpacing = tweaked.light?.spacing?.level4?.value ?: 0f
-        assertTrue(tweakedSpacing < baseSpacing, "density knob should compact spacing")
+        assertTrue(tweakedSpacing < baseSpacing, "compact feel should compact spacing")
 
-        val baseRadius = baseCalm.light?.radius?.level4?.value ?: 0f
+        val baseRadius = base.light?.radius?.level4?.value ?: 0f
         val tweakedRadius = tweaked.light?.radius?.level4?.value ?: 0f
-        assertTrue(tweakedRadius < baseRadius, "roundness knob should sharpen radius")
+        assertTrue(tweakedRadius < baseRadius, "sharp feel should sharpen radius")
 
-        assertEquals(ReportStatus.Honored, tweaked.report.entries.first { it.path == "mood" }.status)
+        assertEquals(ReportStatus.Honored, tweaked.report.entries.first { it.path == "design" }.status)
     }
 
     @Test
-    fun hotBrandCalmMoodLocksBrandHueWhileModulatingEnergy() {
+    fun hotBrandCalmDesignLocksBrandHueWhileModulatingEnergy() {
         val hotBrand = ColorSpec.Hex("#FF3B30")
         val calmPair =
             resolve(
                 BasisIntent(
                     identity = IdentityIntent(brandColor = hotBrand),
-                    mood = MoodIntent(preset = MoodPreset.Calm),
+                    design = DesignIntent(density = DensityFeel.Spacious, motion = MotionFeel.Calm),
                 ),
             )
         val boldPair =
             resolve(
                 BasisIntent(
                     identity = IdentityIntent(brandColor = hotBrand),
-                    mood = MoodIntent(preset = MoodPreset.Bold),
+                    design = DesignIntent(density = DensityFeel.Compact, motion = MotionFeel.Spring),
                 ),
             )
 
@@ -266,42 +269,41 @@ class ResolvePipelineTest {
         val boldPrimary = boldPair.light?.color?.brand?.primary
         assertNotNull(calmPrimary)
         assertNotNull(boldPrimary)
-        assertNear(calmPrimary.h, boldPrimary.h, "brand primary hue locks across calm and bold moods")
+        assertNear(calmPrimary.h, boldPrimary.h, "brand primary hue locks across calm and bold designs")
 
         val calmLight = calmPair.light
         val boldLight = boldPair.light
         assertNotNull(calmLight)
         assertNotNull(boldLight)
-        assertTrue(calmLight.spacing.level4.value > boldLight.spacing.level4.value, "calm mood spaces wider than bold")
+        assertTrue(
+            calmLight.spacing.level4.value > boldLight.spacing.level4.value,
+            "spacious spaces wider than compact",
+        )
         assertTrue(
             calmLight.motion.feedback.duration.milliseconds > boldLight.motion.feedback.duration.milliseconds,
-            "calm motion duration is gentler than bold",
+            "calm motion duration is gentler than spring",
         )
     }
 
     @Test
-    fun domainOnlySeedsPriorsWithoutInventingColor() {
-        val domain =
-            DomainIntent(
-                domains = setOf(ProductDomain.Finance),
-                interactions = setOf(InteractionPattern.DataNavigation),
-            )
-        val pair = resolve(BasisIntent(domain = domain))
+    fun designOnlySeedsFeelsWithoutInventingColor() {
+        val pair = resolve(BasisIntent(design = DesignIntent(density = DensityFeel.Compact)))
 
-        val entry = pair.report.entries.first { it.path == "domain" }
+        val entry = pair.report.entries.first { it.path == "design" }
         assertEquals(ReportStatus.Honored, entry.status)
-        assertTrue((pair.light?.spacing?.level4?.value ?: 0f) < 16f, "finance density should compact spacing")
+        assertTrue((pair.light?.spacing?.level4?.value ?: 0f) < 16f, "compact density should compact spacing")
     }
 
     @Test
-    fun multiDomainSuperAppDeterministicallyBlendsPriorsAndReports() {
-        val domainIntent =
-            DomainIntent(
-                domains = setOf(ProductDomain.Finance, ProductDomain.Commerce, ProductDomain.Social),
-                interactions = setOf(InteractionPattern.DataNavigation, InteractionPattern.CheckoutCommerce),
+    fun designIntentDeterministicallyResolvesAndReports() {
+        val designIntent =
+            DesignIntent(
+                density = DensityFeel.Compact,
+                radius = RadiusFeel.Rounded,
+                motion = MotionFeel.Spring,
             )
-        val pair1 = resolve(BasisIntent(domain = domainIntent))
-        val pair2 = resolve(BasisIntent(domain = domainIntent))
+        val pair1 = resolve(BasisIntent(design = designIntent))
+        val pair2 = resolve(BasisIntent(design = designIntent))
 
         val light1 = pair1.light
         val light2 = pair2.light
@@ -310,27 +312,18 @@ class ResolvePipelineTest {
         assertEquals(light1.spacing.level4.value, light2.spacing.level4.value, "deterministic spacing")
         assertEquals(light1.motion.feedback.duration, light2.motion.feedback.duration, "motion")
 
-        val domainEntry = pair1.report.entries.first { it.path == "domain" }
-        assertEquals(ReportStatus.Honored, domainEntry.status)
-        val enforced = domainEntry.enforced.orEmpty()
-        listOf("Finance", "Commerce", "Social", "DataNavigation", "CheckoutCommerce").forEach {
-            assertTrue(enforced.contains(it), "missing contributor $it")
-        }
+        assertEquals(ReportStatus.Honored, pair1.report.entries.first { it.path == "design" }.status)
     }
 
     @Test
-    fun interactionHeavyPatternAppliesDensityAndMotionPriors() {
-        val domain =
-            DomainIntent(
-                interactions = setOf(InteractionPattern.ChatMessaging, InteractionPattern.DataNavigation),
-            )
-        val interactionPair = resolve(BasisIntent(domain = domain))
+    fun compactDensityCompactsSpacingAgainstDefault() {
+        val compactPair = resolve(BasisIntent(design = DesignIntent(density = DensityFeel.Compact)))
         val defaultPair = resolve(BasisIntent())
 
-        val interactionSpacing = interactionPair.light?.spacing?.level4?.value ?: 0f
+        val compactSpacing = compactPair.light?.spacing?.level4?.value ?: 0f
         val defaultSpacing = defaultPair.light?.spacing?.level4?.value ?: 0f
-        assertTrue(interactionSpacing < defaultSpacing, "data density prior should compact spacing")
-        assertEquals(ReportStatus.Honored, interactionPair.report.entries.first { it.path == "domain" }.status)
+        assertTrue(compactSpacing < defaultSpacing, "compact density should compact spacing")
+        assertEquals(ReportStatus.Honored, compactPair.report.entries.first { it.path == "design" }.status)
     }
 
     @Test
@@ -387,8 +380,8 @@ class ResolvePipelineTest {
     fun partialTokenLockPreservesUnspecifiedTokenDerivations() {
         val overrides = TokenOverrides.fromPaths("spacing.level4" to OverrideValue.Dp(DpValue(22f)))
         val control = ControlIntent(tokens = overrides)
-        val pair = resolve(BasisIntent(mood = MoodIntent(preset = MoodPreset.Bold), control = control))
-        val defaultBold = resolve(BasisIntent(mood = MoodIntent(preset = MoodPreset.Bold)))
+        val pair = resolve(BasisIntent(design = DesignIntent(density = DensityFeel.Compact), control = control))
+        val defaultBold = resolve(BasisIntent(design = DesignIntent(density = DensityFeel.Compact)))
 
         val light = pair.light
         val defaultLight = defaultBold.light
@@ -400,7 +393,7 @@ class ResolvePipelineTest {
     }
 
     @Test
-    fun fullDesignSystemHandoffResolvesCleanlyWithoutMoodOrDomain() {
+    fun fullDesignSystemHandoffResolvesCleanlyWithoutDesign() {
         val denseOverrides =
             TokenOverrides.fromPaths(
                 "spacing.level1" to OverrideValue.Dp(DpValue(4f)),
@@ -434,8 +427,7 @@ class ResolvePipelineTest {
             "visual control size",
         )
 
-        assertEquals(ReportStatus.Absent, pair.report.entries.first { it.path == "mood" }.status)
-        assertEquals(ReportStatus.Absent, pair.report.entries.first { it.path == "domain" }.status)
+        assertEquals(ReportStatus.Absent, pair.report.entries.first { it.path == "design" }.status)
     }
 
     @Test
@@ -486,19 +478,17 @@ class ResolvePipelineTest {
         val intent =
             BasisIntent(
                 identity = IdentityIntent(brandColor = ColorSpec.Hex("#003366"), presence = BrandPresence.Subtle),
-                mood = MoodIntent(preset = MoodPreset.Professional),
-                domain =
-                    DomainIntent(
-                        domains = setOf(ProductDomain.Finance),
-                        interactions = setOf(InteractionPattern.DataNavigation),
+                design =
+                    DesignIntent(
+                        density = DensityFeel.Compact,
+                        typography = TypographyFeel.Restrained,
                     ),
                 control = ControlIntent(constraints = constraints),
             )
         val pair = resolve(intent)
 
         assertEquals(ReportStatus.Honored, pair.report.entries.first { it.path == "identity.brandColor" }.status)
-        assertEquals(ReportStatus.Honored, pair.report.entries.first { it.path == "mood" }.status)
-        assertEquals(ReportStatus.Honored, pair.report.entries.first { it.path == "domain" }.status)
+        assertEquals(ReportStatus.Honored, pair.report.entries.first { it.path == "design" }.status)
 
         val light = pair.light
         assertNotNull(light)
@@ -515,11 +505,11 @@ class ResolvePipelineTest {
     }
 
     @Test
-    fun mixedIntentKeepsBrandHueAcrossWarmth() {
+    fun mixedIntentKeepsBrandHue() {
         val intent =
             BasisIntent(
                 identity = IdentityIntent(brandColor = ColorSpec.Hex("#E10600")),
-                mood = MoodIntent(knobs = MoodKnobs(warmth = 1f)),
+                design = DesignIntent(density = DensityFeel.Spacious),
             )
         val pair = resolve(intent)
 

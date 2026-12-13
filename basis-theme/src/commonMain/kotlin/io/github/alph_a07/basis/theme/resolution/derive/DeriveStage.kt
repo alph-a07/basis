@@ -15,7 +15,8 @@ internal object DeriveStage {
      */
     fun process(context: ResolutionContext, mode: ThemeMode) {
         val draft = requireNotNull(context.drafts[mode])
-        val weights = context.weights ?: calculateDerivationWeights(context.profile).also { context.weights = it }
+        val weights =
+            context.weights ?: calculateDerivationWeights(context.normalized.design).also { context.weights = it }
         val neutralHue = draft.neutralHue + weights.neutralHueShiftDegrees
         val brand = context.brand
         val tints = draft.brandTints ?: context.brandTints[mode]

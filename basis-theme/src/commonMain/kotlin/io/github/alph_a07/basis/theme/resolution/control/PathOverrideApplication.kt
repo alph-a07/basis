@@ -511,7 +511,7 @@ private fun replaceStructurePatch(
             TypographyTokenPath.StructureLevel4 -> structure.level4
             TypographyTokenPath.StructureLevel5 -> structure.level5
             TypographyTokenPath.StructureLevel6 -> structure.level6
-            else -> throw IllegalArgumentException("Unknown structure path: $path")
+            else -> return structure
         }
     return structure.copy(
         level1 = if (path == TypographyTokenPath.StructureLevel1) current.copyWithPatch(value) else structure.level1,
@@ -535,7 +535,7 @@ private fun replaceContentPatch(
             TypographyTokenPath.ContentLevel3 -> content.level3
             TypographyTokenPath.ContentLevel4 -> content.level4
             TypographyTokenPath.ContentLevel5 -> content.level5
-            else -> throw IllegalArgumentException("Unknown content path: $path")
+            else -> return content
         }
     return content.copy(
         level1 = if (path == TypographyTokenPath.ContentLevel1) current.copyWithPatch(value) else content.level1,
@@ -556,7 +556,7 @@ private fun replaceMetadataPatch(
             TypographyTokenPath.MetadataLevel1 -> metadata.level1
             TypographyTokenPath.MetadataLevel2 -> metadata.level2
             TypographyTokenPath.MetadataLevel3 -> metadata.level3
-            else -> throw IllegalArgumentException("Unknown metadata path: $path")
+            else -> return metadata
         }
     return metadata.copy(
         level1 = if (path == TypographyTokenPath.MetadataLevel1) current.copyWithPatch(value) else metadata.level1,

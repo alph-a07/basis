@@ -7,8 +7,7 @@
     "provenance",
     "source",
     "identity",
-    "mood",
-    "domain",
+    "design",
     "control"
   ],
   "properties": {
@@ -37,11 +36,41 @@
       "type": "object",
       "required": [
         "presence",
+        "neutralTone",
         "supportingColors",
         "fields"
       ],
       "properties": {
         "presence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "summary"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "since": {
+                "type": "string"
+              },
+              "deprecated": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "neutralTone": {
           "type": "array",
           "items": {
             "type": "object",
@@ -150,14 +179,83 @@
       },
       "additionalProperties": false
     },
-    "mood": {
+    "design": {
       "type": "object",
       "required": [
-        "presets",
-        "knobs"
+        "fields",
+        "density",
+        "radius",
+        "typography",
+        "motion",
+        "tactile"
       ],
       "properties": {
-        "presets": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "summary"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "defaultValue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "range": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "min",
+                      "max"
+                    ],
+                    "properties": {
+                      "min": {
+                        "type": "number"
+                      },
+                      "max": {
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "since": {
+                "type": "string"
+              },
+              "deprecated": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "density": {
           "type": "array",
           "items": {
             "type": "object",
@@ -186,62 +284,7 @@
             "additionalProperties": false
           }
         },
-        "knobs": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "id",
-              "label",
-              "summary",
-              "negativeLabel",
-              "positiveLabel",
-              "min",
-              "max"
-            ],
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "label": {
-                "type": "string"
-              },
-              "summary": {
-                "type": "string"
-              },
-              "negativeLabel": {
-                "type": "string"
-              },
-              "positiveLabel": {
-                "type": "string"
-              },
-              "min": {
-                "type": "number"
-              },
-              "max": {
-                "type": "number"
-              },
-              "since": {
-                "type": "string"
-              },
-              "deprecated": {
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        }
-      },
-      "additionalProperties": false
-    },
-    "domain": {
-      "type": "object",
-      "required": [
-        "domains",
-        "interactions"
-      ],
-      "properties": {
-        "domains": {
+        "radius": {
           "type": "array",
           "items": {
             "type": "object",
@@ -270,7 +313,65 @@
             "additionalProperties": false
           }
         },
-        "interactions": {
+        "typography": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "summary"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "since": {
+                "type": "string"
+              },
+              "deprecated": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "motion": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "summary"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "since": {
+                "type": "string"
+              },
+              "deprecated": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "tactile": {
           "type": "array",
           "items": {
             "type": "object",

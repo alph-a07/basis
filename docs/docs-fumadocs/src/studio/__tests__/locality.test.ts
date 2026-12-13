@@ -67,9 +67,9 @@ async function testLocality() {
   assert.strictEqual(stageEl.getAttribute('data-studio-scope'), 'true');
   assert.strictEqual(appliedScope, stageEl);
 
-  // Mutate knobs and constraints heavily
-  store.set('/mood/knobs/warmth', 0.8, true);
-  store.set('/mood/knobs/density', 0.9, true);
+  // Mutate design feels and constraints heavily
+  store.set('/design/density', 'Compact', true);
+  store.set('/design/radius', 'Rounded', true);
   store.set('/control/constraints', { minTouchTarget: { minSize: 56.0 } }, true);
   await store.resolveNow();
 

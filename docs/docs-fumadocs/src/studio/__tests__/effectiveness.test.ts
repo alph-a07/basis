@@ -86,102 +86,34 @@ async function runEffectivenessTests() {
   console.log(`\n   Summary: ${totalControlsTested} controls effective, ${inertControlsCount} documented as inert.\n`);
 
   // -------------------------------------------------------------------------
-  // 2. Knob extremes (+0.8 vs -0.8 vs unset)
+  // 2. Design feel extremes vs unset
   // -------------------------------------------------------------------------
-  console.log('2. Verifying knob extreme values (+0.8 and -0.8) produce distinct results from each other and unset...');
+  console.log('2. Verifying design feel extremes differ from unset...');
   const { result: emptyRes } = await resolveSafe({}, 'b', runtime);
   assert(emptyRes.ok);
 
-  const knobIds = [
-    'warmth',
-    'chroma',
-    'contrast',
-    'density',
-    'roundness',
-    'typographyExpressiveness',
-    'motionEnergy',
-    'playfulness',
+  const feelCases: Array<[string, Record<string, string>]> = [
+    ['density', { density: 'Compact' }],
+    ['density', { density: 'Spacious' }],
+    ['radius', { radius: 'Sharp' }],
+    ['radius', { radius: 'Rounded' }],
+    ['typography', { typography: 'Restrained' }],
+    ['typography', { typography: 'Editorial' }],
+    ['motion', { motion: 'Calm' }],
+    ['motion', { motion: 'Spring' }],
+    ['tactile', { tactile: 'Subtle' }],
+    ['tactile', { tactile: 'Plush' }],
   ];
 
-  for (const kid of knobIds) {
-    const { result: posRes } = await resolveSafe({ mood: { knobs: { [kid]: 0.8 } } }, 'b', runtime);
-    const { result: negRes } = await resolveSafe({ mood: { knobs: { [kid]: -0.8 } } }, 'b', runtime);
-    assert(posRes.ok && negRes.ok);
-
-    const posDiff = diffTokens(emptyRes.tokens.light, posRes.tokens.light);
-    const negDiff = diffTokens(emptyRes.tokens.light, negRes.tokens.light);
-    const extremeDiff = diffTokens(posRes.tokens.light, negRes.tokens.light);
-
-    assert(posDiff.totalChanged > 0, `Knob ${kid} at +0.8 must differ from unset`);
-    assert(negDiff.totalChanged > 0, `Knob ${kid} at -0.8 must differ from unset`);
-    assert(extremeDiff.totalChanged > 0, `Knob ${kid} at +0.8 must differ from -0.8`);
-
+  for (const [field, design] of feelCases) {
+    const { result: feelRes } = await resolveSafe({ design }, 'b', runtime);
+    assert(feelRes.ok);
+    const feelDiff = diffTokens(emptyRes.tokens.light, feelRes.tokens.light);
+    const reportDiff = JSON.stringify(emptyRes.report) !== JSON.stringify(feelRes.report);
+    assert(feelDiff.totalChanged > 0 || reportDiff, `Design feel ${field}=${Object.values(design)[0]} must differ from unset`);
     console.log(
-      `   ✅ Knob '${kid}': +0.8 changes ${posDiff.totalChanged}, -0.8 changes ${negDiff.totalChanged}, between extremes: ${extremeDiff.totalChanged} tokens`,
+      `   \u2705 Feel '${field}=${Object.values(design)[0]}': changes ${feelDiff.totalChanged} tokens, report modified: ${reportDiff}`,
     );
-  }
-
-  // -------------------------------------------------------------------------
-  // 3. Mood presets vs Neutral
-  // -------------------------------------------------------------------------
-  console.log('\n3. Verifying all 6 presets differ from Neutral archetype...');
-  const { result: neutralRes } = await resolveSafe({ mood: { preset: 'Neutral' } }, 'b', runtime);
-  assert(neutralRes.ok);
-
-  const otherPresets = ['Calm', 'Professional', 'Bold', 'Playful', 'Minimal', 'Expressive'];
-  for (const p of otherPresets) {
-    const { result: pRes } = await resolveSafe({ mood: { preset: p } }, 'b', runtime);
-    assert(pRes.ok);
-    const pDiff = diffTokens(neutralRes.tokens.light, pRes.tokens.light);
-    assert(pDiff.totalChanged > 0, `Preset ${p} must differ from Neutral`);
-    console.log(`   ✅ Preset '${p}': differs from Neutral in ${pDiff.totalChanged} tokens`);
-  }
-
-  // -------------------------------------------------------------------------
-  // 4. All 10 Domains and 11 Interactions alone produce changes
-  // -------------------------------------------------------------------------
-  console.log('\n4. Verifying every ProductDomain (10) and InteractionPattern (11) alone produces token/report changes...');
-  const domains = [
-    'Finance',
-    'Health',
-    'Social',
-    'Productivity',
-    'Commerce',
-    'Media',
-    'Education',
-    'Travel',
-    'Utilities',
-    'Other',
-  ];
-  for (const d of domains) {
-    const { result: dRes } = await resolveSafe({ domain: { domains: [d] } }, 'b', runtime);
-    assert(dRes.ok);
-    const dDiff = diffTokens(emptyRes.tokens.light, dRes.tokens.light);
-    const reportDiff = JSON.stringify(emptyRes.report) !== JSON.stringify(dRes.report);
-    assert(dDiff.totalChanged > 0 || reportDiff, `Domain ${d} must change tokens or report`);
-    console.log(`   ✅ Domain '${d}': changed ${dDiff.totalChanged} tokens, report modified: ${reportDiff}`);
-  }
-
-  const interactions = [
-    'DataNavigation',
-    'FormsEntry',
-    'ChatMessaging',
-    'ContentFeed',
-    'ContentReading',
-    'SearchDiscovery',
-    'MediaBrowse',
-    'DashboardMonitoring',
-    'CheckoutCommerce',
-    'AuthOnboarding',
-    'SettingsAdmin',
-  ];
-  for (const it of interactions) {
-    const { result: itRes } = await resolveSafe({ domain: { interactions: [it] } }, 'b', runtime);
-    assert(itRes.ok);
-    const itDiff = diffTokens(emptyRes.tokens.light, itRes.tokens.light);
-    const reportDiff = JSON.stringify(emptyRes.report) !== JSON.stringify(itRes.report);
-    assert(itDiff.totalChanged > 0 || reportDiff, `Interaction ${it} must change tokens or report`);
-    console.log(`   ✅ Interaction '${it}': changed ${itDiff.totalChanged} tokens, report modified: ${reportDiff}`);
   }
 
   // -------------------------------------------------------------------------
@@ -194,11 +126,11 @@ async function runEffectivenessTests() {
   assert.strictEqual(emptyCheck.ok, true, 'Empty intent must resolve ok: true');
   console.log('   ✅ Empty intent resolves cleanly.');
 
-  // 5.2 Explicit overrides beat mood-derived values
-  const { result: boldRes } = await resolveSafe({ mood: { preset: 'Bold' } }, 'b', runtime);
+  // 5.2 Explicit overrides beat design-derived values
+  const { result: boldRes } = await resolveSafe({ design: { density: 'Compact', typography: 'Editorial' } }, 'b', runtime);
   const { result: overrideRes } = await resolveSafe(
     {
-      mood: { preset: 'Bold' },
+      design: { density: 'Compact', typography: 'Editorial' },
       control: {
         tokens: {
           paths: {
@@ -219,7 +151,7 @@ async function runEffectivenessTests() {
     overrideRes.tokens.light['--b-spacing-level4'],
   );
   assert.strictEqual(overrideRes.tokens.light['--b-spacing-level4'], '40px');
-  console.log('   ✅ Explicit token override beats mood preset values.');
+  console.log('   ✅ Explicit token override beats design-derived values.');
 
   // 5.3 Visual control sizes stay as overridden; the touch-target floor is enforced as hit
   // bounds at Compose runtime, not by clamping tokens (tokens keep distinct visual heights).
@@ -246,7 +178,7 @@ async function runEffectivenessTests() {
   assert.strictEqual(constraintRes.tokens.light['--b-size-control-level1'], '24px');
   console.log('   ✅ Visual control token stays 24px under a 48dp touch-target constraint (hit-bounds enforcement).');
 
-  // 5.4 4 supporting colors produces violations
+  // 5.4 Malformed supporting color produces a violation
   const { result: excessSupportingRes } = await resolveSafe(
     {
       identity: {
@@ -254,12 +186,12 @@ async function runEffectivenessTests() {
           type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex',
           value: '#1976D2',
         },
-        supportingColors: [
-          { type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex', value: '#388E3C' },
-          { type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex', value: '#F57C00' },
-          { type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex', value: '#7B1FA2' },
-          { type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex', value: '#D32F2F' },
-        ],
+        supportingColors: {
+          secondary: {
+            type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex',
+            value: 'not-a-color',
+          },
+        },
       },
     },
     'b',
@@ -268,28 +200,25 @@ async function runEffectivenessTests() {
   assert(excessSupportingRes.ok);
   assert(
     excessSupportingRes.violations.some((v) => v.path.includes('supportingColors')),
-    '4 supporting colors must produce rejection violation in report',
+    'Malformed supporting color must produce rejection violation in report',
   );
-  console.log('   ✅ 4 supporting colors produces violation rejection in report.');
+  console.log('   \u2705 Malformed supporting color produces violation rejection in report.');
 
-  // 5.5 NaN knob produces violation
+  // 5.5 Unknown design feel value surfaces as a failure or violation
   const { result: nanKnobRes } = await resolveSafe(
     {
-      mood: {
-        knobs: {
-          warmth: 'NaN' as any,
-        },
+      design: {
+        density: 'Huge' as any,
       },
     },
     'b',
     runtime,
   );
-  assert(nanKnobRes.ok);
   assert(
-    nanKnobRes.violations.some((v) => v.path.includes('warmth')),
-    'NaN knob must produce violation rejection in report',
+    !nanKnobRes.ok || nanKnobRes.violations.length > 0,
+    'Unknown design feel must fail resolution or produce a violation',
   );
-  console.log('   ✅ NaN knob produces violation rejection in report.');
+  console.log('   \u2705 Unknown design feel surfaces as failure or violation.');
 
   // 5.6 deriveColors = false yields achromatic base
   const { result: achromaRes } = await resolveSafe(

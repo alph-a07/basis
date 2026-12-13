@@ -7,11 +7,9 @@ import io.github.alph_a07.basis.theme.resolution.component.ComponentContrastStag
 import io.github.alph_a07.basis.theme.resolution.component.ComponentStage
 import io.github.alph_a07.basis.theme.resolution.control.ControlStage
 import io.github.alph_a07.basis.theme.resolution.derive.DeriveStage
-import io.github.alph_a07.basis.theme.resolution.domain.DomainStage
 import io.github.alph_a07.basis.theme.resolution.enforce.EnforceStage
 import io.github.alph_a07.basis.theme.resolution.fonts.FontStage
 import io.github.alph_a07.basis.theme.resolution.identity.IdentityStage
-import io.github.alph_a07.basis.theme.resolution.mood.MoodStage
 import io.github.alph_a07.basis.theme.resolution.normalize.NormalizeStage
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionReport
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedThemePair
@@ -25,8 +23,6 @@ import io.github.alph_a07.basis.theme.tokens.core.ResolvedThemePair
 public fun resolve(intent: BasisIntent): ResolvedThemePair {
     val context = NormalizeStage.process(intent)
 
-    DomainStage.process(context)
-    MoodStage.process(context)
     IdentityStage.process(context)
     FontStage.plan(context)
 

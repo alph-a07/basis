@@ -1,30 +1,26 @@
 package io.github.alph_a07.basis.theme.resolution.fonts
 
-import io.github.alph_a07.basis.theme.resolution.ThemeProfile
+import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.resolution.constants.CANDIDATE_EXPRESSIVENESS_WEIGHT
 import io.github.alph_a07.basis.theme.resolution.constants.DEFAULT_NEUTRAL_SCORE
 import io.github.alph_a07.basis.theme.resolution.constants.DefaultFontBias
 import io.github.alph_a07.basis.theme.resolution.constants.SCORE_TIE_EPSILON
+import io.github.alph_a07.basis.theme.resolution.derive.axis
 import io.github.alph_a07.basis.theme.resolution.normalize.NormalizedIntent
 import io.github.alph_a07.basis.theme.resolution.report.ReportEntry
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
-import io.github.alph_a07.basis.theme.resolution.typographyExpressiveness01
-import io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import kotlin.math.abs
 
 /**
  * Assigns a family to each typography ladder, then applies per-level Control locks.
  *
- * @param normalized Normalized intent carrying brand type and Control locks.
- * @param profile Effective theme profile, whose expressiveness modulates structure scoring and fallback bias.
- * @return The resolved fonts with diagnostics for every derived or locked family, and any unused candidates.
+ * @param normalized Normalized intent carrying brand type and design feels.
+ * @return The resolved fonts with diagnostics for every derived family, and any unused candidates.
  */
-internal fun resolveFontRoles(
-    normalized: NormalizedIntent,
-    profile: ThemeProfile,
-): ResolvedFonts {
+internal fun resolveFontRoles(normalized: NormalizedIntent): ResolvedFonts {
+    val design = normalized.design
     val entries = mutableListOf<ReportEntry>()
     val typography = normalized.typography
 
@@ -38,7 +34,7 @@ internal fun resolveFontRoles(
             pinnedStructure = pinnedStructure,
             pinnedContent = pinnedContent,
             pinnedMetadata = pinnedMetadata,
-            profile = profile,
+            design = design,
             entries = entries,
         )
 
@@ -48,9 +44,9 @@ internal fun resolveFontRoles(
         assigned.structure ?: resolveLadderFallback(
             ladder = LADDER_STRUCTURE,
             intentSpecified = intentSpecified,
-            derived = { FontCatalogDerivation.deriveStructure(profile) },
+            derived = { FontCatalogDerivation.deriveStructure(design) },
             canonical =
-                if (profile.typographyExpressiveness >= DefaultFontBias.DISPLAY_THRESHOLD) {
+                if (design.typography.axis >= DefaultFontBias.DISPLAY_THRESHOLD) {
                     DefaultFontBias.DISPLAY
                 } else {
                     DefaultFontBias.TEXT
@@ -62,7 +58,7 @@ internal fun resolveFontRoles(
         assigned.content ?: resolveLadderFallback(
             ladder = LADDER_CONTENT,
             intentSpecified = intentSpecified,
-            derived = { FontCatalogDerivation.deriveContent(profile) },
+            derived = { FontCatalogDerivation.deriveContent(design) },
             canonical = DefaultFontBias.TEXT,
             entries = entries,
         )
@@ -71,19 +67,15 @@ internal fun resolveFontRoles(
         assigned.metadata ?: resolveLadderFallback(
             ladder = LADDER_METADATA,
             intentSpecified = intentSpecified,
-            derived = { FontCatalogDerivation.deriveMetadata(profile) },
+            derived = { FontCatalogDerivation.deriveMetadata(design) },
             canonical = DefaultFontBias.METADATA,
             entries = entries,
         )
-
-    val locks = normalized.control?.fonts?.levelFamilies ?: emptyMap()
-    entries += lockEntries(locks)
 
     return ResolvedFonts(
         structure = structureFamily,
         content = contentFamily,
         metadata = metadataFamily,
-        levelFamilies = locks,
         unusedCandidates = assigned.unusedCandidates,
         entries = entries,
     )
@@ -117,7 +109,7 @@ private object CandidateAssigner {
         pinnedStructure: FontFamilyRef?,
         pinnedContent: FontFamilyRef?,
         pinnedMetadata: FontFamilyRef?,
-        profile: ThemeProfile,
+        design: DesignIntent,
         entries: MutableList<ReportEntry>,
     ): AssignedLadders = when {
         candidates.size == 1 ->
@@ -135,7 +127,7 @@ private object CandidateAssigner {
                 pinnedStructure = pinnedStructure,
                 pinnedContent = pinnedContent,
                 pinnedMetadata = pinnedMetadata,
-                profile = profile,
+                design = design,
                 entries = entries,
             )
 
@@ -180,7 +172,7 @@ private object CandidateAssigner {
         pinnedStructure: FontFamilyRef?,
         pinnedContent: FontFamilyRef?,
         pinnedMetadata: FontFamilyRef?,
-        profile: ThemeProfile,
+        design: DesignIntent,
         entries: MutableList<ReportEntry>,
     ): AssignedLadders {
         var structure = pinnedStructure
@@ -189,15 +181,15 @@ private object CandidateAssigner {
         val pool = candidates.toMutableList()
 
         if (structure == null && pool.isNotEmpty()) {
-            structure = pickCandidate(pool) { scoreCandidate(it, LADDER_STRUCTURE, profile) }
+            structure = pickCandidate(pool) { scoreCandidate(it, LADDER_STRUCTURE, design) }
             entries += candidateEntry(LADDER_STRUCTURE, structure, isReuse = false)
         }
         if (content == null && pool.isNotEmpty()) {
-            content = pickCandidate(pool) { scoreCandidate(it, LADDER_CONTENT, profile) }
+            content = pickCandidate(pool) { scoreCandidate(it, LADDER_CONTENT, design) }
             entries += candidateEntry(LADDER_CONTENT, content, isReuse = false)
         }
         if (metadata == null && pool.isNotEmpty()) {
-            metadata = pickCandidate(pool) { scoreCandidate(it, LADDER_METADATA, profile) }
+            metadata = pickCandidate(pool) { scoreCandidate(it, LADDER_METADATA, design) }
             entries += candidateEntry(LADDER_METADATA, metadata, isReuse = false)
         }
 
@@ -225,7 +217,7 @@ private object CandidateAssigner {
     private fun scoreCandidate(
         ref: FontFamilyRef,
         ladder: String,
-        profile: ThemeProfile,
+        design: DesignIntent,
     ): Float {
         val entry =
             when (ref) {
@@ -235,7 +227,8 @@ private object CandidateAssigner {
 
         return when (ladder) {
             LADDER_STRUCTURE -> {
-                val fit = 1.0f - abs(entry.expressiveness - profile.typographyExpressiveness01)
+                val typography01 = (design.typography.axis + 1f) / 2f
+                val fit = 1.0f - abs(entry.expressiveness - typography01)
                 entry.displayAffinity + CANDIDATE_EXPRESSIVENESS_WEIGHT * fit
             }
 
@@ -288,17 +281,6 @@ private fun fallbackEntry(ladder: String, fallback: FontFamilyRef, isDynamic: Bo
             },
         enforced = fallback.label,
     )
-
-private fun lockEntries(locks: Map<TypographyTokenPath, FontFamilyRef>): List<ReportEntry> = locks
-    .map { (path, family) ->
-        ReportEntry(
-            path = path.path,
-            stage = ResolutionStage.Fonts,
-            status = ReportStatus.Honored,
-            message = "Per-level Control lock wins over the ladder family.",
-            requested = family.label,
-        )
-    }
 
 private val FontFamilyRef.label: String
     get() =

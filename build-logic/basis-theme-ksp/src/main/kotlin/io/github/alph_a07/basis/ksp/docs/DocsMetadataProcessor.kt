@@ -16,7 +16,7 @@ import io.github.alph_a07.basis.ksp.family.WalkFailure
 
 /**
  * Emits the machine-readable docs metadata for `basis-theme`: intent classes, enum vocabularies,
- * mood knobs, patch fields, and token path ladders.
+ * patch fields, and token path ladders.
  *
  * `docs-extract` consumes this file instead of hardcoding counts and field lists, so a new intent
  * axis or enum entry reaches the docs without a second edit.
@@ -38,7 +38,6 @@ internal class DocsMetadataProcessor(
             DocsMetadataModel(
                 classes = classDecls.map(::classDoc),
                 enums = enumDecls.map(::enumDoc),
-                knobs = knobs(resolver),
                 patches = patches(resolver),
                 tokenPaths = tokenPaths(resolver),
             )
@@ -105,30 +104,6 @@ internal class DocsMetadataProcessor(
             deprecated = declaration.deprecatedTag(),
             entries = entries,
         )
-    }
-
-    private fun knobs(resolver: Resolver): List<KnobDoc> {
-        val receiver =
-            resolver
-                .getSymbolsWithAnnotation(KNOB_ANNOTATION)
-                .firstNotNullOfOrNull { it as? KSClassDeclaration }
-                ?: return emptyList()
-
-        val propTags = receiver.docString.propertyTags()
-
-        return receiver.declarations.filterIsInstance<KSPropertyDeclaration>().map { property ->
-            val name = property.simpleName.asString()
-            val doc = property.docString ?: propTags[name].orEmpty()
-
-            KnobDoc(
-                id = name,
-                summary = doc.firstSentence(),
-                negativeLabel = doc.towardLabel(NEGATIVE_PREFIX),
-                positiveLabel = doc.towardLabel(POSITIVE_PREFIX),
-                since = property.sinceTag(),
-                deprecated = property.deprecatedTag(),
-            )
-        }.toList()
     }
 
     private fun patches(resolver: Resolver): PatchDoc =
@@ -260,11 +235,6 @@ internal class DocsMetadataProcessor(
         const val EXTRA_PATCH = "io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentExtraPatch"
 
         const val FAMILY_ANNOTATION = "io.github.alph_a07.basis.theme.core.codegen.BasisTokenPathFamily"
-        const val KNOB_ANNOTATION = "io.github.alph_a07.basis.theme.core.codegen.BasisKnobEntries"
-
-        const val NEGATIVE_PREFIX = "@negative"
-        const val POSITIVE_PREFIX = "@positive"
-
         val ROOT_CLASSES =
             listOf(
                 "io.github.alph_a07.basis.theme.intent.BasisIntent",

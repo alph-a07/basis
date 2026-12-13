@@ -49,34 +49,36 @@ export const EditorTab: React.FC<EditorTabProps> = ({
       if (intentObj.identity.presence) {
         lines.push(`        presence = BrandPresence.${intentObj.identity.presence},`);
       }
+      const supporting = intentObj.identity.supportingColors;
+      if (supporting && (supporting.secondary || supporting.tertiary || supporting.quaternary)) {
+        lines.push('        supportingColors = SupportingColors(');
+        if (supporting.secondary) lines.push(`            secondary = ColorSpec.Hex("${supporting.secondary.value}"),`);
+        if (supporting.tertiary) lines.push(`            tertiary = ColorSpec.Hex("${supporting.tertiary.value}"),`);
+        if (supporting.quaternary) lines.push(`            quaternary = ColorSpec.Hex("${supporting.quaternary.value}"),`);
+        lines.push('        ),');
+      }
+      if (intentObj.identity.neutralTone) {
+        lines.push(`        neutralTone = NeutralTone.${intentObj.identity.neutralTone},`);
+      }
       if (intentObj.identity.deriveColors !== undefined) {
         lines.push(`        deriveColors = ${intentObj.identity.deriveColors},`);
       }
       lines.push('    ),');
     }
 
-    if (intentObj.mood) {
-      lines.push('    mood = MoodIntent(');
-      if (intentObj.mood.preset) {
-        lines.push(`        preset = MoodPreset.${intentObj.mood.preset},`);
-      }
-      if (intentObj.mood.knobs) {
-        lines.push('        knobs = MoodKnobs(');
-        for (const [k, v] of Object.entries(intentObj.mood.knobs)) {
-          lines.push(`            ${k} = ${v}f,`);
+    if (intentObj.design) {
+      lines.push('    design = DesignIntent(');
+      const feelTypes: Record<string, string> = {
+        density: 'DensityFeel',
+        radius: 'RadiusFeel',
+        typography: 'TypographyFeel',
+        motion: 'MotionFeel',
+        tactile: 'TactileFeel',
+      };
+      for (const [k, v] of Object.entries(intentObj.design)) {
+        if (v !== undefined && v !== null) {
+          lines.push(`        ${k} = ${feelTypes[k]}.${v},`);
         }
-        lines.push('        ),');
-      }
-      lines.push('    ),');
-    }
-
-    if (intentObj.domain) {
-      lines.push('    domain = DomainIntent(');
-      if (intentObj.domain.domains?.length) {
-        lines.push(`        domains = setOf(${intentObj.domain.domains.map((d: string) => `ProductDomain.${d}`).join(', ')}),`);
-      }
-      if (intentObj.domain.interactions?.length) {
-        lines.push(`        interactions = setOf(${intentObj.domain.interactions.map((i: string) => `InteractionPattern.${i}`).join(', ')}),`);
       }
       lines.push('    ),');
     }

@@ -38,16 +38,6 @@ internal data class EnumDoc(
     val entries: List<EntryDoc>,
 )
 
-/** One mood knob axis. */
-internal data class KnobDoc(
-    val id: String,
-    val summary: String,
-    val negativeLabel: String,
-    val positiveLabel: String,
-    val since: String,
-    val deprecated: String,
-)
-
 /** One patch field on `UniversalStylePatch` or a `ComponentExtraPatch` family. */
 internal data class PatchFieldDoc(
     val name: String,
@@ -95,7 +85,6 @@ internal data class TokenPathDoc(
 internal data class DocsMetadataModel(
     val classes: List<ClassDoc>,
     val enums: List<EnumDoc>,
-    val knobs: List<KnobDoc>,
     val patches: PatchDoc,
     val tokenPaths: List<TokenPathDoc>,
 )
@@ -106,7 +95,6 @@ internal object DocsMetadataEmitter {
     fun emit(model: DocsMetadataModel): String {
         val classes = model.classes.joinToString(",\n", transform = ::emitClass)
         val enums = model.enums.joinToString(",\n", transform = ::emitEnum)
-        val knobs = model.knobs.joinToString(",\n", transform = ::emitKnob)
         val fields = model.patches.fields.joinToString(", ", transform = ::emitPatchField)
         val extraFamilies = model.patches.extraFamilies.joinToString(",\n", transform = ::emitExtraFamily)
         val tokenPaths = model.tokenPaths.joinToString(",\n", transform = ::emitTokenPath)
@@ -115,7 +103,6 @@ internal object DocsMetadataEmitter {
             |{
             |  "classes": [$classes],
             |  "enums": [$enums],
-            |  "knobs": [$knobs],
             |  "patches": {"fields": [$fields], "extraFamilies": [$extraFamilies]},
             |  "tokenPaths": [$tokenPaths]
             |}
@@ -147,11 +134,6 @@ internal object DocsMetadataEmitter {
             """"since": ${enumDoc.since.q()}, "deprecated": ${enumDoc.deprecated.q()}, """ +
             """"entries": [$entries]}"""
     }
-
-    private fun emitKnob(knob: KnobDoc): String =
-        """{"id": ${knob.id.q()}, "summary": ${knob.summary.q()}, """ +
-            """"negativeLabel": ${knob.negativeLabel.q()}, "positiveLabel": ${knob.positiveLabel.q()}, """ +
-            """"since": ${knob.since.q()}, "deprecated": ${knob.deprecated.q()}}"""
 
     private fun emitPatchField(field: PatchFieldDoc): String =
         """{"name": ${field.name.q()}, "kind": ${field.kind.q()}, "typeName": ${field.typeName.q()}, """ +

@@ -50,24 +50,6 @@ internal class IntentMetadata(
         }
     }
 
-    fun knobs(propTags: Map<String, String>): List<KnobDoc> =
-        metadata.knobs.map { knob ->
-            val rawDoc = propTags[knob.id] ?: knob.summary
-            val (neg, pos) = KDocParser.parseTowardLabels(rawDoc)
-
-            KnobDoc(
-                id = knob.id,
-                label = KDocParser.formatLabel(knob.id),
-                summary = KDocParser.extractFirstSentence(rawDoc),
-                negativeLabel = knob.negativeLabel.ifBlank { neg },
-                positiveLabel = knob.positiveLabel.ifBlank { pos },
-                min = KNOB_MIN,
-                max = KNOB_MAX,
-                since = knob.since,
-                deprecated = knob.deprecated,
-            )
-        }
-
     fun supportingColorsMax(): Int =
         metadata
             .classDoc("IdentityIntent")
@@ -81,6 +63,4 @@ internal class IntentMetadata(
 
 private val AT_MOST_REGEX = Regex("""at most (\d+)""")
 
-private const val KNOB_MIN = -1.0
-private const val KNOB_MAX = 1.0
 private const val DEFAULT_SUPPORTING_COLORS_MAX = 3

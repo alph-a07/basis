@@ -179,13 +179,6 @@ internal fun KSAnnotated.deprecatedTag(): String {
     return kdoc?.let { tagValue(it, DEPRECATED_TAG_REGEX) }.orEmpty()
 }
 
-internal fun String.towardLabel(prefix: String): String {
-    val match = Regex("$prefix\\s+([^.\\n]+)").find(this) ?: return ""
-    val raw = match.groupValues[1].trim()
-
-    return raw.replaceFirstChar { it.uppercase() }
-}
-
 private fun tagValue(
     doc: String,
     regex: Regex,

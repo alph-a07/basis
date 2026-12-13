@@ -5,190 +5,190 @@
             "surface": {
                 "default": {
                     "l": 0.98,
-                    "c": 0.009423159,
-                    "h": 260.0
+                    "c": 0.0075,
+                    "h": 255.0
                 },
                 "elevated": {
                     "l": 1.0,
-                    "c": 1.5555817E-5,
-                    "h": 260.0
+                    "c": 1.5814305E-5,
+                    "h": 255.0
                 },
                 "recessed": {
                     "l": 0.94,
-                    "c": 0.013581562,
-                    "h": 260.0
+                    "c": 0.0075,
+                    "h": 255.0
                 },
                 "inverse": {
                     "l": 0.18,
-                    "c": 0.013581562,
-                    "h": 260.0
+                    "c": 0.0075,
+                    "h": 255.0
                 }
             },
             "content": {
                 "default": {
-                    "l": 0.14638716,
-                    "c": 0.054326247,
-                    "h": 260.0
+                    "l": 0.19999999,
+                    "c": 0.03,
+                    "h": 255.0
                 },
                 "muted": {
-                    "l": 0.41357076,
-                    "c": 0.054326247,
-                    "h": 260.0
+                    "l": 0.45,
+                    "c": 0.03,
+                    "h": 255.0
                 },
                 "inverse": {
-                    "l": 1.0,
-                    "c": 0.054326247,
-                    "h": 260.0
+                    "l": 0.96,
+                    "c": 0.03,
+                    "h": 255.0
                 }
             },
             "icon": {
                 "default": {
-                    "l": 0.14638716,
-                    "c": 0.06338062,
-                    "h": 260.0
+                    "l": 0.19999999,
+                    "c": 0.035,
+                    "h": 255.0
                 },
                 "muted": {
-                    "l": 0.41357076,
-                    "c": 0.06338062,
-                    "h": 260.0
+                    "l": 0.45,
+                    "c": 0.035,
+                    "h": 255.0
                 },
                 "inverse": {
-                    "l": 1.0,
-                    "c": 0.06338062,
-                    "h": 260.0
+                    "l": 0.96,
+                    "c": 0.035,
+                    "h": 255.0
                 }
             },
             "border": {
                 "default": {
                     "l": 0.82,
-                    "c": 0.025987498,
-                    "h": 260.0
+                    "c": 0.015,
+                    "h": 255.0
                 },
                 "muted": {
                     "l": 0.89,
-                    "c": 0.025987498,
-                    "h": 260.0
+                    "c": 0.015,
+                    "h": 255.0
                 },
                 "strong": {
                     "l": 0.62000006,
-                    "c": 0.025987498,
-                    "h": 260.0
+                    "c": 0.015,
+                    "h": 255.0
                 },
                 "inverse": {
                     "l": 0.96,
-                    "c": 0.025987498,
-                    "h": 260.0
+                    "c": 0.015,
+                    "h": 255.0
                 }
             },
             "selection": {
                 "surface": {
                     "l": 0.9,
-                    "c": 0.04887385,
-                    "h": 257.5
+                    "c": 0.04,
+                    "h": 255.0
                 },
                 "content": {
-                    "l": 0.20532262,
-                    "c": 0.054326247,
-                    "h": 260.0
+                    "l": 0.25,
+                    "c": 0.03,
+                    "h": 255.0
                 },
                 "border": {
                     "l": 0.66,
-                    "c": 0.02475,
-                    "h": 257.5
+                    "c": 0.015,
+                    "h": 255.0
                 }
             },
             "focus": {
                 "ring": {
                     "l": 0.2,
-                    "c": 0.07380626,
-                    "h": 257.5
+                    "c": 0.06,
+                    "h": 255.0
                 }
             },
             "positive": {
                 "surface": {
                     "l": 0.94,
-                    "c": 0.0617715,
+                    "c": 0.05,
                     "h": 145.0
                 },
                 "content": {
                     "l": 0.35,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 145.0
                 },
                 "border": {
                     "l": 0.35,
-                    "c": 0.1111887,
+                    "c": 0.09,
                     "h": 145.0
                 },
                 "icon": {
                     "l": 0.35,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 145.0
                 }
             },
             "negative": {
                 "surface": {
                     "l": 0.94,
-                    "c": 0.0617715,
+                    "c": 0.05,
                     "h": 25.0
                 },
                 "content": {
                     "l": 0.35,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 25.0
                 },
                 "border": {
                     "l": 0.35,
-                    "c": 0.1111887,
+                    "c": 0.09,
                     "h": 25.0
                 },
                 "icon": {
                     "l": 0.35,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 25.0
                 }
             },
             "caution": {
                 "surface": {
                     "l": 0.94,
-                    "c": 0.0617715,
+                    "c": 0.05,
                     "h": 85.0
                 },
                 "content": {
                     "l": 0.35,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 85.0
                 },
                 "border": {
                     "l": 0.35,
-                    "c": 0.1111887,
+                    "c": 0.09,
                     "h": 85.0
                 },
                 "icon": {
                     "l": 0.35,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 85.0
                 }
             },
             "info": {
                 "surface": {
                     "l": 0.94,
-                    "c": 0.0617715,
+                    "c": 0.05,
                     "h": 250.0
                 },
                 "content": {
                     "l": 0.35,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 250.0
                 },
                 "border": {
                     "l": 0.35,
-                    "c": 0.1111887,
+                    "c": 0.09,
                     "h": 250.0
                 },
                 "icon": {
                     "l": 0.35,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 250.0
                 }
             },
@@ -198,16 +198,16 @@
                         {
                             "color": {
                                 "l": 0.2,
-                                "c": 0.073806256,
-                                "h": 257.5
+                                "c": 0.06,
+                                "h": 255.0
                             },
                             "offset": 0.0
                         },
                         {
                             "color": {
                                 "l": 0.2,
-                                "c": 0.09118246,
-                                "h": 285.5
+                                "c": 0.06,
+                                "h": 283.0
                             },
                             "offset": 1.0
                         }
@@ -219,16 +219,16 @@
                         {
                             "color": {
                                 "l": 0.98,
-                                "c": 0.009423159,
-                                "h": 260.0
+                                "c": 0.0075,
+                                "h": 255.0
                             },
                             "offset": 0.0
                         },
                         {
                             "color": {
                                 "l": 1.0,
-                                "c": 1.5555817E-5,
-                                "h": 260.0
+                                "c": 1.5814305E-5,
+                                "h": 255.0
                             },
                             "offset": 1.0
                         }
@@ -239,23 +239,23 @@
             "brand": {
                 "primary": {
                     "l": 0.2,
-                    "c": 0.073806256,
-                    "h": 257.5
+                    "c": 0.06,
+                    "h": 255.0
                 },
                 "secondary": {
                     "l": 0.2,
-                    "c": 0.06273532,
-                    "h": 292.5
+                    "c": 0.051,
+                    "h": 290.0
                 },
                 "tertiary": {
                     "l": 0.2,
-                    "c": 0.055354692,
-                    "h": 32.5
+                    "c": 0.044999998,
+                    "h": 30.0
                 },
                 "quaternary": {
                     "l": 0.2,
-                    "c": 0.047974065,
-                    "h": 327.5
+                    "c": 0.038999997,
+                    "h": 325.0
                 }
             }
         },
@@ -264,12 +264,12 @@
                 "level1": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 26.015999,
-                    "weight": 700,
+                    "size": 24.0,
+                    "weight": 500,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -277,12 +277,12 @@
                 "level2": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 20.19374,
-                    "weight": 700,
+                    "size": 19.67213,
+                    "weight": 500,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -290,12 +290,12 @@
                 "level3": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 16.0,
-                    "weight": 500,
+                    "size": 16.124697,
+                    "weight": 400,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -303,12 +303,12 @@
                 "level4": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 16.0,
-                    "weight": 500,
+                    "size": 13.216966,
+                    "weight": 400,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -316,12 +316,12 @@
                 "level5": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 16.0,
-                    "weight": 500,
+                    "size": 11.0,
+                    "weight": 400,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -329,12 +329,12 @@
                 "level6": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 16.0,
-                    "weight": 500,
+                    "size": 11.0,
+                    "weight": 400,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -359,7 +359,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "inter"
                     },
-                    "size": 13.17523,
+                    "size": 13.913043,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -372,7 +372,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "inter"
                     },
-                    "size": 11.0,
+                    "size": 12.098299,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -461,40 +461,40 @@
         },
         "radius": {
             "none": 0.0,
-            "level1": 3.0,
+            "level1": 2.0,
             "level2": 5.0,
-            "level3": 8.0,
-            "level4": 11.0,
-            "level5": 16.0,
-            "level6": 21.0,
-            "level7": 32.0,
-            "level8": 43.0,
+            "level3": 7.0,
+            "level4": 10.0,
+            "level5": 14.0,
+            "level6": 19.0,
+            "level7": 29.0,
+            "level8": 38.0,
             "full": 9999.0
         },
         "depth": {
             "level1": {
-                "elevation": 2.115,
+                "elevation": 2.0,
                 "shadowAlpha": 0.2,
-                "shadowBlur": 4.23,
-                "shadowYOffset": 1.0575
+                "shadowBlur": 4.0,
+                "shadowYOffset": 1.0
             },
             "level2": {
-                "elevation": 2.115,
+                "elevation": 2.0,
                 "shadowAlpha": 0.2,
-                "shadowBlur": 4.23,
-                "shadowYOffset": 1.0575
+                "shadowBlur": 4.0,
+                "shadowYOffset": 1.0
             },
             "level3": {
-                "elevation": 2.115,
+                "elevation": 2.0,
                 "shadowAlpha": 0.2,
-                "shadowBlur": 4.23,
-                "shadowYOffset": 1.0575
+                "shadowBlur": 4.0,
+                "shadowYOffset": 1.0
             },
             "level4": {
-                "elevation": 2.115,
+                "elevation": 2.0,
                 "shadowAlpha": 0.2,
-                "shadowBlur": 4.23,
-                "shadowYOffset": 1.0575
+                "shadowBlur": 4.0,
+                "shadowYOffset": 1.0
             }
         },
         "size": {
@@ -527,19 +527,19 @@
         },
         "motion": {
             "feedback": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Standard"
             },
             "stateTransition": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Standard"
             },
             "transformation": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Standard"
             },
             "expansion": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Spring",
                 "spring": {
                     "stiffness": 380.0,
@@ -547,11 +547,11 @@
                 }
             },
             "reposition": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Standard"
             },
             "emphasis": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Spring",
                 "spring": {
                     "stiffness": 380.0,
@@ -566,190 +566,190 @@
             "surface": {
                 "default": {
                     "l": 0.16,
-                    "c": 0.013581562,
-                    "h": 260.0
+                    "c": 0.0075,
+                    "h": 255.0
                 },
                 "elevated": {
                     "l": 0.22,
-                    "c": 0.013581562,
-                    "h": 260.0
+                    "c": 0.0075,
+                    "h": 255.0
                 },
                 "recessed": {
                     "l": 0.12,
-                    "c": 0.013581562,
-                    "h": 260.0
+                    "c": 0.0075,
+                    "h": 255.0
                 },
                 "inverse": {
                     "l": 0.92,
-                    "c": 0.013581562,
-                    "h": 260.0
+                    "c": 0.0075,
+                    "h": 255.0
                 }
             },
             "content": {
                 "default": {
-                    "l": 0.9829254,
-                    "c": 0.054326247,
-                    "h": 260.0
+                    "l": 0.92999995,
+                    "c": 0.03,
+                    "h": 255.0
                 },
                 "muted": {
-                    "l": 0.7371166,
-                    "c": 0.054326247,
-                    "h": 260.0
+                    "l": 0.6999999,
+                    "c": 0.03,
+                    "h": 255.0
                 },
                 "inverse": {
-                    "l": 0.12913656,
-                    "c": 0.054326247,
-                    "h": 260.0
+                    "l": 0.18,
+                    "c": 0.03,
+                    "h": 255.0
                 }
             },
             "icon": {
                 "default": {
-                    "l": 0.9829254,
-                    "c": 0.06338062,
-                    "h": 260.0
+                    "l": 0.92999995,
+                    "c": 0.035,
+                    "h": 255.0
                 },
                 "muted": {
-                    "l": 0.7371166,
-                    "c": 0.06338062,
-                    "h": 260.0
+                    "l": 0.6999999,
+                    "c": 0.035,
+                    "h": 255.0
                 },
                 "inverse": {
-                    "l": 0.12913656,
-                    "c": 0.06338062,
-                    "h": 260.0
+                    "l": 0.18,
+                    "c": 0.035,
+                    "h": 255.0
                 }
             },
             "border": {
                 "default": {
                     "l": 0.42,
-                    "c": 0.025987498,
-                    "h": 260.0
+                    "c": 0.015,
+                    "h": 255.0
                 },
                 "muted": {
                     "l": 0.32,
-                    "c": 0.025987498,
-                    "h": 260.0
+                    "c": 0.015,
+                    "h": 255.0
                 },
                 "strong": {
                     "l": 0.58,
-                    "c": 0.025987498,
-                    "h": 260.0
+                    "c": 0.015,
+                    "h": 255.0
                 },
                 "inverse": {
                     "l": 0.18,
-                    "c": 0.025987498,
-                    "h": 260.0
+                    "c": 0.015,
+                    "h": 255.0
                 }
             },
             "selection": {
                 "surface": {
                     "l": 0.3,
-                    "c": 0.066,
-                    "h": 257.5
+                    "c": 0.04,
+                    "h": 255.0
                 },
                 "content": {
-                    "l": 0.9626154,
-                    "c": 0.054326247,
-                    "h": 260.0
+                    "l": 0.92,
+                    "c": 0.03,
+                    "h": 255.0
                 },
                 "border": {
                     "l": 0.58,
-                    "c": 0.02475,
-                    "h": 257.5
+                    "c": 0.015,
+                    "h": 255.0
                 }
             },
             "focus": {
                 "ring": {
                     "l": 0.93,
-                    "c": 0.033819713,
-                    "h": 257.5
+                    "c": 0.034120616,
+                    "h": 255.0
                 }
             },
             "positive": {
                 "surface": {
                     "l": 0.28,
-                    "c": 0.0617715,
+                    "c": 0.05,
                     "h": 145.0
                 },
                 "content": {
                     "l": 0.85,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 145.0
                 },
                 "border": {
                     "l": 0.85,
-                    "c": 0.1111887,
+                    "c": 0.09,
                     "h": 145.0
                 },
                 "icon": {
                     "l": 0.85,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 145.0
                 }
             },
             "negative": {
                 "surface": {
                     "l": 0.28,
-                    "c": 0.0617715,
+                    "c": 0.05,
                     "h": 25.0
                 },
                 "content": {
                     "l": 0.85,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 25.0
                 },
                 "border": {
                     "l": 0.85,
-                    "c": 0.1111887,
+                    "c": 0.09,
                     "h": 25.0
                 },
                 "icon": {
                     "l": 0.85,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 25.0
                 }
             },
             "caution": {
                 "surface": {
                     "l": 0.28,
-                    "c": 0.0617715,
+                    "c": 0.05,
                     "h": 85.0
                 },
                 "content": {
                     "l": 0.85,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 85.0
                 },
                 "border": {
                     "l": 0.85,
-                    "c": 0.1111887,
+                    "c": 0.09,
                     "h": 85.0
                 },
                 "icon": {
                     "l": 0.85,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 85.0
                 }
             },
             "info": {
                 "surface": {
                     "l": 0.28,
-                    "c": 0.0617715,
+                    "c": 0.05,
                     "h": 250.0
                 },
                 "content": {
                     "l": 0.85,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 250.0
                 },
                 "border": {
                     "l": 0.85,
-                    "c": 0.1111887,
+                    "c": 0.09,
                     "h": 250.0
                 },
                 "icon": {
                     "l": 0.85,
-                    "c": 0.16060589,
+                    "c": 0.13,
                     "h": 250.0
                 }
             },
@@ -759,16 +759,16 @@
                         {
                             "color": {
                                 "l": 0.93,
-                                "c": 0.033819668,
-                                "h": 257.5
+                                "c": 0.034120616,
+                                "h": 255.0
                             },
                             "offset": 0.0
                         },
                         {
                             "color": {
                                 "l": 0.93,
-                                "c": 0.034952343,
-                                "h": 285.5
+                                "c": 0.034120616,
+                                "h": 283.0
                             },
                             "offset": 1.0
                         }
@@ -780,16 +780,16 @@
                         {
                             "color": {
                                 "l": 0.16,
-                                "c": 0.013581562,
-                                "h": 260.0
+                                "c": 0.0075,
+                                "h": 255.0
                             },
                             "offset": 0.0
                         },
                         {
                             "color": {
                                 "l": 0.22,
-                                "c": 0.013581562,
-                                "h": 260.0
+                                "c": 0.0075,
+                                "h": 255.0
                             },
                             "offset": 1.0
                         }
@@ -800,23 +800,23 @@
             "brand": {
                 "primary": {
                     "l": 0.93,
-                    "c": 0.033819668,
-                    "h": 257.5
+                    "c": 0.034120616,
+                    "h": 255.0
                 },
                 "secondary": {
                     "l": 0.93,
-                    "c": 0.028746719,
-                    "h": 292.5
+                    "c": 0.029002525,
+                    "h": 290.0
                 },
                 "tertiary": {
                     "l": 0.93,
-                    "c": 0.025364751,
-                    "h": 32.5
+                    "c": 0.02559046,
+                    "h": 30.0
                 },
                 "quaternary": {
                     "l": 0.93,
-                    "c": 0.021982783,
-                    "h": 327.5
+                    "c": 0.022178398,
+                    "h": 325.0
                 }
             }
         },
@@ -825,12 +825,12 @@
                 "level1": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 26.015999,
-                    "weight": 600,
+                    "size": 24.0,
+                    "weight": 500,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -838,12 +838,12 @@
                 "level2": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 20.19374,
-                    "weight": 600,
+                    "size": 19.67213,
+                    "weight": 500,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -851,12 +851,12 @@
                 "level3": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 16.0,
+                    "size": 16.124697,
                     "weight": 400,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -864,12 +864,12 @@
                 "level4": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 16.0,
+                    "size": 13.216966,
                     "weight": 400,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -877,12 +877,12 @@
                 "level5": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 16.0,
+                    "size": 11.0,
                     "weight": 400,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -890,12 +890,12 @@
                 "level6": {
                     "family": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                        "id": "playfair-display"
+                        "id": "merriweather"
                     },
-                    "size": 16.0,
+                    "size": 11.0,
                     "weight": 400,
                     "lineHeight": 1.25,
-                    "letterSpacing": -0.00895,
+                    "letterSpacing": -0.01,
                     "color": {
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef.ContentDefault"
                     }
@@ -920,7 +920,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "inter"
                     },
-                    "size": 13.17523,
+                    "size": 13.913043,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -933,7 +933,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "inter"
                     },
-                    "size": 11.0,
+                    "size": 12.098299,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -1022,40 +1022,40 @@
         },
         "radius": {
             "none": 0.0,
-            "level1": 3.0,
+            "level1": 2.0,
             "level2": 5.0,
-            "level3": 8.0,
-            "level4": 11.0,
-            "level5": 16.0,
-            "level6": 21.0,
-            "level7": 32.0,
-            "level8": 43.0,
+            "level3": 7.0,
+            "level4": 10.0,
+            "level5": 14.0,
+            "level6": 19.0,
+            "level7": 29.0,
+            "level8": 38.0,
             "full": 9999.0
         },
         "depth": {
             "level1": {
-                "elevation": 2.115,
+                "elevation": 2.0,
                 "shadowAlpha": 0.2,
-                "shadowBlur": 4.23,
-                "shadowYOffset": 1.0575
+                "shadowBlur": 4.0,
+                "shadowYOffset": 1.0
             },
             "level2": {
-                "elevation": 2.115,
+                "elevation": 2.0,
                 "shadowAlpha": 0.2,
-                "shadowBlur": 4.23,
-                "shadowYOffset": 1.0575
+                "shadowBlur": 4.0,
+                "shadowYOffset": 1.0
             },
             "level3": {
-                "elevation": 2.115,
+                "elevation": 2.0,
                 "shadowAlpha": 0.2,
-                "shadowBlur": 4.23,
-                "shadowYOffset": 1.0575
+                "shadowBlur": 4.0,
+                "shadowYOffset": 1.0
             },
             "level4": {
-                "elevation": 2.115,
+                "elevation": 2.0,
                 "shadowAlpha": 0.2,
-                "shadowBlur": 4.23,
-                "shadowYOffset": 1.0575
+                "shadowBlur": 4.0,
+                "shadowYOffset": 1.0
             }
         },
         "size": {
@@ -1088,19 +1088,19 @@
         },
         "motion": {
             "feedback": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Standard"
             },
             "stateTransition": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Standard"
             },
             "transformation": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Standard"
             },
             "expansion": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Spring",
                 "spring": {
                     "stiffness": 380.0,
@@ -1108,11 +1108,11 @@
                 }
             },
             "reposition": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Standard"
             },
             "emphasis": {
-                "duration": 156,
+                "duration": 130,
                 "easing": "Spring",
                 "spring": {
                     "stiffness": 380.0,
@@ -1124,23 +1124,17 @@
     "report": {
         "entries": [
             {
-                "path": "domain",
-                "stage": "Domain",
-                "status": "Absent",
-                "message": "No domain or interaction selected; influences carry no opinion."
-            },
-            {
-                "path": "mood",
-                "stage": "Mood",
+                "path": "design",
+                "stage": "Design",
                 "status": "Honored",
-                "message": "Mood profile applied to theme profile."
+                "message": "Design feels applied to derivation."
             },
             {
                 "path": "typography.structure",
                 "stage": "Fonts",
                 "status": "Absent",
                 "message": "No requested family fills the structure ladder; derived dynamically from catalog based on intent.",
-                "enforced": "catalog:playfair-display"
+                "enforced": "catalog:merriweather"
             },
             {
                 "path": "typography.content",
@@ -1160,8 +1154,8 @@
                 "path": "color.derivation",
                 "stage": "Base",
                 "status": "Honored",
-                "message": "Color tokens derived from mood, brand, and domain signals.",
-                "enforced": "257.5"
+                "message": "Color tokens derived from brand and identity signals.",
+                "enforced": "255"
             },
             {
                 "path": "color.border.strong",
@@ -1169,7 +1163,7 @@
                 "status": "OverriddenByConstraint",
                 "message": "Contrast floor 3 applied by lifting lightness.",
                 "requested": "3",
-                "enforced": "3.0526"
+                "enforced": "3.0514"
             },
             {
                 "path": "color.border.strong",
@@ -1177,46 +1171,22 @@
                 "status": "OverriddenByConstraint",
                 "message": "Contrast floor 3 applied by lifting lightness.",
                 "requested": "3",
-                "enforced": "3.0536"
-            },
-            {
-                "path": "typography.structure.level3",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "14.4598",
-                "enforced": "16"
-            },
-            {
-                "path": "typography.structure.level4",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "11.2238",
-                "enforced": "16"
+                "enforced": "3.0522"
             },
             {
                 "path": "typography.structure.level5",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "8.712",
-                "enforced": "16"
+                "message": "Text size raised to the minimum readable size.",
+                "requested": "10.8336",
+                "enforced": "11"
             },
             {
                 "path": "typography.structure.level6",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "6.7623",
-                "enforced": "16"
-            },
-            {
-                "path": "typography.content.level3",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "10.8492",
+                "requested": "8.88",
                 "enforced": "11"
             },
             {
@@ -1224,7 +1194,7 @@
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "8.9338",
+                "requested": "10.5203",
                 "enforced": "11"
             },
             {
@@ -1232,7 +1202,7 @@
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "7.3565",
+                "requested": "9.1481",
                 "enforced": "11"
             },
             {
@@ -1240,7 +1210,7 @@
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "10.1461",
+                "requested": "10.7143",
                 "enforced": "11"
             },
             {
@@ -1248,47 +1218,23 @@
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "8.5786",
+                "requested": "9.5663",
                 "enforced": "11"
-            },
-            {
-                "path": "typography.structure.level3",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "14.4598",
-                "enforced": "16"
-            },
-            {
-                "path": "typography.structure.level4",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "11.2238",
-                "enforced": "16"
             },
             {
                 "path": "typography.structure.level5",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "8.712",
-                "enforced": "16"
+                "message": "Text size raised to the minimum readable size.",
+                "requested": "10.8336",
+                "enforced": "11"
             },
             {
                 "path": "typography.structure.level6",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "6.7623",
-                "enforced": "16"
-            },
-            {
-                "path": "typography.content.level3",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "10.8492",
+                "requested": "8.88",
                 "enforced": "11"
             },
             {
@@ -1296,7 +1242,7 @@
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "8.9338",
+                "requested": "10.5203",
                 "enforced": "11"
             },
             {
@@ -1304,7 +1250,7 @@
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "7.3565",
+                "requested": "9.1481",
                 "enforced": "11"
             },
             {
@@ -1312,7 +1258,7 @@
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "10.1461",
+                "requested": "10.7143",
                 "enforced": "11"
             },
             {
@@ -1320,7 +1266,7 @@
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "8.5786",
+                "requested": "9.5663",
                 "enforced": "11"
             }
         ],
@@ -1331,7 +1277,7 @@
         "fontAssignments": {
             "structure": {
                 "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
-                "id": "playfair-display"
+                "id": "merriweather"
             },
             "content": {
                 "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",

@@ -17,15 +17,15 @@ internal object BaseStage {
     /**
      * Initializes base token ladders and synthesized neutral colors for [mode] into [ResolutionContext.drafts].
      *
-     * @param context Resolution context holding base tables, profile, and fonts.
+     * @param context Resolution context holding base tables and fonts.
      * @param mode Target theme mode to initialize.
      */
     fun process(context: ResolutionContext, mode: ThemeMode) {
         val deriveColors = context.normalized.deriveColors
-        val synthesizedHue = resolveSynthesizedHue(context, deriveColors)
+        val synthesizedHue = NEUTRAL_HUE_DEGREES
         val synthesizedChromas =
             if (deriveColors) {
-                synthesizeNeutralChroma(context.profile.chroma)
+                synthesizeNeutralChroma(NEUTRAL_CHROMA_AXIS)
             } else {
                 SynthesizedChroma(0f, 0f, 0f, 0f, 0f, 0f, 0f)
             }
@@ -37,7 +37,7 @@ internal object BaseStage {
         val neutralTargets = NeutralTargets(if (isLight) tables.lightNeutrals else tables.darkNeutrals, isLight)
         val fonts = requireNotNull(context.fonts) { "Fonts must be planned before BaseStage." }
 
-        val neutralHue = if (deriveColors) synthesizedHue else NEUTRAL_HUE_DEGREES
+        val neutralHue = NEUTRAL_HUE_DEGREES
         val brandTints = context.brandTints[mode]
 
         context.drafts[mode] =
@@ -69,17 +69,6 @@ internal object BaseStage {
             )
     }
 
-    private fun resolveSynthesizedHue(context: ResolutionContext, deriveColors: Boolean): Float =
-        if (deriveColors && context.normalized.brandColor == null) {
-            synthesizeNeutralHue(
-                context.profile,
-                context.normalized.domain.domains,
-                context.profile.warmth,
-            )
-        } else {
-            NEUTRAL_HUE_DEGREES
-        }
-
     private fun recordBaseReport(context: ResolutionContext, deriveColors: Boolean, hue: Float) {
         if (context.entries.none { it.path == "color.derivation" }) {
             context.report(
@@ -89,7 +78,7 @@ internal object BaseStage {
                     status = if (deriveColors) ReportStatus.Honored else ReportStatus.Absent,
                     message =
                         if (deriveColors) {
-                            "Color tokens derived from mood, brand, and domain signals."
+                            "Color tokens derived from brand and identity signals."
                         } else {
                             "Color derivation disabled; fully achromatic base generated."
                         },
@@ -99,3 +88,6 @@ internal object BaseStage {
         }
     }
 }
+
+/** Centered neutral chroma axis used until neutral-tone synthesis is wired. */
+private const val NEUTRAL_CHROMA_AXIS: Float = 0f

@@ -5,7 +5,6 @@ package io.github.alph_a07.basis.docs.extract
  */
 public object KDocParser {
 
-    private val knobTowardRegex = Regex("""(\w[\w-]*)\s+toward\s+(\w[\w-]*)(?:[;.]|$)""")
     private val propertyTagRegex =
         Regex("""@property\s+(\w+)\s+([\s\S]*?)(?=@(?:property|param|return|throws|since|deprecated)|\*/|$)""")
     private val sinceTagRegex =
@@ -35,21 +34,6 @@ public object KDocParser {
         }
 
         return if (clean.endsWith('.')) clean else "$clean."
-    }
-
-    /**
-     * Parses negative and positive labels from a knob toward clause.
-     *
-     * @param propertyDoc Documentation text following `@property <knob>`.
-     * @return Pair of negative and positive label strings.
-     * @throws IllegalArgumentException If no toward clause is present.
-     */
-    public fun parseTowardLabels(propertyDoc: String): Pair<String, String> {
-        val match =
-            knobTowardRegex.find(propertyDoc)
-                ?: throw IllegalArgumentException("No 'A toward B' clause found in: $propertyDoc")
-
-        return Pair(match.groupValues[1], match.groupValues[2])
     }
 
     /**

@@ -1,0 +1,36 @@
+---
+title: Choose design feels
+description: Select discrete design feels for density, corner radius, typography, motion, and tactile feedback.
+---
+
+Add `DesignIntent` to your `BasisIntent` to control corner radii, spacing density, typography
+expression, motion, and tactile feedback — without adjusting individual tokens. See the full feel
+tables in the [Intent Reference](/docs/intent).
+
+## 1. Configure design feels
+
+<Sample id="design_intent" />
+
+## 2. Decision guide
+
+**Set each feel independently.** Every axis of `DesignIntent` is a discrete choice with a centered
+default — for example `density = DensityFeel.Compact` for information-dense products,
+`radius = RadiusFeel.Rounded` for consumer apps, or `typography = TypographyFeel.Editorial` for
+display-forward pages. Unset axes resolve to their defaults (`Balanced`, `Snappy` for motion,
+`Standard` for tactile).
+
+**Combine feels freely.** The five feels are orthogonal: density scales spacing, radius scales
+corner levels `level1..8` only, typography drives type scaling and font pairing, motion governs
+durations and spring behavior, and tactile governs pressed-state indication.
+
+## Verify the result
+
+Switch `radius` from `RadiusFeel.Sharp` to `RadiusFeel.Rounded` in your `BasisIntent` and rebuild.
+Corner radii expand across your components without modifying any layout code — for example
+`BasisTheme.radius.level2` grows from compact to generously rounded, driven entirely by the feel
+change.
+
+## Next step
+
+Adapt your layout tokens to dark backgrounds in
+[Support dark mode](/docs/theming/dark-mode).

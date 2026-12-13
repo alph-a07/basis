@@ -20,15 +20,12 @@ async function main() {
 
   const tokenUniverse = new Set<string>(Object.keys(emptyRes.result.tokens.light));
 
-  // 2. Sample mutations across presets, knobs, domains, brand colors to ensure token universe is complete
+  // 2. Sample mutations across design feels and brand colors to ensure token universe is complete
   const sampleIntents: Record<string, any>[] = [
-    { mood: { preset: 'Bold' } },
-    { mood: { preset: 'Calm' } },
-    { mood: { preset: 'Professional' } },
-    { mood: { knobs: { warmth: 0.8, chroma: 0.8, contrast: 0.8, density: 0.8 } } },
-    { mood: { knobs: { warmth: -0.8, chroma: -0.8, contrast: -0.8, density: -0.8 } } },
+    { design: { density: 'Compact', radius: 'Sharp', typography: 'Restrained', motion: 'Calm' } },
+    { design: { density: 'Spacious', radius: 'Rounded', typography: 'Editorial', motion: 'Spring', tactile: 'Plush' } },
+    { design: { density: 'Balanced', radius: 'Balanced', typography: 'Balanced', motion: 'Snappy', tactile: 'Subtle' } },
     { identity: { brandColor: { type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex', value: '#FF0055' }, presence: 'Dominant' } },
-    { domain: { domains: ['Finance', 'Health'], interactions: ['DataNavigation', 'FormsEntry'] } },
     { control: { mode: { targets: ['Light', 'Dark'] } } }
   ];
 

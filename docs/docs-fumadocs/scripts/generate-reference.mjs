@@ -222,14 +222,14 @@ function collectIntentSections(node, segments, sections) {
 
 export function buildIntentPage(intentDoc) {
   const sections = [];
-  for (const group of ['identity', 'mood', 'domain', 'control']) {
+  for (const group of ['identity', 'design', 'control']) {
     collectIntentSections(intentDoc[group], [group], sections);
   }
 
   const lines = [];
   lines.push('---');
   lines.push('title: "Intent Reference"');
-  lines.push('description: "Every documented BasisIntent input group, field, knob, and enum entry."');
+  lines.push('description: "Every documented BasisIntent input group, field, and enum entry."');
   lines.push('---');
   lines.push('');
   lines.push("import { ApiTable } from '@/components/reference/ApiTable';");

@@ -4,20 +4,13 @@ import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.gamutMapped
 import io.github.alph_a07.basis.theme.core.color.toOklchOrNull
-import io.github.alph_a07.basis.theme.core.format.formatDeterministic
 import io.github.alph_a07.basis.theme.intent.BasisIntent
-import io.github.alph_a07.basis.theme.intent.DomainIntent
+import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
-import io.github.alph_a07.basis.theme.intent.MAX_SUPPORTING_COLORS
-import io.github.alph_a07.basis.theme.intent.MoodIntent
-import io.github.alph_a07.basis.theme.intent.MoodKnobs
 import io.github.alph_a07.basis.theme.intent.TypographyIdentity
-import io.github.alph_a07.basis.theme.intent.clamped
 import io.github.alph_a07.basis.theme.intent.dedupedCandidates
-import io.github.alph_a07.basis.theme.intent.excessSupportingColorCount
 import io.github.alph_a07.basis.theme.intent.hasPresenceWithoutBrand
 import io.github.alph_a07.basis.theme.intent.isWellFormed
-import io.github.alph_a07.basis.theme.intent.violatingKnobs
 import io.github.alph_a07.basis.theme.resolution.report.ReportEntry
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
@@ -33,20 +26,17 @@ internal fun normalizeIntent(intent: BasisIntent): NormalizedIntent {
     val identity = intent.identity ?: IdentityIntent()
     val brand = identity.brandColor.toOklch(BRAND_COLOR_PATH, entries)
 
-    entries += knobReportEntries(intent.mood?.knobs?.violatingKnobs())
     entries += presenceReportEntries(identity)
+    entries += designReportEntries(intent.design != null)
 
     return NormalizedIntent(
         brandColor = brand,
         supportingColors = supportingColors(identity, entries),
         presence = if (brand == null) null else identity.presence,
         typography = identity.typography.deduped(),
-        mood =
-            MoodIntent(
-                preset = intent.mood?.preset,
-                knobs = intent.mood?.knobs?.clamped() ?: MoodKnobs(),
-            ),
-        domain = intent.domain ?: DomainIntent(),
+        design = intent.design ?: DesignIntent(),
+        designSpecified = intent.design != null,
+        neutralTone = identity.neutralTone,
         control = intent.control,
         deriveColors = intent.identity?.deriveColors ?: true,
         entries = entries,
@@ -54,28 +44,31 @@ internal fun normalizeIntent(intent: BasisIntent): NormalizedIntent {
 }
 
 private fun supportingColors(identity: IdentityIntent, entries: MutableList<ReportEntry>): List<Oklch> {
-    val excess = identity.excessSupportingColorCount()
-    if (excess > 0) {
-        entries +=
-            ReportEntry(
-                path = SUPPORTING_COLORS_PATH,
-                stage = ResolutionStage.Normalize,
-                status = ReportStatus.Rejected,
-                message = "At most $MAX_SUPPORTING_COLORS supporting colors are honored.",
-                requested = identity.supportingColors.size.toString(),
-                enforced = MAX_SUPPORTING_COLORS.toString(),
-            )
-    }
-
+    val slots = identity.supportingColors ?: return emptyList()
+    val specs = listOfNotNull(slots.secondary, slots.tertiary, slots.quaternary)
     val converted = mutableListOf<Oklch>()
 
-    identity.supportingColors.take(MAX_SUPPORTING_COLORS).forEachIndexed { index, spec ->
+    specs.forEachIndexed { index, spec ->
         val path = "$SUPPORTING_COLORS_PATH[$index]"
         spec.toOklch(path, entries)?.let { converted += it }
     }
 
     return converted
 }
+
+private fun designReportEntries(specified: Boolean): List<ReportEntry> = listOf(
+    ReportEntry(
+        path = DESIGN_PATH,
+        stage = ResolutionStage.Design,
+        status = if (specified) ReportStatus.Honored else ReportStatus.Absent,
+        message =
+            if (specified) {
+                "Design feels applied to derivation."
+            } else {
+                "No design signal; centered default feels apply."
+            },
+    ),
+)
 
 private fun ColorSpec?.toOklch(path: String, entries: MutableList<ReportEntry>): Oklch? {
     if (this == null) {
@@ -107,18 +100,6 @@ private fun ColorSpec?.toOklch(path: String, entries: MutableList<ReportEntry>):
 
     return converted
 }
-
-private fun knobReportEntries(violating: Map<String, Float>?): List<ReportEntry> = violating
-    ?.map { (axis, value) ->
-        ReportEntry(
-            path = "$KNOBS_PATH.$axis",
-            stage = ResolutionStage.Normalize,
-            status = ReportStatus.Rejected,
-            message = "Knob value is not finite or outside [-1, 1]; the axis falls back to the preset.",
-            requested = formatDeterministic(value),
-        )
-    }
-    ?: emptyList()
 
 private fun presenceReportEntries(identity: IdentityIntent): List<ReportEntry> {
     if (!identity.hasPresenceWithoutBrand()) {
@@ -153,5 +134,5 @@ private const val SUPPORTING_COLORS_PATH: String = "identity.supportingColors"
 /** Report path of the presence input. */
 private const val PRESENCE_PATH: String = "identity.presence"
 
-/** Report path root of the mood knob inputs. */
-private const val KNOBS_PATH: String = "mood.knobs"
+/** Report path of the design axis. */
+private const val DESIGN_PATH: String = "design"

@@ -148,16 +148,16 @@ interface ValueDescriptor {
 const SCHEMA_PROPERTIES: Record<string, PropertyDescriptor[]> = {
   root: [
     { name: 'identity', detail: 'IdentityIntent', info: 'Brand colors, presence, and typography identity', isObject: true },
-    { name: 'mood', detail: 'MoodIntent', info: 'Mood presets and feel knobs', isObject: true },
-    { name: 'domain', detail: 'DomainIntent', info: 'Product domain and interaction pattern influences', isObject: true },
+    { name: 'design', detail: 'DesignIntent', info: 'Discrete design feels (density, radius, typography, motion, tactile)', isObject: true },
     { name: 'control', detail: 'ControlIntent', info: 'Overrides, constraints, mode, and typography locks', isObject: true },
   ],
   identity: [
     { name: 'brandColor', detail: 'ColorSpec', info: 'Primary brand intake color', isObject: true },
-    { name: 'supportingColors', detail: 'ColorSpec[]', info: 'Up to 3 secondary brand anchors' },
+    { name: 'supportingColors', detail: 'SupportingColors', info: 'Up to 3 secondary brand anchors', isObject: true },
     { name: 'presence', detail: 'BrandPresence', info: 'How evident the brand color is in semantic roles' },
     { name: 'typography', detail: 'TypographyIdentity', info: 'Brand typeface intent candidates and role pins', isObject: true },
-    { name: 'deriveColors', detail: 'boolean', info: 'Synthesize colors from mood, brand, and domain signals' },
+    { name: 'neutralTone', detail: 'NeutralTone', info: 'Neutral temperature family for synthesized neutrals' },
+    { name: 'deriveColors', detail: 'boolean', info: 'Synthesize colors from brand, identity, and design signals' },
   ],
   'identity.brandColor': [
     { name: 'type', detail: 'string', info: 'Intake color space (Hex, Srgb, Oklch)' },
@@ -169,23 +169,17 @@ const SCHEMA_PROPERTIES: Record<string, PropertyDescriptor[]> = {
     { name: 'content', detail: 'FontFamilyRef', info: 'Body / reading content typeface role pin' },
     { name: 'metadata', detail: 'FontFamilyRef', info: 'Dense metadata / caption typeface role pin' },
   ],
-  mood: [
-    { name: 'preset', detail: 'MoodPreset', info: 'Archetypal stylistic preset' },
-    { name: 'knobs', detail: 'MoodKnobs', info: 'Fine-grained styling adjustments (-1.0 to 1.0)', isObject: true },
+  design: [
+    { name: 'density', detail: 'DensityFeel', info: 'Spatial density feel' },
+    { name: 'radius', detail: 'RadiusFeel', info: 'Corner radius feel' },
+    { name: 'typography', detail: 'TypographyFeel', info: 'Typography expressiveness feel' },
+    { name: 'motion', detail: 'MotionFeel', info: 'Motion feel' },
+    { name: 'tactile', detail: 'TactileFeel', info: 'Tactile feedback feel' },
   ],
-  'mood.knobs': [
-    { name: 'warmth', detail: 'Float (-1.0..1.0)', info: 'Cooler toward warmer' },
-    { name: 'chroma', detail: 'Float (-1.0..1.0)', info: 'Muted toward saturated' },
-    { name: 'contrast', detail: 'Float (-1.0..1.0)', info: 'Softer toward punchier' },
-    { name: 'density', detail: 'Float (-1.0..1.0)', info: 'Airy toward compact' },
-    { name: 'roundness', detail: 'Float (-1.0..1.0)', info: 'Sharper toward rounder' },
-    { name: 'typographyExpressiveness', detail: 'Float (-1.0..1.0)', info: 'Restrained toward display-forward' },
-    { name: 'motionEnergy', detail: 'Float (-1.0..1.0)', info: 'Quiet toward lively' },
-    { name: 'playfulness', detail: 'Float (-1.0..1.0)', info: 'Serious toward playful' },
-  ],
-  domain: [
-    { name: 'domains', detail: 'ProductDomain[]', info: 'Target industry or problem spaces' },
-    { name: 'interactions', detail: 'InteractionPattern[]', info: 'Dominant user interaction flows' },
+  'identity.supportingColors': [
+    { name: 'secondary', detail: 'ColorSpec', info: 'Secondary brand anchor', isObject: true },
+    { name: 'tertiary', detail: 'ColorSpec', info: 'Tertiary brand anchor', isObject: true },
+    { name: 'quaternary', detail: 'ColorSpec', info: 'Quaternary brand anchor', isObject: true },
   ],
   control: [
     { name: 'mode', detail: 'ModeControl', info: 'Preferred theme mode and delivery targets', isObject: true },
@@ -195,11 +189,9 @@ const SCHEMA_PROPERTIES: Record<string, PropertyDescriptor[]> = {
     { name: 'components', detail: 'ComponentOverrides', info: 'Component-specific style patches', isObject: true },
   ],
   'control.mode': [
-    { name: 'preferred', detail: 'ThemeMode', info: 'Mode the host application leans toward (Light, Dark)' },
     { name: 'targets', detail: 'ThemeMode[]', info: 'Set of theme modes to deliver in resolved theme' },
   ],
   'control.fonts': [
-    { name: 'levelFamilies', detail: 'Map<TypographyPath, FontFamilyRef>', info: 'Font family locks per token path' },
     { name: 'weightClamps', detail: 'Map<TypographyPath, WeightClamp>', info: 'Weight bounds per typography token path' },
     { name: 'features', detail: 'Map<TypographyPath, FeatureSet>', info: 'OpenType feature sets per token path' },
   ],
@@ -240,14 +232,36 @@ const SCHEMA_PROPERTIES: Record<string, PropertyDescriptor[]> = {
 };
 
 const SCHEMA_VALUES: Record<string, ValueDescriptor[]> = {
-  preset: [
-    { value: 'Neutral', detail: 'MoodPreset', info: 'Balanced defaults with no stylistic lean' },
-    { value: 'Calm', detail: 'MoodPreset', info: 'Low energy, soft contrast, and quiet motion' },
-    { value: 'Professional', detail: 'MoodPreset', info: 'Restrained, trustworthy, and information-first' },
-    { value: 'Bold', detail: 'MoodPreset', info: 'High chroma, punchy contrast, and forward typography' },
-    { value: 'Playful', detail: 'MoodPreset', info: 'Rounded, lively, and playful' },
-    { value: 'Minimal', detail: 'MoodPreset', info: 'Reduced palette, generous space, and minimal ornament' },
-    { value: 'Expressive', detail: 'MoodPreset', info: 'Display-forward typography with expressive color' },
+  density: [
+    { value: 'Compact', detail: 'DensityFeel', info: 'Compact spacing and controls' },
+    { value: 'Balanced', detail: 'DensityFeel', info: 'Centered default spacing and controls' },
+    { value: 'Spacious', detail: 'DensityFeel', info: 'Generous spacing and controls' },
+  ],
+  radius: [
+    { value: 'Sharp', detail: 'RadiusFeel', info: 'Sharper corners across radius levels' },
+    { value: 'Balanced', detail: 'RadiusFeel', info: 'Centered default corners' },
+    { value: 'Rounded', detail: 'RadiusFeel', info: 'Rounder corners across radius levels' },
+  ],
+  typography: [
+    { value: 'Restrained', detail: 'TypographyFeel', info: 'Restrained type sizes and neutral font pairing' },
+    { value: 'Balanced', detail: 'TypographyFeel', info: 'Centered default type scaling' },
+    { value: 'Editorial', detail: 'TypographyFeel', info: 'Display-forward type sizes and expressive font pairing' },
+  ],
+  motion: [
+    { value: 'Calm', detail: 'MotionFeel', info: 'Quiet, longer motion with soft springs' },
+    { value: 'Snappy', detail: 'MotionFeel', info: 'Centered default motion with no spring emphasis' },
+    { value: 'Spring', detail: 'MotionFeel', info: 'Spring-driven motion with overshoot' },
+  ],
+  tactile: [
+    { value: 'Subtle', detail: 'TactileFeel', info: 'Overlay-only indication with no detent' },
+    { value: 'Standard', detail: 'TactileFeel', info: 'Centered default indication with a light detent' },
+    { value: 'Plush', detail: 'TactileFeel', info: 'Prominent indication with a pronounced detent' },
+  ],
+  neutralTone: [
+    { value: 'Auto', detail: 'NeutralTone', info: 'Neutral hue follows the brand anchor when present' },
+    { value: 'Cool', detail: 'NeutralTone', info: 'Cooler neutral hue family' },
+    { value: 'Pure', detail: 'NeutralTone', info: 'Achromatic neutral hue family with minimal chroma' },
+    { value: 'Warm', detail: 'NeutralTone', info: 'Warmer neutral hue family' },
   ],
   presence: [
     { value: 'Subtle', detail: 'BrandPresence', info: 'Brand reaches selection, focus, and gradients only' },
@@ -255,41 +269,12 @@ const SCHEMA_VALUES: Record<string, ValueDescriptor[]> = {
     { value: 'Strong', detail: 'BrandPresence', info: 'Balanced plus elevated tint and stronger borders' },
     { value: 'Dominant', detail: 'BrandPresence', info: 'Balanced plus mild tint on default surface as well' },
   ],
-  domains: [
-    { value: 'Finance', detail: 'ProductDomain', info: 'Banking, investing, and money management' },
-    { value: 'Health', detail: 'ProductDomain', info: 'Wellness, clinical, and care products' },
-    { value: 'Social', detail: 'ProductDomain', info: 'Community, messaging, and identity-driven products' },
-    { value: 'Productivity', detail: 'ProductDomain', info: 'Tools, trackers, and work-focused products' },
-    { value: 'Commerce', detail: 'ProductDomain', info: 'Stores, marketplaces, and purchasing flows' },
-    { value: 'Media', detail: 'ProductDomain', info: 'Streaming, news, and entertainment products' },
-    { value: 'Education', detail: 'ProductDomain', info: 'Learning, courses, and reference products' },
-    { value: 'Travel', detail: 'ProductDomain', info: 'Booking, planning, and trip products' },
-    { value: 'Utilities', detail: 'ProductDomain', info: 'Device, utility, and system-facing products' },
-    { value: 'Other', detail: 'ProductDomain', info: 'Anything outside the named domains' },
-  ],
-  interactions: [
-    { value: 'DataNavigation', detail: 'InteractionPattern', info: 'Tables, charts, and dense record browsing' },
-    { value: 'FormsEntry', detail: 'InteractionPattern', info: 'Long and multi-field input flows' },
-    { value: 'ChatMessaging', detail: 'InteractionPattern', info: 'Conversational, message-heavy surfaces' },
-    { value: 'ContentFeed', detail: 'InteractionPattern', info: 'Scroll-first streams of mixed content' },
-    { value: 'ContentReading', detail: 'InteractionPattern', info: 'Focused long-form reading' },
-    { value: 'SearchDiscovery', detail: 'InteractionPattern', info: 'Query-first finding and exploration' },
-    { value: 'MediaBrowse', detail: 'InteractionPattern', info: 'Visual grids of media items' },
-    { value: 'DashboardMonitoring', detail: 'InteractionPattern', info: 'Live metrics and operational monitoring' },
-    { value: 'CheckoutCommerce', detail: 'InteractionPattern', info: 'Cart, payment, and purchase completion' },
-    { value: 'AuthOnboarding', detail: 'InteractionPattern', info: 'Sign-in, sign-up, and first-run experiences' },
-    { value: 'SettingsAdmin', detail: 'InteractionPattern', info: 'Configuration-heavy preference surfaces' },
-  ],
-  preferred: [
-    { value: 'Light', detail: 'ThemeMode', info: 'Leans toward light theme mode' },
-    { value: 'Dark', detail: 'ThemeMode', info: 'Leans toward dark theme mode' },
-  ],
   targets: [
     { value: 'Light', detail: 'ThemeMode', info: 'Delivers light theme mode in resolved pair' },
     { value: 'Dark', detail: 'ThemeMode', info: 'Delivers dark theme mode in resolved pair' },
   ],
   deriveColors: [
-    { value: 'true', detail: 'boolean', info: 'Synthesize colors from mood, brand, and domain signals' },
+    { value: 'true', detail: 'boolean', info: 'Synthesize colors from brand, identity, and design signals' },
     { value: 'false', detail: 'boolean', info: 'Preserve raw brand hex without synthesis' },
   ],
   preferReducedMotion: [

@@ -137,7 +137,7 @@ await store.resolveNow();
 
 let state = store.getState();
 assert.strictEqual(state.lastGoodResult?.ok, true);
-assert.deepStrictEqual(state.intent.domain?.domains, ['Finance']);
+assert.strictEqual(state.intent.design?.density, 'Compact');
 
 // Flow B: Mutate brand color and observe token resolution
 store.set(
@@ -176,26 +176,21 @@ assert.strictEqual(
 );
 
 // Flow D: Rejection handling without crash
-// Add 4 supporting colors (max is 3 per resolver constraints)
+// Add a malformed supporting color (rejected during normalization)
 const Q = 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex';
 store.set(
   '/identity/supportingColors',
-  [
-    { type: Q, value: '#111111' },
-    { type: Q, value: '#222222' },
-    { type: Q, value: '#333333' },
-    { type: Q, value: '#444444' },
-  ],
+  { secondary: { type: Q, value: 'not-a-color' } },
   true,
 );
 await store.resolveNow();
 
 state = store.getState();
-assert.strictEqual(state.lastGoodResult?.ok, true, 'Resolver gracefully clamps 4 supporting colors to 3');
+assert.strictEqual(state.lastGoodResult?.ok, true, 'Resolver gracefully rejects malformed supporting color');
 const rejectedEntries = state.lastGoodResult?.report?.entries?.filter((e) => e.status === 'Rejected') || [];
 assert.ok(
   rejectedEntries.length >= 1,
-  'Report must contain at least one Rejected entry for the 4th supporting color',
+  'Report must contain at least one Rejected entry for the malformed supporting color',
 );
 
 store.destroy();

@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "75c5602bcb16c90b9a3a2ed8ddd04230587a277a"
+    "commit": "52af03862172bd1a1d3a41a5e6f94aa0e56a39b6"
   },
   "references": [
     {
@@ -258,16 +258,22 @@
       "title": "ControlIntent"
     },
     {
+      "symbol": "DensityFeel",
+      "kind": "internal",
+      "href": "/docs/intent#design-density",
+      "title": "DensityFeel"
+    },
+    {
       "symbol": "DepthSpec",
       "kind": "external",
       "href": "https://github.com/alph-a07/basis/blob/main/basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/tokens/scalars/DepthTokens.kt",
       "title": "io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec"
     },
     {
-      "symbol": "DomainIntent",
+      "symbol": "DesignIntent",
       "kind": "internal",
-      "href": "/docs/theming/mood-domain",
-      "title": "DomainIntent"
+      "href": "/docs/intent#design",
+      "title": "DesignIntent"
     },
     {
       "symbol": "Double",
@@ -346,12 +352,6 @@
       "kind": "external",
       "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-int/",
       "title": "kotlin.Int"
-    },
-    {
-      "symbol": "InteractionPattern",
-      "kind": "internal",
-      "href": "/docs/intent#domain-interactions",
-      "title": "InteractionPattern"
     },
     {
       "symbol": "InteractionSource",
@@ -504,34 +504,28 @@
       "title": "Modifier.basisMinTouchTarget"
     },
     {
-      "symbol": "MoodIntent",
-      "kind": "internal",
-      "href": "/docs/theming/mood-domain",
-      "title": "MoodIntent"
-    },
-    {
-      "symbol": "MoodKnobs",
-      "kind": "internal",
-      "href": "/docs/intent#mood-knobs",
-      "title": "MoodKnobs"
-    },
-    {
-      "symbol": "MoodPreset",
-      "kind": "internal",
-      "href": "/docs/intent#mood-presets",
-      "title": "MoodPreset"
-    },
-    {
       "symbol": "MotionConstraint",
       "kind": "internal",
       "href": "/docs/intent#control-constraints",
       "title": "MotionConstraint"
     },
     {
+      "symbol": "MotionFeel",
+      "kind": "internal",
+      "href": "/docs/intent#design-motion",
+      "title": "MotionFeel"
+    },
+    {
       "symbol": "MutableInteractionSource",
       "kind": "external",
       "href": "https://developer.android.com/reference/kotlin/androidx/compose/foundation/interaction/MutableInteractionSource",
       "title": "androidx.compose.foundation.interaction.MutableInteractionSource"
+    },
+    {
+      "symbol": "NeutralTone",
+      "kind": "internal",
+      "href": "/docs/intent#identity",
+      "title": "NeutralTone"
     },
     {
       "symbol": "OverrideValue",
@@ -558,10 +552,10 @@
       "title": "PointerInputModifierNode.touchBoundsExpansion"
     },
     {
-      "symbol": "ProductDomain",
+      "symbol": "RadiusFeel",
       "kind": "internal",
-      "href": "/docs/intent#domain-domains",
-      "title": "ProductDomain"
+      "href": "/docs/intent#design-radius",
+      "title": "RadiusFeel"
     },
     {
       "symbol": "RadiusTokenPath",
@@ -720,6 +714,12 @@
       "title": "kotlin.String"
     },
     {
+      "symbol": "SupportingColors",
+      "kind": "internal",
+      "href": "/docs/intent#identity",
+      "title": "SupportingColors"
+    },
+    {
       "symbol": "SurfaceColors",
       "kind": "internal",
       "href": "/docs/theming/dark-mode#3-surface-lightness-steps",
@@ -742,6 +742,12 @@
       "kind": "internal",
       "href": "/docs/components/surface",
       "title": "SurfaceVariant.Default"
+    },
+    {
+      "symbol": "TactileFeel",
+      "kind": "internal",
+      "href": "/docs/intent#design-tactile",
+      "title": "TactileFeel"
     },
     {
       "symbol": "TextStyle",
@@ -838,6 +844,12 @@
       "kind": "internal",
       "href": "/docs/intent#control-constraints",
       "title": "TypographyConstraints"
+    },
+    {
+      "symbol": "TypographyFeel",
+      "kind": "internal",
+      "href": "/docs/intent#design-typography",
+      "title": "TypographyFeel"
     },
     {
       "symbol": "TypographyIdentity",

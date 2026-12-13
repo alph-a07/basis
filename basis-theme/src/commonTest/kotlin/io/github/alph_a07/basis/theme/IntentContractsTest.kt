@@ -8,15 +8,16 @@ import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.intent.ControlIntent
-import io.github.alph_a07.basis.theme.intent.DomainIntent
+import io.github.alph_a07.basis.theme.intent.DensityFeel
+import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
-import io.github.alph_a07.basis.theme.intent.InteractionPattern
-import io.github.alph_a07.basis.theme.intent.MoodIntent
-import io.github.alph_a07.basis.theme.intent.MoodKnobs
-import io.github.alph_a07.basis.theme.intent.MoodPreset
-import io.github.alph_a07.basis.theme.intent.ProductDomain
+import io.github.alph_a07.basis.theme.intent.MotionFeel
+import io.github.alph_a07.basis.theme.intent.NeutralTone
+import io.github.alph_a07.basis.theme.intent.RadiusFeel
+import io.github.alph_a07.basis.theme.intent.SupportingColors
+import io.github.alph_a07.basis.theme.intent.TactileFeel
+import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.TypographyIdentity
-import io.github.alph_a07.basis.theme.intent.clamped
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.intent.controls.ContrastConstraint
 import io.github.alph_a07.basis.theme.intent.controls.FontControl
@@ -25,7 +26,6 @@ import io.github.alph_a07.basis.theme.intent.controls.MinMaxLevels
 import io.github.alph_a07.basis.theme.intent.controls.ModeControl
 import io.github.alph_a07.basis.theme.intent.controls.MotionConstraint
 import io.github.alph_a07.basis.theme.intent.controls.TouchTargetConstraint
-import io.github.alph_a07.basis.theme.intent.controls.TypographyConstraints
 import io.github.alph_a07.basis.theme.intent.controls.WeightClamp
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
@@ -38,10 +38,8 @@ import io.github.alph_a07.basis.theme.intent.controls.overrides.StateId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
 import io.github.alph_a07.basis.theme.intent.controls.overrides.VariantId
 import io.github.alph_a07.basis.theme.intent.dedupedCandidates
-import io.github.alph_a07.basis.theme.intent.excessSupportingColorCount
 import io.github.alph_a07.basis.theme.intent.hasPresenceWithoutBrand
 import io.github.alph_a07.basis.theme.intent.isWellFormed
-import io.github.alph_a07.basis.theme.intent.violatingKnobs
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath
@@ -67,10 +65,9 @@ private enum class TestVariant {
 internal class IntentContractsTest {
     @Test
     fun emptyIntentIsValid() {
-        assertEquals(BasisIntent(), BasisIntent(identity = null, mood = null, domain = null, control = null))
+        assertEquals(BasisIntent(), BasisIntent(identity = null, design = null, control = null))
         assertNull(BasisIntent().identity)
-        assertNull(BasisIntent().mood)
-        assertNull(BasisIntent().domain)
+        assertNull(BasisIntent().design)
 
         assertNull(BasisIntent().control)
     }
@@ -78,24 +75,15 @@ internal class IntentContractsTest {
     @Test
     fun axesSetIndependently() {
         val identity = BasisIntent(identity = IdentityIntent(brandColor = ColorSpec.Hex("#6750A4")))
-        val mood = BasisIntent(mood = MoodIntent(preset = MoodPreset.Calm, knobs = MoodKnobs(warmth = 0.5f)))
-        val domain =
-            BasisIntent(
-                domain =
-                    DomainIntent(
-                        domains = setOf(ProductDomain.Finance),
-                        interactions = setOf(InteractionPattern.DataNavigation),
-                    ),
-            )
+        val design = BasisIntent(design = DesignIntent(density = DensityFeel.Spacious, radius = RadiusFeel.Rounded))
         val control = BasisIntent(control = ControlIntent(mode = ModeControl(targets = setOf(ThemeMode.Dark))))
 
-        assertNull(identity.mood)
-        assertNull(mood.identity)
-        assertNull(domain.control)
-        assertNull(control.domain)
+        assertNull(identity.design)
+        assertNull(design.identity)
+        assertNull(design.control)
+        assertNull(control.design)
         assertEquals(identity, BasisIntent(identity = identity.identity))
-        assertEquals(mood, BasisIntent(mood = mood.mood))
-        assertEquals(domain, BasisIntent(domain = domain.domain))
+        assertEquals(design, BasisIntent(design = design.design))
 
         assertEquals(control, BasisIntent(control = control.control))
     }
@@ -115,35 +103,29 @@ internal class IntentContractsTest {
     }
 
     @Test
-    fun moodKnobsClampAndReportViolations() {
-        val knobs = MoodKnobs(warmth = 2f, chroma = -3f, density = Float.NaN, roundness = 0.4f)
-        val clamped = knobs.clamped()
-        assertEquals(1f, clamped.warmth)
-        assertEquals(-1f, clamped.chroma)
-        assertNull(clamped.density)
-        assertEquals(0.4f, clamped.roundness)
-
-        val violations = knobs.violatingKnobs()
-        assertEquals(
-            setOf("mood.knobs.warmth", "mood.knobs.chroma", "mood.knobs.density"),
-            violations.keys,
-        )
-
-        assertEquals(2f, violations["mood.knobs.warmth"])
+    fun designDefaultsAreCentered() {
+        val design = DesignIntent()
+        assertEquals(DensityFeel.Balanced, design.density)
+        assertEquals(RadiusFeel.Balanced, design.radius)
+        assertEquals(TypographyFeel.Balanced, design.typography)
+        assertEquals(MotionFeel.Snappy, design.motion)
+        assertEquals(TactileFeel.Standard, design.tactile)
     }
 
     @Test
-    fun identityDetectsCapAndPresenceWithoutBrand() {
+    fun identityDetectsPresenceWithoutBrand() {
         val anchored = IdentityIntent(brandColor = ColorSpec.Hex("#6750A4"), presence = BrandPresence.Strong)
-        assertEquals(0, anchored.excessSupportingColorCount())
         assertFalse(anchored.hasPresenceWithoutBrand())
 
+        val supporting = SupportingColors(secondary = ColorSpec.Hex("#388E3C"))
         val unanchored =
             IdentityIntent(
-                supportingColors = List(6) { ColorSpec.Argb(it) },
+                supportingColors = supporting,
+                neutralTone = NeutralTone.Warm,
                 presence = BrandPresence.Strong,
             )
-        assertEquals(3, unanchored.excessSupportingColorCount())
+        assertEquals(ColorSpec.Hex("#388E3C"), unanchored.supportingColors?.secondary)
+        assertEquals(NeutralTone.Warm, unanchored.neutralTone)
 
         assertTrue(unanchored.hasPresenceWithoutBrand())
     }
@@ -176,7 +158,6 @@ internal class IntentContractsTest {
         assertFailsWith<IllegalArgumentException> { TouchTargetConstraint(DpValue(0f)) }
         assertFailsWith<IllegalArgumentException> { MinMaxLevels(min = DpValue(16f), max = DpValue(8f)) }
         assertFailsWith<IllegalArgumentException> { MotionConstraint(maxDurationBias = 2f) }
-        assertFailsWith<IllegalArgumentException> { TypographyConstraints(scaleFloor = Float.NaN) }
 
         ConstraintsControl(minContrast = ContrastConstraint(7f), motion = MotionConstraint(preferReducedMotion = true))
     }
@@ -225,11 +206,13 @@ internal class IntentContractsTest {
 
         val fonts =
             FontControl(
-                levelFamilies = mapOf(TypographyTokenPath.StructureLevel3 to ROBOTO),
                 weightClamps = mapOf(TypographyTokenPath.ContentLevel1 to WeightClamp(max = FontWeightValue(600))),
             )
         val control = ControlIntent(tokens = tokens, components = components, fonts = fonts)
-        assertEquals(ROBOTO, control.fonts?.levelFamilies?.get(TypographyTokenPath.StructureLevel3))
+        assertEquals(
+            WeightClamp(max = FontWeightValue(600)),
+            control.fonts?.weightClamps?.get(TypographyTokenPath.ContentLevel1),
+        )
         assertEquals(tokens, control.tokens)
 
         assertEquals(components, control.components)

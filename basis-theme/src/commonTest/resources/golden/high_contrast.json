@@ -1126,16 +1126,10 @@
                 "enforced": "Oklch(l=0.4955, c=0.1305, h=293.7091, a=1)"
             },
             {
-                "path": "domain",
-                "stage": "Domain",
+                "path": "design",
+                "stage": "Design",
                 "status": "Absent",
-                "message": "No domain or interaction selected; influences carry no opinion."
-            },
-            {
-                "path": "mood",
-                "stage": "Mood",
-                "status": "Absent",
-                "message": "No mood signal; the profile stays neutral."
+                "message": "No design signal; centered default feels apply."
             },
             {
                 "path": "typography.structure",
@@ -1162,7 +1156,7 @@
                 "path": "color.derivation",
                 "stage": "Base",
                 "status": "Honored",
-                "message": "Color tokens derived from mood, brand, and domain signals.",
+                "message": "Color tokens derived from brand and identity signals.",
                 "enforced": "255"
             },
             {

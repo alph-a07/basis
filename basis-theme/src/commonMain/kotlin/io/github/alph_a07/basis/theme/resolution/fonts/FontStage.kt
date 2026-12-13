@@ -10,10 +10,10 @@ internal object FontStage {
     /**
      * Resolves font role assignments from catalog and records diagnostics into [context].
      *
-     * @param context Resolution context holding typography intent and unified profile.
+     * @param context Resolution context holding typography intent and design feels.
      */
     fun plan(context: ResolutionContext) {
-        val fonts = resolveFontRoles(context.normalized, context.profile)
+        val fonts = resolveFontRoles(context.normalized)
         context.fonts = fonts
         context.reportAll(fonts.entries)
     }

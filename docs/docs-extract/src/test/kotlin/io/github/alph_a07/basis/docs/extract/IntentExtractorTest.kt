@@ -3,7 +3,6 @@ package io.github.alph_a07.basis.docs.extract
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 
@@ -21,13 +20,14 @@ class IntentExtractorTest {
 
         assertEquals(4, doc.identity.presence.size, "BrandPresence count must be 4")
         assertEquals(3, doc.identity.supportingColors.max, "Supporting colors max must be 3")
-        assertEquals(5, doc.identity.fields.size, "IdentityIntent fields count must be 5")
+        assertEquals(6, doc.identity.fields.size, "IdentityIntent fields count must be 6")
 
-        assertEquals(7, doc.mood.presets.size, "MoodPreset count must be 7")
-        assertEquals(8, doc.mood.knobs.size, "MoodKnobs count must be 8")
-
-        assertEquals(10, doc.domain.domains.size, "ProductDomain count must be 10")
-        assertEquals(11, doc.domain.interactions.size, "InteractionPattern count must be 11")
+        assertEquals(3, doc.design.density.size, "DensityFeel count must be 3")
+        assertEquals(3, doc.design.radius.size, "RadiusFeel count must be 3")
+        assertEquals(3, doc.design.typography.size, "TypographyFeel count must be 3")
+        assertEquals(3, doc.design.motion.size, "MotionFeel count must be 3")
+        assertEquals(3, doc.design.tactile.size, "TactileFeel count must be 3")
+        assertEquals(5, doc.design.fields.size, "DesignIntent fields count must be 5")
 
         assertEquals(5, doc.control.fields.size, "ControlIntent fields count must be 5")
 
@@ -37,30 +37,20 @@ class IntentExtractorTest {
     }
 
     @Test
-    fun verifiesKnobNegativeAndPositiveLabels() {
+    fun verifiesDesignFeelChoices() {
         val extractor = IntentExtractor(intentDir)
         val doc = extractor.extract(commit = "test-commit")
 
-        val warmthKnob = doc.mood.knobs.first { it.id == "warmth" }
-        assertEquals("Cooler", warmthKnob.negativeLabel)
-        assertEquals("warmer", warmthKnob.positiveLabel)
-        assertEquals(-1.0, warmthKnob.min)
-        assertEquals(1.0, warmthKnob.max)
+        val compact = doc.design.density.first { it.id == "Compact" }
+        assertEquals("Compact", compact.label)
+        assertTrue(compact.summary.isNotBlank())
 
-        val contrastKnob = doc.mood.knobs.first { it.id == "contrast" }
-        assertEquals("Softer", contrastKnob.negativeLabel)
-        assertEquals("punchier", contrastKnob.positiveLabel)
+        val editorial = doc.design.typography.first { it.id == "Editorial" }
+        assertEquals("Editorial", editorial.label)
 
-        val expressivenessKnob = doc.mood.knobs.first { it.id == "typographyExpressiveness" }
-        assertEquals("Restrained", expressivenessKnob.negativeLabel)
-        assertEquals("display-forward", expressivenessKnob.positiveLabel)
-    }
+        val densityField = doc.design.fields.first { it.id == "density" }
 
-    @Test
-    fun failsWhenKnobTowardLineIsMissing() {
-        assertFailsWith<IllegalArgumentException> {
-            KDocParser.parseTowardLabels("Just some description with no polar direction.")
-        }
+        assertEquals("DensityFeel", densityField.type)
     }
 
     @Test

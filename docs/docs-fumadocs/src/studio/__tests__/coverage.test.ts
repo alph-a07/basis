@@ -28,36 +28,21 @@ for (const f of identityFields) {
   console.log(`   ✅ Leaf covered: ${pointer} (${ctrl.label})`);
 }
 
-// 2. Mood Preset & Knobs
-console.log('\n2. Verifying Mood axis leaf coverage (Preset + 8 Knobs)...');
-const presetCtrl = registry.get('/mood/preset');
-assert(presetCtrl, 'Missing control for /mood/preset');
-assert.strictEqual(presetCtrl.choices?.length, 7, 'Mood preset must have exactly 7 choices');
-console.log(`   ✅ Leaf covered: /mood/preset (7 presets)`);
-
-const knobs = intentDoc.mood?.knobs || [];
-assert.strictEqual(knobs.length, 8, 'Mood knobs must contain all 8 axes');
-for (const k of knobs) {
-  const pointer = `/mood/knobs/${k.id}`;
+// 2. Design feels
+console.log('\n2. Verifying Design axis leaf coverage (5 feels)...');
+const designFields = intentDoc.design?.fields || [];
+assert.strictEqual(designFields.length, 5, 'Design axis must declare all 5 feels');
+for (const f of designFields) {
+  const pointer = `/design/${f.id}`;
   const ctrl = registry.get(pointer);
-  assert(ctrl, `Missing control for knob leaf: ${pointer}`);
-  assert(ctrl.negativeLabel, `Knob ${pointer} must have negativeLabel`);
-  assert(ctrl.positiveLabel, `Knob ${pointer} must have positiveLabel`);
-  assert(ctrl.mutations && ctrl.mutations.length >= 2, `Knob ${pointer} must define >= 2 mutations`);
-  console.log(`   ✅ Leaf covered: ${pointer} [${ctrl.negativeLabel} <-> ${ctrl.positiveLabel}]`);
+  assert(ctrl, `Missing control for design leaf: ${pointer}`);
+  assert.strictEqual(ctrl.path, pointer);
+  assert(ctrl.label && ctrl.label.length > 0, `Control ${pointer} must have a label`);
+  assert(ctrl.summary && ctrl.summary.length > 0, `Control ${pointer} must have a KDoc summary`);
+  assert.strictEqual(ctrl.choices?.length, 3, `Design feel ${pointer} must have exactly 3 choices`);
+  assert(ctrl.mutations && ctrl.mutations.length >= 2, `Control ${pointer} must define >= 2 mutations`);
+  console.log(`   \u2705 Leaf covered: ${pointer} (${ctrl.label})`);
 }
-
-// 3. Domain & Interaction Patterns
-console.log('\n3. Verifying Domain and Interaction axis leaf coverage...');
-const domainsCtrl = registry.get('/domain/domains');
-assert(domainsCtrl, 'Missing control for /domain/domains');
-assert.strictEqual(domainsCtrl.choices?.length, 10, 'Domains must have 10 choices');
-console.log(`   ✅ Leaf covered: /domain/domains (10 domains)`);
-
-const interactionsCtrl = registry.get('/domain/interactions');
-assert(interactionsCtrl, 'Missing control for /domain/interactions');
-assert.strictEqual(interactionsCtrl.choices?.length, 11, 'Interactions must have 11 choices');
-console.log(`   ✅ Leaf covered: /domain/interactions (11 interaction patterns)`);
 
 // 4. Control subtree
 console.log('\n4. Verifying Control axis leaf coverage...');

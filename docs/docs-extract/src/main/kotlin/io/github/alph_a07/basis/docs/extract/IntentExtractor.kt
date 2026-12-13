@@ -23,13 +23,11 @@ public class IntentExtractor(
      */
     public fun extract(commit: String): IntentDocument {
         val identityFile = File(intentSourceDir, "IdentityIntent.kt")
-        val moodFile = File(intentSourceDir, "MoodIntent.kt")
-        val domainFile = File(intentSourceDir, "DomainIntent.kt")
+        val designFile = File(intentSourceDir, "DesignIntent.kt")
         val controlFile = File(intentSourceDir, "ControlIntent.kt")
 
         require(identityFile.exists()) { "Missing IdentityIntent.kt in $intentSourceDir" }
-        require(moodFile.exists()) { "Missing MoodIntent.kt in $intentSourceDir" }
-        require(domainFile.exists()) { "Missing DomainIntent.kt in $intentSourceDir" }
+        require(designFile.exists()) { "Missing DesignIntent.kt in $intentSourceDir" }
         require(controlFile.exists()) { "Missing ControlIntent.kt in $intentSourceDir" }
 
         return IntentDocument(
@@ -37,8 +35,7 @@ public class IntentExtractor(
             provenance = "generated",
             source = SourceCommit(commit = commit),
             identity = extractIdentity(identityFile.readText()),
-            mood = extractMood(moodFile.readText()),
-            domain = extractDomain(),
+            design = extractDesign(designFile.readText()),
             control = extractControl(controlFile.readText()),
         )
     }
@@ -49,26 +46,25 @@ public class IntentExtractor(
 
         return IdentityDoc(
             presence = metadata.choices("BrandPresence"),
+            neutralTone = metadata.choices("NeutralTone"),
             supportingColors = SupportingColorsDoc(max = metadata.supportingColorsMax()),
             fields = metadata.fields("IdentityIntent", propTags, defaults = defaults),
         )
     }
 
-    private fun extractMood(source: String): MoodDoc {
-        val knobsKdoc = source.substringBefore("public data class MoodKnobs").substringAfterLast("/**")
-        val propTags = KDocParser.parsePropertyTags(knobsKdoc)
+    private fun extractDesign(source: String): DesignDoc {
+        val propTags = KDocParser.parsePropertyTags(source.substringBefore("public data class DesignIntent"))
+        val defaults = KDocParser.extractPrimaryConstructorDefaults(source, "DesignIntent")
 
-        return MoodDoc(
-            presets = metadata.choices("MoodPreset"),
-            knobs = metadata.knobs(propTags),
+        return DesignDoc(
+            fields = metadata.fields("DesignIntent", propTags, defaults = defaults),
+            density = metadata.choices("DensityFeel"),
+            radius = metadata.choices("RadiusFeel"),
+            typography = metadata.choices("TypographyFeel"),
+            motion = metadata.choices("MotionFeel"),
+            tactile = metadata.choices("TactileFeel"),
         )
     }
-
-    private fun extractDomain(): DomainDoc =
-        DomainDoc(
-            domains = metadata.choices("ProductDomain"),
-            interactions = metadata.choices("InteractionPattern"),
-        )
 
     private fun extractControl(source: String): ControlDoc {
         val controlKdoc = source.substringBefore("public data class ControlIntent").substringAfterLast("/**")

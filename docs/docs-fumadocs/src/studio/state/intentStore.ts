@@ -2,7 +2,7 @@
  * intentStore.ts - Reducer and history managing BasisIntent state.
  *
  * Enforces:
- * 1. Intent addressing via JSON-pointer paths (/mood/knobs/warmth, /identity/brandColor).
+ * 1. Intent addressing via JSON-pointer paths (/design/density, /identity/brandColor).
  * 2. Set = key present; unset = key absent.
  * 3. Never mutate intent object; reducer returns fresh state.
  * 4. History: tracks last 50 snapshots for undo / redo.

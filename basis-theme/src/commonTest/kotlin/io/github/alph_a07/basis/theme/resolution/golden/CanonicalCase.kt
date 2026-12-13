@@ -13,12 +13,13 @@ import io.github.alph_a07.basis.theme.core.motion.EasingKind
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.ControlIntent
-import io.github.alph_a07.basis.theme.intent.DomainIntent
+import io.github.alph_a07.basis.theme.intent.DensityFeel
+import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
-import io.github.alph_a07.basis.theme.intent.InteractionPattern
-import io.github.alph_a07.basis.theme.intent.MoodIntent
-import io.github.alph_a07.basis.theme.intent.MoodPreset
-import io.github.alph_a07.basis.theme.intent.ProductDomain
+import io.github.alph_a07.basis.theme.intent.MotionFeel
+import io.github.alph_a07.basis.theme.intent.RadiusFeel
+import io.github.alph_a07.basis.theme.intent.TactileFeel
+import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.intent.controls.ContrastConstraint
 import io.github.alph_a07.basis.theme.intent.controls.ModeControl
@@ -61,13 +62,30 @@ internal val canonicalCases: List<CanonicalCase> =
             ),
         ),
 
-        CanonicalCase("mood_preset_neutral", BasisIntent(mood = MoodIntent(preset = MoodPreset.Neutral))),
-        CanonicalCase("mood_preset_calm", BasisIntent(mood = MoodIntent(preset = MoodPreset.Calm))),
-        CanonicalCase("mood_preset_professional", BasisIntent(mood = MoodIntent(preset = MoodPreset.Professional))),
-        CanonicalCase("mood_preset_bold", BasisIntent(mood = MoodIntent(preset = MoodPreset.Bold))),
-        CanonicalCase("mood_preset_playful", BasisIntent(mood = MoodIntent(preset = MoodPreset.Playful))),
-        CanonicalCase("mood_preset_minimal", BasisIntent(mood = MoodIntent(preset = MoodPreset.Minimal))),
-        CanonicalCase("mood_preset_expressive", BasisIntent(mood = MoodIntent(preset = MoodPreset.Expressive))),
+        CanonicalCase("design_balanced", BasisIntent(design = DesignIntent())),
+        CanonicalCase(
+            "design_compact_sharp",
+            BasisIntent(design = DesignIntent(density = DensityFeel.Compact, radius = RadiusFeel.Sharp)),
+        ),
+        CanonicalCase(
+            "design_spacious_rounded_editorial",
+            BasisIntent(
+                design =
+                    DesignIntent(
+                        density = DensityFeel.Spacious,
+                        radius = RadiusFeel.Rounded,
+                        typography = TypographyFeel.Editorial,
+                    ),
+            ),
+        ),
+        CanonicalCase(
+            "design_calm_subtle",
+            BasisIntent(design = DesignIntent(motion = MotionFeel.Calm, tactile = TactileFeel.Subtle)),
+        ),
+        CanonicalCase(
+            "design_spring_plush",
+            BasisIntent(design = DesignIntent(motion = MotionFeel.Spring, tactile = TactileFeel.Plush)),
+        ),
 
         CanonicalCase(
             "high_contrast",
@@ -80,24 +98,15 @@ internal val canonicalCases: List<CanonicalCase> =
         CanonicalCase("all_pinned", allPinnedIntent()),
 
         CanonicalCase(
-            "domain_heavy",
+            "design_all_feels",
             BasisIntent(
-                domain =
-                    DomainIntent(
-                        domains =
-                            setOf(
-                                ProductDomain.Finance,
-                                ProductDomain.Commerce,
-                                ProductDomain.Social,
-                                ProductDomain.Media,
-                            ),
-                        interactions =
-                            setOf(
-                                InteractionPattern.DataNavigation,
-                                InteractionPattern.CheckoutCommerce,
-                                InteractionPattern.ChatMessaging,
-                                InteractionPattern.ContentFeed,
-                            ),
+                design =
+                    DesignIntent(
+                        density = DensityFeel.Spacious,
+                        radius = RadiusFeel.Sharp,
+                        typography = TypographyFeel.Restrained,
+                        motion = MotionFeel.Spring,
+                        tactile = TactileFeel.Plush,
                     ),
             ),
         ),

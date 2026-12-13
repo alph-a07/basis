@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "75c5602bcb16c90b9a3a2ed8ddd04230587a277a"
+    "commit": "52af03862172bd1a1d3a41a5e6f94aa0e56a39b6"
   },
   "identity": {
     "presence": [
@@ -35,6 +35,36 @@
         "deprecated": ""
       }
     ],
+    "neutralTone": [
+      {
+        "id": "Auto",
+        "label": "Auto",
+        "summary": "Neutral hue follows the brand anchor when one is present.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Cool",
+        "label": "Cool",
+        "summary": "Cooler neutral hue family.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Pure",
+        "label": "Pure",
+        "summary": "Achromatic neutral hue family with minimal chroma.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Warm",
+        "label": "Warm",
+        "summary": "Warmer neutral hue family.",
+        "since": "",
+        "deprecated": ""
+      }
+    ],
     "supportingColors": {
       "max": 3
     },
@@ -51,9 +81,9 @@
       {
         "id": "supportingColors",
         "label": "Supporting Colors",
-        "summary": "Secondary brand anchors; at most three are honored and extras are rejected during normalization.",
-        "type": "List",
-        "defaultValue": "emptyList()",
+        "summary": "Secondary brand anchors; at most 3 slots are honored.",
+        "type": "SupportingColors?",
+        "defaultValue": "null",
         "since": "",
         "deprecated": ""
       },
@@ -76,9 +106,18 @@
         "deprecated": ""
       },
       {
+        "id": "neutralTone",
+        "label": "Neutral Tone",
+        "summary": "Temperature family for synthesized neutrals.",
+        "type": "NeutralTone?",
+        "defaultValue": "null",
+        "since": "",
+        "deprecated": ""
+      },
+      {
         "id": "deriveColors",
         "label": "Derive Colors",
-        "summary": "When `true` (default), colors are synthesized from mood, brand, and domain signals.",
+        "summary": "When `true` (default), colors are synthesized from brand, identity, and design signals.",
         "type": "Boolean",
         "defaultValue": "true",
         "since": "",
@@ -86,297 +125,165 @@
       }
     ]
   },
-  "mood": {
-    "presets": [
-      {
-        "id": "Neutral",
-        "label": "Neutral",
-        "summary": "Balanced defaults with no stylistic lean.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Calm",
-        "label": "Calm",
-        "summary": "Low energy, soft contrast, and quiet motion.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Professional",
-        "label": "Professional",
-        "summary": "Restrained, trustworthy, and information-first.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Bold",
-        "label": "Bold",
-        "summary": "High chroma, punchy contrast, and forward typography.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Playful",
-        "label": "Playful",
-        "summary": "Rounded, lively, and playful.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Minimal",
-        "label": "Minimal",
-        "summary": "Reduced palette, generous space, and minimal ornament.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Expressive",
-        "label": "Expressive",
-        "summary": "Display-forward typography with expressive color and motion.",
-        "since": "",
-        "deprecated": ""
-      }
-    ],
-    "knobs": [
-      {
-        "id": "warmth",
-        "label": "Warmth",
-        "summary": "Cooler toward warmer.",
-        "negativeLabel": "Cooler",
-        "positiveLabel": "warmer",
-        "min": -1.0,
-        "max": 1.0,
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "chroma",
-        "label": "Chroma",
-        "summary": "Muted toward saturated.",
-        "negativeLabel": "Muted",
-        "positiveLabel": "saturated",
-        "min": -1.0,
-        "max": 1.0,
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "contrast",
-        "label": "Contrast",
-        "summary": "Softer toward punchier; a preference, never an accessibility floor.",
-        "negativeLabel": "Softer",
-        "positiveLabel": "punchier",
-        "min": -1.0,
-        "max": 1.0,
-        "since": "",
-        "deprecated": ""
-      },
+  "design": {
+    "fields": [
       {
         "id": "density",
         "label": "Density",
-        "summary": "Airy toward compact.",
-        "negativeLabel": "Airy",
-        "positiveLabel": "compact",
-        "min": -1.0,
-        "max": 1.0,
+        "summary": "Spatial density feel.",
+        "type": "DensityFeel",
+        "defaultValue": "DensityFeel.Balanced",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "roundness",
-        "label": "Roundness",
-        "summary": "Sharper toward rounder.",
-        "negativeLabel": "Sharper",
-        "positiveLabel": "rounder",
-        "min": -1.0,
-        "max": 1.0,
+        "id": "radius",
+        "label": "Radius",
+        "summary": "Corner radius feel; scales radius levels `level1..8` only, leaving the `none` and `full` sentinels fixed.",
+        "type": "RadiusFeel",
+        "defaultValue": "RadiusFeel.Balanced",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "typographyExpressiveness",
-        "label": "Typography Expressiveness",
-        "summary": "Restrained toward display-forward.",
-        "negativeLabel": "Restrained",
-        "positiveLabel": "display-forward",
-        "min": -1.0,
-        "max": 1.0,
+        "id": "typography",
+        "label": "Typography",
+        "summary": "Typography expressiveness feel.",
+        "type": "TypographyFeel",
+        "defaultValue": "TypographyFeel.Balanced",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "motionEnergy",
-        "label": "Motion Energy",
-        "summary": "Quiet toward lively.",
-        "negativeLabel": "Quiet",
-        "positiveLabel": "lively",
-        "min": -1.0,
-        "max": 1.0,
+        "id": "motion",
+        "label": "Motion",
+        "summary": "Motion feel governing duration and spring behavior.",
+        "type": "MotionFeel",
+        "defaultValue": "MotionFeel.Snappy",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "playfulness",
-        "label": "Playfulness",
-        "summary": "Serious toward playful.",
-        "negativeLabel": "Serious",
-        "positiveLabel": "playful",
-        "min": -1.0,
-        "max": 1.0,
-        "since": "",
-        "deprecated": ""
-      }
-    ]
-  },
-  "domain": {
-    "domains": [
-      {
-        "id": "Finance",
-        "label": "Finance",
-        "summary": "Banking, investing, and money management.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Health",
-        "label": "Health",
-        "summary": "Wellness, clinical, and care products.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Social",
-        "label": "Social",
-        "summary": "Community, messaging, and identity-driven products.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Productivity",
-        "label": "Productivity",
-        "summary": "Tools, trackers, and work-focused products.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Commerce",
-        "label": "Commerce",
-        "summary": "Stores, marketplaces, and purchasing flows.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Media",
-        "label": "Media",
-        "summary": "Streaming, news, and entertainment products.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Education",
-        "label": "Education",
-        "summary": "Learning, courses, and reference products.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Travel",
-        "label": "Travel",
-        "summary": "Booking, planning, and trip products.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Utilities",
-        "label": "Utilities",
-        "summary": "Device, utility, and system-facing products.",
-        "since": "",
-        "deprecated": ""
-      },
-      {
-        "id": "Other",
-        "label": "Other",
-        "summary": "Anything outside the named domains.",
+        "id": "tactile",
+        "label": "Tactile",
+        "summary": "Tactile feedback feel governing pressed-state response.",
+        "type": "TactileFeel",
+        "defaultValue": "TactileFeel.Standard",
         "since": "",
         "deprecated": ""
       }
     ],
-    "interactions": [
+    "density": [
       {
-        "id": "DataNavigation",
-        "label": "Data Navigation",
-        "summary": "Tables, charts, and dense record browsing.",
+        "id": "Compact",
+        "label": "Compact",
+        "summary": "Compact spacing and controls.",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "FormsEntry",
-        "label": "Forms Entry",
-        "summary": "Long and multi-field input flows.",
+        "id": "Balanced",
+        "label": "Balanced",
+        "summary": "Centered default spacing and controls.",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "ChatMessaging",
-        "label": "Chat Messaging",
-        "summary": "Conversational, message-heavy surfaces.",
+        "id": "Spacious",
+        "label": "Spacious",
+        "summary": "Generous spacing and controls.",
+        "since": "",
+        "deprecated": ""
+      }
+    ],
+    "radius": [
+      {
+        "id": "Sharp",
+        "label": "Sharp",
+        "summary": "Sharper corners across radius levels `level1..8`.",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "ContentFeed",
-        "label": "Content Feed",
-        "summary": "Scroll-first streams of mixed content.",
+        "id": "Balanced",
+        "label": "Balanced",
+        "summary": "Centered default corners.",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "ContentReading",
-        "label": "Content Reading",
-        "summary": "Focused long-form reading.",
+        "id": "Rounded",
+        "label": "Rounded",
+        "summary": "Rounder corners across radius levels `level1..8`.",
+        "since": "",
+        "deprecated": ""
+      }
+    ],
+    "typography": [
+      {
+        "id": "Restrained",
+        "label": "Restrained",
+        "summary": "Restrained type sizes and neutral font pairing.",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "SearchDiscovery",
-        "label": "Search Discovery",
-        "summary": "Query-first finding and exploration.",
+        "id": "Balanced",
+        "label": "Balanced",
+        "summary": "Centered default type scaling.",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "MediaBrowse",
-        "label": "Media Browse",
-        "summary": "Visual grids of media items.",
+        "id": "Editorial",
+        "label": "Editorial",
+        "summary": "Display-forward type sizes and expressive font pairing.",
+        "since": "",
+        "deprecated": ""
+      }
+    ],
+    "motion": [
+      {
+        "id": "Calm",
+        "label": "Calm",
+        "summary": "Quiet, longer motion with soft springs.",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "DashboardMonitoring",
-        "label": "Dashboard Monitoring",
-        "summary": "Live metrics and operational monitoring.",
+        "id": "Snappy",
+        "label": "Snappy",
+        "summary": "Centered default motion with no spring emphasis.",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "CheckoutCommerce",
-        "label": "Checkout Commerce",
-        "summary": "Cart, payment, and purchase completion.",
+        "id": "Spring",
+        "label": "Spring",
+        "summary": "Spring-driven motion with overshoot.",
+        "since": "",
+        "deprecated": ""
+      }
+    ],
+    "tactile": [
+      {
+        "id": "Subtle",
+        "label": "Subtle",
+        "summary": "Overlay-only indication with no detent.",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "AuthOnboarding",
-        "label": "Auth Onboarding",
-        "summary": "Sign-in, sign-up, and first-run experiences.",
+        "id": "Standard",
+        "label": "Standard",
+        "summary": "Centered default indication with a light detent.",
         "since": "",
         "deprecated": ""
       },
       {
-        "id": "SettingsAdmin",
-        "label": "Settings Admin",
-        "summary": "Configuration-heavy preference surfaces.",
+        "id": "Plush",
+        "label": "Plush",
+        "summary": "Prominent indication with a pronounced detent.",
         "since": "",
         "deprecated": ""
       }
@@ -462,15 +369,6 @@
     "fonts": {
       "fields": [
         {
-          "id": "levelFamilies",
-          "label": "Level Families",
-          "summary": "Font family control per [TypographyTokenPath].",
-          "type": "Map",
-          "defaultValue": "emptyMap()",
-          "since": "",
-          "deprecated": ""
-        },
-        {
           "id": "weightClamps",
           "label": "Weight Clamps",
           "summary": "Weight bounds per [TypographyTokenPath].",
@@ -549,7 +447,7 @@
         {
           "id": "typography",
           "label": "Typography",
-          "summary": "Minimum readable size and font-scale floor.",
+          "summary": "Minimum readable size floor.",
           "type": "TypographyConstraints?",
           "defaultValue": "null",
           "since": "",

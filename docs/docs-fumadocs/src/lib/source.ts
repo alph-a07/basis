@@ -10,7 +10,7 @@ import modifiersData from '../../../docs-data/modifiers.json';
 import referencesData from '../../../docs-data/references.json';
 import tokensData from '../../../docs-data/tokens.json';
 
-function collectKnobIds(intent: unknown): string[] {
+function collectIntentIds(intent: unknown): string[] {
   const ids = new Set<string>();
   const visit = (node: unknown): void => {
     if (Array.isArray(node)) {
@@ -27,10 +27,6 @@ function collectKnobIds(intent: unknown): string[] {
     }
   };
   visit(intent);
-  const knobs = (intent as { mood?: { knobs?: Record<string, unknown> } })?.mood?.knobs;
-  if (knobs) {
-    Object.keys(knobs).forEach((key) => ids.add(key));
-  }
   return [...ids];
 }
 
@@ -39,7 +35,7 @@ const ssotLint = createSsotLintPlugin({
   tokenPaths: tokensData.tokens.map((token) => token.path),
   componentIds: componentsData.components.map((component) => component.id),
   modifierIds: modifiersData.modifiers.map((modifier) => modifier.id),
-  knobIds: collectKnobIds(intentData),
+  knobIds: collectIntentIds(intentData),
 });
 
 const docs = defineDocs({

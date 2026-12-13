@@ -8,11 +8,8 @@ public enum class ResolutionStage {
     /** Input normalization and validation. */
     Normalize,
 
-    /** Domain and interaction influence blending. */
-    Domain,
-
-    /** Mood preset and knob resolution. */
-    Mood,
+    /** Design feel resolution. */
+    Design,
 
     /** Brand anchor application. */
     Identity,

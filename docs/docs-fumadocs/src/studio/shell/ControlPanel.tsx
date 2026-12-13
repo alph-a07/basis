@@ -5,16 +5,10 @@ import { ColorList } from '../controls/ColorList';
 import { Choice } from '../controls/Choice';
 import { MultiChoice } from '../controls/MultiChoice';
 import { Toggle } from '../controls/Toggle';
-import { Knob } from '../controls/Knob';
 import { Typography } from '../controls/Typography';
 import { PathMap } from '../controls/PathMap';
 import type { ControlDefinition } from '../controls/registry';
-import {
-  RAIL_CATEGORIES,
-  PRIMARY_KNOBS,
-  ADVANCED_KNOBS,
-  type RailCategory,
-} from '../config/studio-ui';
+import { RAIL_CATEGORIES, DESIGN_FEEL_ORDER, type RailCategory } from '../config/studio-ui';
 import type { ThemeViolation } from '../state/resolveClient';
 
 interface ControlPanelProps {
@@ -26,7 +20,6 @@ interface ControlPanelProps {
   activeCategory?: RailCategory;
   onSelectCategory?: (cat: RailCategory) => void;
   violations?: ThemeViolation[];
-  effectiveKnobs?: Record<string, string | number>;
 }
 
 export const ControlPanel: React.FC<ControlPanelProps> = ({
@@ -38,10 +31,8 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   activeCategory: propActiveCategory,
   onSelectCategory,
   violations = [],
-  effectiveKnobs = {},
 }) => {
-  const [internalCategory, setInternalCategory] = useState<RailCategory>('mood');
-  const [showAdvancedKnobs, setShowAdvancedKnobs] = useState(false);
+  const [internalCategory, setInternalCategory] = useState<RailCategory>('design');
 
   const activeCategory = propActiveCategory || internalCategory;
 
@@ -69,9 +60,8 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   // Compute "set" counts per category
   const setCountsByCategory = useMemo(() => {
     const counts: Record<RailCategory, number> = {
-      mood: 0,
+      design: 0,
       identity: 0,
-      domain: 0,
       mode: 0,
       fonts: 0,
       constraints: 0,
@@ -79,30 +69,26 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       components: 0,
     };
 
-    // Mood
-    if (intent.mood?.preset) counts.mood++;
-    if (intent.mood?.knobs) {
-      for (const val of Object.values(intent.mood.knobs)) {
-        if (val !== null && val !== undefined) counts.mood++;
+    // Design
+    if (intent.design) {
+      for (const val of Object.values(intent.design)) {
+        if (val !== null && val !== undefined) counts.design++;
       }
     }
 
     // Identity
     if (intent.identity?.brandColor) counts.identity++;
-    if (intent.identity?.supportingColors?.length) counts.identity++;
+    if (intent.identity?.supportingColors && Object.keys(intent.identity.supportingColors).length) counts.identity++;
     if (intent.identity?.presence) counts.identity++;
+    if (intent.identity?.neutralTone) counts.identity++;
     if (intent.identity?.deriveColors === false) counts.identity++;
-
-    // Domain
-    if (intent.domain?.domains?.length) counts.domain += intent.domain.domains.length;
-    if (intent.domain?.interactions?.length) counts.domain += intent.domain.interactions.length;
 
     // Mode
     if (intent.control?.mode?.targets?.length) counts.mode++;
 
     // Fonts
     if (intent.identity?.typography) counts.fonts++;
-    if (intent.control?.fonts?.levelFamilies && Object.keys(intent.control.fonts.levelFamilies).length) counts.fonts++;
+    if (intent.control?.fonts && Object.keys(intent.control.fonts).length) counts.fonts++;
 
     // Constraints
     if (intent.control?.constraints && Object.keys(intent.control.constraints).length) counts.constraints++;
@@ -119,82 +105,29 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   // Render controls for selected category
   const renderCategoryContent = () => {
     switch (activeCategory) {
-      case 'mood': {
-        const presetCtrl = registry.get('/mood/preset');
+      case 'design': {
         return (
           <div className="category-content-pane">
-            {presetCtrl && (
-              <Choice
-                label={presetCtrl.label}
-                summary={presetCtrl.summary}
-                choices={presetCtrl.choices || []}
-                value={intent.mood?.preset || null}
-                onChange={(val) => {
-                  if (val === null) onUnset('/mood/preset');
-                  else onSet('/mood/preset', val);
-                }}
-              />
-            )}
+            {DESIGN_FEEL_ORDER.map((name) => {
+              const pointer = `/design/${name}`;
+              const ctrl = registry.get(pointer);
+              if (!ctrl) return null;
+              const currentVal = (intent.design as any)?.[name];
+              return (
+                <Choice
+                  key={pointer}
+                  label={ctrl.label}
+                  summary={ctrl.summary}
+                  choices={ctrl.choices || []}
+                  value={currentVal || null}
+                  onChange={(val) => {
+                    if (val === null) onUnset(pointer);
+                    else onSet(pointer, val);
+                  }}
+                />
+              );
+            })}
 
-            <div className="knobs-section">
-              <h4 className="controls-group-title">Primary Knobs</h4>
-              {PRIMARY_KNOBS.map((name) => {
-                const pointer = `/mood/knobs/${name}`;
-                const ctrl = registry.get(pointer);
-                if (!ctrl) return null;
-                const currentVal = intent.mood?.knobs?.[name];
-                return (
-                  <Knob
-                    key={pointer}
-                    name={name}
-                    label={ctrl.label}
-                    summary={ctrl.summary}
-                    min={ctrl.min ?? -1}
-                    max={ctrl.max ?? 1}
-                    step={ctrl.step ?? 0.05}
-                    value={currentVal !== undefined ? currentVal : null}
-                    effectiveValue={effectiveKnobs[name]}
-                    onChange={(val, immediate) => onSet(pointer, val, immediate)}
-                    onReset={() => onUnset(pointer)}
-                  />
-                );
-              })}
-
-              <button
-                type="button"
-                className="studio-btn btn-secondary btn-sm advanced-knobs-toggle"
-                onClick={() => setShowAdvancedKnobs(!showAdvancedKnobs)}
-                aria-expanded={showAdvancedKnobs}
-              >
-                {showAdvancedKnobs ? '▲ Hide Advanced Knobs' : '▼ Show Advanced Knobs (4)'}
-              </button>
-
-              {showAdvancedKnobs && (
-                <div className="advanced-knobs-group">
-                  {ADVANCED_KNOBS.map((name) => {
-                    const pointer = `/mood/knobs/${name}`;
-                    const ctrl = registry.get(pointer);
-                    if (!ctrl) return null;
-                    const currentVal = intent.mood?.knobs?.[name];
-                    return (
-                      <Knob
-                        key={pointer}
-                        name={name}
-                        label={ctrl.label}
-                        summary={ctrl.summary}
-                        min={ctrl.min ?? -1}
-                        max={ctrl.max ?? 1}
-                        step={ctrl.step ?? 0.05}
-                        value={currentVal !== undefined ? currentVal : null}
-                        effectiveValue={effectiveKnobs[name]}
-                        onChange={(val, immediate) => onSet(pointer, val, immediate)}
-                        onReset={() => onUnset(pointer)}
-                      />
-                    );
-                  })}
-                </div>
-              )}
-            </div>
           </div>
         );
       }
@@ -203,7 +136,14 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         const brandColorCtrl = registry.get('/identity/brandColor');
         const supportingColorsCtrl = registry.get('/identity/supportingColors');
         const presenceCtrl = registry.get('/identity/presence');
+        const neutralToneCtrl = registry.get('/identity/neutralTone');
         const deriveColorsCtrl = registry.get('/identity/deriveColors');
+        const supportingSlots = intent.identity?.supportingColors;
+        const supportingList = [
+          supportingSlots?.secondary,
+          supportingSlots?.tertiary,
+          supportingSlots?.quaternary,
+        ].filter(Boolean) as any[];
 
         const hasBrandColor = Boolean(intent.identity?.brandColor?.value);
 
@@ -226,11 +166,29 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               <ColorList
                 label={supportingColorsCtrl.label}
                 summary={supportingColorsCtrl.summary}
-                value={intent.identity?.supportingColors || []}
+                value={supportingList}
                 maxCount={3}
                 onChange={(val) => {
                   if (!val || val.length === 0) onUnset('/identity/supportingColors');
-                  else onSet('/identity/supportingColors', val);
+                  else
+                    onSet('/identity/supportingColors', {
+                      ...(val[0] ? { secondary: val[0] } : {}),
+                      ...(val[1] ? { tertiary: val[1] } : {}),
+                      ...(val[2] ? { quaternary: val[2] } : {}),
+                    });
+                }}
+              />
+            )}
+
+            {neutralToneCtrl && (
+              <Choice
+                label={neutralToneCtrl.label}
+                summary={neutralToneCtrl.summary}
+                choices={neutralToneCtrl.choices || []}
+                value={intent.identity?.neutralTone || null}
+                onChange={(val) => {
+                  if (val === null) onUnset('/identity/neutralTone');
+                  else onSet('/identity/neutralTone', val);
                 }}
               />
             )}
@@ -263,41 +221,6 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 summary={deriveColorsCtrl.summary}
                 checked={intent.identity?.deriveColors !== false}
                 onChange={(val) => onSet('/identity/deriveColors', val)}
-              />
-            )}
-          </div>
-        );
-      }
-
-      case 'domain': {
-        const domainsCtrl = registry.get('/domain/domains');
-        const interactionsCtrl = registry.get('/domain/interactions');
-
-        return (
-          <div className="category-content-pane">
-            {domainsCtrl && (
-              <MultiChoice
-                label={domainsCtrl.label}
-                summary={domainsCtrl.summary}
-                choices={domainsCtrl.choices || []}
-                values={intent.domain?.domains || []}
-                onChange={(val) => {
-                  if (!val || val.length === 0) onUnset('/domain/domains');
-                  else onSet('/domain/domains', val);
-                }}
-              />
-            )}
-
-            {interactionsCtrl && (
-              <MultiChoice
-                label={interactionsCtrl.label}
-                summary={interactionsCtrl.summary}
-                choices={interactionsCtrl.choices || []}
-                values={intent.domain?.interactions || []}
-                onChange={(val) => {
-                  if (!val || val.length === 0) onUnset('/domain/interactions');
-                  else onSet('/domain/interactions', val);
-                }}
               />
             )}
           </div>

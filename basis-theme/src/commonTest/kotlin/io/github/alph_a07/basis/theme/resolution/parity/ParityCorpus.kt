@@ -8,13 +8,14 @@ import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.intent.ControlIntent
-import io.github.alph_a07.basis.theme.intent.DomainIntent
+import io.github.alph_a07.basis.theme.intent.DensityFeel
+import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
-import io.github.alph_a07.basis.theme.intent.InteractionPattern
-import io.github.alph_a07.basis.theme.intent.MoodIntent
-import io.github.alph_a07.basis.theme.intent.MoodKnobs
-import io.github.alph_a07.basis.theme.intent.MoodPreset
-import io.github.alph_a07.basis.theme.intent.ProductDomain
+import io.github.alph_a07.basis.theme.intent.MotionFeel
+import io.github.alph_a07.basis.theme.intent.RadiusFeel
+import io.github.alph_a07.basis.theme.intent.SupportingColors
+import io.github.alph_a07.basis.theme.intent.TactileFeel
+import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.intent.controls.ContrastConstraint
 import io.github.alph_a07.basis.theme.intent.controls.ModeControl
@@ -42,69 +43,69 @@ object ParityCorpus {
         // 1. Empty / Default
         list += CorpusCase("empty_default", BasisIntent())
 
-        // 2. Each Mood Preset
-        for (preset in MoodPreset.entries) {
+        // 2. Each design feel value, one axis at a time
+        for (feel in DensityFeel.entries) {
+            list += CorpusCase("density_${feel.name.lowercase()}", BasisIntent(design = DesignIntent(density = feel)))
+        }
+        for (feel in RadiusFeel.entries) {
+            list += CorpusCase("radius_${feel.name.lowercase()}", BasisIntent(design = DesignIntent(radius = feel)))
+        }
+        for (feel in TypographyFeel.entries) {
             list +=
                 CorpusCase(
-                    "mood_preset_${preset.name.lowercase()}",
-                    BasisIntent(mood = MoodIntent(preset = preset)),
+                    "typography_${feel.name.lowercase()}",
+                    BasisIntent(design = DesignIntent(typography = feel)),
                 )
         }
-
-        // 3. Each ProductDomain
-        for (domain in ProductDomain.entries) {
-            list +=
-                CorpusCase(
-                    "domain_${domain.name.lowercase()}",
-                    BasisIntent(domain = DomainIntent(domains = setOf(domain))),
-                )
+        for (feel in MotionFeel.entries) {
+            list += CorpusCase("motion_${feel.name.lowercase()}", BasisIntent(design = DesignIntent(motion = feel)))
+        }
+        for (feel in TactileFeel.entries) {
+            list += CorpusCase("tactile_${feel.name.lowercase()}", BasisIntent(design = DesignIntent(tactile = feel)))
         }
 
-        // 4. Each InteractionPattern
-        for (pattern in InteractionPattern.entries) {
-            list +=
-                CorpusCase(
-                    "interaction_${pattern.name.lowercase()}",
-                    BasisIntent(domain = DomainIntent(interactions = setOf(pattern))),
-                )
-        }
-
-        // 5. Domain + Interaction Blends
+        // 3. Design feel combinations
         list +=
             CorpusCase(
-                "blend_finance_forms",
+                "design_compact_sharp",
+                BasisIntent(design = DesignIntent(density = DensityFeel.Compact, radius = RadiusFeel.Sharp)),
+            )
+        list +=
+            CorpusCase(
+                "design_spacious_rounded",
+                BasisIntent(design = DesignIntent(density = DensityFeel.Spacious, radius = RadiusFeel.Rounded)),
+            )
+        list +=
+            CorpusCase(
+                "design_editorial_spring",
                 BasisIntent(
-                    domain =
-                        DomainIntent(
-                            domains = setOf(ProductDomain.Finance),
-                            interactions = setOf(InteractionPattern.FormsEntry),
+                    design =
+                        DesignIntent(
+                            typography = TypographyFeel.Editorial,
+                            motion = MotionFeel.Spring,
+                            tactile = TactileFeel.Plush,
                         ),
                 ),
             )
         list +=
             CorpusCase(
-                "blend_social_media_chat",
+                "design_calm_restrained",
                 BasisIntent(
-                    domain =
-                        DomainIntent(
-                            domains = setOf(ProductDomain.Social, ProductDomain.Media),
-                            interactions = setOf(InteractionPattern.ChatMessaging, InteractionPattern.ContentFeed),
-                        ),
-                ),
-            )
-        list +=
-            CorpusCase(
-                "blend_commerce_checkout",
-                BasisIntent(
-                    domain =
-                        DomainIntent(
-                            domains = setOf(ProductDomain.Commerce),
-                            interactions = setOf(InteractionPattern.CheckoutCommerce),
+                    design =
+                        DesignIntent(
+                            typography = TypographyFeel.Restrained,
+                            motion = MotionFeel.Calm,
+                            tactile = TactileFeel.Subtle,
                         ),
                 ),
             )
 
         // 6. Brand Colors
+        list +=
+            CorpusCase(
+                "brand_malformed_hex",
+                BasisIntent(identity = IdentityIntent(brandColor = ColorSpec.Hex("not-a-color"))),
+            )
         list +=
             CorpusCase(
                 "brand_achromatic_gray",
@@ -132,7 +133,7 @@ object ParityCorpus {
                     identity =
                         IdentityIntent(
                             brandColor = ColorSpec.Hex("#1976D2"),
-                            supportingColors = listOf(ColorSpec.Hex("#388E3C")),
+                            supportingColors = SupportingColors(secondary = ColorSpec.Hex("#388E3C")),
                         ),
                 ),
             )
@@ -144,28 +145,22 @@ object ParityCorpus {
                         IdentityIntent(
                             brandColor = ColorSpec.Hex("#1976D2"),
                             supportingColors =
-                                listOf(
-                                    ColorSpec.Hex("#388E3C"),
-                                    ColorSpec.Hex("#F57C00"),
-                                    ColorSpec.Hex("#7B1FA2"),
+                                SupportingColors(
+                                    secondary = ColorSpec.Hex("#388E3C"),
+                                    tertiary = ColorSpec.Hex("#F57C00"),
+                                    quaternary = ColorSpec.Hex("#7B1FA2"),
                                 ),
                         ),
                 ),
             )
         list +=
             CorpusCase(
-                "brand_with_supporting_excess",
+                "brand_with_supporting_partial",
                 BasisIntent(
                     identity =
                         IdentityIntent(
                             brandColor = ColorSpec.Hex("#1976D2"),
-                            supportingColors =
-                                listOf(
-                                    ColorSpec.Hex("#388E3C"),
-                                    ColorSpec.Hex("#F57C00"),
-                                    ColorSpec.Hex("#7B1FA2"),
-                                    ColorSpec.Hex("#D32F2F"),
-                                ),
+                            supportingColors = SupportingColors(quaternary = ColorSpec.Hex("#D32F2F")),
                         ),
                 ),
             )
@@ -188,81 +183,46 @@ object ParityCorpus {
                 BasisIntent(identity = IdentityIntent(deriveColors = false)),
             )
 
-        // 7. Knob extremes at ±1 and non-finite values
+        // 7. Design feel extremes
         list +=
             CorpusCase(
-                "knobs_extreme_positive_one",
+                "feels_extreme_positive",
                 BasisIntent(
-                    mood =
-                        MoodIntent(
-                            knobs =
-                                MoodKnobs(
-                                    warmth = 1f,
-                                    chroma = 1f,
-                                    contrast = 1f,
-                                    density = 1f,
-                                    roundness = 1f,
-                                    typographyExpressiveness = 1f,
-                                    motionEnergy = 1f,
-                                    playfulness = 1f,
-                                ),
+                    design =
+                        DesignIntent(
+                            density = DensityFeel.Compact,
+                            radius = RadiusFeel.Rounded,
+                            typography = TypographyFeel.Editorial,
+                            motion = MotionFeel.Spring,
+                            tactile = TactileFeel.Plush,
                         ),
                 ),
             )
         list +=
             CorpusCase(
-                "knobs_extreme_negative_one",
+                "feels_extreme_negative",
                 BasisIntent(
-                    mood =
-                        MoodIntent(
-                            knobs =
-                                MoodKnobs(
-                                    warmth = -1f,
-                                    chroma = -1f,
-                                    contrast = -1f,
-                                    density = -1f,
-                                    roundness = -1f,
-                                    typographyExpressiveness = -1f,
-                                    motionEnergy = -1f,
-                                    playfulness = -1f,
-                                ),
+                    design =
+                        DesignIntent(
+                            density = DensityFeel.Spacious,
+                            radius = RadiusFeel.Sharp,
+                            typography = TypographyFeel.Restrained,
+                            motion = MotionFeel.Calm,
+                            tactile = TactileFeel.Subtle,
                         ),
                 ),
             )
         list +=
             CorpusCase(
-                "knobs_extreme_mixed",
+                "feels_extreme_mixed",
                 BasisIntent(
-                    mood =
-                        MoodIntent(
-                            knobs =
-                                MoodKnobs(
-                                    warmth = 1f,
-                                    chroma = -1f,
-                                    contrast = 1f,
-                                    density = -1f,
-                                    roundness = 1f,
-                                    typographyExpressiveness = -1f,
-                                    motionEnergy = 1f,
-                                    playfulness = -1f,
-                                ),
-                        ),
-                ),
-            )
-        list +=
-            CorpusCase(
-                "knobs_non_finite_nan_and_infinity",
-                BasisIntent(
-                    mood =
-                        MoodIntent(
-                            knobs =
-                                MoodKnobs(
-                                    warmth = Float.NaN,
-                                    chroma = Float.POSITIVE_INFINITY,
-                                    contrast = Float.NEGATIVE_INFINITY,
-                                    density = 2.5f,
-                                    roundness = -3.0f,
-                                ),
+                    design =
+                        DesignIntent(
+                            density = DensityFeel.Compact,
+                            radius = RadiusFeel.Sharp,
+                            typography = TypographyFeel.Editorial,
+                            motion = MotionFeel.Calm,
+                            tactile = TactileFeel.Plush,
                         ),
                 ),
             )

@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "75c5602bcb16c90b9a3a2ed8ddd04230587a277a"
+    "commit": "52af03862172bd1a1d3a41a5e6f94aa0e56a39b6"
   },
   "components": [
     {
@@ -17,7 +17,7 @@
       "summary": "Renders a foundational surface container with semantic presentation styling.",
       "description": "Renders a foundational surface container with semantic presentation styling. Coordinates corner shape, background fill, boundary border, elevation depth shadow, and ambient [LocalBasisContentColor] for descendant content. Styling comes from the pre-resolved component table compiled during theme resolution; this composable never re-runs rule resolution.",
       "package": "io.github.alph_a07.basis.components.surface",
-      "sourceUrl": "https://github.com/alph-a07/basis/blob/75c5602bcb16c90b9a3a2ed8ddd04230587a277a/basis-components/src/main/kotlin/io/github/alph_a07/basis/components/surface/BasisSurface.kt",
+      "sourceUrl": "https://github.com/alph-a07/basis/blob/52af03862172bd1a1d3a41a5e6f94aa0e56a39b6/basis-components/src/main/kotlin/io/github/alph_a07/basis/components/surface/BasisSurface.kt",
       "overview": {
         "quickStartSample": "BasisSurface(\n    variant = SurfaceVariant.Elevated,\n) {\n    BasicText(\"Elevated Surface\")\n}",
         "anatomy": {

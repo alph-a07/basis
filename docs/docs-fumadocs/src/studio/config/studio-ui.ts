@@ -2,8 +2,8 @@
  * studio-ui.ts - Hand-written UI hints and starter intents for Basis Studio.
  *
  * Rules:
- * - Hand-written files are strictly limited to UI hints (control order, primary/advanced knob split,
- *   knob icons, starter intents, notVisual allowlist). Everything about the intent vocabulary is generated.
+ * - Hand-written files are strictly limited to UI hints (control order, feel icons, starter
+ *   intents, notVisual allowlist). Everything about the intent vocabulary is generated.
  */
 
 export interface StarterIntent {
@@ -14,9 +14,8 @@ export interface StarterIntent {
 }
 
 export type RailCategory =
-  | 'mood'
+  | 'design'
   | 'identity'
-  | 'domain'
   | 'mode'
   | 'fonts'
   | 'constraints'
@@ -32,22 +31,16 @@ export interface RailCategoryMeta {
 
 export const RAIL_CATEGORIES: RailCategoryMeta[] = [
   {
-    id: 'mood',
-    label: 'Mood',
-    icon: 'sparkles',
-    description: 'Archetypal presets and fine-grained feel knobs.',
-  },
-  {
     id: 'identity',
     label: 'Identity',
     icon: 'palette',
     description: 'Brand colors, presence level, and brand typography.',
   },
   {
-    id: 'domain',
-    label: 'Domain',
-    icon: 'layout-grid',
-    description: 'Product domain and interaction pattern influences.',
+    id: 'design',
+    label: 'Design',
+    icon: 'sparkles',
+    description: 'Discrete design feels: density, radius, typography, motion, tactile.',
   },
   {
     id: 'mode',
@@ -81,23 +74,14 @@ export const RAIL_CATEGORIES: RailCategoryMeta[] = [
   },
 ];
 
-export const PRIMARY_KNOBS = ['warmth', 'chroma', 'contrast', 'roundness'] as const;
-export const ADVANCED_KNOBS = [
-  'density',
-  'typographyExpressiveness',
-  'motionEnergy',
-  'playfulness',
-] as const;
+export const DESIGN_FEEL_ORDER = ['density', 'radius', 'typography', 'motion', 'tactile'] as const;
 
-export const KNOB_ICONS: Record<string, string> = {
-  warmth: 'sun',
-  chroma: 'droplet',
-  contrast: 'contrast',
-  roundness: 'square',
+export const FEEL_ICONS: Record<string, string> = {
   density: 'align-justify',
-  typographyExpressiveness: 'type',
-  motionEnergy: 'zap',
-  playfulness: 'smile',
+  radius: 'square',
+  typography: 'type',
+  motion: 'zap',
+  tactile: 'pointer',
 };
 
 export const NOT_VISUAL_ALLOWLIST: Record<string, string> = {
@@ -124,16 +108,9 @@ export const STARTER_INTENTS: StarterIntent[] = [
         presence: 'Strong',
         deriveColors: true,
       },
-      mood: {
-        preset: 'Professional',
-        knobs: {
-          density: 0.7,
-          contrast: 0.4,
-        },
-      },
-      domain: {
-        domains: ['Finance'],
-        interactions: ['DataNavigation', 'DashboardMonitoring'],
+      design: {
+        density: 'Compact',
+        typography: 'Restrained',
       },
     },
   },
@@ -148,19 +125,13 @@ export const STARTER_INTENTS: StarterIntent[] = [
           value: '#008080',
         },
         presence: 'Balanced',
+        neutralTone: 'Warm',
         deriveColors: true,
       },
-      mood: {
-        preset: 'Calm',
-        knobs: {
-          warmth: 0.3,
-          roundness: 0.6,
-          motionEnergy: -0.5,
-        },
-      },
-      domain: {
-        domains: ['Health'],
-        interactions: ['FormsEntry', 'ContentReading'],
+      design: {
+        radius: 'Rounded',
+        motion: 'Calm',
+        tactile: 'Subtle',
       },
     },
   },
@@ -177,17 +148,10 @@ export const STARTER_INTENTS: StarterIntent[] = [
         presence: 'Dominant',
         deriveColors: true,
       },
-      mood: {
-        preset: 'Bold',
-        knobs: {
-          chroma: 0.8,
-          motionEnergy: 0.6,
-          playfulness: 0.5,
-        },
-      },
-      domain: {
-        domains: ['Social', 'Media'],
-        interactions: ['ContentFeed', 'ChatMessaging'],
+      design: {
+        radius: 'Rounded',
+        motion: 'Spring',
+        tactile: 'Plush',
       },
     },
   },
@@ -204,20 +168,12 @@ export const STARTER_INTENTS: StarterIntent[] = [
         presence: 'Strong',
         deriveColors: true,
       },
-      mood: {
-        preset: 'Expressive',
-        knobs: {
-          contrast: 0.5,
-          roundness: 0.4,
-        },
-      },
-      domain: {
-        domains: ['Commerce'],
-        interactions: ['CheckoutCommerce', 'MediaBrowse'],
+      design: {
+        radius: 'Rounded',
+        typography: 'Editorial',
       },
       control: {
         mode: {
-          preferred: 'Dark',
           targets: ['Light', 'Dark'],
         },
       },

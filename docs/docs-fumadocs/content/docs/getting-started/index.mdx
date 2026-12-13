@@ -3,15 +3,15 @@ title: Overview
 description: Learn how Basis derives Jetpack Compose design tokens and accessible components from high-level intent.
 ---
 
-Declare your brand color, mood, and product domain once. Basis derives light and dark themes with
+Declare your brand color and design feels once. Basis derives light and dark themes with
 verified contrast, 48dp touch targets, and scalable typography — no manual token arithmetic.
 
 ## How Basis works
 
 Basis structures design tokens around four functional pillars:
 
-1. **Intent-driven derivation** — you supply high-level intent: a brand color, a mood preset, and a
-   product domain. The resolution engine derives complete color ladders, type scales, spacing
+1. **Intent-driven derivation** — you supply high-level intent: a brand identity, and discrete
+   design feels for density, radius, typography, motion, and tactile feedback. The resolution engine derives complete color ladders, type scales, spacing
    steps, and elevation curves from that input.
 2. **Accessible contrast floors** — contrast thresholds (at least 4.5:1 for body text, at least 3:1
    for controls) are evaluated during resolution. If an input combination produces insufficient

@@ -527,27 +527,27 @@
         },
         "motion": {
             "feedback": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             },
             "stateTransition": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             },
             "transformation": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             },
             "expansion": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             },
             "reposition": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             },
             "emphasis": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             }
         }
@@ -1080,27 +1080,27 @@
         },
         "motion": {
             "feedback": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             },
             "stateTransition": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             },
             "transformation": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             },
             "expansion": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             },
             "reposition": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             },
             "emphasis": {
-                "duration": 200,
+                "duration": 270,
                 "easing": "Standard"
             }
         }
@@ -1108,16 +1108,10 @@
     "report": {
         "entries": [
             {
-                "path": "domain",
-                "stage": "Domain",
-                "status": "Absent",
-                "message": "No domain or interaction selected; influences carry no opinion."
-            },
-            {
-                "path": "mood",
-                "stage": "Mood",
+                "path": "design",
+                "stage": "Design",
                 "status": "Honored",
-                "message": "Mood profile applied to theme profile."
+                "message": "Design feels applied to derivation."
             },
             {
                 "path": "typography.structure",
@@ -1144,7 +1138,7 @@
                 "path": "color.derivation",
                 "stage": "Base",
                 "status": "Honored",
-                "message": "Color tokens derived from mood, brand, and domain signals.",
+                "message": "Color tokens derived from brand and identity signals.",
                 "enforced": "255"
             },
             {

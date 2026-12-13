@@ -38,7 +38,7 @@ export interface ControlMutation {
 export interface ControlDefinition {
   id: string;
   path: string; // JSON-pointer path, e.g. /identity/brandColor
-  group: 'identity' | 'mood' | 'domain' | 'control';
+  group: 'identity' | 'design' | 'control';
   label: string;
   summary: string;
   controlKind: ControlKind;
@@ -107,25 +107,25 @@ export function buildControlRegistry(intentDoc: any = {}): Map<string, ControlDe
         mutations: [
           {
             label: 'Single Amber',
-            value: [
-              {
+            value: {
+              secondary: {
                 type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex',
                 value: '#F57C00',
               },
-            ],
+            },
           },
           {
             label: 'Duo Emerald & Violet',
-            value: [
-              {
+            value: {
+              secondary: {
                 type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex',
                 value: '#388E3C',
               },
-              {
+              tertiary: {
                 type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex',
                 value: '#7B1FA2',
               },
-            ],
+            },
           },
         ],
       });
@@ -180,6 +180,22 @@ export function buildControlRegistry(intentDoc: any = {}): Map<string, ControlDe
           },
         ],
       });
+    } else if (field.id === 'neutralTone') {
+      registry.set(pointer, {
+        id: field.id,
+        path: pointer,
+        group: 'identity',
+        label: field.label,
+        summary: field.summary,
+        controlKind: 'choice',
+        choices: intentDoc.identity?.neutralTone || [],
+        intentionallyInert:
+          'neutralTone is carried on IdentityIntent and round-trips through serialization, but neutral synthesis wiring lands with the Stage 2B color-model calibration; against the default intent it changes no resolved tokens yet.',
+        mutations: [
+          { label: 'Cool', value: 'Cool' },
+          { label: 'Warm', value: 'Warm' },
+        ],
+      });
     } else if (field.id === 'deriveColors') {
       registry.set(pointer, {
         id: field.id,
@@ -196,75 +212,50 @@ export function buildControlRegistry(intentDoc: any = {}): Map<string, ControlDe
     }
   }
 
-  // 2. Mood Preset
-  registry.set('/mood/preset', {
-    id: 'preset',
-    path: '/mood/preset',
-    group: 'mood',
-    label: 'Mood Preset',
-    summary: 'Named archetype driving the base mood profile.',
-    controlKind: 'choice',
-    choices: intentDoc.mood?.presets || [],
-    mutations: [
-      { label: 'Calm', value: 'Calm' },
-      { label: 'Bold', value: 'Bold' },
-      { label: 'Minimal', value: 'Minimal' },
+  // 2. Design feels
+  const designChoices: Record<string, any[]> = {
+    density: intentDoc.design?.density || [],
+    radius: intentDoc.design?.radius || [],
+    typography: intentDoc.design?.typography || [],
+    motion: intentDoc.design?.motion || [],
+    tactile: intentDoc.design?.tactile || [],
+  };
+  const designMutations: Record<string, ControlMutation[]> = {
+    density: [
+      { label: 'Compact', value: 'Compact' },
+      { label: 'Spacious', value: 'Spacious' },
     ],
-  });
-
-  // 3. Mood Knobs (all 8)
-  const knobs = intentDoc.mood?.knobs || [];
-  for (const knob of knobs) {
-    const pointer = `/mood/knobs/${knob.id}`;
+    radius: [
+      { label: 'Sharp', value: 'Sharp' },
+      { label: 'Rounded', value: 'Rounded' },
+    ],
+    typography: [
+      { label: 'Restrained', value: 'Restrained' },
+      { label: 'Editorial', value: 'Editorial' },
+    ],
+    motion: [
+      { label: 'Calm', value: 'Calm' },
+      { label: 'Spring', value: 'Spring' },
+    ],
+    tactile: [
+      { label: 'Subtle', value: 'Subtle' },
+      { label: 'Plush', value: 'Plush' },
+    ],
+  };
+  const designFields = intentDoc.design?.fields || [];
+  for (const field of designFields) {
+    const pointer = `/design/${field.id}`;
     registry.set(pointer, {
-      id: knob.id,
+      id: field.id,
       path: pointer,
-      group: 'mood',
-      label: knob.label,
-      summary: knob.summary,
-      negativeLabel: knob.negativeLabel,
-      positiveLabel: knob.positiveLabel,
-      min: knob.min,
-      max: knob.max,
-      step: 0.05,
-      controlKind: 'knob',
-      mutations: [
-        { label: '+0.8 Extreme Positive', value: 0.8 },
-        { label: '-0.8 Extreme Negative', value: -0.8 },
-      ],
+      group: 'design',
+      label: field.label,
+      summary: field.summary,
+      controlKind: 'choice',
+      choices: designChoices[field.id] || [],
+      mutations: designMutations[field.id] || [],
     });
   }
-
-  // 4. Domains & Interactions
-  registry.set('/domain/domains', {
-    id: 'domains',
-    path: '/domain/domains',
-    group: 'domain',
-    label: 'Product Domains',
-    summary: 'Product-domain labels, blended by conservative rules.',
-    controlKind: 'multi-choice',
-    choices: intentDoc.domain?.domains || [],
-    mutations: [
-      { label: 'Finance Domain', value: ['Finance'] },
-      { label: 'Health Domain', value: ['Health'] },
-      { label: 'Social & Media Blend', value: ['Social', 'Media'] },
-    ],
-  });
-
-  registry.set('/domain/interactions', {
-    id: 'interactions',
-    path: '/domain/interactions',
-    group: 'domain',
-    label: 'Interaction Patterns',
-    summary: 'Interaction-pattern labels, blended by weighted means.',
-    controlKind: 'multi-choice',
-    choices: intentDoc.domain?.interactions || [],
-    mutations: [
-      { label: 'Data Navigation', value: ['DataNavigation'] },
-      { label: 'Forms Entry', value: ['FormsEntry'] },
-      { label: 'Chat Messaging', value: ['ChatMessaging'] },
-    ],
-  });
 
   // 5. Control Subtree
   const controlFields = intentDoc.control?.fields || [];
@@ -299,24 +290,18 @@ export function buildControlRegistry(intentDoc: any = {}): Map<string, ControlDe
         controlKind: 'fonts',
         mutations: [
           {
-            label: 'Heading Level 1 Override to Merriweather',
+            label: 'Content Level 1 Weight Floor 600',
             value: {
-              levelFamilies: {
-                StructureLevel1: {
-                  type: 'io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog',
-                  id: 'merriweather',
-                },
+              weightClamps: {
+                ContentLevel1: { min: 600 },
               },
             },
           },
           {
-            label: 'Heading Level 1 Override to JetBrains Mono',
+            label: 'Content Level 1 Weight Cap 300',
             value: {
-              levelFamilies: {
-                StructureLevel1: {
-                  type: 'io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog',
-                  id: 'jetbrains-mono',
-                },
+              weightClamps: {
+                ContentLevel1: { max: 300 },
               },
             },
           },

@@ -1,6 +1,6 @@
 package io.github.alph_a07.basis.theme.resolution.fonts
 
-import io.github.alph_a07.basis.theme.resolution.ThemeProfile
+import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.resolution.constants.CATALOG_TIE_EPSILON
 import io.github.alph_a07.basis.theme.resolution.constants.CONTENT_OPTICAL_DENSITY_FLOOR
 import io.github.alph_a07.basis.theme.resolution.constants.CONTENT_ROUND_WEIGHT
@@ -21,15 +21,12 @@ import io.github.alph_a07.basis.theme.resolution.constants.STRUCTURE_RESTRAINED_
 import io.github.alph_a07.basis.theme.resolution.constants.STRUCTURE_ROUND_WEIGHT
 import io.github.alph_a07.basis.theme.resolution.constants.STRUCTURE_TRUST_WEIGHT
 import io.github.alph_a07.basis.theme.resolution.constants.STRUCTURE_WEIGHT_DEPTH_PENALTY
-import io.github.alph_a07.basis.theme.resolution.dataDensity01
-import io.github.alph_a07.basis.theme.resolution.roundness01
-import io.github.alph_a07.basis.theme.resolution.trustStrictness01
-import io.github.alph_a07.basis.theme.resolution.typographyExpressiveness01
+import io.github.alph_a07.basis.theme.resolution.derive.axis
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import kotlin.math.abs
 
 /**
- * Dynamically scores and derives typographic ladder families from the vendored catalog based on the theme profile.
+ * Dynamically scores and derives typographic ladder families from the vendored catalog based on the design feels.
  *
  * Content ladder derivation intentionally prioritizes high-legibility sans-serif workhorses for default UI body text
  * across varied display densities and small screen sizes. Consumers requiring editorial serif body text can supply
@@ -38,10 +35,10 @@ import kotlin.math.abs
 internal object FontCatalogDerivation {
 
     /** Derives the most suitable display/headline family for the structure ladder. */
-    fun deriveStructure(profile: ThemeProfile): FontFamilyRef {
-        val targetExpr = profile.typographyExpressiveness01
-        val targetRound = profile.roundness01
-        val trust = profile.trustStrictness01
+    fun deriveStructure(design: DesignIntent): FontFamilyRef {
+        val targetExpr = (design.typography.axis + 1f) / 2f
+        val targetRound = (design.radius.axis + 1f) / 2f
+        val trust = NEUTRAL_PROJECTION
 
         var bestEntry: FontCatalogEntry? = null
         var bestScore = Float.NEGATIVE_INFINITY
@@ -59,9 +56,9 @@ internal object FontCatalogDerivation {
     }
 
     /** Derives the most suitable high-legibility body family for the content ladder. */
-    fun deriveContent(profile: ThemeProfile): FontFamilyRef {
-        val targetRound = profile.roundness01
-        val trust = profile.trustStrictness01
+    fun deriveContent(design: DesignIntent): FontFamilyRef {
+        val targetRound = (design.radius.axis + 1f) / 2f
+        val trust = NEUTRAL_PROJECTION
 
         var bestEntry: FontCatalogEntry? = null
         var bestScore = Float.NEGATIVE_INFINITY
@@ -82,9 +79,9 @@ internal object FontCatalogDerivation {
     }
 
     /** Derives the most suitable caption/table family for the metadata ladder. */
-    fun deriveMetadata(profile: ThemeProfile): FontFamilyRef {
-        val targetRound = profile.roundness01
-        val density = profile.dataDensity01
+    fun deriveMetadata(design: DesignIntent): FontFamilyRef {
+        val targetRound = (design.radius.axis + 1f) / 2f
+        val density = NEUTRAL_PROJECTION
 
         var bestEntry: FontCatalogEntry? = null
         var bestScore = Float.NEGATIVE_INFINITY
@@ -168,9 +165,13 @@ internal object FontCatalogDerivation {
      * Preserves popularity order for tie-breaking: since [GoogleFontCatalog.all] is sorted by popularity,
      * the earlier candidate in the catalog wins ties within [CATALOG_TIE_EPSILON].
      */
+
     private fun isBetterCandidate(
         score: Float,
         bestEntry: FontCatalogEntry?,
         bestScore: Float,
     ): Boolean = bestEntry == null || score > bestScore + CATALOG_TIE_EPSILON
 }
+
+/** Centered `0..1` projection for axes without a design-feel counterpart. */
+private const val NEUTRAL_PROJECTION: Float = 0.5f

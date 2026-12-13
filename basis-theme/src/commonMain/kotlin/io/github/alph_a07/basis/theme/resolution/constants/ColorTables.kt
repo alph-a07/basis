@@ -1,7 +1,5 @@
 package io.github.alph_a07.basis.theme.resolution.constants
 
-import io.github.alph_a07.basis.theme.intent.ProductDomain
-
 /** Neutral hue shared by non-anchor neutrals, borders, and surfaces, in degrees. */
 internal const val NEUTRAL_HUE_DEGREES: Float = 255f
 
@@ -31,36 +29,6 @@ internal const val FOCUS_RING_CHROMA: Float = 0.14f
 
 /** Chroma of the base brand anchor. */
 internal const val BASE_BRAND_CHROMA: Float = 0.10f
-
-/** Hue anchor degrees on the OKLCH color wheel per product domain. */
-internal val DOMAIN_HUE_ANCHORS: Map<ProductDomain, Float> =
-    mapOf(
-        ProductDomain.Finance to 210f,
-        ProductDomain.Health to 160f,
-        ProductDomain.Social to 295f,
-        ProductDomain.Productivity to 230f,
-        ProductDomain.Commerce to 30f,
-        ProductDomain.Media to 270f,
-        ProductDomain.Education to 195f,
-        ProductDomain.Travel to 185f,
-        ProductDomain.Utilities to 240f,
-        ProductDomain.Other to 255f,
-    )
-
-/** Returns the hue anchor in degrees for a given [ProductDomain]. */
-internal fun domainHueAnchor(domain: ProductDomain): Float = DOMAIN_HUE_ANCHORS.getValue(domain)
-
-/** Degrees pulled toward magenta for high social presence interaction influences. */
-internal const val SOCIAL_HUE_PULL: Float = 8f
-
-/** Degrees pulled toward cyan for high media richness interaction influences. */
-internal const val MEDIA_HUE_PULL: Float = -6f
-
-/** Angular rotation range in degrees along the shortest arc toward the warm amber anchor. */
-internal const val WARMTH_HUE_RANGE: Float = 25f
-
-/** Warm amber anchor hue in degrees (OKLCH). */
-internal const val WARM_HUE_ANCHOR: Float = 65f
 
 /** Maximum neutral surface chroma at highest profile chroma setting. */
 internal const val MAX_SURFACE_CHROMA: Float = 0.015f

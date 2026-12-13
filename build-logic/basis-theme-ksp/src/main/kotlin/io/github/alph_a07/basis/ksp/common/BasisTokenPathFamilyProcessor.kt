@@ -14,9 +14,6 @@ import io.github.alph_a07.basis.ksp.family.FamilyEmitter
 import io.github.alph_a07.basis.ksp.family.OUTPUT_PACKAGE
 import io.github.alph_a07.basis.ksp.family.TokenFamilyWalker
 import io.github.alph_a07.basis.ksp.family.WalkFailure
-import io.github.alph_a07.basis.ksp.knobs.KnobEntriesEmitter
-import io.github.alph_a07.basis.ksp.knobs.KnobEntriesWalker
-import io.github.alph_a07.basis.ksp.knobs.KnobWalkResult
 
 /**
  * Generates one typed path identifier enum per `@BasisTokenPathFamily` family: stable dotted
@@ -53,15 +50,6 @@ internal class BasisTokenPathFamilyProcessor(
             }
         }
 
-        resolver.getSymbolsWithAnnotation(KNOB_ANNOTATION).forEach { symbol ->
-            val receiver = symbol as? KSClassDeclaration
-
-            if (receiver == null) {
-                logger.error("@BasisKnobEntries must annotate a class.", symbol)
-            } else {
-                generateKnobEntries(receiver)
-            }
-        }
         // Every input lives in module source and nothing depends on generated output, so no
         // symbol needs deferral to a later round.
         return emptyList()
@@ -139,56 +127,6 @@ internal class BasisTokenPathFamilyProcessor(
         entry.annotationType.resolve().declaration.qualifiedName?.asString() == FAMILY_ANNOTATION
     }
 
-    @Suppress("SpreadOperator")
-    private fun generateKnobEntries(receiver: KSClassDeclaration) {
-        val result =
-            try {
-                knobWalkResult(receiver)
-            } catch (failure: WalkFailure) {
-                logger.error(failure.reason, receiver)
-                return
-            }
-
-        if (result == null) {
-            return
-        }
-
-        codeGenerator.createNewFile(
-            Dependencies(aggregating = false, *result.sources.toTypedArray()),
-            result.model.packageName,
-            "${result.model.receiverSimpleName}KnobEntries",
-        ).bufferedWriter().use { it.write(KnobEntriesEmitter.emit(result.model)) }
-    }
-
-    private fun knobWalkResult(receiver: KSClassDeclaration): KnobWalkResult? {
-        val (receiverFqn, prefix) = knobRequestOf(receiver)
-
-        return if (processed.add("$receiverFqn#knobs#$prefix")) {
-            KnobEntriesWalker.walk(receiver, prefix)
-        } else {
-            null
-        }
-    }
-
-    private fun knobRequestOf(receiver: KSClassDeclaration): Pair<String, String> {
-        val prefix = knobPrefixOf(receiver)
-        val receiverFqn =
-            receiver.qualifiedName?.asString()
-                ?: throw WalkFailure("Knob entries receiver has no qualified name.")
-
-        return receiverFqn to prefix
-    }
-
-    private fun knobPrefixOf(receiver: KSClassDeclaration): String {
-        val annotation =
-            receiver.annotations.firstOrNull { entry ->
-                entry.annotationType.resolve().declaration.qualifiedName?.asString() == KNOB_ANNOTATION
-            } ?: throw WalkFailure("Symbol does not resolve @BasisKnobEntries.")
-
-        return annotation.arguments.firstOrNull { it.name?.asString() == "prefix" }?.value as? String
-            ?: throw WalkFailure("@BasisKnobEntries requires a non-null 'prefix'.")
-    }
-
     private fun KSAnnotation.toConfig(): FamilyConfig {
         fun arg(name: String): Any? = arguments.firstOrNull { it.name?.asString() == name }?.value
         val prefix =
@@ -210,6 +148,5 @@ internal class BasisTokenPathFamilyProcessor(
 
     private companion object {
         const val FAMILY_ANNOTATION = "io.github.alph_a07.basis.theme.core.codegen.BasisTokenPathFamily"
-        const val KNOB_ANNOTATION = "io.github.alph_a07.basis.theme.core.codegen.BasisKnobEntries"
     }
 }

@@ -25,8 +25,7 @@ export const ReportTab: React.FC<ReportTabProps> = ({
     const clean = path.replace(/^\//, '');
     const segment = clean.split('/')[0];
     if (segment === 'identity') return 'identity';
-    if (segment === 'mood') return 'mood';
-    if (segment === 'domain') return 'domain';
+    if (segment === 'design') return 'design';
     if (segment === 'control') {
       const sub = clean.split('/')[1];
       if (sub === 'mode') return 'mode';
@@ -35,7 +34,7 @@ export const ReportTab: React.FC<ReportTabProps> = ({
       if (sub === 'tokens') return 'tokens';
       if (sub === 'components') return 'components';
     }
-    return 'mood';
+    return 'design';
   };
 
   const handleCopyReportJson = async () => {

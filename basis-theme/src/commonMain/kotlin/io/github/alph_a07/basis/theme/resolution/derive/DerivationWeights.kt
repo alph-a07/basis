@@ -1,9 +1,12 @@
 package io.github.alph_a07.basis.theme.resolution.derive
 
 import io.github.alph_a07.basis.theme.core.format.coerceToFloat32
-import io.github.alph_a07.basis.theme.resolution.ThemeProfile
+import io.github.alph_a07.basis.theme.intent.DensityFeel
+import io.github.alph_a07.basis.theme.intent.DesignIntent
+import io.github.alph_a07.basis.theme.intent.MotionFeel
+import io.github.alph_a07.basis.theme.intent.RadiusFeel
+import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.resolution.constants.DerivationConstants
-import io.github.alph_a07.basis.theme.resolution.typographyExpressiveness01
 import kotlin.math.pow
 import kotlin.math.sqrt
 
@@ -66,28 +69,44 @@ internal data class DerivationWeights(
 }
 
 /**
- * Builds [DerivationWeights] from the unified [ThemeProfile], applying non-linear,
- * context-sensitive curves across all axes.
+ * Builds [DerivationWeights] from the discrete [DesignIntent] feels, applying non-linear,
+ * context-sensitive curves across all axes. Axes without a feel counterpart stay centered at `0`.
  *
- * @param profile Unified theme profile carrying visual style, structural biases, and behavioral influences.
+ * @param design Design feels carrying density, radius, typography, and motion axes.
  */
 @Suppress("LongMethod")
-internal fun calculateDerivationWeights(profile: ThemeProfile): DerivationWeights {
-    val densityT = (profile.density + 1f) / 2f
-    val roundnessT = (profile.roundness + 1f) / 2f
-    val motionT = (profile.motionEnergy + 1f) / 2f
+internal fun calculateDerivationWeights(design: DesignIntent): DerivationWeights {
+    val warmth = 0f
+    val chroma = 0f
+    val contrast = 0f
+    val density = design.density.axis
+    val roundness = design.radius.axis
+    val typographyExpressiveness = design.typography.axis
+    val motionEnergy = design.motion.axis
+    val playfulness = 0f
+    val statusClarity = 0f
+    val borderClarity = 0f
+    val depthEmphasis = 0f
+    val inputHeaviness = 0f
+    val avatarBias = 0f
+    val ctaEmphasisAxis = 0f
+    val focusEmphasisAxis = 0f
+    val typographyExpressiveness01 = (typographyExpressiveness + 1f) / 2f
+    val densityT = (density + 1f) / 2f
+    val roundnessT = (roundness + 1f) / 2f
+    val motionT = (motionEnergy + 1f) / 2f
 
     return DerivationWeights(
         neutralHueShiftDegrees =
-            (profile.warmth * DerivationConstants.MAX_NEUTRAL_HUE_SHIFT_DEGREES).coerceToFloat32(),
+            (warmth * DerivationConstants.MAX_NEUTRAL_HUE_SHIFT_DEGREES).coerceToFloat32(),
         brandDerivativeMaxShiftDegrees =
-            (profile.warmth * DerivationConstants.MAX_BRAND_HUE_SHIFT_DEGREES).coerceToFloat32(),
-        accentChromaScale = calculateAccentChroma(profile.chroma, profile.contrast).coerceToFloat32(),
-        neutralChromaScale = (1f + profile.chroma * DerivationConstants.NEUTRAL_CHROMA).coerceToFloat32(),
-        lightnessDeltaScale = calculateLightnessDelta(profile.contrast, profile.chroma).coerceToFloat32(),
-        borderStrengthScale = (1f + profile.contrast * DerivationConstants.BORDER_CONTRAST).coerceToFloat32(),
-        statusChromaScale = (1f + profile.statusClarity * DerivationConstants.CLARITY_GAIN).coerceToFloat32(),
-        clarityBorderScale = (1f + profile.borderClarity * DerivationConstants.CLARITY_GAIN).coerceToFloat32(),
+            (warmth * DerivationConstants.MAX_BRAND_HUE_SHIFT_DEGREES).coerceToFloat32(),
+        accentChromaScale = calculateAccentChroma(chroma, contrast).coerceToFloat32(),
+        neutralChromaScale = (1f + chroma * DerivationConstants.NEUTRAL_CHROMA).coerceToFloat32(),
+        lightnessDeltaScale = calculateLightnessDelta(contrast, chroma).coerceToFloat32(),
+        borderStrengthScale = (1f + contrast * DerivationConstants.BORDER_CONTRAST).coerceToFloat32(),
+        statusChromaScale = (1f + statusClarity * DerivationConstants.CLARITY_GAIN).coerceToFloat32(),
+        clarityBorderScale = (1f + borderClarity * DerivationConstants.CLARITY_GAIN).coerceToFloat32(),
         spacingScale =
             lerp(
                 DerivationConstants.SPACING_AIRY,
@@ -102,35 +121,35 @@ internal fun calculateDerivationWeights(profile: ThemeProfile): DerivationWeight
             ).coerceToFloat32(),
         depthScale =
             calculateDepthScale(
-                profile.contrast,
-                profile.depthEmphasis,
-                profile.playfulness,
+                contrast,
+                depthEmphasis,
+                playfulness,
             ).coerceToFloat32(),
         controlScale =
             (
-                1f + sqrt(profile.inputHeaviness.coerceAtLeast(0f)) * DerivationConstants.CONTROL_INPUT -
-                    profile.density * DerivationConstants.CONTROL_DENSITY
+                1f + sqrt(inputHeaviness.coerceAtLeast(0f)) * DerivationConstants.CONTROL_INPUT -
+                    density * DerivationConstants.CONTROL_DENSITY
                 ).coerceToFloat32(),
-        avatarScale = (1f + profile.avatarBias * DerivationConstants.AVATAR_BIAS).coerceToFloat32(),
-        iconDotScale = (1f - profile.density * DerivationConstants.ICON_DENSITY).coerceToFloat32(),
+        avatarScale = (1f + avatarBias * DerivationConstants.AVATAR_BIAS).coerceToFloat32(),
+        iconDotScale = (1f - density * DerivationConstants.ICON_DENSITY).coerceToFloat32(),
         structureDisplayScale =
-            (1f + profile.typographyExpressiveness * DerivationConstants.DISPLAY_SCALE).coerceToFloat32(),
+            (1f + typographyExpressiveness * DerivationConstants.DISPLAY_SCALE).coerceToFloat32(),
         typeRatioScale =
-            (1f + profile.typographyExpressiveness * DerivationConstants.RATIO_SCALE).coerceToFloat32(),
+            (1f + typographyExpressiveness * DerivationConstants.RATIO_SCALE).coerceToFloat32(),
         contentBodyScale =
-            (1f - profile.density * DerivationConstants.BODY_DENSITY).coerceToFloat32(),
+            (1f - density * DerivationConstants.BODY_DENSITY).coerceToFloat32(),
         structureTrackingScale =
-            (1f - profile.typographyExpressiveness * DerivationConstants.TRACKING_SCALE).coerceToFloat32(),
-        structureWeightBias = calculateWeightBias(profile.typographyExpressiveness01),
+            (1f - typographyExpressiveness * DerivationConstants.TRACKING_SCALE).coerceToFloat32(),
+        structureWeightBias = calculateWeightBias(typographyExpressiveness01),
         durationScale =
             lerp(
                 DerivationConstants.DURATION_QUIET,
                 DerivationConstants.DURATION_LIVELY,
                 smoothstep(motionT),
             ).coerceToFloat32(),
-        emphasisBoost = calculateEmphasisBoost(profile.motionEnergy, profile.playfulness).coerceToFloat32(),
-        ctaEmphasis = profile.ctaEmphasis.coerceToFloat32(),
-        focusEmphasis = profile.focusEmphasis.coerceToFloat32(),
+        emphasisBoost = calculateEmphasisBoost(motionEnergy, playfulness).coerceToFloat32(),
+        ctaEmphasis = ctaEmphasisAxis.coerceToFloat32(),
+        focusEmphasis = focusEmphasisAxis.coerceToFloat32(),
     )
 }
 
@@ -159,6 +178,42 @@ private fun calculateEmphasisBoost(motionEnergy: Float, playfulness: Float): Flo
     val cross = motionEnergy * playfulness * DerivationConstants.EMPHASIS_CROSS
     return (linear + cross).coerceIn(AXIS_MIN, AXIS_MAX)
 }
+
+/** Centered axis for [DensityFeel]: `Compact` is `1`, `Spacious` is `-1`, `Balanced` is `0`. */
+internal val DensityFeel.axis: Float
+    get() =
+        when (this) {
+            DensityFeel.Compact -> 1f
+            DensityFeel.Balanced -> 0f
+            DensityFeel.Spacious -> -1f
+        }
+
+/** Centered axis for [RadiusFeel]: `Sharp` is `-1`, `Balanced` is `0`, `Rounded` is `1`. */
+internal val RadiusFeel.axis: Float
+    get() =
+        when (this) {
+            RadiusFeel.Sharp -> -1f
+            RadiusFeel.Balanced -> 0f
+            RadiusFeel.Rounded -> 1f
+        }
+
+/** Centered axis for [TypographyFeel]: `Restrained` is `-1`, `Balanced` is `0`, `Editorial` is `1`. */
+internal val TypographyFeel.axis: Float
+    get() =
+        when (this) {
+            TypographyFeel.Restrained -> -1f
+            TypographyFeel.Balanced -> 0f
+            TypographyFeel.Editorial -> 1f
+        }
+
+/** Centered axis for [MotionFeel]: `Calm` is `-1`, `Snappy` is `0`, `Spring` is `1`. */
+internal val MotionFeel.axis: Float
+    get() =
+        when (this) {
+            MotionFeel.Calm -> -1f
+            MotionFeel.Snappy -> 0f
+            MotionFeel.Spring -> 1f
+        }
 
 private fun calculateWeightBias(exprT: Float): Int = when {
     exprT < DerivationConstants.WEIGHT_THRESHOLD_LOW -> 0

@@ -9,8 +9,7 @@ import kotlinx.serialization.Serializable
  * @property provenance Origin tag indicating document provenance.
  * @property source Git provenance tracking commit metadata.
  * @property identity Brand identity axis choices and constraints.
- * @property mood Preset archetypes and feel knob definitions.
- * @property domain Product domains and interaction pattern influences.
+ * @property design Discrete design feels and their choices.
  * @property control Fine-grained override and governance controls.
  */
 @Serializable
@@ -19,8 +18,7 @@ public data class IntentDocument(
     public val provenance: String,
     public val source: SourceCommit,
     public val identity: IdentityDoc,
-    public val mood: MoodDoc,
-    public val domain: DomainDoc,
+    public val design: DesignDoc,
     public val control: ControlDoc,
 )
 
@@ -38,12 +36,14 @@ public data class SourceCommit(
  * Brand identity documentation model.
  *
  * @property presence Supported brand presence tiers.
+ * @property neutralTone Supported neutral temperature families.
  * @property supportingColors Supporting color count constraint.
  * @property fields Intake fields declared on the identity axis.
  */
 @Serializable
 public data class IdentityDoc(
     public val presence: List<ChoiceDoc>,
+    public val neutralTone: List<ChoiceDoc>,
     public val supportingColors: SupportingColorsDoc,
     public val fields: List<FieldDoc>,
 )
@@ -113,53 +113,23 @@ public data class FieldDoc(
 )
 
 /**
- * Mood axis archetypes and feel knobs.
+ * Design axis discrete feels and their choices.
  *
- * @property presets Archetypal mood profiles.
- * @property knobs Sparse per-axis feel knobs.
+ * @property fields Declared design feel fields.
+ * @property density Spatial density feel choices.
+ * @property radius Corner radius feel choices.
+ * @property typography Typography expressiveness feel choices.
+ * @property motion Motion feel choices.
+ * @property tactile Tactile feedback feel choices.
  */
 @Serializable
-public data class MoodDoc(
-    public val presets: List<ChoiceDoc>,
-    public val knobs: List<KnobDoc>,
-)
-
-/**
- * Single feel knob definition with polar labels and bounds.
- *
- * @property id Knob identifier matching the Kotlin property name.
- * @property label Human-readable Title Case display label.
- * @property summary First-sentence KDoc documentation summary.
- * @property negativeLabel Negative pole label parsed from KDoc toward clause.
- * @property positiveLabel Positive pole label parsed from KDoc toward clause.
- * @property min Minimum allowed knob value (-1.0).
- * @property max Maximum allowed knob value (1.0).
- * @property since Basis version where this knob was introduced.
- * @property deprecated Deprecation notice or version when deprecated, if any.
- */
-@Serializable
-public data class KnobDoc(
-    public val id: String,
-    public val label: String,
-    public val summary: String,
-    public val negativeLabel: String,
-    public val positiveLabel: String,
-    public val min: Double,
-    public val max: Double,
-    public val since: String = "",
-    public val deprecated: String = "",
-)
-
-/**
- * Product domain and interaction pattern influences.
- *
- * @property domains Recognizable product industry contexts.
- * @property interactions Recognizable UI interaction workflows.
- */
-@Serializable
-public data class DomainDoc(
-    public val domains: List<ChoiceDoc>,
-    public val interactions: List<ChoiceDoc>,
+public data class DesignDoc(
+    public val fields: List<FieldDoc>,
+    public val density: List<ChoiceDoc>,
+    public val radius: List<ChoiceDoc>,
+    public val typography: List<ChoiceDoc>,
+    public val motion: List<ChoiceDoc>,
+    public val tactile: List<ChoiceDoc>,
 )
 
 /**

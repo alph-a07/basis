@@ -33,30 +33,34 @@ export interface ComponentRuleInput {
 export interface BasisIntentState {
   identity?: {
     brandColor?: ColorSpecInput;
-    supportingColors?: ColorSpecInput[];
+    supportingColors?: {
+      secondary?: ColorSpecInput;
+      tertiary?: ColorSpecInput;
+      quaternary?: ColorSpecInput;
+    };
     presence?: string;
     typography?: {
       candidates?: FontFamilyRefInput[];
       structure?: FontFamilyRefInput;
       content?: FontFamilyRefInput;
       metadata?: FontFamilyRefInput;
+      tabularMetadata?: boolean;
     };
+    neutralTone?: string;
     deriveColors?: boolean;
   };
-  mood?: {
-    preset?: string;
-    knobs?: Record<string, number>;
-  };
-  domain?: {
-    domains?: string[];
-    interactions?: string[];
+  design?: {
+    density?: string;
+    radius?: string;
+    typography?: string;
+    motion?: string;
+    tactile?: string;
   };
   control?: {
     mode?: {
       targets?: string[];
     };
     fonts?: {
-      levelFamilies?: Record<string, FontFamilyRefInput>;
       weightClamps?: Record<string, { min?: number; max?: number }>;
       features?: Record<string, { features: string[] }>;
     };
@@ -67,7 +71,7 @@ export interface BasisIntentState {
       size?: { min?: number; max?: number };
       radius?: { min?: number; max?: number };
       motion?: { preferReducedMotion?: boolean; maxDurationBias?: number };
-      typography?: { minReadableSize?: number; scaleFloor?: number };
+      typography?: { minReadableSize?: number };
     };
     tokens?: {
       paths?: Record<string, any>;

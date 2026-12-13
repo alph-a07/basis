@@ -28,24 +28,18 @@ const sampleIntent: BasisIntentState = {
     },
     presence: 'Strong',
     deriveColors: false,
-    supportingColors: [
-      {
+    supportingColors: {
+      secondary: {
         type: 'io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex',
         value: '#388E3C',
       },
-    ],
-  },
-  mood: {
-    preset: 'Bold',
-    knobs: {
-      warmth: 0.5,
-      chroma: -0.2,
-      density: 0.8,
     },
+    neutralTone: 'Warm',
   },
-  domain: {
-    domains: ['Finance', 'Health'],
-    interactions: ['DataNavigation', 'FormsEntry'],
+  design: {
+    density: 'Compact',
+    radius: 'Rounded',
+    typography: 'Editorial',
   },
   control: {
     mode: {
@@ -62,53 +56,53 @@ console.log('   ✅ Intent serialization round-trips identically.\n');
 // 2. JSON Pointer Path Helpers
 console.log('2. Testing JSON pointer immutable mutations (set/unset/get)...');
 let testObj: any = {};
-testObj = setByPointer(testObj, '/mood/knobs/warmth', 0.75);
-assert.strictEqual(getByPointer(testObj, '/mood/knobs/warmth'), 0.75);
+testObj = setByPointer(testObj, '/design/density', 'Compact');
+assert.strictEqual(getByPointer(testObj, '/design/density'), 'Compact');
 
 testObj = setByPointer(testObj, '/identity/brandColor/value', '#1976D2');
 assert.strictEqual(getByPointer(testObj, '/identity/brandColor/value'), '#1976D2');
 
-testObj = unsetByPointer(testObj, '/mood/knobs/warmth');
-assert.strictEqual(getByPointer(testObj, '/mood/knobs/warmth'), undefined);
-assert.strictEqual(testObj.mood.knobs.warmth, undefined);
+testObj = unsetByPointer(testObj, '/design/density');
+assert.strictEqual(getByPointer(testObj, '/design/density'), undefined);
+assert.strictEqual(testObj.design.density, undefined);
 
 // Array pointer mutation
-testObj = setByPointer(testObj, '/identity/supportingColors/0/value', '#F57C00');
-assert.strictEqual(testObj.identity.supportingColors[0].value, '#F57C00');
-testObj = unsetByPointer(testObj, '/identity/supportingColors/0');
-assert.strictEqual(testObj.identity.supportingColors.length, 0);
+testObj = setByPointer(testObj, '/identity/supportingColors/secondary/value', '#F57C00');
+assert.strictEqual(testObj.identity.supportingColors.secondary.value, '#F57C00');
+testObj = unsetByPointer(testObj, '/identity/supportingColors/secondary');
+assert.strictEqual(Object.keys(testObj.identity.supportingColors).length, 0);
 console.log('   ✅ JSON pointer get, set, unset correctly manipulate immutable tree.\n');
 
 // 3. Undo / Redo & 50 Snapshot Cap in Store
 console.log('3. Testing StudioIntentStore history, undo, redo, and reset...');
-const store = new StudioIntentStore({ mood: { preset: 'Neutral' } });
+const store = new StudioIntentStore({ design: { density: 'Balanced' } });
 assert.strictEqual(store.canUndo(), false);
 assert.strictEqual(store.canRedo(), false);
 
-store.set('/mood/knobs/warmth', 0.2, true);
+store.set('/design/density', 'Compact', true);
 assert.strictEqual(store.canUndo(), true);
 assert.strictEqual(store.canRedo(), false);
 
-store.set('/mood/knobs/warmth', 0.5, true);
-assert.strictEqual(store.getState().intent.mood?.knobs?.warmth, 0.5);
+store.set('/design/density', 'Spacious', true);
+assert.strictEqual(store.getState().intent.design?.density, 'Spacious');
 
 store.undo();
-assert.strictEqual(store.getState().intent.mood?.knobs?.warmth, 0.2);
+assert.strictEqual(store.getState().intent.design?.density, 'Compact');
 assert.strictEqual(store.canRedo(), true);
 
 store.redo();
-assert.strictEqual(store.getState().intent.mood?.knobs?.warmth, 0.5);
+assert.strictEqual(store.getState().intent.design?.density, 'Spacious');
 
 // Reset as single undoable entry
 store.reset();
 assert.deepStrictEqual(store.getState().intent, {});
 assert.strictEqual(store.canUndo(), true);
 store.undo();
-assert.strictEqual(store.getState().intent.mood?.knobs?.warmth, 0.5);
+assert.strictEqual(store.getState().intent.design?.density, 'Spacious');
 
 // Test 50 snapshots cap
 for (let i = 0; i < 60; i++) {
-  store.set('/mood/knobs/warmth', i * 0.01, true);
+  store.set('/design/density', i % 2 === 0 ? 'Compact' : 'Spacious', true);
 }
 assert(store.getState().history.length <= 50, 'History must be capped at 50 snapshots');
 store.destroy();

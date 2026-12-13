@@ -43,11 +43,9 @@ async function main() {
       presence: 'Strong',
       deriveColors: false,
     },
-    mood: {
-      preset: 'Bold',
-      knobs: {
-        warmth: 0.5,
-      },
+    design: {
+      density: 'Compact',
+      radius: 'Rounded',
     },
   });
 
@@ -57,8 +55,8 @@ async function main() {
   const stateAfterEdit = store.getState().intent;
   assert.strictEqual(stateAfterEdit.identity?.presence, 'Strong');
   assert.strictEqual(stateAfterEdit.identity?.deriveColors, false);
-  assert.strictEqual(stateAfterEdit.mood?.preset, 'Bold');
-  assert.strictEqual(stateAfterEdit.mood?.knobs?.warmth, 0.5);
+  assert.strictEqual(stateAfterEdit.design?.density, 'Compact');
+  assert.strictEqual(stateAfterEdit.design?.radius, 'Rounded');
   console.log('   ✅ JSON text edit dispatches and updates store state correctly.');
 
   // 4. Invalid JSON text editing -> store remains untouched
@@ -84,7 +82,7 @@ async function main() {
   // 5. Undo restores state before JSON edit
   store.undo();
   assert.strictEqual(
-    store.getState().intent.mood?.preset,
+    store.getState().intent.design?.density,
     undefined,
     'Undo restores state before JSON edit'
   );

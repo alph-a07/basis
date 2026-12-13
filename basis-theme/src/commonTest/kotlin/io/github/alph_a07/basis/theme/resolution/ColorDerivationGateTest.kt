@@ -1,14 +1,10 @@
 package io.github.alph_a07.basis.theme.resolution
 
 import io.github.alph_a07.basis.theme.intent.BasisIntent
-import io.github.alph_a07.basis.theme.intent.DomainIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
-import io.github.alph_a07.basis.theme.intent.ProductDomain
-import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
 
 class ColorDerivationGateTest {
 
@@ -53,23 +49,7 @@ class ColorDerivationGateTest {
     }
 
     @Test
-    fun deriveColorsTrueWithFinanceDomainYieldsNearFinanceHue() {
-        val intent =
-            BasisIntent(
-                domain = DomainIntent(domains = setOf(ProductDomain.Finance)),
-                identity = IdentityIntent(deriveColors = true),
-            )
-        val resolved = resolve(intent)
-        val light = resolved.light
-        assertNotNull(light)
-
-        // Neutral hue should be within ±25° of 210°
-        val diff = abs(light.color.surface.default.h - 210f)
-        assertTrue(diff <= 25f, "Expected surface hue near 210f, got ${light.color.surface.default.h}")
-    }
-
-    @Test
-    fun deriveColorsTrueWithNoDomainPreservesFallbackHue() {
+    fun deriveColorsTruePreservesFallbackHue() {
         val intent = BasisIntent(identity = IdentityIntent(deriveColors = true))
         val resolved = resolve(intent)
         val light = resolved.light

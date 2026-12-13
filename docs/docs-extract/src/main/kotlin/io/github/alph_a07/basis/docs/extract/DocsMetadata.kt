@@ -46,17 +46,6 @@ public data class EnumMetadata(
     val entries: List<EntryMetadata>,
 )
 
-/** One mood knob of the KSP docs metadata. */
-@Serializable
-public data class KnobMetadata(
-    val id: String,
-    val summary: String,
-    val negativeLabel: String,
-    val positiveLabel: String,
-    val since: String = "",
-    val deprecated: String = "",
-)
-
 /** One patch field on `ComponentStylePatch`. */
 @Serializable
 public data class PatchFieldMetadata(
@@ -110,7 +99,6 @@ public data class TokenPathMetadata(
 public data class DocsMetadata(
     val classes: List<ClassMetadata>,
     val enums: List<EnumMetadata>,
-    val knobs: List<KnobMetadata>,
     val patches: PatchMetadata,
     val tokenPaths: List<TokenPathMetadata>,
 ) {

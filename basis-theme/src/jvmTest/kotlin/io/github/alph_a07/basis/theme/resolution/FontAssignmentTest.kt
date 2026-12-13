@@ -2,21 +2,20 @@ package io.github.alph_a07.basis.theme.resolution
 
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.ControlIntent
-import io.github.alph_a07.basis.theme.intent.DomainIntent
+import io.github.alph_a07.basis.theme.intent.DensityFeel
+import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
-import io.github.alph_a07.basis.theme.intent.InteractionPattern
-import io.github.alph_a07.basis.theme.intent.MoodIntent
-import io.github.alph_a07.basis.theme.intent.MoodKnobs
-import io.github.alph_a07.basis.theme.intent.MoodPreset
-import io.github.alph_a07.basis.theme.intent.ProductDomain
+import io.github.alph_a07.basis.theme.intent.RadiusFeel
+import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.TypographyIdentity
-import io.github.alph_a07.basis.theme.intent.controls.FontControl
+import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
+import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
+import io.github.alph_a07.basis.theme.intent.controls.overrides.TypeRolePatch
 import io.github.alph_a07.basis.theme.resolution.constants.DefaultFontBias
 import io.github.alph_a07.basis.theme.resolution.fonts.FontCatalogReader
 import io.github.alph_a07.basis.theme.resolution.fonts.GoogleFontCatalog
 import io.github.alph_a07.basis.theme.resolution.fonts.GoogleFontsCategory
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
-import io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath
 import io.github.alph_a07.basis.theme.tokens.typography.CustomFontKey
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
@@ -204,10 +203,10 @@ class FontAssignmentTest {
         val expressivePair =
             resolve(
                 BasisIntent(
-                    mood =
-                        MoodIntent(
-                            preset = MoodPreset.Bold,
-                            knobs = MoodKnobs(typographyExpressiveness = 0.8f),
+                    design =
+                        DesignIntent(
+                            typography = TypographyFeel.Editorial,
+                            radius = RadiusFeel.Rounded,
                         ),
                 ),
             )
@@ -235,7 +234,7 @@ class FontAssignmentTest {
         val roundPair =
             resolve(
                 BasisIntent(
-                    mood = MoodIntent(knobs = MoodKnobs(roundness = 0.9f)),
+                    design = DesignIntent(radius = RadiusFeel.Rounded),
                 ),
             )
         val roundAssignments = roundPair.report.fontAssignments
@@ -249,7 +248,7 @@ class FontAssignmentTest {
         val sharpPair =
             resolve(
                 BasisIntent(
-                    mood = MoodIntent(knobs = MoodKnobs(roundness = -0.9f)),
+                    design = DesignIntent(radius = RadiusFeel.Sharp),
                 ),
             )
         val sharpAssignments = sharpPair.report.fontAssignments
@@ -265,7 +264,11 @@ class FontAssignmentTest {
     fun dynamicDerivationIsIdempotentAndReliable() {
         val intent =
             BasisIntent(
-                mood = MoodIntent(preset = MoodPreset.Playful, knobs = MoodKnobs(warmth = 0.4f, roundness = 0.8f)),
+                design =
+                    DesignIntent(
+                        radius = RadiusFeel.Rounded,
+                        typography = TypographyFeel.Editorial,
+                    ),
             )
         val run1 = resolve(intent).report.fontAssignments
         val run2 = resolve(intent).report.fontAssignments
@@ -310,21 +313,18 @@ class FontAssignmentTest {
     }
 
     @Test
-    fun anyCatalogFamilyCanBePinnedViaControl() {
+    fun anyCatalogFamilyCanBePinnedViaTypographyPatch() {
         val pacifico = FontFamilyRef.Catalog(GoogleFontId("pacifico"))
-        val controls =
-            FontControl(
-                levelFamilies = mapOf(TypographyTokenPath.StructureLevel1 to pacifico),
+        val tokens =
+            TokenOverrides.fromPaths(
+                "typography.structure.level1" to OverrideValue.TypographyPatch(TypeRolePatch(family = pacifico)),
             )
-        val pair = resolve(BasisIntent(control = ControlIntent(fonts = controls)))
+        val pair = resolve(BasisIntent(control = ControlIntent(tokens = tokens)))
 
         val light = pair.light
         assertNotNull(light)
         assertEquals(pacifico, light.typography.structure.level1.family)
         assertEquals(DefaultFontBias.TEXT, light.typography.structure.level2.family)
-
-        val lockEntry = pair.report.entries.first { it.path == "typography.structure.level1" }
-        assertEquals(ReportStatus.Honored, lockEntry.status)
     }
 
     @Test
@@ -343,54 +343,54 @@ class FontAssignmentTest {
     }
 
     @Test
-    fun dynamicDerivationRespondsToProductDomainPriors() {
-        val financePair =
+    fun dynamicDerivationRespondsToRestrainedTypography() {
+        val restrainedPair =
             resolve(
                 BasisIntent(
-                    domain = DomainIntent(domains = setOf(ProductDomain.Finance)),
+                    design = DesignIntent(typography = TypographyFeel.Restrained),
                 ),
             )
-        val financeAssignments = financePair.report.fontAssignments
-        val structureRef = financeAssignments.structure as FontFamilyRef.Catalog
+        val restrainedAssignments = restrainedPair.report.fontAssignments
+        val structureRef = restrainedAssignments.structure as FontFamilyRef.Catalog
         val structureEntry = GoogleFontCatalog.find(structureRef.id)
         assertNotNull(structureEntry)
         assertTrue(structureEntry.expressiveness <= 0.60f)
 
-        val contentRef = financeAssignments.content as FontFamilyRef.Catalog
+        val contentRef = restrainedAssignments.content as FontFamilyRef.Catalog
         val contentEntry = GoogleFontCatalog.find(contentRef.id)
         assertNotNull(contentEntry)
-        assertTrue(contentEntry.textAffinity >= 0.85f)
+        assertTrue(contentEntry.textAffinity >= 0.70f)
         assertTrue(!contentEntry.mono)
 
-        val dataPair =
+        val compactPair =
             resolve(
                 BasisIntent(
-                    domain = DomainIntent(interactions = setOf(InteractionPattern.DataNavigation)),
+                    design = DesignIntent(density = DensityFeel.Compact),
                 ),
             )
-        val dataAssignments = dataPair.report.fontAssignments
-        val metaRef = dataAssignments.metadata as FontFamilyRef.Catalog
+        val compactAssignments = compactPair.report.fontAssignments
+        val metaRef = compactAssignments.metadata as FontFamilyRef.Catalog
         val metaEntry = GoogleFontCatalog.find(metaRef.id)
         assertNotNull(metaEntry)
-        assertTrue(metaEntry.metaAffinity >= 0.75f)
+        assertTrue(metaEntry.metaAffinity >= 0.65f)
     }
 
     @Test
     fun dynamicDerivationRespondsToArchetypePresets() {
-        val minimalPair = resolve(BasisIntent(mood = MoodIntent(preset = MoodPreset.Minimal)))
+        val minimalPair = resolve(BasisIntent(design = DesignIntent(typography = TypographyFeel.Restrained)))
         val minimalAssignments = minimalPair.report.fontAssignments
         val minimalStructure = GoogleFontCatalog.find((minimalAssignments.structure as FontFamilyRef.Catalog).id)
         assertNotNull(minimalStructure)
         assertTrue(minimalStructure.expressiveness <= 0.50f)
 
-        val expressivePair = resolve(BasisIntent(mood = MoodIntent(preset = MoodPreset.Expressive)))
+        val expressivePair = resolve(BasisIntent(design = DesignIntent(typography = TypographyFeel.Editorial)))
         val expressiveAssignments = expressivePair.report.fontAssignments
         val expressiveStructure = GoogleFontCatalog.find((expressiveAssignments.structure as FontFamilyRef.Catalog).id)
         assertNotNull(expressiveStructure)
         assertTrue(expressiveStructure.displayAffinity >= 0.70f)
         assertTrue(expressiveStructure.expressiveness >= 0.40f)
 
-        val playfulPair = resolve(BasisIntent(mood = MoodIntent(preset = MoodPreset.Playful)))
+        val playfulPair = resolve(BasisIntent(design = DesignIntent(radius = RadiusFeel.Rounded)))
         val playfulAssignments = playfulPair.report.fontAssignments
         val playfulStructure = GoogleFontCatalog.find((playfulAssignments.structure as FontFamilyRef.Catalog).id)
         assertNotNull(playfulStructure)
@@ -403,7 +403,7 @@ class FontAssignmentTest {
         val intent =
             BasisIntent(
                 identity = IdentityIntent(typography = TypographyIdentity(structure = playfair)),
-                mood = MoodIntent(knobs = MoodKnobs(roundness = 0.9f)),
+                design = DesignIntent(radius = RadiusFeel.Rounded),
             )
         val pair = resolve(intent)
         val assignments = pair.report.fontAssignments
@@ -430,7 +430,7 @@ class FontAssignmentTest {
         val intent =
             BasisIntent(
                 identity = IdentityIntent(typography = TypographyIdentity(candidates = listOf(inter, playfair))),
-                mood = MoodIntent(preset = MoodPreset.Bold, knobs = MoodKnobs(typographyExpressiveness = 0.8f)),
+                design = DesignIntent(typography = TypographyFeel.Editorial, radius = RadiusFeel.Rounded),
             )
         val pair = resolve(intent)
         val assignments = pair.report.fontAssignments
@@ -453,13 +453,10 @@ class FontAssignmentTest {
         val maxRoundedPair =
             resolve(
                 BasisIntent(
-                    mood =
-                        MoodIntent(
-                            knobs =
-                                MoodKnobs(
-                                    roundness = 1.0f,
-                                    typographyExpressiveness = 1.0f,
-                                ),
+                    design =
+                        DesignIntent(
+                            radius = RadiusFeel.Rounded,
+                            typography = TypographyFeel.Editorial,
                         ),
                 ),
             )
@@ -473,13 +470,10 @@ class FontAssignmentTest {
         val maxSharpPair =
             resolve(
                 BasisIntent(
-                    mood =
-                        MoodIntent(
-                            knobs =
-                                MoodKnobs(
-                                    roundness = -1.0f,
-                                    typographyExpressiveness = -1.0f,
-                                ),
+                    design =
+                        DesignIntent(
+                            radius = RadiusFeel.Sharp,
+                            typography = TypographyFeel.Restrained,
                         ),
                 ),
             )
@@ -493,14 +487,14 @@ class FontAssignmentTest {
     }
 
     @Test
-    fun dynamicDerivationPriorsMultiSelectDomainBlend() {
+    fun dynamicDerivationWithBrandAndRestrainedDesign() {
         val blendedIntent =
             BasisIntent(
-                domain =
-                    DomainIntent(
-                        domains = setOf(ProductDomain.Finance, ProductDomain.Health),
-                        interactions = setOf(InteractionPattern.FormsEntry),
+                identity =
+                    IdentityIntent(
+                        brandColor = io.github.alph_a07.basis.theme.core.color.ColorSpec.Hex("#003366"),
                     ),
+                design = DesignIntent(typography = TypographyFeel.Restrained),
             )
         val pair = resolve(blendedIntent)
         val assignments = pair.report.fontAssignments
@@ -513,7 +507,7 @@ class FontAssignmentTest {
         val contentRef = assignments.content as FontFamilyRef.Catalog
         val contentEntry = GoogleFontCatalog.find(contentRef.id)
         assertNotNull(contentEntry)
-        assertTrue(contentEntry.textAffinity >= 0.85f)
+        assertTrue(contentEntry.textAffinity >= 0.70f)
     }
 
     @Test
@@ -560,51 +554,41 @@ class FontAssignmentTest {
         assertEquals("inter", (defaultAssignments.content as FontFamilyRef.Catalog).id.value)
         assertEquals("inter", (defaultAssignments.metadata as FontFamilyRef.Catalog).id.value)
 
-        // Expressive / playful archetype
+        // Expressive / playful design feels
         val expressivePair =
             resolve(
                 BasisIntent(
-                    mood =
-                        MoodIntent(
-                            knobs =
-                                MoodKnobs(
-                                    roundness = 1.0f,
-                                    typographyExpressiveness = 1.0f,
-                                ),
+                    design =
+                        DesignIntent(
+                            radius = RadiusFeel.Rounded,
+                            typography = TypographyFeel.Editorial,
                         ),
                 ),
             )
         val exprAssignments = expressivePair.report.fontAssignments
         assertEquals("doto", (exprAssignments.structure as FontFamilyRef.Catalog).id.value)
 
-        // Telemetry / dense data archetype prefers monospace for metadata
-        val devPair =
+        // Compact density derives a metadata family from the catalog
+        val compactPair =
             resolve(
                 BasisIntent(
-                    domain =
-                        DomainIntent(
-                            domains = setOf(ProductDomain.Productivity),
-                            interactions = setOf(InteractionPattern.DataNavigation),
-                        ),
+                    design = DesignIntent(density = DensityFeel.Compact),
                 ),
             )
-        val devAssignments = devPair.report.fontAssignments
-        val metaEntry = GoogleFontCatalog.find((devAssignments.metadata as FontFamilyRef.Catalog).id)
+        val compactAssignments = compactPair.report.fontAssignments
+        val metaEntry = GoogleFontCatalog.find((compactAssignments.metadata as FontFamilyRef.Catalog).id)
         assertNotNull(metaEntry)
-        assertTrue(metaEntry.mono, "High density developer archetype should select monospace metadata ladder")
+        assertTrue(metaEntry.metaAffinity >= 0.65f, "Compact density should derive a strong metadata family")
     }
 
     @Test
     fun opticalCompensationAndScaleFloorsAreEnforced() {
         val intent =
             BasisIntent(
-                mood =
-                    MoodIntent(
-                        knobs =
-                            MoodKnobs(
-                                roundness = 1.0f,
-                                typographyExpressiveness = 1.0f,
-                            ),
+                design =
+                    DesignIntent(
+                        radius = RadiusFeel.Rounded,
+                        typography = TypographyFeel.Editorial,
                     ),
             )
         val pair = resolve(intent)
@@ -672,7 +656,11 @@ class FontAssignmentTest {
     fun contentLadderDerivationExcludesSubFloorOpticalDensityFonts() {
         val intent =
             BasisIntent(
-                mood = MoodIntent(knobs = MoodKnobs(roundness = 0.5f, typographyExpressiveness = 0.5f)),
+                design =
+                    DesignIntent(
+                        radius = RadiusFeel.Rounded,
+                        typography = TypographyFeel.Editorial,
+                    ),
             )
         val pair = resolve(intent)
         val contentCatalogId = (pair.report.fontAssignments.content as FontFamilyRef.Catalog).id

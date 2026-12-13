@@ -57,7 +57,7 @@ try {
   assert.match(tokensPage, /"path":"color\.surface\.default"/);
 
   const intentPage = fs.readFileSync(path.join(tmpDir, 'intent.mdx'), 'utf-8');
-  assert.match(intentPage, /## mood presets/);
+  assert.match(intentPage, /## design density/);
   assert.match(intentPage, /"name":"brandColor"/);
 
   const patchPage = fs.readFileSync(path.join(tmpDir, 'patch-vocabulary.mdx'), 'utf-8');

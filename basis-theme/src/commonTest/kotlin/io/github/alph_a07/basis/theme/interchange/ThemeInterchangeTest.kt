@@ -77,7 +77,7 @@ class ThemeInterchangeTest {
         val customViolations =
             listOf(
                 ThemeViolation(path = "identity.brandColor", message = "Invalid color format."),
-                ThemeViolation(path = "mood.knobs.warmth", message = "Value out of range [-1, 1]."),
+                ThemeViolation(path = "design.density", message = "Value out of range."),
             )
         val customJson = ThemeInterchange.encodeViolations(customViolations)
         val customDecoded = ThemeInterchange.decodeViolations(customJson)

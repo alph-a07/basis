@@ -22,11 +22,9 @@ val intent = BasisIntent(
         presence = BrandPresence.Strong,
         deriveColors = true,
     ),
-    mood = MoodIntent(
-        preset = MoodPreset.Bold,
-        knobs = MoodKnobs(
-            warmth = 0.8f,
-        ),
+    design = DesignIntent(
+        density = DensityFeel.Compact,
+        radius = RadiusFeel.Rounded,
     ),
 )`;
 
@@ -35,8 +33,8 @@ const kotlinState = EditorState.create({
   extensions: [kotlinLanguage],
 });
 
-assert.strictEqual(kotlinState.doc.lines, 14, 'Kotlin doc has 14 lines');
-console.log('   ✅ Kotlin language parser processed 14 lines successfully.');
+assert.strictEqual(kotlinState.doc.lines, 12, 'Kotlin doc has 12 lines');
+console.log('   ✅ Kotlin language parser processed 12 lines successfully.');
 
 // 2. Verify HighlightStyle definition
 console.log('2. Testing HighlightStyle definition tags...');
@@ -78,43 +76,42 @@ const rootResult = jsonCompletionSource(rootContext as any);
 assert.ok(rootResult, 'Must return completion result at root');
 const rootLabels = rootResult.options.map((o) => o.label);
 assert.ok(rootLabels.includes('identity'), 'Must include "identity" at root');
-assert.ok(rootLabels.includes('mood'), 'Must include "mood" at root');
-assert.ok(rootLabels.includes('domain'), 'Must include "domain" at root');
+assert.ok(rootLabels.includes('design'), 'Must include "design" at root');
 assert.ok(rootLabels.includes('control'), 'Must include "control" at root');
 console.log('   ✅ Root-level property completions verified:', rootLabels);
 
-// 3b. Inside mood object
-const moodDoc = '{\n  "mood": {\n    pre\n  }\n}';
-const moodContext = createMockContext(moodDoc, moodDoc.indexOf('pre') + 3, true);
-const moodResult = jsonCompletionSource(moodContext as any);
+// 3b. Inside design object
+const designDoc = '{\n  "design": {\n    den\n  }\n}';
+const designContext = createMockContext(designDoc, designDoc.indexOf('den') + 3, true);
+const designResult = jsonCompletionSource(designContext as any);
 
-assert.ok(moodResult, 'Must return completion result inside mood');
-const moodLabels = moodResult.options.map((o) => o.label);
-assert.ok(moodLabels.includes('preset'), 'Must include "preset" inside mood');
-assert.ok(moodLabels.includes('knobs'), 'Must include "knobs" inside mood');
-console.log('   ✅ Mood property completions verified:', moodLabels);
+assert.ok(designResult, 'Must return completion result inside design');
+const designLabels = designResult.options.map((o) => o.label);
+assert.ok(designLabels.includes('density'), 'Must include "density" inside design');
+assert.ok(designLabels.includes('radius'), 'Must include "radius" inside design');
+console.log('   ✅ Design property completions verified:', designLabels);
 
-// 3c. Inside mood.preset enum value
-const presetDoc = '{\n  "mood": {\n    "preset": "Bo"\n  }\n}';
-const presetContext = createMockContext(presetDoc, presetDoc.indexOf('Bo') + 2, true);
+// 3c. Inside design.density enum value
+const presetDoc = '{\n  "design": {\n    "density": "Com"\n  }\n}';
+const presetContext = createMockContext(presetDoc, presetDoc.indexOf('Com') + 3, true);
 const presetResult = jsonCompletionSource(presetContext as any);
 
 assert.ok(presetResult, 'Must return completion result for preset enum');
 const presetLabels = presetResult.options.map((o) => o.label);
-assert.ok(presetLabels.includes('Bold'), 'Must include "Bold" for preset enum');
-assert.ok(presetLabels.includes('Calm'), 'Must include "Calm" for preset enum');
-assert.ok(presetLabels.includes('Neutral'), 'Must include "Neutral" for preset enum');
-console.log('   ✅ Preset enum value completions verified:', presetLabels);
+assert.ok(presetLabels.includes('Compact'), 'Must include "Compact" for density enum');
+assert.ok(presetLabels.includes('Balanced'), 'Must include "Balanced" for density enum');
+assert.ok(presetLabels.includes('Spacious'), 'Must include "Spacious" for density enum');
+console.log('   ✅ Density enum value completions verified:', presetLabels);
 
-// 3d. Inside domain.domains array
-const domainDoc = '{\n  "domain": {\n    "domains": [\n      "Fin"\n    ]\n  }\n}';
-const domainContext = createMockContext(domainDoc, domainDoc.indexOf('Fin') + 3, true);
-const domainResult = jsonCompletionSource(domainContext as any);
+// 3d. Inside identity.neutralTone enum value
+const toneDoc = '{\n  "identity": {\n    "neutralTone": "War"\n  }\n}';
+const toneContext = createMockContext(toneDoc, toneDoc.indexOf('War') + 3, true);
+const toneResult = jsonCompletionSource(toneContext as any);
 
-assert.ok(domainResult, 'Must return completion result for domain items');
-const domainLabels = domainResult.options.map((o) => o.label);
-assert.ok(domainLabels.includes('Finance'), 'Must include "Finance"');
-assert.ok(domainLabels.includes('Health'), 'Must include "Health"');
-console.log('   ✅ Domain array completions verified:', domainLabels);
+assert.ok(toneResult, 'Must return completion result for neutralTone items');
+const toneLabels = toneResult.options.map((o) => o.label);
+assert.ok(toneLabels.includes('Warm'), 'Must include "Warm"');
+assert.ok(toneLabels.includes('Cool'), 'Must include "Cool"');
+console.log('   ✅ NeutralTone enum completions verified:', toneLabels);
 
 console.log('\n🎉 Editor Support tests passed: Syntax highlighting & autocompletion verified!');

@@ -119,7 +119,7 @@ const StudioAppInner: React.FC<StudioAppProps> = ({ initialIntentDoc }) => {
   // 4. UI Themes & Modes
   const [globalTheme, setGlobalTheme] = useState<'light' | 'dark'>('dark');
   const [sceneTheme, setSceneTheme] = useState<'light' | 'dark'>('dark');
-  const [activeCategory, setActiveCategory] = useState<RailCategory>('mood');
+  const [activeCategory, setActiveCategory] = useState<RailCategory>('design');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Sync global theme to html data-theme and localStorage

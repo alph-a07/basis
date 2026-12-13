@@ -33,10 +33,7 @@ internal class ResolutionContext(
     /** Returns the (creating if absent) lock set for [mode]. */
     fun lockedPathsFor(mode: ThemeMode): MutableSet<String> = lockedPathsByMode.getOrPut(mode) { mutableSetOf() }
 
-    /** Unified theme profile combining visual style, structural biases, and behavioral influences. */
-    var profile: ThemeProfile = ThemeProfile.NEUTRAL
-
-    /** Multipliers and weight scaling factors derived from [profile]. */
+    /** Multipliers and weight scaling factors derived from the normalized design feels. */
     var weights: DerivationWeights? = null
 
     /** Resolved typography font families for all ladders. */
