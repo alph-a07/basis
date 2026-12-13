@@ -51,7 +51,7 @@ internal fun contrastPath(
  *
  * Runs immediately after enforcement inside the pipeline. Compilation materializes every
  * declared variant × state combination (plus the general axes) so lookup is exact. Pair
- * contrast enforcement is a separate concern, owned by `ComponentContrastStage`.
+ * contrast enforcement is a separate concern, owned by the second `EnforceStage` pass.
  */
 internal object ComponentStage {
     /**

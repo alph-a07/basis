@@ -4,7 +4,6 @@ import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.intent.BasisEnvironment
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.resolution.base.BaseStage
-import io.github.alph_a07.basis.theme.resolution.component.ComponentContrastStage
 import io.github.alph_a07.basis.theme.resolution.component.ComponentStage
 import io.github.alph_a07.basis.theme.resolution.control.ControlStage
 import io.github.alph_a07.basis.theme.resolution.derive.DeriveStage
@@ -44,9 +43,9 @@ public fun resolve(
         DeriveStage.process(context, mode)
         FontStage.process(context, mode)
         ControlStage.process(context, mode)
-        EnforceStage.process(context, mode)
+        EnforceStage.processTokens(context, mode)
         ComponentStage.process(context, mode)
-        ComponentContrastStage.process(context, mode)
+        EnforceStage.processComponents(context, mode)
     }
 
     val light = context.drafts[ThemeMode.Light]?.toResolvedTheme()
