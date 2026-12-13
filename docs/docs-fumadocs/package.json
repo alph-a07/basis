@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "predev": "node scripts/generate-theme.mjs && node scripts/generate-reference.mjs",
+    "predev": "node scripts/generate-theme.mjs && node scripts/generate-reference.mjs && node scripts/copy-runtime.mjs",
     "build": "next build",
-    "prebuild": "node scripts/generate-theme.mjs && node scripts/generate-reference.mjs",
+    "prebuild": "node scripts/generate-theme.mjs && node scripts/generate-reference.mjs && node scripts/copy-runtime.mjs",
     "generate:reference": "node scripts/generate-reference.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node scripts/generate-reference.test.mjs && node scripts/ssot-lint.test.mjs",
@@ -27,6 +27,8 @@
     "unified": "^11.0.5"
   },
   "dependencies": {
+    "@codemirror/lang-json": "^6.0.2",
+    "codemirror": "^6.0.2",
     "fumadocs-core": "^16.20.4",
     "fumadocs-mdx": "^16.1.2",
     "fumadocs-ui": "^16.20.4",
