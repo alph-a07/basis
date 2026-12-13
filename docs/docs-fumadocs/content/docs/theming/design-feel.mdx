@@ -34,3 +34,19 @@ change.
 
 Adapt your layout tokens to dark backgrounds in
 [Support dark mode](/docs/theming/dark-mode).
+
+## How precedence works
+
+When several inputs could decide the same token, resolution applies one explicit order,
+highest first:
+
+1. **Control** — token overrides, component rules, and constraint floors. A token override
+   always wins over the derived value, and enforcement never moves a pinned token: a
+   dual-pinned pair below its contrast floor is reported as a violation instead of repaired.
+2. **Design feels and identity** — feels scale the derived tokens, and identity anchors
+   (brand color, typography pins) replace derived values where they are specified. An
+   identity typography pin wins over the design-derived font for its ladder.
+3. **Derived defaults** — the base tables, modulated by whichever of the above are present.
+
+Every applied override and enforcement repair appears in the resolution report, so the
+winning axis for any token is auditable.

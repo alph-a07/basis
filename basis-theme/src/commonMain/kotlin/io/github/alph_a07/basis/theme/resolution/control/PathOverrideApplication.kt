@@ -2,12 +2,17 @@ package io.github.alph_a07.basis.theme.resolution.control
 
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.ThemeMode
+import io.github.alph_a07.basis.theme.core.color.ColorSpec
+import io.github.alph_a07.basis.theme.core.color.Oklch
+import io.github.alph_a07.basis.theme.core.color.OklchGradient
 import io.github.alph_a07.basis.theme.core.color.gamutMapped
 import io.github.alph_a07.basis.theme.core.color.toOklchOrNull
+import io.github.alph_a07.basis.theme.core.format.formatDeterministic
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.core.motion.copyWithPatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.DepthSpecPatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.MotionSpecPatch
+import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideMode
 import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TypeRolePatch
 import io.github.alph_a07.basis.theme.intent.isWellFormed
@@ -71,6 +76,7 @@ internal fun applyPathOverrides(
 
     paths.forEach { (path, value) ->
         current = applyPath(current, path, value, ctx)
+        recordAppliedOverride(path, value, ctx)
     }
 
     return current
@@ -353,6 +359,121 @@ private fun applyTypographyPatchPath(
     ctx.lockedPaths += path
     return draft.copy(typography = replaceRolePatch(draft.typography, token, value.value))
 }
+
+/**
+ * Records the precedence diagnostic for one applied override, once per path across modes.
+ *
+ * A Control override outranks the identity/design-derived value it replaces; the entry is the
+ * audit trail for that win. Paths scoped away from every generated mode never lock and stay
+ * silent here (their skipped-mode entry already reports them).
+ */
+private fun recordAppliedOverride(
+    path: String,
+    value: OverrideValue,
+    ctx: OverrideApplicationContext,
+) {
+    if (path !in ctx.lockedPaths) {
+        return
+    }
+
+    val alreadyRecorded =
+        ctx.entries.any { entry ->
+            entry.path == path && entry.stage == ResolutionStage.Control && entry.status == ReportStatus.Honored
+        }
+    if (alreadyRecorded) {
+        return
+    }
+
+    ctx.entries +=
+        ReportEntry(
+            path = path,
+            stage = ResolutionStage.Control,
+            status = ReportStatus.Honored,
+            message = "Control override applied over the derived value.",
+            requested = value.requestedSummary(),
+            enforced = value.appliedSummary(ctx.mode) ?: value.requestedSummary(),
+        )
+}
+
+/** Deterministic summary of the whole authored override, stable across platforms. */
+private fun OverrideValue.requestedSummary(): String = when (this) {
+    is OverrideValue.Color -> "Color(${value.modeSummary { it.specSummary() }})"
+    is OverrideValue.Gradient -> "Gradient(${value.modeSummary { it.gradientSummary() }})"
+    is OverrideValue.Dp -> "Dp(${formatDeterministic(value.value)})"
+    is OverrideValue.Depth -> "Depth(${value.modeSummary { it.depthSummary() }})"
+    is OverrideValue.DepthPatch -> "DepthPatch(${value.depthPatchSummary()})"
+    is OverrideValue.Float -> "Float(${value.modeSummary { formatDeterministic(it) }})"
+    is OverrideValue.Motion -> "Motion(${value.motionSummary()})"
+    is OverrideValue.MotionPatch -> "MotionPatch(${value.motionPatchSummary()})"
+    is OverrideValue.Typography -> "Typography(${value.typeRoleSummary()})"
+    is OverrideValue.TypographyPatch -> "TypographyPatch(${value.typeRolePatchSummary()})"
+}
+
+/** Deterministic summary of the value [OverrideValue] applies for [mode], or null when it applies nowhere. */
+private fun OverrideValue.appliedSummary(mode: ThemeMode): String? = when (this) {
+    is OverrideValue.Color -> value.forMode(mode)?.specSummary()
+    is OverrideValue.Gradient -> value.forMode(mode)?.gradientSummary()
+    is OverrideValue.Dp -> formatDeterministic(value.value)
+    is OverrideValue.Depth -> value.forMode(mode)?.depthSummary()
+    is OverrideValue.DepthPatch -> value.depthPatchSummary()
+    is OverrideValue.Float -> null
+    is OverrideValue.Motion -> value.motionSummary()
+    is OverrideValue.MotionPatch -> value.motionPatchSummary()
+    is OverrideValue.Typography -> value.typeRoleSummary()
+    is OverrideValue.TypographyPatch -> value.typeRolePatchSummary()
+}
+
+private fun <T> OverrideMode<T>.modeSummary(format: (T) -> String): String = when (this) {
+    is OverrideMode.Both -> "Both(${format(value)})"
+    is OverrideMode.LightOnly -> "LightOnly(${format(value)})"
+    is OverrideMode.DarkOnly -> "DarkOnly(${format(value)})"
+    is OverrideMode.Split -> "Split(light=${format(light)}, dark=${format(dark)})"
+}
+
+private fun ColorSpec.specSummary(): String = when (this) {
+    is ColorSpec.Hex -> "Hex($value)"
+    is ColorSpec.Argb -> "Argb($argb)"
+    is ColorSpec.Hsl ->
+        "Hsl(h=${formatDeterministic(h)}, s=${formatDeterministic(s)}, " +
+            "l=${formatDeterministic(l)}, a=${formatDeterministic(a)})"
+    is Oklch -> oklchSummary()
+}
+
+private fun Oklch.oklchSummary(): String =
+    "Oklch(l=${formatDeterministic(l)}, c=${formatDeterministic(c)}, " +
+        "h=${formatDeterministic(h)}, a=${formatDeterministic(a)})"
+
+private fun OklchGradient.gradientSummary(): String =
+    stops.joinToString(prefix = "Gradient(", postfix = ", dir=$direction)") { stop ->
+        "${stop.color.oklchSummary()}@${formatDeterministic(stop.offset)}"
+    }
+
+private fun DepthSpec.depthSummary(): String =
+    "DepthSpec(elevation=${formatDeterministic(elevation.value)}, " +
+        "shadowAlpha=${formatDeterministic(shadowAlpha)}, shadowBlur=${formatDeterministic(shadowBlur.value)}, " +
+        "shadowYOffset=${formatDeterministic(shadowYOffset.value)})"
+
+private fun DepthSpecPatch.depthPatchSummary(): String =
+    "elevation=${elevation?.let { formatDeterministic(it.value) }}, " +
+        "shadowAlpha=${shadowAlpha?.modeSummary { formatDeterministic(it) }}, " +
+        "shadowBlur=${shadowBlur?.let { formatDeterministic(it.value) }}, " +
+        "shadowYOffset=${shadowYOffset?.let { formatDeterministic(it.value) }}"
+
+private fun MotionSpec.motionSummary(): String =
+    "durationMs=${duration.milliseconds}, easing=$easing"
+
+private fun MotionSpecPatch.motionPatchSummary(): String =
+    "durationMs=${duration?.milliseconds}, easing=$easing, delayMs=${delay?.milliseconds}, spring=${spring != null}"
+
+private fun TypeRole.typeRoleSummary(): String =
+    "family=$family, size=${formatDeterministic(size.value)}, weight=${weight.weight}, " +
+        "lineHeight=${formatDeterministic(lineHeight.multiplier)}, " +
+        "letterSpacing=${formatDeterministic(letterSpacing.em)}, color=$color"
+
+private fun TypeRolePatch.typeRolePatchSummary(): String =
+    "family=$family, size=${size?.let { formatDeterministic(it.value) }}, weight=${weight?.weight}, " +
+        "lineHeight=${lineHeight?.let { formatDeterministic(it.multiplier) }}, " +
+        "letterSpacing=${letterSpacing?.let { formatDeterministic(it.em) }}, color=$color"
 
 private fun unknownPath(path: String): ReportEntry = ReportEntry(
     path = path,

@@ -9,8 +9,11 @@ import kotlinx.serialization.Serializable
 /**
  * Public diagnostics emitted alongside a [ResolvedThemePair].
  *
- * Every specified intent field maps to an entry; nothing is silently dropped. Carries the base
- * version the themes were derived from so visual tuning stays deliberate.
+ * Every specified intent field maps to an entry; nothing is silently dropped. Entries also
+ * record the precedence chain (`control` over `design`/`identity` over derived defaults):
+ * applied control overrides, normalization corrections, and enforcement repairs name the
+ * winning axis. Carries the base version the themes were derived from so visual tuning stays
+ * deliberate.
  *
  * @property entries Per-input diagnostics in stage order.
  * @property baseVersion Version of the base tables the themes were derived from.

@@ -1,0 +1,124 @@
+package io.github.alph_a07.basis.theme.resolution
+
+import io.github.alph_a07.basis.theme.core.DpValue
+import io.github.alph_a07.basis.theme.core.color.ColorSpec
+import io.github.alph_a07.basis.theme.core.color.contrastRatio
+import io.github.alph_a07.basis.theme.intent.BasisIntent
+import io.github.alph_a07.basis.theme.intent.ControlIntent
+import io.github.alph_a07.basis.theme.intent.DensityFeel
+import io.github.alph_a07.basis.theme.intent.DesignIntent
+import io.github.alph_a07.basis.theme.intent.IdentityIntent
+import io.github.alph_a07.basis.theme.intent.TypographyFeel
+import io.github.alph_a07.basis.theme.intent.TypographyIdentity
+import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
+import io.github.alph_a07.basis.theme.intent.controls.ContrastConstraint
+import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
+import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
+import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
+import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
+import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
+import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+
+/**
+ * Precedence chain: `control` over `design`/`identity` over derived defaults.
+ *
+ * Every applied override and enforcement repair must be auditable in the report.
+ */
+class PrecedenceTest {
+
+    @Test
+    fun controlOverrideReportsItsWinOnceAcrossModes() {
+        val intent =
+            BasisIntent(
+                control =
+                    ControlIntent(
+                        tokens = TokenOverrides.fromPaths("spacing.level4" to OverrideValue.Dp(DpValue(20f))),
+                    ),
+            )
+
+        val pair = resolve(intent)
+
+        val entries =
+            pair.report.entries.filter {
+                it.path == "spacing.level4" && it.stage == ResolutionStage.Control
+            }
+        assertEquals(1, entries.size)
+        assertEquals(ReportStatus.Honored, entries.single().status)
+        assertEquals(DpValue(20f), pair.light?.spacing?.level4)
+        assertEquals(DpValue(20f), pair.dark?.spacing?.level4)
+    }
+
+    @Test
+    fun controlBeatsDesignDerivedSpacing() {
+        val intent =
+            BasisIntent(
+                identity = IdentityIntent(brandColor = ColorSpec.Hex("#6750A4")),
+                design = DesignIntent(density = DensityFeel.Compact),
+                control =
+                    ControlIntent(
+                        tokens = TokenOverrides.fromPaths("spacing.level4" to OverrideValue.Dp(DpValue(40f))),
+                    ),
+            )
+
+        val pair = resolve(intent)
+
+        assertEquals(DpValue(40f), pair.light?.spacing?.level4)
+    }
+
+    @Test
+    fun identityTypographyPinBeatsDesignDerivation() {
+        val pin = FontFamilyRef.Catalog(GoogleFontId("inter"))
+        val intent =
+            BasisIntent(
+                identity = IdentityIntent(typography = TypographyIdentity(structure = pin)),
+                design = DesignIntent(typography = TypographyFeel.Editorial),
+            )
+
+        val pair = resolve(intent)
+        val assignments = pair.report.fontAssignments
+
+        assertEquals(pin, assignments.structure)
+        assertEquals(
+            ReportStatus.Honored,
+            pair.report.entries.first { it.path == "typography.structure" }.status,
+        )
+    }
+
+    @Test
+    fun designFeelsBeatDerivedDefaultsAndDefaultsMatchBase() {
+        val compact = resolve(BasisIntent(design = DesignIntent(density = DensityFeel.Compact)))
+        val plain = resolve(BasisIntent())
+        val balanced = resolve(BasisIntent(design = DesignIntent()))
+
+        val compactSpacing = compact.light?.spacing?.level4?.value ?: 0f
+        val plainSpacing = plain.light?.spacing?.level4?.value ?: 0f
+
+        assertTrue(compactSpacing < plainSpacing, "compact feel must beat the derived default spacing")
+        assertEquals(plain.light?.spacing, balanced.light?.spacing)
+    }
+
+    @Test
+    fun constraintsRepairDerivedTokensAndReportIt() {
+        val intent =
+            BasisIntent(
+                control = ControlIntent(constraints = ConstraintsControl(minContrast = ContrastConstraint(7f))),
+            )
+
+        val pair = resolve(intent)
+        val light = pair.light
+        assertNotNull(light)
+
+        assertTrue(
+            contrastRatio(light.color.content.default, light.color.surface.default) >= 6.9f,
+            "authored contrast floor must repair derived tokens",
+        )
+        assertTrue(
+            pair.report.entries.any { it.status == ReportStatus.OverriddenByConstraint },
+            "enforcement repairs must be reported",
+        )
+    }
+}

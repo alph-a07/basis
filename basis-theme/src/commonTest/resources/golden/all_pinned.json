@@ -1148,6 +1148,62 @@
                 "enforced": "255"
             },
             {
+                "path": "color.surface.default",
+                "stage": "Control",
+                "status": "Honored",
+                "message": "Control override applied over the derived value.",
+                "requested": "Color(Both(Oklch(l=0.98, c=0.0075, h=255, a=1)))",
+                "enforced": "Oklch(l=0.98, c=0.0075, h=255, a=1)"
+            },
+            {
+                "path": "color.content.default",
+                "stage": "Control",
+                "status": "Honored",
+                "message": "Control override applied over the derived value.",
+                "requested": "Color(Both(Oklch(l=0.2, c=0.03, h=255, a=1)))",
+                "enforced": "Oklch(l=0.2, c=0.03, h=255, a=1)"
+            },
+            {
+                "path": "spacing.level4",
+                "stage": "Control",
+                "status": "Honored",
+                "message": "Control override applied over the derived value.",
+                "requested": "Dp(16)",
+                "enforced": "16"
+            },
+            {
+                "path": "radius.level4",
+                "stage": "Control",
+                "status": "Honored",
+                "message": "Control override applied over the derived value.",
+                "requested": "Dp(10)",
+                "enforced": "10"
+            },
+            {
+                "path": "depth.level4",
+                "stage": "Control",
+                "status": "Honored",
+                "message": "Control override applied over the derived value.",
+                "requested": "Depth(Both(DepthSpec(elevation=8, shadowAlpha=0.2, shadowBlur=24, shadowYOffset=4)))",
+                "enforced": "DepthSpec(elevation=8, shadowAlpha=0.2, shadowBlur=24, shadowYOffset=4)"
+            },
+            {
+                "path": "motion.feedback",
+                "stage": "Control",
+                "status": "Honored",
+                "message": "Control override applied over the derived value.",
+                "requested": "Motion(durationMs=120, easing=Standard)",
+                "enforced": "durationMs=120, easing=Standard"
+            },
+            {
+                "path": "typography.content.level1",
+                "stage": "Control",
+                "status": "Honored",
+                "message": "Control override applied over the derived value.",
+                "requested": "Typography(family=Catalog(id=GoogleFontId(value=inter)), size=17, weight=400, lineHeight=1.5, letterSpacing=0, color=ContentDefault)",
+                "enforced": "family=Catalog(id=GoogleFontId(value=inter)), size=17, weight=400, lineHeight=1.5, letterSpacing=0, color=ContentDefault"
+            },
+            {
                 "path": "color.border.strong",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",

@@ -8883,6 +8883,9 @@ typography.structure|Fonts|Absent|null|catalog:inter
 typography.content|Fonts|Absent|null|catalog:inter
 typography.metadata|Fonts|Absent|null|catalog:inter
 color.derivation|Base|Honored|null|255
+color.brand.primary|Control|Honored|Color(Both(Oklch(l=0.4, c=0.2, h=250, a=1)))|Oklch(l=0.4, c=0.2, h=250, a=1)
+radius.level4|Control|Honored|Dp(16)|16
+spacing.level4|Control|Honored|Dp(24)|24
 color.border.strong|Enforce|OverriddenByConstraint|3|3.0514
 color.border.strong|Enforce|OverriddenByConstraint|3|3.0522
 typography.structure.level5|Enforce|OverriddenByConstraint|10.8336|11

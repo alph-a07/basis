@@ -25,6 +25,11 @@ public fun resolve(intent: BasisIntent): ResolvedThemePair = resolve(intent, Bas
 /**
  * Resolves intent into paired light and dark themes plus diagnostics under [environment].
  *
+ * Precedence, highest first: `control` (token overrides, component rules, constraints),
+ * then `design` feels and `identity` inputs over derived defaults, then the base tables.
+ * Every applied control override and enforcement repair is recorded in the report;
+ * dual-pinned pairs below their floor are reported as contrast violations, never repaired.
+ *
  * @param intent Consumer intent, every axis optional; the empty intent resolves to defaults.
  * @param environment Host environment; never part of the serialized intent.
  * @return The paired themes for the requested mode generation, with diagnostics.
