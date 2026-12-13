@@ -27,7 +27,7 @@ class ReferenceExtractorTest {
 
         assertEquals(ReferenceKind.Internal, bySymbol.getValue("BasisSurface").kind)
         assertEquals("/docs/components/basis-surface", bySymbol.getValue("BasisSurface").href)
-        assertEquals("/docs/components/basis-surface/api", bySymbol.getValue("BasisSurfaceDefaults.shape").href)
+        assertEquals("/docs/components/basis-surface", bySymbol.getValue("BasisSurfaceDefaults.shape").href)
         assertEquals(ReferenceKind.Internal, bySymbol.getValue("Balanced").kind)
         assertEquals(ReferenceKind.Internal, bySymbol.getValue("TypographyIdentity").kind)
 

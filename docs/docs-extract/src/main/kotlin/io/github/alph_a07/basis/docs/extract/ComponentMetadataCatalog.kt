@@ -12,7 +12,7 @@ internal object ComponentMetadataCatalog {
 
     fun buildAnatomy(id: String, projectRoot: File? = null): AnatomyDoc {
         val root = projectRoot ?: resolveProjectRoot(File("."))
-        val anatomyFile = File(root, "docs/docs-site/public/assets/components/$id/anatomy.json")
+        val anatomyFile = File(root, "docs/docs-fumadocs/public/assets/components/$id/anatomy.json")
         if (anatomyFile.exists()) {
             val doc = jsonCodec.decodeFromString<AnatomyDoc>(anatomyFile.readText())
 

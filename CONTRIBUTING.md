@@ -31,7 +31,7 @@ flowchart TD
     theme["basis-theme (Pure Kotlin KMP: Token Tree & Resolution Pipeline)"]
     components["basis-components (Jetpack Compose: BasisTheme, Modifiers, Fundamentals)"]
     demo["demo-app (Interactive Demo & Previews)"]
-    docs["docs-runtime & docs-site"]
+    docs["docs-runtime & docs-fumadocs"]
 
     theme --> components
     components --> demo
@@ -145,7 +145,7 @@ Basis uses Gradle conventions defined in `build-logic` (`verify-all-conventions.
 | `./gradlew allTests` | `verification` | **Test God Task:** Runs every unit, integration, and documentation test suite. |
 | `./gradlew unitTests` | `verification` | Runs JVM, JS, and Android unit tests only. |
 | `./gradlew integrationTests` | `verification` | Runs connected Android and integration test tasks only. |
-| `./gradlew docsTests` | `verification` | Runs `docs-model` and `docs-site` Node test suites. |
+| `./gradlew docsTests` | `verification` | Runs `docs-model` and `docs-fumadocs` Node test suites. |
 | `./gradlew <module>Tests` | `verification` | Runs the available unit and integration tests for one module; matching `<module>UnitTests` and `<module>IntegrationTests` tasks are also available. |
 | `./gradlew releaseApiCheck` | `verification` | **[Lifted]** Validates public Binary Compatibility Validator (BCV) dumps against committed baselines (`basis-components/api/basis-components.api`). |
 | `./gradlew releaseApiDump` | `verification` | **[Lifted]** Dumps current public ABI signatures to committed baseline files across modules. |
@@ -162,7 +162,7 @@ whether it completed, was cached, skipped, or failed, followed by a pipeline sum
 generator output is captured, and failures include the task's root cause and the most relevant
 generated report paths. The same presentation applies to direct `detekt`, `ktlint*`, Android
 `lint*`, unit/integration test, connected-test, and `generate*` Gradle tasks. Documentation
-generation, validation, build, and check scripts under `docs/docs-model` and `docs/docs-site`
+generation, validation, build, and check scripts under `docs/docs-model` and `docs/docs-fumadocs`
 use the matching buffered Node runner. Failure locations are rendered as clickable terminal
 links when the terminal supports OSC 8 hyperlinks, and failed statuses use color-coded text and
 badges when the command is attached to a color terminal. Pass `--info` or `--debug` when the

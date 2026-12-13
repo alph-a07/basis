@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://basis.alph-a07.github.io/sitemap.xml

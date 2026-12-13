@@ -38,7 +38,7 @@ Any target marked `PENDING` makes its dependent gate `HUMAN` until Phase 1/2 lan
 
 ## 1. Plan before code (Docs-First & Zero Phantom Components)
 
-1. **Author the pre-implementation spec first** in `docs/architecture/specs/<id>.spec.md` (unindexed by `docs-model`/`docs-site` so zero phantom components leak into the published catalog). State the consumer responsibility in one sentence, and what the component is not responsible for. Start from the consumer problem, not from parameters.
+1. **Author the pre-implementation spec first** in `docs/architecture/specs/<id>.spec.md` (unindexed by `docs-model`/`docs-fumadocs` so zero phantom components leak into the published catalog). State the consumer responsibility in one sentence, and what the component is not responsible for. Start from the consumer problem, not from parameters.
 2. Search the catalogue first (components, foundation modifiers, tokens). Take the first option that works: use as-is,
    compose around existing components, extract a reusable part, modify an existing component.
 3. A dependant's convenience never justifies modifying an existing component. Test: would the change make sense for that
@@ -211,7 +211,7 @@ KDoc on every public declaration:
 Documentation is created and updated in lockstep in the same task as the implementation (**Spec → KMP Contracts → Compose Component → Sidecar → Extract & Validate**):
 
 1. **Pre-implementation spec vs. published catalog boundary:**
-    - Author design specs in `docs/architecture/specs/<id>.spec.md` (unindexed by `docs-model`/`docs-site`) before writing code.
+    - Author design specs in `docs/architecture/specs/<id>.spec.md` (unindexed by `docs-model`/`docs-fumadocs`) before writing code.
     - Add `ComponentId.<Name>`, typed `*Variant` (`basis-theme`), and `docs-runtime` `--b-comp-*` CSS emission **only in the same task** as the implemented Compose component.
 2. **Document at the source (Single Source of Truth):**
     - Components: Annotate with `@BasisComponentDoc(id = "<id>", family = "<Family>", role = "<Role>", ...)` from
@@ -226,15 +226,15 @@ Documentation is created and updated in lockstep in the same task as the impleme
       duplicate low-level implementation details or API tables.
 4. **Extraction pipeline (Driven by generated data):**
     - Run `./gradlew :docs:docs-extract:generateDocsJson` to extract component, modifier, intent, and patch-vocabulary metadata into
-      `docs/docs-model/generated/components.json` (plus `intent.json` and `patch-vocabulary.json`). Use `verifyDocsJson` during verification gates so `verifyAll` never dirties tracked JSON files.
+      `docs/docs-data/components.json` (plus `modifiers.json`, `intent.json`, `patch-vocabulary.json`, `tokens.json`, `samples.json`, `references.json`). Use `verifyDocsJson` during verification gates so `verifyAll` never dirties tracked JSON files.
     - Extractors parse `ComponentId.kt`, `ModeControl.kt`, `FontControl.kt`, and all `@Composable` overloads (`.findAll`) dynamically—no hardcoded lists or counts. Every `ComponentId` and `*Variant` enum must map 1:1 to a real, implemented `@BasisComponentDoc` component and compile-verified sample (`@BasisSample` / `demo-app` test source set).
-    - The Astro documentation site (`docs/docs-site`), navigation sidebars, and dynamic routes (`/docs/components/[id]`,
-      `/docs/modifiers/[id]`) are driven strictly by `docs/docs-model/generated/` and `docs/docs-model/sidecars/`.
+    - The Fumadocs documentation site (`docs/docs-fumadocs`), navigation sidebars (meta.json trees), and generated
+      routes (`/docs/components/<id>`, `/docs/modifiers/<id>`) are driven strictly by `docs/docs-data/` and `docs/docs-model/sidecars/`.
     - **Never maintain duplicate sources of truth:** Do not manually hardcode component or modifier lists, tables, or
       inventories across prose markdown documents. Hand-written prose must reference the dynamic catalog routes.
 5. **Validation:**
     - Run `npm test --prefix docs/docs-model` to validate models, schema conformity, and 1:1 sidecar/component parity.
-    - Run `npm test --prefix docs/docs-site` to validate Astro route rendering, sidebar integrity, Studio coverage, and snippet compilation.
+    - Run `npm test --workspace @basis/docs-fumadocs` to validate Fumadocs route rendering, sidebar integrity, Studio coverage, and snippet compilation.
 6. **Zero phantom declarations:**
     - Never document undeveloped or non-existent components or modifiers. Documentation strictly reflects real,
       implemented, and tested source code.
@@ -342,7 +342,7 @@ dedicated script, only when the shared inputs cannot express the component; stat
 - [ ] Overrides content matches exactly the consumer-overridable surface (§6) where applicable
 - [ ] Anatomy and screenshots from G4 linked (for visual components); correct family/category; "added in" label set;
   changelog entry added
-- [ ] Docs model and site tests pass (`npm test --prefix docs/docs-model`, `npm test --prefix docs/docs-site`)
+- [ ] Docs model and site tests pass (`npm test --prefix docs/docs-model`, `npm test --workspace @basis/docs-fumadocs`)
 
 ### G8 Demo app entry [PUBLIC]
 
@@ -441,7 +441,7 @@ Run in order. Each step must pass before the next.
 2. `./gradlew detekt` (0 issues allowed)
 3. `./gradlew :basis-components:releaseApiDump` (and `:basis-theme:apiDump` once BCV is enabled), then inspect `git diff *.api`. The dump accepts any change, so it is not a check by itself: for pre-existing symbols there must be no removed or changed lines. Any removal or change means stop and flag
 4. `./gradlew :docs:docs-extract:generateDocsJson` (and `verifyDocsJson`), then `npm test --prefix docs/docs-model`
-5. `npm test --prefix docs/docs-site`
+5. `npm test --workspace @basis/docs-fumadocs`
 6. Gate commands: `./gradlew tests` (G3), `./gradlew :basis-components:syncComponentScreenshots` (G4), and Phase 2 `<BENCHMARK_TASK>` on `<REFERENCE_DEVICE>` (G10, when it applies)
 7. `./gradlew verifyAll` and `./gradlew test` across all modules (must pass 100%; refresh `/understand` and `/graphify --update` when adding components)
 
