@@ -50,7 +50,6 @@ export interface ControlDefinition {
   step?: number;
   preconditions?: BasisIntentState;
   mutations: ControlMutation[];
-  intentionallyInert?: string;
 }
 
 /**
@@ -386,35 +385,40 @@ export function buildControlRegistry(intentDoc: any = {}): Map<string, ControlDe
         label: field.label,
         summary: field.summary,
         controlKind: 'components',
-        intentionallyInert:
-          'Component style patches are evaluated at component read time in Compose/specimens, not during global token tree derivation.',
         mutations: [
           {
-            label: 'Surface Secondary Prominence',
+            label: 'Surface radius Level2 everywhere',
             value: {
-              byComponent: {
-                Surface: {
-                  all: {
-                    universal: {
-                      prominence: 'Secondary',
-                    },
-                  },
+              rules: [
+                {
+                  component: 'Surface',
+                  patch: { radius: 'Level2' },
                 },
-              },
+              ],
             },
           },
           {
-            label: 'Surface Tertiary Prominence',
+            label: 'Elevated surfaces wider padding',
             value: {
-              byComponent: {
-                Surface: {
-                  all: {
-                    universal: {
-                      prominence: 'Tertiary',
-                    },
-                  },
+              rules: [
+                {
+                  component: 'Surface',
+                  variant: { name: 'elevated' },
+                  patch: { padding: 'Level2' },
                 },
-              },
+              ],
+            },
+          },
+          {
+            label: 'Pressed surface tint',
+            value: {
+              rules: [
+                {
+                  component: 'Surface',
+                  state: 'Pressed',
+                  patch: { surface: 'SurfaceElevated' },
+                },
+              ],
             },
           },
         ],

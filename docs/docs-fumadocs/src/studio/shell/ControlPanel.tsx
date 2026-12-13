@@ -98,7 +98,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     if (intent.domain?.interactions?.length) counts.domain += intent.domain.interactions.length;
 
     // Mode
-    if (intent.control?.mode?.targets?.length || intent.control?.mode?.preferred) counts.mode++;
+    if (intent.control?.mode?.targets?.length) counts.mode++;
 
     // Fonts
     if (intent.identity?.typography) counts.fonts++;
@@ -111,7 +111,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
     if (intent.control?.tokens?.paths && Object.keys(intent.control.tokens.paths).length) counts.tokens++;
 
     // Components
-    if (intent.control?.components?.byComponent && Object.keys(intent.control.components.byComponent).length) counts.components++;
+    if (intent.control?.components?.rules?.length) counts.components++;
 
     return counts;
   }, [intent]);
@@ -306,23 +306,9 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 
       case 'mode': {
         const modeTargets = intent.control?.mode?.targets || ['Light', 'Dark'];
-        const preferred = intent.control?.mode?.preferred || 'Light';
 
         return (
           <div className="category-content-pane">
-            <Choice
-              label="Preferred Color Mode"
-              summary="Preferred start mode for runtime theme generation"
-              choices={[
-                { id: 'Light', label: 'Light', summary: 'Leans toward light theme mode.' },
-                { id: 'Dark', label: 'Dark', summary: 'Leans toward dark theme mode.' },
-              ]}
-              value={preferred}
-              onChange={(val) => {
-                onSet('/control/mode/preferred', val);
-              }}
-            />
-
             <MultiChoice
               label="Target Generated Modes"
               summary="Modes generated into CSS and runtime artifacts"
@@ -405,23 +391,26 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
       }
 
       case 'components': {
-        const byComponent = intent.control?.components?.byComponent || {};
+        const components = intent.control?.components || { rules: [] };
 
         return (
           <div className="category-content-pane">
             <div className="studio-control-field">
-              <label className="control-label" title="Raw JSON editor for ComponentStylePatch by component scope">
-                Component Style Patches
+              <label
+                className="control-label"
+                title="Ordered ComponentOverrides rules (component, optional variant/state, patch)"
+              >
+                Component Rules
               </label>
               <textarea
                 className="studio-input"
                 rows={8}
-                value={JSON.stringify(byComponent, null, 2)}
+                value={JSON.stringify(components, null, 2)}
                 onChange={(e) => {
                   try {
                     const parsed = JSON.parse(e.target.value);
-                    if (!parsed || Object.keys(parsed).length === 0) onUnset('/control/components/byComponent');
-                    else onSet('/control/components/byComponent', parsed);
+                    if (!parsed?.rules?.length) onUnset('/control/components');
+                    else onSet('/control/components', parsed);
                   } catch {
                     // Ignore syntax errors while typing
                   }

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 
+import tokensData from '../../../../docs-data/tokens.json';
+
 interface PathMapProps {
   label: string;
   summary: string;
@@ -8,23 +10,132 @@ interface PathMapProps {
   disabled?: boolean;
 }
 
-const COMMON_SUGGESTIONS = [
-  'spacing.level1',
-  'spacing.level2',
-  'spacing.level3',
-  'spacing.level4',
-  'spacing.level5',
-  'radius.level1',
-  'radius.level2',
-  'radius.level3',
-  'radius.level4',
-  'radius.full',
-  'size.control.level1',
-  'size.control.level2',
-  'size.control.level3',
-  'color.surface.default',
-  'color.brand.primary',
-];
+const OVERRIDES_PACKAGE = 'io.github.alph_a07.basis.theme.intent.controls.overrides';
+
+/**
+ * Every generated token path, grouped for the suggestion list. Suggestions and value
+ * typing are driven by `docs/docs-data/tokens.json` — never a hand-kept subset.
+ */
+const TOKEN_PATHS: string[] = tokensData.tokens.map((token) => token.path);
+const VALUE_TYPE_BY_PATH = new Map<string, string>(tokensData.tokens.map((token) => [token.path, token.valueType]));
+
+/** Converts an sRGB hex color to OKLCH components (the runtime gamut-maps on resolution). */
+function hexToOklch(hex: string): { l: number; c: number; h: number } | null {
+  const match = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!match) {
+    return null;
+  }
+  const int = parseInt(match[1], 16);
+  const linearize = (channel: number) => {
+    const c = channel / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  const r = linearize((int >> 16) & 255);
+  const g = linearize((int >> 8) & 255);
+  const b = linearize(int & 255);
+
+  const lmsL = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const lmsM = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const lmsS = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+
+  const L = 0.2104542553 * lmsL + 0.793617785 * lmsM - 0.0040720468 * lmsS;
+  const A = 1.9779984951 * lmsL - 2.428592205 * lmsM + 0.4505937099 * lmsS;
+  const B = 0.0259040371 * lmsL + 0.7827717662 * lmsM - 0.808675766 * lmsS;
+  const round4 = (n: number) => Math.round(n * 10000) / 10000;
+
+  return {
+    l: round4(L),
+    c: round4(Math.hypot(A, B)),
+    h: round4(((Math.atan2(B, A) * 180) / Math.PI + 360) % 360),
+  };
+}
+
+type ValueKind = 'dp' | 'color' | 'json';
+
+function valueKindForPath(path: string): { kind: ValueKind; overrideType: string; placeholder: string } {
+  const family = path.split('.')[0];
+  const valueType = VALUE_TYPE_BY_PATH.get(path);
+  switch (family) {
+    case 'color':
+      return valueType === 'Gradient'
+        ? {
+            kind: 'json',
+            overrideType: `${OVERRIDES_PACKAGE}.OverrideValue.Gradient`,
+            placeholder: '{"stops":[...],"direction":"Vertical"}',
+          }
+        : {
+            kind: 'color',
+            overrideType: `${OVERRIDES_PACKAGE}.OverrideValue.Color`,
+            placeholder: '#0284C7',
+          };
+    case 'motion':
+      return {
+        kind: 'json',
+        overrideType: `${OVERRIDES_PACKAGE}.OverrideValue.Motion`,
+        placeholder: '{"duration":120,"easing":"Standard"}',
+      };
+    case 'typography':
+      return {
+        kind: 'json',
+        overrideType: `${OVERRIDES_PACKAGE}.OverrideValue.TypographyPatch`,
+        placeholder: '{"size":16}',
+      };
+    case 'depth':
+      return {
+        kind: 'json',
+        overrideType: `${OVERRIDES_PACKAGE}.OverrideValue.Depth`,
+        placeholder: '{"elevation":4}',
+      };
+    default:
+      return {
+        kind: 'dp',
+        overrideType: `${OVERRIDES_PACKAGE}.OverrideValue.Dp`,
+        placeholder: 'dp (e.g. 24)',
+      };
+  }
+}
+
+function buildOverrideValue(path: string, raw: string): Record<string, any> | null {
+  const { kind, overrideType } = valueKindForPath(path);
+  if (kind === 'dp') {
+    const num = parseFloat(raw);
+    return { type: overrideType, value: Number.isNaN(num) ? 16 : num };
+  }
+  if (kind === 'color') {
+    const oklch = hexToOklch(raw);
+    if (!oklch) {
+      return null;
+    }
+    return {
+      type: overrideType,
+      value: { type: `${OVERRIDES_PACKAGE}.OverrideMode.Both`, value: oklch },
+    };
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    const isGradient = overrideType.endsWith('OverrideValue.Gradient');
+    return {
+      type: overrideType,
+      value: isGradient ? { type: `${OVERRIDES_PACKAGE}.OverrideMode.Both`, value: parsed } : parsed,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function formatOverrideValue(value: any): string {
+  if (value?.value !== undefined) {
+    const inner = value.value;
+    if (inner && typeof inner === 'object' && 'value' in inner && inner.value && typeof inner.value === 'object') {
+      const oklch = inner.value;
+      if ('l' in oklch && 'c' in oklch && 'h' in oklch) {
+        return `oklch(${oklch.l} ${oklch.c} ${oklch.h})`;
+      }
+    }
+    return typeof inner === 'object' ? JSON.stringify(inner) : String(inner);
+  }
+  return JSON.stringify(value);
+}
 
 export const PathMap: React.FC<PathMapProps> = ({
   label,
@@ -39,16 +150,8 @@ export const PathMap: React.FC<PathMapProps> = ({
 
   const addOverride = () => {
     if (!newPath) return;
-    const num = parseFloat(newValue);
-    const valueObj = !isNaN(num)
-      ? {
-          type: 'io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue.Dp',
-          value: num,
-        }
-      : {
-          type: 'io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue.Dp',
-          value: 16.0,
-        };
+    const valueObj = buildOverrideValue(newPath, newValue);
+    if (!valueObj) return;
 
     const next = { ...paths, [newPath]: valueObj };
     onChange(next);
@@ -61,6 +164,8 @@ export const PathMap: React.FC<PathMapProps> = ({
     delete next[key];
     onChange(next);
   };
+
+  const valuePlaceholder = newPath ? valueKindForPath(newPath).placeholder : 'dp (e.g. 24)';
 
   return (
     <div className={`studio-control-field path-map-control ${disabled ? 'is-disabled' : ''}`}>
@@ -83,13 +188,12 @@ export const PathMap: React.FC<PathMapProps> = ({
 
       <div className="path-map-rows">
         {currentEntries.map(([k, val]) => {
-          const displayVal = val?.value !== undefined ? String(val.value) : JSON.stringify(val);
           return (
             <div key={k} className="path-map-row">
               <span className="path-key-tag" title={k}>
                 {k}
               </span>
-              <span className="path-value-tag">{displayVal}</span>
+              <span className="path-value-tag">{formatOverrideValue(val)}</span>
               <button
                 type="button"
                 className="path-delete-btn"
@@ -114,14 +218,14 @@ export const PathMap: React.FC<PathMapProps> = ({
             onChange={(e) => setNewPath(e.target.value)}
           />
           <datalist id="token-path-suggestions">
-            {COMMON_SUGGESTIONS.map((s) => (
+            {TOKEN_PATHS.map((s) => (
               <option key={s} value={s} />
             ))}
           </datalist>
 
           <input
-            type="number"
-            placeholder="dp (e.g. 24)"
+            type="text"
+            placeholder={valuePlaceholder}
             className="path-input-val"
             value={newValue}
             disabled={disabled}

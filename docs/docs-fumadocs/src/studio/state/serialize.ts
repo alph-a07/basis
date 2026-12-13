@@ -23,6 +23,13 @@ export interface FontFamilyRefInput {
   key?: string;
 }
 
+export interface ComponentRuleInput {
+  component: string;
+  variant?: { name: string };
+  state?: string;
+  patch?: Record<string, string>;
+}
+
 export interface BasisIntentState {
   identity?: {
     brandColor?: ColorSpecInput;
@@ -46,7 +53,6 @@ export interface BasisIntentState {
   };
   control?: {
     mode?: {
-      preferred?: string;
       targets?: string[];
     };
     fonts?: {
@@ -67,7 +73,7 @@ export interface BasisIntentState {
       paths?: Record<string, any>;
     };
     components?: {
-      byComponent?: Record<string, any>;
+      rules?: ComponentRuleInput[];
     };
   };
 }
