@@ -50,6 +50,7 @@ export interface ControlDefinition {
   step?: number;
   preconditions?: BasisIntentState;
   mutations: ControlMutation[];
+  intentionallyInert?: string;
 }
 
 /**
@@ -329,6 +330,8 @@ export function buildControlRegistry(intentDoc: any = {}): Map<string, ControlDe
         label: field.label,
         summary: field.summary,
         controlKind: 'constraints',
+        intentionallyInert:
+          'Constraint floors are enforced at Compose runtime (touch hit bounds) and only bite on inputs that violate them; against the default intent these mutations change no resolved tokens and produce no report delta.',
         mutations: [
           {
             label: 'Min Touch Target 56dp',
@@ -385,6 +388,8 @@ export function buildControlRegistry(intentDoc: any = {}): Map<string, ControlDe
         label: field.label,
         summary: field.summary,
         controlKind: 'components',
+        intentionallyInert:
+          'Component rules resolve into the component table, which docs-runtime does not yet emit as CSS variables, so token previews cannot show their effect yet. Rules are accepted and round-trip cleanly.',
         mutations: [
           {
             label: 'Surface radius Level2 everywhere',
