@@ -1,4 +1,4 @@
 {
   "title": "Documentation",
-  "pages": ["index", "components", "modifiers", "tokens", "intent", "patch-vocabulary"]
+  "pages": ["index", "getting-started", "components", "modifiers", "tokens", "intent", "patch-vocabulary"]
 }

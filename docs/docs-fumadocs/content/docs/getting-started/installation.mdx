@@ -1,0 +1,72 @@
+---
+title: Installation
+description: Add Basis dependencies, repositories, and lint checks to your Android project with Gradle.
+---
+
+Add the Basis dependencies and you are ready to call `BasisTheme`. This page covers tool
+requirements, repository setup, and the ProGuard posture.
+
+## Requirements
+
+| Tool | Minimum version | Notes |
+| :--- | :--- | :--- |
+| **JDK** | 17 | JDK 21 recommended |
+| **Android Gradle Plugin (AGP)** | 8.8.0 | Compatible with Gradle 8.11+ / 9.2+ |
+| **Kotlin** | 2.0.0 | Compatible with Kotlin 2.1+ and the Compose compiler |
+| **Android SDK** | `minSdk 24`, `compileSdk 37` | `targetSdk 36` (see [Platform Compatibility](/docs/getting-started/compatibility)) |
+
+## Repository setup
+
+Ensure `mavenCentral()` is declared in your root `settings.gradle.kts`:
+
+```kotlin
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+```
+
+## Adding dependencies
+
+Basis publishes three artifacts:
+
+- **`basis-components`** — Jetpack Compose foundation modifiers (`basisSurface`, `basisClickable`,
+  `basisFocusRing`, `basisPadding`, and more) and theme ambient locals.
+- **`basis-theme`** — pure Kotlin multiplatform resolution engine that converts `BasisIntent`
+  into typed token trees.
+- **`basis-lint`** — Android Lint check enforcing `sp` units for font size, line height, and
+  letter spacing. It ships inside the `basis-components` artifact; no separate dependency is needed.
+
+Add the dependency to your application module's `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    implementation("io.github.alph-a07:basis-components:0.1.0")
+
+    // Optional: for direct intent modeling or pure Kotlin JVM/JS modules
+    implementation("io.github.alph-a07:basis-theme:0.1.0")
+}
+```
+
+## ProGuard and R8
+
+Basis uses no reflection. All token structures and modifiers are pure Kotlin classes. Verified
+with a full-mode R8 release build of `demo-app` without requiring custom `-keep` rules.
+
+## Verify the installation
+
+Compile the debug variant from your terminal:
+
+```bash
+./gradlew assembleDebug
+```
+
+You should see `BUILD SUCCESSFUL`. The compiler resolves `BasisTheme` and registers the
+`basis-lint` typography check in your build pipeline.
+
+## Next step
+
+Build your first themed screen in [Quickstart](/docs/getting-started/quickstart).

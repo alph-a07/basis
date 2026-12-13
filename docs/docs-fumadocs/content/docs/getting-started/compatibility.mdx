@@ -1,0 +1,56 @@
+---
+title: Platform Compatibility & Performance
+description: Supported Android versions (API 24 to 37), toolchain specifications, API stability contracts, and performance budgets.
+---
+
+Basis is built for modern Android while supporting the full range of active devices, with strict
+runtime stability and explicit binary-compatibility guarantees.
+
+## Android platform matrix
+
+| Android version | API level | Role in Basis |
+| :--- | :---: | :--- |
+| **Android 7.0 / 7.1 (Nougat)** | **24 / 25** | `minSdk` — minimum supported runtime target |
+| **Android 8.0 – 13 (Oreo → Tiramisu)** | **26 – 33** | Runtime target — full support |
+| **Android 14 (UpsideDownCake)** | **34** | CI automated target for instrumentation and screenshot tests |
+| **Android 15 (VanillaIceCream)** | **35** | Production baseline — full support |
+| **Android 16 (Baklava)** | **36** | `targetSdk` — behavioral alignment target |
+| **Android 17 (preview)** | **37** | `compileSdk` — latest platform APIs and lint definitions |
+
+## Toolchain used to build and verify Basis
+
+| Layer | Version | Role |
+| :--- | :---: | :--- |
+| **Basis library** | `0.1.0` | Tokens, theme, and foundation modifiers |
+| **Kotlin** | `2.4.21` | JVM + multiplatform compiler with the Compose compiler plugin |
+| **Jetpack Compose BOM** | `2026.09.00` | Foundation, runtime, animation, and UI primitives |
+| **Android Gradle Plugin** | `9.2.1` | Build system and resource packaging |
+| **Detekt** | `1.23.8` | Architectural compliance with `maxIssues: 0` |
+
+## Binary compatibility and public API stability
+
+Basis uses the JetBrains Binary Compatibility Validator to protect public API signatures from
+breaking changes:
+
+- **Committed contract** — every public signature of `basis-components` is tracked in
+  `basis-components/api/basis-components.api`.
+- **Zero-breaking-change policy** — every build runs `./gradlew releaseApiCheck`; any uncommitted
+  addition, deletion, or signature alteration fails the build.
+- **Explicit API mode** — Kotlin `explicitApi()` is enabled, enforcing explicit visibility
+  modifiers and complete KDoc on every public symbol.
+- **Scope** — the `BasisTheme` entrypoints, all 13 foundation modifiers, and theme contracts.
+
+## Performance budgets
+
+Basis enforces strict frame-rendering budgets for 60 Hz and 120 Hz displays:
+
+| Refresh rate | Frame budget |
+| :---: | :---: |
+| **60 Hz** | 16.6 ms per frame |
+| **120 Hz** | 8.3 ms per frame |
+
+Every release ships a pre-compiled ART baseline profile embedded in the library AAR
+(`basis-components/src/main/baseline-prof.txt`), generated and verified by the
+`:basis-baseline-profile` module on a connected reference device. Modifier nodes cache geometry
+and strokes outside the draw phase, allocate no per-frame objects, and never delay input behind
+animation joins or timers — touch feedback is immediate, including under reduced motion.

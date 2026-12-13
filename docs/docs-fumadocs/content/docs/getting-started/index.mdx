@@ -1,0 +1,43 @@
+---
+title: Overview
+description: Learn how Basis derives Jetpack Compose design tokens and accessible components from high-level intent.
+---
+
+Declare your brand color, mood, and product domain once. Basis derives light and dark themes with
+verified contrast, 48dp touch targets, and scalable typography — no manual token arithmetic.
+
+## How Basis works
+
+Basis structures design tokens around four functional pillars:
+
+1. **Intent-driven derivation** — you supply high-level intent: a brand color, a mood preset, and a
+   product domain. The resolution engine derives complete color ladders, type scales, spacing
+   steps, and elevation curves from that input.
+2. **Accessible contrast floors** — contrast thresholds (at least 4.5:1 for body text, at least 3:1
+   for controls) are evaluated during resolution. If an input combination produces insufficient
+   contrast, the resolver adjusts lightness to meet the floor.
+3. **Perceptual dark mode** — shadows are hard to see on dark backgrounds, so dark surfaces step
+   up in lightness instead of using shadows.
+4. **Touch targets** — foundation modifiers and components apply a 48dp minimum by default.
+
+## Repository modules and artifacts
+
+The Basis repository is organized into four modules, publishing three artifacts:
+
+| Module | Published artifact | Role |
+| :--- | :--- | :--- |
+| `basis-components` | `io.github.alph-a07:basis-components` | Jetpack Compose foundation modifiers (`basisSurface`, `basisClickable`, `basisFocusRing`, `basisPadding`, and more) and theme ambient locals. |
+| `basis-theme` | `io.github.alph-a07:basis-theme` | Pure Kotlin multiplatform resolution engine that converts `BasisIntent` into typed token trees. |
+| `basis-lint` | `io.github.alph-a07:basis-lint` | Android Lint check enforcing `sp` units for font size, line height, and letter spacing. |
+| `demo-app` | *(sample application)* | Reference Android app used to verify integrations and compile documentation snippets. |
+
+## Quick example
+
+Wrap your Compose tree with `BasisTheme` to make tokens available to child composables:
+
+<Sample id="quickstart_app" />
+
+## Next steps
+
+1. Add Basis dependencies and Gradle configuration in [Installation](/docs/getting-started/installation).
+2. Review the Android version support matrix in [Platform Compatibility](/docs/getting-started/compatibility).

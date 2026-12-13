@@ -1,0 +1,62 @@
+---
+title: Quickstart
+description: Initialize the root Basis theme and render styled, accessible components in your Compose layout.
+---
+
+Wrap your app root with `BasisTheme`, use `basisSurface` on containers, and compose interactive
+targets from foundation modifiers. You get semantic tokens, verified contrast, and 48dp touch
+targets without any additional configuration.
+
+## 1. Wrap your hierarchy in BasisTheme
+
+Place `BasisTheme` at the root of your Compose hierarchy. It provides ambient token locals for
+colors, typography, spacing, corner radii, and depth down the composition tree:
+
+<Sample id="quickstart_app" />
+
+<Callout type="info">
+  The button in this sample is composed from foundation modifiers (`basisSurface`,
+  `basisClickable`, and `basisMinTouchTarget`). A dedicated button component is planned for a
+  later release; until then, compose it the same way.
+</Callout>
+
+## 2. Access semantic tokens
+
+Read resolved tokens directly through `BasisTheme`:
+
+```kotlin
+Modifier.basisSurface(
+    shape = RoundedCornerShape(BasisTheme.radius.level2.toDp()),
+    color = BasisTheme.colors.surface.elevated,
+)
+```
+
+Token defaults behind these accessors are listed in the [Token Catalogue](/docs/tokens).
+
+## 3. Apply foundation modifiers
+
+Basis foundation modifiers bind layouts to theme tokens:
+
+- **`Modifier.basisSurface(shape, color)`** — clips, colors, and applies depth shadows matching
+  theme tokens.
+- **`Modifier.basisMinTouchTarget()`** — enforces a 48dp minimum touch target without changing
+  the visual size.
+- **`Modifier.basisClickable(onClick)`** — attaches accessible click semantics, a focus ring,
+  and interaction indication.
+
+Browse all 13 foundation modifiers (`basisBorder`, `basisClip`, `basisFocusRing`,
+`basisFocusable`, `basisIndication`, `basisPadding`, `basisSelectable`, `basisToggleable`, and
+more) in the [Modifiers reference](/docs/modifiers/basis-surface).
+
+## Verify the result
+
+Run your app in an emulator or open the preview in Android Studio.
+
+You should see an elevated container displaying "Welcome to Basis" and a button styled with your
+brand fill, rounded corners, and a 48dp minimum touch target — with no additional theme
+configuration.
+
+## Next step
+
+Customize the color palette to match your brand in
+[Set your brand color](/docs/theming/set-brand).
