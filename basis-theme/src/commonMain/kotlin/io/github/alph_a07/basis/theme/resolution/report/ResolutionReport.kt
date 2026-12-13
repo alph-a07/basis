@@ -28,7 +28,7 @@ public data class ResolutionReport(
 /**
  * Diagnostic record for one intent input or enforcement repair.
  *
- * @property path Token or input path, e.g. `color.surface.default` or `mood.knobs.warmth`.
+ * @property path Token or input path, e.g. `color.surface.default` or `design.density`.
  * @property stage Pipeline stage that produced this entry.
  * @property status How the input was treated.
  * @property message Human-readable explanation.
