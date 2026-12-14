@@ -15,6 +15,7 @@ import io.github.alph_a07.basis.theme.tokens.core.ResolvedThemePair
 import io.github.alph_a07.basis.theme.tokens.core.resolveIn
 import io.github.alph_a07.basis.theme.tokens.typography.TypeRole
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
@@ -73,6 +74,67 @@ class ThemeInvariantsTest {
         }
 
         assertTrue(failures.isEmpty(), "Text floor violations:\n" + failures.joinToString("\n"))
+    }
+
+    @Test
+    fun depthLadderIsStrictlyProgressive() {
+        val pair = resolve(BasisIntent())
+
+        for (theme in modes(pair)) {
+            val levels =
+                listOf(
+                    theme.depth.level1,
+                    theme.depth.level2,
+                    theme.depth.level3,
+                    theme.depth.level4,
+                )
+            val label = theme.mode.name.lowercase()
+
+            assertTrue(
+                levels.zipWithNext().all { (lower, higher) -> higher.elevation.value > lower.elevation.value },
+                "$label: depth elevations must strictly increase.",
+            )
+            assertTrue(
+                levels.zipWithNext().all { (lower, higher) -> higher.shadowBlur.value > lower.shadowBlur.value },
+                "$label: depth shadow blurs must strictly increase.",
+            )
+            assertTrue(
+                levels.zipWithNext().all { (lower, higher) -> higher.shadowYOffset.value > lower.shadowYOffset.value },
+                "$label: depth shadow offsets must strictly increase.",
+            )
+            assertTrue(
+                levels.zipWithNext().all { (lower, higher) -> higher.shadowAlpha > lower.shadowAlpha },
+                "$label: depth shadow alphas must strictly increase.",
+            )
+        }
+    }
+
+    @Test
+    fun motionDurationsAreDistinct() {
+        val pair = resolve(BasisIntent())
+
+        for (theme in modes(pair)) {
+            val durations =
+                listOf(
+                    theme.motion.feedback.duration.milliseconds,
+                    theme.motion.stateTransition.duration.milliseconds,
+                    theme.motion.transformation.duration.milliseconds,
+                    theme.motion.expansion.duration.milliseconds,
+                    theme.motion.reposition.duration.milliseconds,
+                    theme.motion.emphasis.duration.milliseconds,
+                )
+            val label = theme.mode.name.lowercase()
+
+            assertEquals(durations.size, durations.distinct().size, "$label: motion durations must all differ.")
+            assertTrue(
+                theme.motion.feedback.duration.milliseconds in 100L..120L,
+                "$label: feedback duration must stay in the 100..120ms band.",
+            )
+            assertTrue(
+                theme.motion.expansion.duration.milliseconds in 250L..300L,
+                "$label: expansion duration must stay in the 250..300ms band.",
+            )
+        }
     }
 
     private fun surfaceHierarchyViolations(

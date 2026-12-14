@@ -28,14 +28,32 @@ internal object BaseTables {
             spacing = floatArrayOf(4f, 8f, 12f, 16f, 24f, 32f, 40f, 48f),
             radiusLevels = floatArrayOf(2f, 4f, 6f, 8f, 12f, 16f, 24f, 32f),
             depth =
-                List(4) {
+                listOf(
+                    DepthSpec(
+                        elevation = DpValue(1f),
+                        shadowAlpha = 0.15f,
+                        shadowBlur = DpValue(2f),
+                        shadowYOffset = DpValue(1f),
+                    ),
                     DepthSpec(
                         elevation = DpValue(2f),
-                        shadowAlpha = 0.2f,
+                        shadowAlpha = 0.18f,
                         shadowBlur = DpValue(4f),
-                        shadowYOffset = DpValue(1f),
-                    )
-                },
+                        shadowYOffset = DpValue(2f),
+                    ),
+                    DepthSpec(
+                        elevation = DpValue(4f),
+                        shadowAlpha = 0.22f,
+                        shadowBlur = DpValue(8f),
+                        shadowYOffset = DpValue(3f),
+                    ),
+                    DepthSpec(
+                        elevation = DpValue(8f),
+                        shadowAlpha = 0.28f,
+                        shadowBlur = DpValue(16f),
+                        shadowYOffset = DpValue(4f),
+                    ),
+                ),
             iconSizes = floatArrayOf(12f, 16f, 20f, 24f, 32f),
             avatarSizes = floatArrayOf(24f, 32f, 40f, 56f, 72f),
             controlSizes = floatArrayOf(32f, 40f, 48f, 56f, 64f),
@@ -51,12 +69,12 @@ internal object BaseTables {
                 ),
             motion =
                 MotionTokens(
-                    feedback = MotionSpec(DurationValue(200L), EasingKind.Standard),
-                    stateTransition = MotionSpec(DurationValue(200L), EasingKind.Standard),
-                    transformation = MotionSpec(DurationValue(200L), EasingKind.Standard),
-                    expansion = MotionSpec(DurationValue(200L), EasingKind.Standard),
+                    feedback = MotionSpec(DurationValue(100L), EasingKind.Standard),
+                    stateTransition = MotionSpec(DurationValue(160L), EasingKind.Standard),
+                    transformation = MotionSpec(DurationValue(240L), EasingKind.Standard),
+                    expansion = MotionSpec(DurationValue(300L), EasingKind.Standard),
                     reposition = MotionSpec(DurationValue(200L), EasingKind.Standard),
-                    emphasis = MotionSpec(DurationValue(200L), EasingKind.Standard),
+                    emphasis = MotionSpec(DurationValue(260L), EasingKind.Standard),
                 ),
             lightNeutrals =
                 BaseNeutrals(

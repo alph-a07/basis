@@ -479,28 +479,28 @@
         },
         "depth": {
             "level1": {
-                "elevation": 2.0,
-                "shadowAlpha": 0.2,
-                "shadowBlur": 4.0,
+                "elevation": 1.0,
+                "shadowAlpha": 0.15,
+                "shadowBlur": 2.0,
                 "shadowYOffset": 1.0
             },
             "level2": {
                 "elevation": 2.0,
-                "shadowAlpha": 0.2,
+                "shadowAlpha": 0.18,
                 "shadowBlur": 4.0,
-                "shadowYOffset": 1.0
+                "shadowYOffset": 2.0
             },
             "level3": {
-                "elevation": 2.0,
-                "shadowAlpha": 0.2,
-                "shadowBlur": 4.0,
-                "shadowYOffset": 1.0
+                "elevation": 4.0,
+                "shadowAlpha": 0.22,
+                "shadowBlur": 8.0,
+                "shadowYOffset": 3.0
             },
             "level4": {
-                "elevation": 2.0,
-                "shadowAlpha": 0.2,
-                "shadowBlur": 4.0,
-                "shadowYOffset": 1.0
+                "elevation": 8.0,
+                "shadowAlpha": 0.28,
+                "shadowBlur": 16.0,
+                "shadowYOffset": 4.0
             }
         },
         "size": {
@@ -533,19 +533,19 @@
         },
         "motion": {
             "feedback": {
-                "duration": 270,
+                "duration": 135,
                 "easing": "Standard"
             },
             "stateTransition": {
-                "duration": 270,
+                "duration": 216,
                 "easing": "Standard"
             },
             "transformation": {
-                "duration": 270,
+                "duration": 324,
                 "easing": "Standard"
             },
             "expansion": {
-                "duration": 270,
+                "duration": 405,
                 "easing": "Standard"
             },
             "reposition": {
@@ -553,7 +553,7 @@
                 "easing": "Standard"
             },
             "emphasis": {
-                "duration": 270,
+                "duration": 351,
                 "easing": "Standard"
             }
         },
@@ -1051,28 +1051,28 @@
         },
         "depth": {
             "level1": {
-                "elevation": 2.0,
-                "shadowAlpha": 0.2,
-                "shadowBlur": 4.0,
+                "elevation": 1.0,
+                "shadowAlpha": 0.15,
+                "shadowBlur": 2.0,
                 "shadowYOffset": 1.0
             },
             "level2": {
                 "elevation": 2.0,
-                "shadowAlpha": 0.2,
+                "shadowAlpha": 0.18,
                 "shadowBlur": 4.0,
-                "shadowYOffset": 1.0
+                "shadowYOffset": 2.0
             },
             "level3": {
-                "elevation": 2.0,
-                "shadowAlpha": 0.2,
-                "shadowBlur": 4.0,
-                "shadowYOffset": 1.0
+                "elevation": 4.0,
+                "shadowAlpha": 0.22,
+                "shadowBlur": 8.0,
+                "shadowYOffset": 3.0
             },
             "level4": {
-                "elevation": 2.0,
-                "shadowAlpha": 0.2,
-                "shadowBlur": 4.0,
-                "shadowYOffset": 1.0
+                "elevation": 8.0,
+                "shadowAlpha": 0.28,
+                "shadowBlur": 16.0,
+                "shadowYOffset": 4.0
             }
         },
         "size": {
@@ -1105,19 +1105,19 @@
         },
         "motion": {
             "feedback": {
-                "duration": 270,
+                "duration": 135,
                 "easing": "Standard"
             },
             "stateTransition": {
-                "duration": 270,
+                "duration": 216,
                 "easing": "Standard"
             },
             "transformation": {
-                "duration": 270,
+                "duration": 324,
                 "easing": "Standard"
             },
             "expansion": {
-                "duration": 270,
+                "duration": 405,
                 "easing": "Standard"
             },
             "reposition": {
@@ -1125,7 +1125,7 @@
                 "easing": "Standard"
             },
             "emphasis": {
-                "duration": 270,
+                "duration": 351,
                 "easing": "Standard"
             }
         },

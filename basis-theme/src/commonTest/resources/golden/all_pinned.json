@@ -479,22 +479,22 @@
         },
         "depth": {
             "level1": {
-                "elevation": 2.0,
-                "shadowAlpha": 0.2,
-                "shadowBlur": 4.0,
+                "elevation": 1.0,
+                "shadowAlpha": 0.15,
+                "shadowBlur": 2.0,
                 "shadowYOffset": 1.0
             },
             "level2": {
                 "elevation": 2.0,
-                "shadowAlpha": 0.2,
+                "shadowAlpha": 0.18,
                 "shadowBlur": 4.0,
-                "shadowYOffset": 1.0
+                "shadowYOffset": 2.0
             },
             "level3": {
-                "elevation": 2.0,
-                "shadowAlpha": 0.2,
-                "shadowBlur": 4.0,
-                "shadowYOffset": 1.0
+                "elevation": 4.0,
+                "shadowAlpha": 0.22,
+                "shadowBlur": 8.0,
+                "shadowYOffset": 3.0
             },
             "level4": {
                 "elevation": 8.0,
@@ -537,15 +537,15 @@
                 "easing": "Standard"
             },
             "stateTransition": {
-                "duration": 200,
+                "duration": 160,
                 "easing": "Standard"
             },
             "transformation": {
-                "duration": 200,
+                "duration": 240,
                 "easing": "Standard"
             },
             "expansion": {
-                "duration": 200,
+                "duration": 300,
                 "easing": "Standard"
             },
             "reposition": {
@@ -553,7 +553,7 @@
                 "easing": "Standard"
             },
             "emphasis": {
-                "duration": 200,
+                "duration": 260,
                 "easing": "Standard"
             }
         },
@@ -1051,22 +1051,22 @@
         },
         "depth": {
             "level1": {
-                "elevation": 2.0,
-                "shadowAlpha": 0.2,
-                "shadowBlur": 4.0,
+                "elevation": 1.0,
+                "shadowAlpha": 0.15,
+                "shadowBlur": 2.0,
                 "shadowYOffset": 1.0
             },
             "level2": {
                 "elevation": 2.0,
-                "shadowAlpha": 0.2,
+                "shadowAlpha": 0.18,
                 "shadowBlur": 4.0,
-                "shadowYOffset": 1.0
+                "shadowYOffset": 2.0
             },
             "level3": {
-                "elevation": 2.0,
-                "shadowAlpha": 0.2,
-                "shadowBlur": 4.0,
-                "shadowYOffset": 1.0
+                "elevation": 4.0,
+                "shadowAlpha": 0.22,
+                "shadowBlur": 8.0,
+                "shadowYOffset": 3.0
             },
             "level4": {
                 "elevation": 8.0,
@@ -1109,15 +1109,15 @@
                 "easing": "Standard"
             },
             "stateTransition": {
-                "duration": 200,
+                "duration": 160,
                 "easing": "Standard"
             },
             "transformation": {
-                "duration": 200,
+                "duration": 240,
                 "easing": "Standard"
             },
             "expansion": {
-                "duration": 200,
+                "duration": 300,
                 "easing": "Standard"
             },
             "reposition": {
@@ -1125,7 +1125,7 @@
                 "easing": "Standard"
             },
             "emphasis": {
-                "duration": 200,
+                "duration": 260,
                 "easing": "Standard"
             }
         },
