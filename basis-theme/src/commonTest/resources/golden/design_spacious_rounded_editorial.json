@@ -272,7 +272,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "doto"
                     },
-                    "size": 26.880001,
+                    "size": 42.0,
                     "weight": 700,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
@@ -285,7 +285,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "doto"
                     },
-                    "size": 20.400728,
+                    "size": 34.62768,
                     "weight": 700,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
@@ -298,7 +298,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "doto"
                     },
-                    "size": 18.0,
+                    "size": 28.549438,
                     "weight": 600,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
@@ -311,7 +311,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "doto"
                     },
-                    "size": 18.0,
+                    "size": 23.538116,
                     "weight": 600,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
@@ -324,7 +324,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "doto"
                     },
-                    "size": 18.0,
+                    "size": 19.406439,
                     "weight": 600,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
@@ -365,7 +365,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 13.397744,
+                    "size": 14.469564,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -378,7 +378,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 11.0,
+                    "size": 13.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -391,7 +391,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 11.0,
+                    "size": 12.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -419,7 +419,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 12.48,
+                    "size": 13.5199995,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -432,7 +432,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 11.0,
+                    "size": 12.48,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -445,7 +445,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 11.0,
+                    "size": 11.44,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -844,7 +844,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "doto"
                     },
-                    "size": 26.880001,
+                    "size": 42.0,
                     "weight": 500,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
@@ -857,7 +857,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "doto"
                     },
-                    "size": 20.400728,
+                    "size": 34.62768,
                     "weight": 500,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
@@ -870,7 +870,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "doto"
                     },
-                    "size": 18.0,
+                    "size": 28.549438,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
@@ -883,7 +883,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "doto"
                     },
-                    "size": 18.0,
+                    "size": 23.538116,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
@@ -896,7 +896,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "doto"
                     },
-                    "size": 18.0,
+                    "size": 19.406439,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
@@ -937,7 +937,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 13.397744,
+                    "size": 14.469564,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -950,7 +950,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 11.0,
+                    "size": 13.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -963,7 +963,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 11.0,
+                    "size": 12.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -991,7 +991,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 12.48,
+                    "size": 13.5199995,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -1004,7 +1004,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 11.0,
+                    "size": 12.48,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -1017,7 +1017,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans-flex"
                     },
-                    "size": 11.0,
+                    "size": 11.44,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -1202,51 +1202,19 @@
                 "enforced": "3.0522"
             },
             {
-                "path": "typography.structure.level3",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "13.8243",
-                "enforced": "18"
-            },
-            {
-                "path": "typography.structure.level4",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "10.4921",
-                "enforced": "18"
-            },
-            {
-                "path": "typography.structure.level5",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "7.963",
-                "enforced": "18"
-            },
-            {
                 "path": "typography.structure.level6",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Display font size raised to optical legibility floor.",
-                "requested": "6.0436",
+                "requested": "16",
                 "enforced": "18"
-            },
-            {
-                "path": "typography.content.level3",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Text size raised to the minimum readable size.",
-                "requested": "10.7872",
-                "enforced": "11"
             },
             {
                 "path": "typography.content.level4",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "8.6854",
+                "requested": "10.9411",
                 "enforced": "11"
             },
             {
@@ -1254,71 +1222,39 @@
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "6.9931",
-                "enforced": "11"
-            },
-            {
-                "path": "typography.metadata.level2",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Text size raised to the minimum readable size.",
-                "requested": "10.3175",
-                "enforced": "11"
-            },
-            {
-                "path": "typography.metadata.level3",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Text size raised to the minimum readable size.",
-                "requested": "8.5296",
-                "enforced": "11"
-            },
-            {
-                "path": "typography.structure.level3",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "13.8243",
-                "enforced": "18"
-            },
-            {
-                "path": "typography.structure.level4",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "10.4921",
-                "enforced": "18"
-            },
-            {
-                "path": "typography.structure.level5",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "7.963",
-                "enforced": "18"
-            },
-            {
-                "path": "typography.structure.level6",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Display font size raised to optical legibility floor.",
-                "requested": "6.0436",
-                "enforced": "18"
-            },
-            {
-                "path": "typography.content.level3",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Text size raised to the minimum readable size.",
-                "requested": "10.7872",
+                "requested": "9.514",
                 "enforced": "11"
             },
             {
                 "path": "typography.content.level4",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
+                "message": "Monotonic separation sweep raised size to keep levels at least 1.0sp apart.",
+                "requested": "11",
+                "enforced": "12"
+            },
+            {
+                "path": "typography.content.level3",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Monotonic separation sweep raised size to keep levels at least 1.0sp apart.",
+                "requested": "12.5822",
+                "enforced": "13"
+            },
+            {
+                "path": "typography.structure.level6",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Display font size raised to optical legibility floor.",
+                "requested": "16",
+                "enforced": "18"
+            },
+            {
+                "path": "typography.content.level4",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "8.6854",
+                "requested": "10.9411",
                 "enforced": "11"
             },
             {
@@ -1326,24 +1262,24 @@
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
                 "message": "Text size raised to the minimum readable size.",
-                "requested": "6.9931",
+                "requested": "9.514",
                 "enforced": "11"
             },
             {
-                "path": "typography.metadata.level2",
+                "path": "typography.content.level4",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Text size raised to the minimum readable size.",
-                "requested": "10.3175",
-                "enforced": "11"
+                "message": "Monotonic separation sweep raised size to keep levels at least 1.0sp apart.",
+                "requested": "11",
+                "enforced": "12"
             },
             {
-                "path": "typography.metadata.level3",
+                "path": "typography.content.level3",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Text size raised to the minimum readable size.",
-                "requested": "8.5296",
-                "enforced": "11"
+                "message": "Monotonic separation sweep raised size to keep levels at least 1.0sp apart.",
+                "requested": "12.5822",
+                "enforced": "13"
             }
         ],
         "modes": [

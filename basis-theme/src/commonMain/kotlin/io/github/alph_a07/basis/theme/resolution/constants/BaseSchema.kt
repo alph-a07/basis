@@ -73,9 +73,7 @@ internal data class BaseSchema(
 
 /** Default typography base metrics. */
 internal data class BaseTypeMetrics(
-    val structureSizeDp: Float,
     val contentSizeDp: Float,
-    val metadataSizeDp: Float,
     val weight: Int,
     val lineHeight: Float,
     val letterSpacingEm: Float,

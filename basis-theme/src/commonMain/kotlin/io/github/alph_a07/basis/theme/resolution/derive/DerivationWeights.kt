@@ -38,10 +38,6 @@ internal data class DerivationWeights(
     val avatarScale: Float,
     /** Icon and dot density coupling. */
     val iconDotScale: Float,
-    /** Structure L1-L2 size multiplier. */
-    val structureDisplayScale: Float,
-    /** Inter-level ratio multiplier. */
-    val typeRatioScale: Float,
     /** Content body density coupling. */
     val contentBodyScale: Float,
     /** Structure tracking multiplier. */
@@ -115,10 +111,6 @@ internal fun calculateDerivationWeights(design: DesignIntent): DerivationWeights
                 ).toFloat32(),
         avatarScale = (1.0 + avatarBias * DerivationConstants.AVATAR_BIAS).toFloat32(),
         iconDotScale = (1f - density * DerivationConstants.ICON_DENSITY).toFloat32(),
-        structureDisplayScale =
-            (1.0 + typographyExpressiveness * DerivationConstants.DISPLAY_SCALE).toFloat32(),
-        typeRatioScale =
-            (1.0 + typographyExpressiveness * DerivationConstants.RATIO_SCALE).toFloat32(),
         contentBodyScale =
             (1f - density * DerivationConstants.BODY_DENSITY).toFloat32(),
         structureTrackingScale =

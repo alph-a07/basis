@@ -13,7 +13,7 @@ import kotlinx.serialization.Serializable
  *
  * @property family Replacement font family for this role level.
  * @property size Replacement text size in sp.
- * @property weight Replacement weight, `100..900` in steps of 100.
+ * @property weight Replacement weight, `1..1000` (hundred-step grid for static families).
  * @property lineHeight Replacement line height multiplier.
  * @property letterSpacing Replacement letter spacing in em.
  * @property color Replacement semantic color reference.

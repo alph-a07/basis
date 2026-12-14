@@ -5,6 +5,7 @@ import io.github.alph_a07.basis.theme.core.FontWeightValue
 import io.github.alph_a07.basis.theme.core.LineHeightValue
 import io.github.alph_a07.basis.theme.core.SpValue
 import io.github.alph_a07.basis.theme.core.format.toFloat32
+import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.resolution.constants.BaseTypeMetrics
 import io.github.alph_a07.basis.theme.tokens.typography.ContentType
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
@@ -21,7 +22,10 @@ import kotlin.math.pow
  * Sizes descend by a fixed per-ladder ratio from the base size, and every role carries the
  * family the fonts stage resolved so no role is left unresolved.
  *
+ * Structure sizes span the [feel] ladder endpoints; metadata sizes are fixed.
+ *
  * @param metrics Base sizes and shared metrics.
+ * @param feel Typography feel selecting the structure ladder endpoints.
  * @param structure Structure ladder family.
  * @param content Content ladder family.
  * @param metadata Metadata ladder family.
@@ -29,6 +33,7 @@ import kotlin.math.pow
  */
 internal fun baseTypographyTokens(
     metrics: BaseTypeMetrics,
+    feel: TypographyFeel,
     structure: FontFamilyRef,
     content: FontFamilyRef,
     metadata: FontFamilyRef,
@@ -49,9 +54,9 @@ internal fun baseTypographyTokens(
     fun ladder(base: Float, ratio: Double, levels: Int): List<Float> =
         List(levels) { index -> (base.toDouble() / ratio.pow(index.toDouble())).toFloat32() }
 
-    val structureSizes = ladder(metrics.structureSizeDp, STRUCTURE_RATIO, STRUCTURE_LEVELS)
+    val structureSizes = feelLadder(feel, STRUCTURE_LEVELS)
     val contentSizes = ladder(metrics.contentSizeDp, CONTENT_RATIO, CONTENT_LEVELS)
-    val metadataSizes = ladder(metrics.metadataSizeDp, METADATA_RATIO, METADATA_LEVELS)
+    val metadataSizes = METADATA_SIZES
 
     return TypographyTokens(
         structure =
@@ -80,20 +85,47 @@ internal fun baseTypographyTokens(
     )
 }
 
-/** Size ratio between adjacent structure levels. */
-private const val STRUCTURE_RATIO: Double = 1.22
-
 /** Size ratio between adjacent content levels. */
 private const val CONTENT_RATIO: Double = 1.15
 
-/** Size ratio between adjacent metadata levels. */
-private const val METADATA_RATIO: Double = 1.12
+/** Fixed metadata ladder sizes in sp, descending. */
+private val METADATA_SIZES: List<Float> = listOf(13f, 12f, 11f)
+
+/** Structure ladder endpoints (largest, smallest in sp) per typography feel. */
+private fun structureEndpoints(feel: TypographyFeel): Pair<Float, Float> = when (feel) {
+    TypographyFeel.Restrained -> RESTRAINED_STRUCTURE_MIN to RESTRAINED_STRUCTURE_MAX
+    TypographyFeel.Balanced -> BALANCED_STRUCTURE_MIN to BALANCED_STRUCTURE_MAX
+    TypographyFeel.Editorial -> EDITORIAL_STRUCTURE_MIN to EDITORIAL_STRUCTURE_MAX
+}
+
+/** Geometrically spaced structure sizes from [feel]'s largest to smallest endpoint. */
+private fun feelLadder(feel: TypographyFeel, levels: Int): List<Float> {
+    val (smallest, largest) = structureEndpoints(feel)
+    val ratio = (largest.toDouble() / smallest.toDouble()).pow(1.0 / (levels - 1).toDouble())
+
+    return List(levels) { index -> (largest.toDouble() / ratio.pow(index.toDouble())).toFloat32() }
+}
+
+/** Smallest restrained structure size in sp. */
+private const val RESTRAINED_STRUCTURE_MIN: Float = 14f
+
+/** Largest restrained structure size in sp. */
+private const val RESTRAINED_STRUCTURE_MAX: Float = 28f
+
+/** Smallest balanced structure size in sp. */
+private const val BALANCED_STRUCTURE_MIN: Float = 15f
+
+/** Largest balanced structure size in sp. */
+private const val BALANCED_STRUCTURE_MAX: Float = 34f
+
+/** Smallest editorial structure size in sp. */
+private const val EDITORIAL_STRUCTURE_MIN: Float = 16f
+
+/** Largest editorial structure size in sp. */
+private const val EDITORIAL_STRUCTURE_MAX: Float = 42f
 
 /** Level count of the structure ladder. */
 private const val STRUCTURE_LEVELS: Int = 6
 
 /** Level count of the content ladder. */
 private const val CONTENT_LEVELS: Int = 5
-
-/** Level count of the metadata ladder. */
-private const val METADATA_LEVELS: Int = 3

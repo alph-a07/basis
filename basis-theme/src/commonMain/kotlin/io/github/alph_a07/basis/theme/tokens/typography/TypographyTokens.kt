@@ -54,7 +54,7 @@ public data class MetadataType(
  *
  * @property family Font family selected by the fonts stage.
  * @property size Text size in sp.
- * @property weight Font weight, `100..900` in steps of 100.
+ * @property weight Font weight, `1..1000` (hundred-step grid for static families).
  * @property lineHeight Line height multiplier, e.g. `1.25`.
  * @property letterSpacing Letter spacing in em relative to [size].
  * @property color Semantic color reference resolved against [ColorTokens].

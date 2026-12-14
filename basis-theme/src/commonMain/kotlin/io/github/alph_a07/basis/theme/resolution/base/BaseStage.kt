@@ -61,6 +61,7 @@ internal object BaseStage {
                 typography =
                     baseTypographyTokens(
                         metrics = tables.typeMetrics,
+                        feel = context.normalized.design.typography,
                         structure = fonts.structure,
                         content = fonts.content,
                         metadata = fonts.metadata,

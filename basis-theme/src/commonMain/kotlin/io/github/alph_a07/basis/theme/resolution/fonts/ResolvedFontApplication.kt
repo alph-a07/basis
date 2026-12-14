@@ -37,8 +37,8 @@ internal fun applyResolvedFonts(
             } else {
                 0
             }
-        val biasedWeight = offsetWeight(current.weight, opticalBias / FONT_WEIGHT_STEP)
-        val clampedWeight = weightClamps[path].clamp(biasedWeight)
+        val biasedWeight = offsetWeight(current.weight, opticalBias, family.isVariableWeightFont())
+        val clampedWeight = weightClamps[path].clamp(biasedWeight, family.isVariableWeightFont())
 
         return current.copy(
             family = family,
@@ -74,33 +74,63 @@ internal fun applyResolvedFonts(
 }
 
 /**
- * Offsets a font weight by [steps] multiples of 100, rounding and clamping to `[100, 900]`.
+ * Offsets a font weight by [deltaUnits] raw units.
+ *
+ * Variable fonts preserve exact units clamped to `1..1000`; static fonts round the result
+ * to the nearest hundred-step weight in `[100, 900]`.
  *
  * @param weight Current font weight value.
- * @param steps Number of 100-weight steps to offset (positive or negative).
- * @return The offset font weight clamped to valid range.
+ * @param deltaUnits Raw weight units to add (positive or negative).
+ * @param variable Whether the family carries a variable weight axis.
+ * @return The offset font weight.
  */
-internal fun offsetWeight(weight: FontWeightValue, steps: Int): FontWeightValue {
-    val target = weight.weight + steps * FONT_WEIGHT_STEP
-    return FontWeightValue(roundedWeight(target))
+internal fun offsetWeight(weight: FontWeightValue, deltaUnits: Int, variable: Boolean): FontWeightValue {
+    val target = weight.weight + deltaUnits
+
+    return if (variable) {
+        FontWeightValue(target.coerceIn(FONT_MIN_WEIGHT, FONT_MAX_WEIGHT))
+    } else {
+        FontWeightValue(roundedWeight(target))
+    }
 }
 
 /**
- * Clamps and rounds a raw integer weight to a valid [FontWeightValue] in `[100, 900]`.
+ * Clamps a raw integer weight to a valid [FontWeightValue] for the family's kind.
  *
  * @param weight Raw integer weight value.
+ * @param variable Whether the family carries a variable weight axis.
  * @return A valid [FontWeightValue].
  */
-internal fun clampWeight(weight: Int): FontWeightValue = FontWeightValue(roundedWeight(weight))
+internal fun clampWeight(weight: Int, variable: Boolean): FontWeightValue =
+    if (variable) {
+        FontWeightValue(weight.coerceIn(FONT_MIN_WEIGHT, FONT_MAX_WEIGHT))
+    } else {
+        FontWeightValue(roundedWeight(weight))
+    }
 
 private fun roundedWeight(weight: Int): Int {
     val rounded = ((weight + FONT_WEIGHT_STEP / 2) / FONT_WEIGHT_STEP) * FONT_WEIGHT_STEP
-    return rounded.coerceIn(FONT_MIN_WEIGHT, FONT_MAX_WEIGHT)
+    return rounded.coerceIn(STATIC_MIN_WEIGHT, STATIC_MAX_WEIGHT)
 }
 
-private fun WeightClamp?.clamp(weight: FontWeightValue): FontWeightValue {
+private fun WeightClamp?.clamp(weight: FontWeightValue, variable: Boolean): FontWeightValue {
     if (this == null) return weight
     val lower = min?.weight ?: FONT_MIN_WEIGHT
     val upper = max?.weight ?: FONT_MAX_WEIGHT
-    return clampWeight(weight.weight.coerceIn(lower, upper))
+    return clampWeight(weight.weight.coerceIn(lower, upper), variable)
 }
+
+/** Whether this family carries a variable `wght` axis; custom families are treated as variable. */
+internal fun FontFamilyRef.isVariableWeightFont(): Boolean = when (this) {
+    is FontFamilyRef.Catalog -> GoogleFontCatalog.find(id)?.axes?.any { it.tag == VARIABLE_WEIGHT_TAG } ?: false
+    is FontFamilyRef.Custom -> true
+}
+
+/** Static weight lower bound (hundred-step grid). */
+private const val STATIC_MIN_WEIGHT: Int = 100
+
+/** Static weight upper bound (hundred-step grid). */
+private const val STATIC_MAX_WEIGHT: Int = 900
+
+/** Variation axis tag carrying the weight axis. */
+private const val VARIABLE_WEIGHT_TAG: String = "wght"

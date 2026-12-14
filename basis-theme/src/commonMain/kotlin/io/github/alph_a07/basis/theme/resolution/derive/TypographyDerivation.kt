@@ -3,13 +3,14 @@ package io.github.alph_a07.basis.theme.resolution.derive
 import io.github.alph_a07.basis.theme.core.EmValue
 import io.github.alph_a07.basis.theme.core.SpValue
 import io.github.alph_a07.basis.theme.core.format.toFloat32
+import io.github.alph_a07.basis.theme.resolution.constants.FONT_WEIGHT_STEP
+import io.github.alph_a07.basis.theme.resolution.fonts.isVariableWeightFont
 import io.github.alph_a07.basis.theme.resolution.fonts.offsetWeight
 import io.github.alph_a07.basis.theme.tokens.typography.ContentType
 import io.github.alph_a07.basis.theme.tokens.typography.MetadataType
 import io.github.alph_a07.basis.theme.tokens.typography.StructureType
 import io.github.alph_a07.basis.theme.tokens.typography.TypeRole
 import io.github.alph_a07.basis.theme.tokens.typography.TypographyTokens
-import kotlin.math.pow
 
 /**
  * Applies typography weights to every role, keeping families and color references intact.
@@ -24,13 +25,11 @@ internal fun deriveTypographyTokens(
 ): TypographyTokens {
     val structure = typography.structure
 
-    fun structureRole(role: TypeRole, index: Int, boosted: Boolean): TypeRole {
-        val display = if (boosted) weights.structureDisplayScale.toDouble() else 1.0
-        val ratio = weights.typeRatioScale.toDouble().pow(index.toDouble())
+    fun structureRole(role: TypeRole, boosted: Boolean): TypeRole {
+        val biasUnits = (if (boosted) weights.structureWeightBias else 0) * FONT_WEIGHT_STEP
 
         return role.copy(
-            size = SpValue((role.size.value.toDouble() * display / ratio).toFloat32()),
-            weight = offsetWeight(role.weight, if (boosted) weights.structureWeightBias else 0),
+            weight = offsetWeight(role.weight, biasUnits, role.family.isVariableWeightFont()),
             letterSpacing =
                 EmValue(
                     (role.letterSpacing.em.toDouble() * weights.structureTrackingScale.toDouble()).toFloat32(),
@@ -38,45 +37,37 @@ internal fun deriveTypographyTokens(
         )
     }
 
-    fun contentRole(role: TypeRole, index: Int): TypeRole {
-        val ratio = weights.typeRatioScale.toDouble().pow(index.toDouble())
+    fun contentRole(role: TypeRole): TypeRole = role.copy(
+        size = SpValue((role.size.value.toDouble() * weights.contentBodyScale.toDouble()).toFloat32()),
+    )
 
-        return role.copy(
-            size = SpValue((role.size.value.toDouble() * weights.contentBodyScale.toDouble() / ratio).toFloat32()),
-        )
-    }
-
-    fun metadataRole(role: TypeRole, index: Int): TypeRole {
-        val ratio = weights.typeRatioScale.toDouble().pow(index.toDouble())
-
-        return role.copy(
-            size = SpValue((role.size.value.toDouble() * weights.contentBodyScale.toDouble() / ratio).toFloat32()),
-        )
-    }
+    fun metadataRole(role: TypeRole): TypeRole = role.copy(
+        size = SpValue((role.size.value.toDouble() * weights.contentBodyScale.toDouble()).toFloat32()),
+    )
 
     return typography.copy(
         structure =
             StructureType(
-                level1 = structureRole(structure.level1, 0, true),
-                level2 = structureRole(structure.level2, 1, true),
-                level3 = structureRole(structure.level3, 2, false),
-                level4 = structureRole(structure.level4, 3, false),
-                level5 = structureRole(structure.level5, 4, false),
-                level6 = structureRole(structure.level6, 5, false),
+                level1 = structureRole(structure.level1, true),
+                level2 = structureRole(structure.level2, true),
+                level3 = structureRole(structure.level3, false),
+                level4 = structureRole(structure.level4, false),
+                level5 = structureRole(structure.level5, false),
+                level6 = structureRole(structure.level6, false),
             ),
         content =
             ContentType(
-                level1 = contentRole(typography.content.level1, 0),
-                level2 = contentRole(typography.content.level2, 1),
-                level3 = contentRole(typography.content.level3, 2),
-                level4 = contentRole(typography.content.level4, 3),
-                level5 = contentRole(typography.content.level5, 4),
+                level1 = contentRole(typography.content.level1),
+                level2 = contentRole(typography.content.level2),
+                level3 = contentRole(typography.content.level3),
+                level4 = contentRole(typography.content.level4),
+                level5 = contentRole(typography.content.level5),
             ),
         metadata =
             MetadataType(
-                level1 = metadataRole(typography.metadata.level1, 0),
-                level2 = metadataRole(typography.metadata.level2, 1),
-                level3 = metadataRole(typography.metadata.level3, 2),
+                level1 = metadataRole(typography.metadata.level1),
+                level2 = metadataRole(typography.metadata.level2),
+                level3 = metadataRole(typography.metadata.level3),
             ),
     )
 }

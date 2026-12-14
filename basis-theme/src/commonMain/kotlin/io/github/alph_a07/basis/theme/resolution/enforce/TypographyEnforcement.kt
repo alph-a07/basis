@@ -87,31 +87,109 @@ internal fun enforceTypographyConstraints(
         return role
     }
 
+    val structure =
+        listOf(
+            role(typography.structure.level1, "typography.structure.level1"),
+            role(typography.structure.level2, "typography.structure.level2"),
+            role(typography.structure.level3, "typography.structure.level3"),
+            role(typography.structure.level4, "typography.structure.level4"),
+            role(typography.structure.level5, "typography.structure.level5"),
+            role(typography.structure.level6, "typography.structure.level6"),
+        )
+    val content =
+        listOf(
+            role(typography.content.level1, "typography.content.level1"),
+            role(typography.content.level2, "typography.content.level2"),
+            role(typography.content.level3, "typography.content.level3"),
+            role(typography.content.level4, "typography.content.level4"),
+            role(typography.content.level5, "typography.content.level5"),
+        )
+    val metadata =
+        listOf(
+            role(typography.metadata.level1, "typography.metadata.level1"),
+            role(typography.metadata.level2, "typography.metadata.level2"),
+            role(typography.metadata.level3, "typography.metadata.level3"),
+        )
+    val sweptStructure = sweepSeparation(structure, STRUCTURE_PATHS, entries, lockedPaths)
+    val sweptContent = sweepSeparation(content, CONTENT_PATHS, entries, lockedPaths)
+    val sweptMetadata = sweepSeparation(metadata, METADATA_PATHS, entries, lockedPaths)
+
     return typography.copy(
         structure =
             StructureType(
-                level1 = role(typography.structure.level1, "typography.structure.level1"),
-                level2 = role(typography.structure.level2, "typography.structure.level2"),
-                level3 = role(typography.structure.level3, "typography.structure.level3"),
-                level4 = role(typography.structure.level4, "typography.structure.level4"),
-                level5 = role(typography.structure.level5, "typography.structure.level5"),
-                level6 = role(typography.structure.level6, "typography.structure.level6"),
+                level1 = sweptStructure[0],
+                level2 = sweptStructure[1],
+                level3 = sweptStructure[2],
+                level4 = sweptStructure[3],
+                level5 = sweptStructure[4],
+                level6 = sweptStructure[5],
             ),
         content =
             ContentType(
-                level1 = role(typography.content.level1, "typography.content.level1"),
-                level2 = role(typography.content.level2, "typography.content.level2"),
-                level3 = role(typography.content.level3, "typography.content.level3"),
-                level4 = role(typography.content.level4, "typography.content.level4"),
-                level5 = role(typography.content.level5, "typography.content.level5"),
+                level1 = sweptContent[0],
+                level2 = sweptContent[1],
+                level3 = sweptContent[2],
+                level4 = sweptContent[3],
+                level5 = sweptContent[4],
             ),
         metadata =
             MetadataType(
-                level1 = role(typography.metadata.level1, "typography.metadata.level1"),
-                level2 = role(typography.metadata.level2, "typography.metadata.level2"),
-                level3 = role(typography.metadata.level3, "typography.metadata.level3"),
+                level1 = sweptMetadata[0],
+                level2 = sweptMetadata[1],
+                level3 = sweptMetadata[2],
             ),
     )
 }
+
+/**
+ * Bottom-up monotonic sweep: every level must sit at least [MIN_SEPARATION_SP] above the level
+ * below it, so floor-raised tail sizes cannot collapse adjacent levels onto each other.
+ *
+ * Locked roles keep their size and anchor the sweep for the levels above them.
+ */
+private fun sweepSeparation(
+    roles: List<TypeRole>,
+    paths: List<String>,
+    entries: MutableList<ReportEntry>,
+    lockedPaths: Set<String>,
+): List<TypeRole> {
+    val swept = roles.toMutableList()
+    var belowSize: Float? = null
+
+    for (index in swept.indices.reversed()) {
+        val path = paths[index]
+        val role = swept[index]
+        val minimum = belowSize?.plus(MIN_SEPARATION_SP)
+
+        if (path !in lockedPaths && minimum != null && role.size.value < minimum) {
+            entries +=
+                ReportEntry(
+                    path = path,
+                    stage = ResolutionStage.Enforce,
+                    status = ReportStatus.OverriddenByConstraint,
+                    message = "Monotonic separation sweep raised size to keep levels at least 1.0sp apart.",
+                    requested = formatDeterministic(role.size.value),
+                    enforced = formatDeterministic(minimum),
+                )
+            swept[index] = role.copy(size = SpValue(minimum))
+        }
+
+        belowSize = swept[index].size.value
+    }
+
+    return swept
+}
+
+/** Token paths of the structure ladder in descending level order. */
+private val STRUCTURE_PATHS: List<String> = (1..6).map { "typography.structure.level$it" }
+
+/** Token paths of the content ladder in descending level order. */
+private val CONTENT_PATHS: List<String> = (1..5).map { "typography.content.level$it" }
+
+/** Token paths of the metadata ladder in descending level order. */
+private val METADATA_PATHS: List<String> = (1..3).map { "typography.metadata.level$it" }
+
+/** Minimum size separation in sp between adjacent ladder levels. */
+private const val MIN_SEPARATION_SP: Float = 1f
 
 private const val LOW_OPTICAL_DENSITY_THRESHOLD: Float = 0.35f

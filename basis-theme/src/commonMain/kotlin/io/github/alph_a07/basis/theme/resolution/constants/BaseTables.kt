@@ -60,9 +60,7 @@ internal object BaseTables {
             dotSizes = floatArrayOf(6f, 8f, 10f),
             typeMetrics =
                 BaseTypeMetrics(
-                    structureSizeDp = 24f,
                     contentSizeDp = 16f,
-                    metadataSizeDp = 12f,
                     weight = 400,
                     lineHeight = 1.25f,
                     letterSpacingEm = -0.01f,

@@ -67,7 +67,7 @@ internal fun resolveFontRoles(normalized: NormalizedIntent): ResolvedFonts {
         assigned.metadata ?: resolveLadderFallback(
             ladder = LADDER_METADATA,
             intentSpecified = intentSpecified,
-            derived = { FontCatalogDerivation.deriveMetadata(design) },
+            derived = { FontCatalogDerivation.deriveMetadata(design, typography.tabularMetadata) },
             canonical = DefaultFontBias.METADATA,
             entries = entries,
         )

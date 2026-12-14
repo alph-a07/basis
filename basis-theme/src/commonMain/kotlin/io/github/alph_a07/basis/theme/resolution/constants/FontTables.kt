@@ -4,10 +4,10 @@ package io.github.alph_a07.basis.theme.resolution.constants
 internal const val FONT_WEIGHT_STEP: Int = 100
 
 /** Minimum permissible font weight. */
-internal const val FONT_MIN_WEIGHT: Int = 100
+internal const val FONT_MIN_WEIGHT: Int = 1
 
 /** Maximum permissible font weight. */
-internal const val FONT_MAX_WEIGHT: Int = 900
+internal const val FONT_MAX_WEIGHT: Int = 1000
 
 /** Weight given to headline display suitability in dynamic structure scoring. */
 internal const val STRUCTURE_DISPLAY_WEIGHT: Float = 0.40f

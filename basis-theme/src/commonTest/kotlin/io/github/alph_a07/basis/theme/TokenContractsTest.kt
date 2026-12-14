@@ -235,6 +235,33 @@ internal class TokenContractsTest {
         assertFailsWith<IllegalArgumentException> { Oklch(l = 2f, c = 0.1f, h = 10f) }
         assertFailsWith<IllegalArgumentException> { DpValue(-1f) }
 
-        assertFailsWith<IllegalArgumentException> { FontWeightValue(450) }
+        assertFailsWith<IllegalArgumentException> { FontWeightValue(0) }
+        assertFailsWith<IllegalArgumentException> { FontWeightValue(1001) }
+        assertEquals(450, FontWeightValue(450).weight)
+
+        assertEquals(
+            500,
+            io.github.alph_a07.basis.theme.resolution.fonts.offsetWeight(
+                FontWeightValue(450),
+                50,
+                variable = true,
+            ).weight,
+        )
+        assertEquals(
+            390,
+            io.github.alph_a07.basis.theme.resolution.fonts.offsetWeight(
+                FontWeightValue(450),
+                -60,
+                variable = true,
+            ).weight,
+        )
+        assertEquals(
+            400,
+            io.github.alph_a07.basis.theme.resolution.fonts.offsetWeight(
+                FontWeightValue(450),
+                -60,
+                variable = false,
+            ).weight,
+        )
     }
 }

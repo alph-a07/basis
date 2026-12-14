@@ -79,14 +79,21 @@ internal object FontCatalogDerivation {
     }
 
     /** Derives the most suitable caption/table family for the metadata ladder. */
-    fun deriveMetadata(design: DesignIntent): FontFamilyRef {
+    fun deriveMetadata(design: DesignIntent, tabular: Boolean = false): FontFamilyRef {
         val targetRound = (design.radius.axis + 1f) / 2f
         val density = NEUTRAL_PROJECTION
 
         var bestEntry: FontCatalogEntry? = null
         var bestScore = Float.NEGATIVE_INFINITY
 
-        for (entry in GoogleFontCatalog.all) {
+        val tabularCandidates =
+            if (tabular) {
+                GoogleFontCatalog.all.filter { it.mono }
+            } else {
+                GoogleFontCatalog.all
+            }
+
+        for (entry in tabularCandidates) {
             if (entry.opticalDensity < METADATA_OPTICAL_DENSITY_FLOOR || entry.metaAffinity < METADATA_AFFINITY_FLOOR) {
                 continue
             }

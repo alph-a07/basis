@@ -28,8 +28,11 @@ import io.github.alph_a07.basis.theme.tokens.core.ResolvedThemePair
 import io.github.alph_a07.basis.theme.tokens.core.resolveIn
 import io.github.alph_a07.basis.theme.tokens.scalars.RadiusTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.SpacingTokens
+import io.github.alph_a07.basis.theme.tokens.typography.ContentType
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
+import io.github.alph_a07.basis.theme.tokens.typography.MetadataType
+import io.github.alph_a07.basis.theme.tokens.typography.StructureType
 import io.github.alph_a07.basis.theme.tokens.typography.TypeRole
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -321,6 +324,75 @@ class ThemeInvariantsTest {
 
         assertEquals(EasingKind.Linear, expansion?.easing)
         assertEquals(0L, expansion?.duration?.milliseconds)
+    }
+
+    @Test
+    fun typographyFeelCalibratesStructureLadderEndpoints() {
+        fun structureSizes(feel: TypographyFeel): List<Float> {
+            val typography =
+                resolve(BasisIntent(design = DesignIntent(typography = feel))).light?.typography?.structure
+            val levels =
+                listOf(
+                    typography?.level1?.size?.value,
+                    typography?.level2?.size?.value,
+                    typography?.level3?.size?.value,
+                    typography?.level4?.size?.value,
+                    typography?.level5?.size?.value,
+                    typography?.level6?.size?.value,
+                )
+
+            return levels.map { it ?: 0f }
+        }
+
+        val restrained = structureSizes(TypographyFeel.Restrained)
+        val editorial = structureSizes(TypographyFeel.Editorial)
+
+        assertEquals(28f, restrained.first(), 0.001f)
+        assertEquals(14f, restrained.last(), 0.001f)
+        assertEquals(42f, editorial.first(), 0.001f)
+        assertEquals(16f, editorial.last(), 0.001f)
+    }
+
+    @Test
+    fun ladderSizesStayMonotonicallySeparated() {
+        val typography = resolve(BasisIntent()).light?.typography
+        val ladders =
+            listOf(
+                listOf(1, 2, 3, 4, 5, 6).map { typography?.structure?.role(it)?.size?.value ?: 0f },
+                listOf(1, 2, 3, 4, 5).map { typography?.content?.role(it)?.size?.value ?: 0f },
+                listOf(1, 2, 3).map { typography?.metadata?.role(it)?.size?.value ?: 0f },
+            )
+
+        for (ladder in ladders) {
+            assertTrue(
+                ladder.zipWithNext().all { (higher, lower) -> higher - lower >= 1f },
+                "adjacent levels must stay at least 1.0sp apart: $ladder",
+            )
+            assertTrue(ladder.all { it >= 11f }, "every level must meet the 11sp floor: $ladder")
+        }
+    }
+
+    private fun StructureType.role(level: Int) = when (level) {
+        1 -> level1
+        2 -> level2
+        3 -> level3
+        4 -> level4
+        5 -> level5
+        else -> level6
+    }
+
+    private fun ContentType.role(level: Int) = when (level) {
+        1 -> level1
+        2 -> level2
+        3 -> level3
+        4 -> level4
+        else -> level5
+    }
+
+    private fun MetadataType.role(level: Int) = when (level) {
+        1 -> level1
+        2 -> level2
+        else -> level3
     }
 
     private fun surfaceHierarchyViolations(

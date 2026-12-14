@@ -684,6 +684,22 @@ class FontAssignmentTest {
         assertTrue(assignments.content != displayRef, "Display font must never be assigned to content ladder")
     }
 
+    @Test
+    fun tabularMetadataPrefersMonospaceMetadataFamily() {
+        val intent =
+            BasisIntent(
+                identity = IdentityIntent(typography = TypographyIdentity(tabularMetadata = true)),
+                design = DesignIntent(),
+            )
+
+        val pair = resolve(intent)
+        val metadataRef = pair.report.fontAssignments.metadata as FontFamilyRef.Catalog
+        val entry = GoogleFontCatalog.find(metadataRef.id)
+
+        assertNotNull(entry)
+        assertTrue(entry.mono, "tabular metadata must derive a monospace family, was ${entry.familyName}")
+    }
+
     private companion object {
         private const val EXPECTED_CATALOG_COUNT: Int = 749
     }

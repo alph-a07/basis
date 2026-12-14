@@ -273,7 +273,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "merriweather"
                     },
-                    "size": 24.0,
+                    "size": 34.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -286,7 +286,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "merriweather"
                     },
-                    "size": 19.67213,
+                    "size": 28.866982,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -299,7 +299,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "merriweather"
                     },
-                    "size": 16.124697,
+                    "size": 24.508902,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -312,7 +312,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "merriweather"
                     },
-                    "size": 13.216966,
+                    "size": 20.808765,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -325,7 +325,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "merriweather"
                     },
-                    "size": 11.0,
+                    "size": 17.667244,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -338,7 +338,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "merriweather"
                     },
-                    "size": 11.0,
+                    "size": 15.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -366,7 +366,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "inter"
                     },
-                    "size": 13.913043,
+                    "size": 14.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -379,7 +379,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "inter"
                     },
-                    "size": 12.098299,
+                    "size": 13.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -392,7 +392,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "inter"
                     },
-                    "size": 11.0,
+                    "size": 12.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -420,7 +420,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans"
                     },
-                    "size": 12.0,
+                    "size": 13.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -433,7 +433,7 @@
                         "type": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef.Catalog",
                         "id": "google-sans"
                     },
-                    "size": 11.0,
+                    "size": 12.0,
                     "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
@@ -623,22 +623,6 @@
                 "enforced": "255"
             },
             {
-                "path": "typography.structure.level5",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Text size raised to the minimum readable size.",
-                "requested": "10.8336",
-                "enforced": "11"
-            },
-            {
-                "path": "typography.structure.level6",
-                "stage": "Enforce",
-                "status": "OverriddenByConstraint",
-                "message": "Text size raised to the minimum readable size.",
-                "requested": "8.88",
-                "enforced": "11"
-            },
-            {
                 "path": "typography.content.level4",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
@@ -655,20 +639,28 @@
                 "enforced": "11"
             },
             {
-                "path": "typography.metadata.level2",
+                "path": "typography.content.level4",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Text size raised to the minimum readable size.",
-                "requested": "10.7143",
-                "enforced": "11"
+                "message": "Monotonic separation sweep raised size to keep levels at least 1.0sp apart.",
+                "requested": "11",
+                "enforced": "12"
             },
             {
-                "path": "typography.metadata.level3",
+                "path": "typography.content.level3",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
-                "message": "Text size raised to the minimum readable size.",
-                "requested": "9.5663",
-                "enforced": "11"
+                "message": "Monotonic separation sweep raised size to keep levels at least 1.0sp apart.",
+                "requested": "12.0983",
+                "enforced": "13"
+            },
+            {
+                "path": "typography.content.level2",
+                "stage": "Enforce",
+                "status": "OverriddenByConstraint",
+                "message": "Monotonic separation sweep raised size to keep levels at least 1.0sp apart.",
+                "requested": "13.913",
+                "enforced": "14"
             }
         ],
         "modes": [

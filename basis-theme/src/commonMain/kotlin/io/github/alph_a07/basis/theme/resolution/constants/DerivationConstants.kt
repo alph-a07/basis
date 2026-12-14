@@ -24,8 +24,6 @@ internal object DerivationConstants {
     const val CONTROL_DENSITY: Double = 0.04
     const val AVATAR_BIAS: Double = 0.12
     const val ICON_DENSITY: Double = 0.03
-    const val DISPLAY_SCALE: Double = 0.12
-    const val RATIO_SCALE: Double = 0.08
     const val BODY_DENSITY: Double = 0.04
     const val TRACKING_SCALE: Double = 0.15
     const val WEIGHT_THRESHOLD_LOW: Double = 0.30
