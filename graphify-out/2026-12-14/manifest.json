@@ -810,10 +810,10 @@
     "semantic_hash": "c0adde154ef4074aebb3f7ee5afd0699"
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/DerivationConstants.kt": {
-    "mtime": 1793095369.6998446,
-    "seen": 1793283916.433409,
-    "ast_hash": "94b078d61a363f9682dae844899fa327",
-    "semantic_hash": "94b078d61a363f9682dae844899fa327"
+    "mtime": 1797236731.899364,
+    "seen": 1797236936.5599082,
+    "ast_hash": "72bdd87a6901c7d5fb5550ba7aa69f6e",
+    "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/FontTables.kt": {
     "mtime": 1793095369.7001038,
@@ -840,21 +840,21 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ColorDerivation.kt": {
-    "mtime": 1797234386.9320087,
-    "seen": 1797234907.833944,
-    "ast_hash": "9a4a97a483df7a103ec4ef5eec327b25",
+    "mtime": 1797236791.3676467,
+    "seen": 1797236936.56002,
+    "ast_hash": "efda00df14b909f015bf9f2b36367204",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ColorRoleDerivation.kt": {
-    "mtime": 1796642116.401369,
-    "seen": 1796644358.987138,
-    "ast_hash": "c7e2ea07b007d2e657579d96c31974bc",
+    "mtime": 1797236791.3666592,
+    "seen": 1797236936.560021,
+    "ast_hash": "69d0668be339935ff2c0e0d1d9754608",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/DerivationWeights.kt": {
-    "mtime": 1797235600.5981627,
-    "seen": 1797235988.67777,
-    "ast_hash": "a06e34d25a3ff65d2be122df9f926b12",
+    "mtime": 1797236745.9461753,
+    "seen": 1797236936.560022,
+    "ast_hash": "1bca23fd354b7db4f1806fa0fd96b898",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/DeriveStage.kt": {
@@ -864,16 +864,16 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/MotionDerivation.kt": {
-    "mtime": 1793095369.6671915,
-    "seen": 1793283916.4334168,
-    "ast_hash": "c416d79a151fe47f48967aaeed916c91",
-    "semantic_hash": "c416d79a151fe47f48967aaeed916c91"
+    "mtime": 1797236763.0152822,
+    "seen": 1797236936.560051,
+    "ast_hash": "c01a48c272f0036e43b293cfb4283ba6",
+    "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ScalarDerivation.kt": {
-    "mtime": 1793208586.6420932,
-    "seen": 1793283916.4334168,
-    "ast_hash": "5f856e1fcd613c7974d29e6ebdbfb25e",
-    "semantic_hash": "5f856e1fcd613c7974d29e6ebdbfb25e"
+    "mtime": 1797236763.0156574,
+    "seen": 1797236936.560052,
+    "ast_hash": "c8ee97bd9070e91d194d317c2d66a33a",
+    "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ScalarWeights.kt": {
     "mtime": 1793095369.6674845,
@@ -972,10 +972,10 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/identity/BrandTints.kt": {
-    "mtime": 1793095369.6689882,
-    "seen": 1793283916.433426,
-    "ast_hash": "ca11d798860fa69ed6418bafde58b35e",
-    "semantic_hash": "ca11d798860fa69ed6418bafde58b35e"
+    "mtime": 1797236791.368397,
+    "seen": 1797236936.560481,
+    "ast_hash": "98654d1d967adc3238c2e75d654bb78d",
+    "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/identity/IdentityStage.kt": {
     "mtime": 1793095369.7010467,
@@ -1194,8 +1194,8 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/parity/ParityGoldens.kt": {
-    "mtime": 1797235629.572174,
-    "seen": 1797235988.679622,
+    "mtime": 1797236814.6055996,
+    "seen": 1797236936.56188,
     "ast_hash": "aaf71dbfc092216fb20c1472dc5fcc98",
     "semantic_hash": ""
   },
@@ -1326,20 +1326,20 @@
     "semantic_hash": ""
   },
   "docs/docs-model/schemas/components.schema.json": {
-    "mtime": 1797235642.671681,
-    "seen": 1797235988.683569,
+    "mtime": 1797236897.673414,
+    "seen": 1797236936.565749,
     "ast_hash": "cf84aad8402ea591d5d195837eda718d",
     "semantic_hash": ""
   },
   "docs/docs-model/schemas/intent.schema.json": {
-    "mtime": 1797235642.742523,
-    "seen": 1797235988.68357,
+    "mtime": 1797236897.700643,
+    "seen": 1797236936.5657501,
     "ast_hash": "a37defa67189729c3ac74d7137c33e3b",
     "semantic_hash": ""
   },
   "docs/docs-model/schemas/patch-vocabulary.schema.json": {
-    "mtime": 1797235642.7463512,
-    "seen": 1797235988.683572,
+    "mtime": 1797236897.7056367,
+    "seen": 1797236936.565752,
     "ast_hash": "024b0f856b26555125a48e1e9721a215",
     "semantic_hash": ""
   },
@@ -1752,33 +1752,33 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/all_pinned.json": {
-    "mtime": 1797235623.0928566,
-    "seen": 1797235988.679649,
-    "ast_hash": "d3d1144b146a46564636b33b0639915a",
+    "mtime": 1797236803.8452299,
+    "seen": 1797236936.561907,
+    "ast_hash": "fd1d92c31059ef5f3364c79a4065cf5b",
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/brand_only_dark.json": {
-    "mtime": 1797235623.0478666,
-    "seen": 1797235988.679649,
-    "ast_hash": "60ee2d635212eeb6c7112c24ea7e62e6",
+    "mtime": 1797236803.8076947,
+    "seen": 1797236936.561908,
+    "ast_hash": "c05d7b4d05a679e2777a16542bb56e8f",
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/brand_only_light.json": {
-    "mtime": 1797235623.0431266,
-    "seen": 1797235988.67965,
-    "ast_hash": "3358bc640e330a1e2f8b4a46024550be",
+    "mtime": 1797236803.8052726,
+    "seen": 1797236936.561909,
+    "ast_hash": "b9e1a89cb711d62b17ac63fb413b9694",
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/empty_default.json": {
-    "mtime": 1797235623.0309598,
-    "seen": 1797235988.6796548,
-    "ast_hash": "987852d1fe2e5de2efb201afbcdaaf6f",
+    "mtime": 1797236803.796375,
+    "seen": 1797236936.5619142,
+    "ast_hash": "b0c61720abe8656b9f57bd9d790bbf3f",
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/high_contrast.json": {
-    "mtime": 1797235623.0696874,
-    "seen": 1797235988.679657,
-    "ast_hash": "23420e806b28cabce4ee0710ddae146e",
+    "mtime": 1797236803.8290942,
+    "seen": 1797236936.5619168,
+    "ast_hash": "db794e575892afe07cfaca5237ff21c3",
     "semantic_hash": ""
   },
   "basis-theme/src/jsTest/kotlin/io/github/alph_a07/basis/theme/resolution/golden/GoldenFileAccess.kt": {
@@ -1824,33 +1824,33 @@
     "semantic_hash": ""
   },
   "docs/docs-data/components.json": {
-    "mtime": 1797235643.0885205,
-    "seen": 1797235988.6807659,
-    "ast_hash": "37e57ba1290b95fabfd645525d3848aa",
+    "mtime": 1797236897.8120556,
+    "seen": 1797236936.56302,
+    "ast_hash": "bdcee7c2fa9ca7d2af02638459ec5c5e",
     "semantic_hash": ""
   },
   "docs/docs-data/intent.json": {
-    "mtime": 1797235642.6857462,
-    "seen": 1797235988.680767,
-    "ast_hash": "ce3ea2361aeac8813145d65962162c53",
+    "mtime": 1797236897.72309,
+    "seen": 1797236936.563021,
+    "ast_hash": "77c88b537e978d55dcea8d2fbab71e8d",
     "semantic_hash": ""
   },
   "docs/docs-data/modifiers.json": {
-    "mtime": 1797235643.11032,
-    "seen": 1797235988.680768,
-    "ast_hash": "f7a8500e0afd69a1732493efc69881f2",
+    "mtime": 1797236897.8270102,
+    "seen": 1797236936.5630221,
+    "ast_hash": "cc5c06dd5671529ca1b6aa9bf4d1efbb",
     "semantic_hash": ""
   },
   "docs/docs-data/patch-vocabulary.json": {
-    "mtime": 1797235642.7185566,
-    "seen": 1797235988.680769,
-    "ast_hash": "077670bd5fa7e9a3a5ef8cc45bc07c50",
+    "mtime": 1797236897.6853137,
+    "seen": 1797236936.563023,
+    "ast_hash": "1641a1d46bfe3ac2e38392b0efa09dcf",
     "semantic_hash": ""
   },
   "docs/docs-data/samples.json": {
-    "mtime": 1797235642.784907,
-    "seen": 1797235988.6807702,
-    "ast_hash": "a7b439bd5494a25346a2d3153adf3abc",
+    "mtime": 1797236897.7701297,
+    "seen": 1797236936.563025,
+    "ast_hash": "a1ec60004c2572678dba9376dffbb619",
     "semantic_hash": ""
   },
   "docs/docs-extract/src/main/kotlin/io/github/alph_a07/basis/docs/extract/ComponentExtractor.kt": {
@@ -1974,14 +1974,14 @@
     "semantic_hash": ""
   },
   "docs/docs-model/schemas/modifiers.schema.json": {
-    "mtime": 1797235642.6807199,
-    "seen": 1797235988.683572,
+    "mtime": 1797236897.6777039,
+    "seen": 1797236936.565751,
     "ast_hash": "32c3dbf52c04cb8208d6f05a5589554a",
     "semantic_hash": ""
   },
   "docs/docs-model/schemas/samples.schema.json": {
-    "mtime": 1797235642.7520354,
-    "seen": 1797235988.683574,
+    "mtime": 1797236897.708953,
+    "seen": 1797236936.5657542,
     "ast_hash": "6a4da6fd9e79dbd467dfbd77a7344960",
     "semantic_hash": ""
   },
@@ -2088,9 +2088,9 @@
     "semantic_hash": ""
   },
   "docs/docs-data/references.json": {
-    "mtime": 1797235643.6769946,
-    "seen": 1797235988.6807702,
-    "ast_hash": "db133a5338a61a49cb94bf352552b154",
+    "mtime": 1797236898.051014,
+    "seen": 1797236936.5630238,
+    "ast_hash": "37be6a3b18db14d3d9086b1c84b78d2c",
     "semantic_hash": ""
   },
   "docs/docs-extract/src/main/kotlin/io/github/alph_a07/basis/docs/extract/GenerateReferencesJson.kt": {
@@ -2124,8 +2124,8 @@
     "semantic_hash": ""
   },
   "docs/docs-model/schemas/references.schema.json": {
-    "mtime": 1797235642.7576613,
-    "seen": 1797235988.683573,
+    "mtime": 1797236897.7171528,
+    "seen": 1797236936.565753,
     "ast_hash": "6c67a2edcaa3b2d1e9f04b6d7bcddd76",
     "semantic_hash": ""
   },
@@ -2226,9 +2226,9 @@
     "semantic_hash": ""
   },
   "ARCHITECTURE.md": {
-    "mtime": 1797100811.278965,
-    "seen": 1797100905.334902,
-    "ast_hash": "c5d8b9db4406b459c5d0e72ab422a7e3",
+    "mtime": 1797236338.5835948,
+    "seen": 1797236936.566381,
+    "ast_hash": "816f9de8c1194d198708d93224b651f6",
     "semantic_hash": ""
   },
   "build-logic/src/main/kotlin/sync-screenshots.gradle.kts": {
@@ -2256,39 +2256,39 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/design_all_feels.json": {
-    "mtime": 1797235623.102207,
-    "seen": 1797235988.679651,
-    "ast_hash": "2549be539584f6f0c90809c760a5332f",
+    "mtime": 1797236803.8536716,
+    "seen": 1797236936.56191,
+    "ast_hash": "203b5758bbbe4f125f050302f2103093",
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/design_balanced.json": {
-    "mtime": 1797235623.0521984,
-    "seen": 1797235988.679651,
-    "ast_hash": "16fbdee6b578d8cab3214174a0928c08",
+    "mtime": 1797236803.8146238,
+    "seen": 1797236936.561911,
+    "ast_hash": "2ebd8130b67d780c234b76a3cbeb2238",
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/design_calm_subtle.json": {
-    "mtime": 1797235623.0615826,
-    "seen": 1797235988.6796522,
-    "ast_hash": "3b1f53e281b171ef0795c92851c79a53",
+    "mtime": 1797236803.8230445,
+    "seen": 1797236936.561912,
+    "ast_hash": "0a19be8130761ee876fbb17391bb361a",
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/design_compact_sharp.json": {
-    "mtime": 1797235623.0551991,
-    "seen": 1797235988.6796532,
-    "ast_hash": "7e2d6e3727c94b9637e1eeb3aaf71d9e",
+    "mtime": 1797236803.8183339,
+    "seen": 1797236936.561912,
+    "ast_hash": "f930a905ea2e56b0c32bbe195e615cf2",
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/design_spacious_rounded_editorial.json": {
-    "mtime": 1797235623.0591452,
-    "seen": 1797235988.679654,
-    "ast_hash": "1ebef5a7b27dd920fdd524fc6a352d7a",
+    "mtime": 1797236803.820647,
+    "seen": 1797236936.561913,
+    "ast_hash": "56fc04c0b5e0258e2787c962c4d2edd3",
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/design_spring_plush.json": {
-    "mtime": 1797235623.0657263,
-    "seen": 1797235988.679654,
-    "ast_hash": "31b7e6cc1c36dbc092ac5c63cc3a91a9",
+    "mtime": 1797236803.8263962,
+    "seen": 1797236936.561913,
+    "ast_hash": "dd158f4608a5f5c82fb89843d6381084",
     "semantic_hash": ""
   },
   "docs/docs-fumadocs/content/docs/getting-started/meta.json": {
@@ -2958,15 +2958,15 @@
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/environment_high_contrast.json": {
-    "mtime": 1797235623.0969622,
-    "seen": 1797235988.679656,
-    "ast_hash": "88295557c3364c83adfc0657af94050b",
+    "mtime": 1797236803.849651,
+    "seen": 1797236936.5619159,
+    "ast_hash": "afa3a5a66cacd3e20be7f3c47cbb8963",
     "semantic_hash": ""
   },
   "basis-theme/src/commonTest/resources/golden/environment_reduced_motion.json": {
-    "mtime": 1797235623.1004472,
-    "seen": 1797235988.679656,
-    "ast_hash": "81612000c86f13add42d4072420344f1",
+    "mtime": 1797236803.8515382,
+    "seen": 1797236936.5619159,
+    "ast_hash": "8cdec80689c6a8206a2382bafbf13419",
     "semantic_hash": ""
   },
   "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/IntentMigrator.kt": {
