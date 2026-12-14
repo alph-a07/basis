@@ -144,6 +144,14 @@ flowchart TB
 rule resolution); motion comes from `BasisTheme.motion` with reduced-motion snaps;
 the 48dp floor is enforced as hit bounds, never by resizing visuals.
 
+**Adaptivity:** tokens are authored in `dp`/`sp`, so display-density and font-scale
+*responsiveness* is automatic — but components must also *adapt* so layouts hold at every
+scale. Hairline borders never render below one physical pixel; container heights and
+vertical padding grow with the rendered text height (font scale) instead of clipping it;
+touch targets stay at least 48dp physical at every density. Font scale is applied by the
+composition's density at render time, never baked into resolved `sp` tokens, so
+components read `LocalDensity` for adaptation and never re-derive scale from the theme.
+
 <a id="build-plane"></a>
 
 ## Build-time plane detail — generation + guards
@@ -220,5 +228,9 @@ build tasks are precompiled script plugins in `build-logic`, applied via `plugin
   selectors in the Kotlin API; strings exist only as generated serialization payloads.
 - **Generated, never hand-edited:** `*TokenPath` enums, docs metadata, `docs-data/*.json`,
   schemas, and TS types are regenerated; `verifyDocsJson` + parity guards fail on staleness.
+- **Adaptive at every scale:** components hold layout across display-density buckets and
+  font-scale extremes (hairlines >= 1 physical pixel, text-driven container growth,
+  physical 48dp touch targets); scale adaptation is a render-layer concern of
+  `basis-components`, not baked into resolved tokens.
 - **One-way dependencies:** `basis-theme` knows nothing about Android or components;
   variant enums live with their components and reach the theme only as `VariantId`s.
