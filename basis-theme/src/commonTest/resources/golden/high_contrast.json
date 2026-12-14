@@ -273,7 +273,7 @@
                         "id": "merriweather"
                     },
                     "size": 24.0,
-                    "weight": 500,
+                    "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
                     "color": {
@@ -286,7 +286,7 @@
                         "id": "merriweather"
                     },
                     "size": 19.67213,
-                    "weight": 500,
+                    "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
                     "color": {
@@ -468,13 +468,13 @@
         "radius": {
             "none": 0.0,
             "level1": 2.0,
-            "level2": 5.0,
-            "level3": 7.0,
-            "level4": 10.0,
-            "level5": 14.0,
-            "level6": 19.0,
-            "level7": 29.0,
-            "level8": 38.0,
+            "level2": 4.0,
+            "level3": 6.0,
+            "level4": 8.0,
+            "level5": 12.0,
+            "level6": 16.0,
+            "level7": 24.0,
+            "level8": 32.0,
             "full": 9999.0
         },
         "depth": {
@@ -850,7 +850,7 @@
                         "id": "merriweather"
                     },
                     "size": 24.0,
-                    "weight": 500,
+                    "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
                     "color": {
@@ -863,7 +863,7 @@
                         "id": "merriweather"
                     },
                     "size": 19.67213,
-                    "weight": 500,
+                    "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
                     "color": {
@@ -1045,13 +1045,13 @@
         "radius": {
             "none": 0.0,
             "level1": 2.0,
-            "level2": 5.0,
-            "level3": 7.0,
-            "level4": 10.0,
-            "level5": 14.0,
-            "level6": 19.0,
-            "level7": 29.0,
-            "level8": 38.0,
+            "level2": 4.0,
+            "level3": 6.0,
+            "level4": 8.0,
+            "level5": 12.0,
+            "level6": 16.0,
+            "level7": 24.0,
+            "level8": 32.0,
             "full": 9999.0
         },
         "depth": {

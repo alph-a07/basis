@@ -273,7 +273,7 @@
                         "id": "doto"
                     },
                     "size": 26.880001,
-                    "weight": 800,
+                    "weight": 700,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
                     "color": {
@@ -286,7 +286,7 @@
                         "id": "doto"
                     },
                     "size": 20.400728,
-                    "weight": 800,
+                    "weight": 700,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
                     "color": {
@@ -845,7 +845,7 @@
                         "id": "doto"
                     },
                     "size": 26.880001,
-                    "weight": 600,
+                    "weight": 500,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
                     "color": {
@@ -858,7 +858,7 @@
                         "id": "doto"
                     },
                     "size": 20.400728,
-                    "weight": 600,
+                    "weight": 500,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.0085,
                     "color": {

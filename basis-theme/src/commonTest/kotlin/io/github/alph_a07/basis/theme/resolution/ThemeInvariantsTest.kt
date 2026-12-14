@@ -1,9 +1,15 @@
 package io.github.alph_a07.basis.theme.resolution
 
+import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.contrastRatio
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
+import io.github.alph_a07.basis.theme.intent.DesignIntent
+import io.github.alph_a07.basis.theme.intent.IdentityIntent
+import io.github.alph_a07.basis.theme.intent.TypographyFeel
+import io.github.alph_a07.basis.theme.intent.TypographyIdentity
+import io.github.alph_a07.basis.theme.resolution.constants.BaseTables
 import io.github.alph_a07.basis.theme.resolution.enforce.ContrastPair
 import io.github.alph_a07.basis.theme.resolution.enforce.ownedContrastPairs
 import io.github.alph_a07.basis.theme.resolution.golden.canonicalCases
@@ -13,6 +19,10 @@ import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedThemePair
 import io.github.alph_a07.basis.theme.tokens.core.resolveIn
+import io.github.alph_a07.basis.theme.tokens.scalars.RadiusTokens
+import io.github.alph_a07.basis.theme.tokens.scalars.SpacingTokens
+import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
+import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
 import io.github.alph_a07.basis.theme.tokens.typography.TypeRole
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -135,6 +145,80 @@ class ThemeInvariantsTest {
                 "$label: expansion duration must stay in the 250..300ms band.",
             )
         }
+    }
+
+    @Test
+    fun neutralSpacingAndRadiusMatchBaseTables() {
+        val tables = BaseTables.get()
+        val pair = resolve(BasisIntent())
+
+        val expectedSpacing =
+            SpacingTokens(
+                level1 = DpValue(tables.spacing[0]),
+                level2 = DpValue(tables.spacing[1]),
+                level3 = DpValue(tables.spacing[2]),
+                level4 = DpValue(tables.spacing[3]),
+                level5 = DpValue(tables.spacing[4]),
+                level6 = DpValue(tables.spacing[5]),
+                level7 = DpValue(tables.spacing[6]),
+                level8 = DpValue(tables.spacing[7]),
+            )
+        val expectedRadius =
+            RadiusTokens(
+                none = DpValue(0f),
+                level1 = DpValue(tables.radiusLevels[0]),
+                level2 = DpValue(tables.radiusLevels[1]),
+                level3 = DpValue(tables.radiusLevels[2]),
+                level4 = DpValue(tables.radiusLevels[3]),
+                level5 = DpValue(tables.radiusLevels[4]),
+                level6 = DpValue(tables.radiusLevels[5]),
+                level7 = DpValue(tables.radiusLevels[6]),
+                level8 = DpValue(tables.radiusLevels[7]),
+                full = DpValue(9999f),
+            )
+
+        for (theme in modes(pair)) {
+            assertEquals(expectedSpacing, theme.spacing, "${theme.mode}: neutral spacing must equal the base ladder.")
+            assertEquals(expectedRadius, theme.radius, "${theme.mode}: neutral radius must equal the base ladder.")
+        }
+    }
+
+    @Test
+    fun balancedTypographyBiasIsCentered() {
+        val pin = TypographyIdentity(structure = FontFamilyRef.Catalog(GoogleFontId("inter")))
+
+        fun structureWeight(feel: TypographyFeel): Int {
+            val intent =
+                BasisIntent(
+                    identity = IdentityIntent(typography = pin),
+                    design = DesignIntent(typography = feel),
+                )
+
+            val structure = resolve(intent).light?.typography?.structure
+
+            return structure?.level1?.weight?.weight ?: 0
+        }
+
+        val restrained = structureWeight(TypographyFeel.Restrained)
+        val balanced = structureWeight(TypographyFeel.Balanced)
+        val editorial = structureWeight(TypographyFeel.Editorial)
+
+        assertTrue(restrained < balanced, "restrained bias steps below balanced.")
+        assertTrue(editorial > balanced, "editorial bias steps above balanced.")
+        val unstyled = resolve(BasisIntent(identity = IdentityIntent(typography = pin)))
+        val explicit =
+            resolve(
+                BasisIntent(
+                    identity = IdentityIntent(typography = pin),
+                    design = DesignIntent(typography = TypographyFeel.Balanced),
+                ),
+            )
+        val unstyledStructure = unstyled.light?.typography?.structure
+        val explicitStructure = explicit.light?.typography?.structure
+        val unstyledWeight = unstyledStructure?.level1?.weight
+        val explicitWeight = explicitStructure?.level1?.weight
+
+        assertEquals(unstyledWeight, explicitWeight)
     }
 
     private fun surfaceHierarchyViolations(

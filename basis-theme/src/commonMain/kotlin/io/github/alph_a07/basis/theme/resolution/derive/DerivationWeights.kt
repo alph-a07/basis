@@ -113,12 +113,7 @@ internal fun calculateDerivationWeights(design: DesignIntent): DerivationWeights
                 DerivationConstants.SPACING_COMPACT,
                 smoothstep(densityT),
             ).coerceToFloat32(),
-        radiusScale =
-            lerp(
-                DerivationConstants.RADIUS_SHARP,
-                DerivationConstants.RADIUS_ROUND,
-                roundnessT.coerceIn(0f, 1f).pow(DerivationConstants.RADIUS_CURVE),
-            ).coerceToFloat32(),
+        radiusScale = centeredRadiusScale(roundnessT).coerceToFloat32(),
         depthScale =
             calculateDepthScale(
                 contrast,
@@ -216,9 +211,26 @@ internal val MotionFeel.axis: Float
         }
 
 private fun calculateWeightBias(exprT: Float): Int = when {
-    exprT < DerivationConstants.WEIGHT_THRESHOLD_LOW -> 0
-    exprT < DerivationConstants.WEIGHT_THRESHOLD_HIGH -> 1
-    else -> 2
+    exprT < DerivationConstants.WEIGHT_THRESHOLD_LOW -> -1
+    exprT < DerivationConstants.WEIGHT_THRESHOLD_HIGH -> 0
+    else -> 1
+}
+
+/**
+ * Radius scale centered on `1.0` at the balanced t-value.
+ *
+ * The sharp and round halves curve independently from their endpoints toward the balanced
+ * center, so `Balanced` resolves at exactly the base scale.
+ */
+private fun centeredRadiusScale(roundnessT: Float): Float {
+    val t = roundnessT.coerceIn(0f, 1f)
+    val curve = DerivationConstants.RADIUS_CURVE
+
+    return if (t < 0.5f) {
+        lerp(DerivationConstants.RADIUS_SHARP, 1f, (t * 2f).pow(curve))
+    } else {
+        lerp(1f, DerivationConstants.RADIUS_ROUND, ((t - 0.5f) * 2f).pow(curve))
+    }
 }
 
 /** Smoothstep `3t²−2t³` — ease-in/ease-out at both extremes for perceptual uniformity. */

@@ -273,7 +273,7 @@
                         "id": "roboto-slab"
                     },
                     "size": 24.0,
-                    "weight": 500,
+                    "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
                     "color": {
@@ -286,7 +286,7 @@
                         "id": "roboto-slab"
                     },
                     "size": 19.67213,
-                    "weight": 500,
+                    "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
                     "color": {
@@ -845,7 +845,7 @@
                         "id": "roboto-slab"
                     },
                     "size": 24.0,
-                    "weight": 500,
+                    "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
                     "color": {
@@ -858,7 +858,7 @@
                         "id": "roboto-slab"
                     },
                     "size": 19.67213,
-                    "weight": 500,
+                    "weight": 400,
                     "lineHeight": 1.25,
                     "letterSpacing": -0.01,
                     "color": {
