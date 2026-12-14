@@ -10,6 +10,7 @@ import io.github.alph_a07.basis.theme.resolution.identity.BrandTints
 import io.github.alph_a07.basis.theme.resolution.normalize.NormalizedIntent
 import io.github.alph_a07.basis.theme.resolution.report.FontAssignmentReport
 import io.github.alph_a07.basis.theme.resolution.report.ReportEntry
+import io.github.alph_a07.basis.theme.resolution.report.TokenOrigin
 import io.github.alph_a07.basis.theme.tokens.color.BrandColors
 
 /**
@@ -53,6 +54,26 @@ internal class ResolutionContext(
 
     /** Diagnostics accumulator tracking decisions and overrides across every stage. */
     val entries: MutableList<ReportEntry> = mutableListOf()
+
+    /** Token paths whose values identity inputs decide, marked during seeding. */
+    var identityTokenPaths: Set<String> = emptySet()
+
+    /** Winning-axis origin per token path, scoped per mode; seeded by the base stage. */
+    val provenanceByMode: MutableMap<ThemeMode, MutableMap<String, TokenOrigin>> = mutableMapOf()
+
+    /** Returns the (creating if absent) provenance map for [mode]. */
+    fun provenanceFor(mode: ThemeMode): MutableMap<String, TokenOrigin> =
+        provenanceByMode.getOrPut(mode) { mutableMapOf() }
+
+    /** Marks [paths] in [mode] as decided by [origin], overwriting any earlier origin. */
+    fun markProvenance(
+        mode: ThemeMode,
+        paths: Collection<String>,
+        origin: TokenOrigin,
+    ) {
+        val provenance = provenanceFor(mode)
+        paths.forEach { provenance[it] = origin }
+    }
 
     init {
         entries += normalized.entries

@@ -696,6 +696,20 @@
                 "id": "google-sans"
             },
             "unusedCandidates": []
+        },
+        "provenance": {
+            "Light": {
+                "color.border.strong": "Enforce",
+                "color.brand.primary": "Identity",
+                "color.brand.secondary": "Identity",
+                "color.brand.tertiary": "Identity",
+                "color.brand.quaternary": "Identity",
+                "color.gradient.brand": "Identity",
+                "typography.content.level2": "Enforce",
+                "typography.content.level3": "Enforce",
+                "typography.content.level4": "Enforce",
+                "typography.content.level5": "Enforce"
+            }
         }
     }
 }

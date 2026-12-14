@@ -14,6 +14,7 @@ import io.github.alph_a07.basis.theme.resolution.component.contrastPath
 import io.github.alph_a07.basis.theme.resolution.report.ReportEntry
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
+import io.github.alph_a07.basis.theme.resolution.report.TokenOrigin
 import io.github.alph_a07.basis.theme.tokens.components.ResolvedComponentEntry
 
 /**
@@ -38,6 +39,7 @@ internal object EnforceStage {
      * @param mode Target theme mode to enforce.
      */
     fun processTokens(context: ResolutionContext, mode: ThemeMode) {
+        val entryCountBefore = context.entries.size
         val draft = requireNotNull(context.drafts[mode])
         val constraints = context.normalized.control?.constraints
         val minContrast = effectiveMinContrast(context)
@@ -57,6 +59,7 @@ internal object EnforceStage {
                 typography =
                     enforceTypographyConstraints(draft.typography, minText, isDark, context.entries, lockedPaths),
             )
+        markEnforcedPaths(context, mode, entryCountBefore)
     }
 
     /**
@@ -66,6 +69,7 @@ internal object EnforceStage {
      * @param mode Target theme mode to enforce.
      */
     fun processComponents(context: ResolutionContext, mode: ThemeMode) {
+        val entryCountBefore = context.entries.size
         val draft = requireNotNull(context.drafts[mode])
         val minContrast = effectiveMinContrast(context)
         val componentTable = draft.components
@@ -73,6 +77,22 @@ internal object EnforceStage {
             componentTable.entries.map { entry -> enforceEntry(entry, draft, minContrast, context.entries) }
 
         context.drafts[mode] = draft.copy(components = componentTable.copy(entries = entries))
+        markEnforcedPaths(context, mode, entryCountBefore)
+    }
+
+    /** Marks every path this pass repaired or flagged as decided by enforcement. */
+    private fun markEnforcedPaths(
+        context: ResolutionContext,
+        mode: ThemeMode,
+        entryCountBefore: Int,
+    ) {
+        val repaired =
+            context.entries
+                .subList(entryCountBefore, context.entries.size)
+                .map { it.path }
+                .filter { it.startsWith("components.") || it in context.provenanceFor(mode) }
+
+        context.markProvenance(mode, repaired, TokenOrigin.Enforce)
     }
 
     private fun effectiveMinContrast(context: ResolutionContext): Float {

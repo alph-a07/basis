@@ -2,6 +2,8 @@ package io.github.alph_a07.basis.theme.resolution.fonts
 
 import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.resolution.ResolutionContext
+import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
+import io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath
 
 /**
  * Fonts stage applying resolved font roles and weight clamps to typography.
@@ -16,6 +18,12 @@ internal object FontStage {
         val fonts = resolveFontRoles(context.normalized)
         context.fonts = fonts
         context.reportAll(fonts.entries)
+        context.identityTokenPaths =
+            fonts.entries
+                .filter { it.status != ReportStatus.Absent }
+                .flatMap { entry -> TypographyTokenPath.entries.filter { it.path.startsWith(entry.path) } }
+                .map { it.path }
+                .toSet()
     }
 
     /**

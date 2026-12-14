@@ -1,6 +1,7 @@
 package io.github.alph_a07.basis.theme.resolution
 
 import io.github.alph_a07.basis.theme.core.DpValue
+import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.contrastRatio
 import io.github.alph_a07.basis.theme.intent.BasisIntent
@@ -18,6 +19,7 @@ import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
+import io.github.alph_a07.basis.theme.resolution.report.TokenOrigin
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
 import kotlin.test.Test
@@ -155,7 +157,7 @@ class PrecedenceTest {
     fun constraintsRepairDerivedTokensAndReportIt() {
         val intent =
             BasisIntent(
-                control = ControlIntent(constraints = ConstraintsControl(minContrast = ContrastConstraint(7f))),
+                control = ControlIntent(constraints = ConstraintsControl(minContrast = ContrastConstraint(21f))),
             )
 
         val pair = resolve(intent)
@@ -170,5 +172,54 @@ class PrecedenceTest {
             pair.report.entries.any { it.status == ReportStatus.OverriddenByConstraint },
             "enforcement repairs must be reported",
         )
+    }
+
+    @Test
+    fun provenanceTracesWinningAxisPerToken() {
+        val branded = resolve(BasisIntent(identity = IdentityIntent(brandColor = ColorSpec.Hex("#6750A4"))))
+
+        assertEquals(TokenOrigin.Identity, branded.report.provenance[ThemeMode.Light]?.get("color.brand.primary"))
+        assertEquals(null, branded.report.provenance[ThemeMode.Light]?.get("color.surface.default"))
+
+        val overridden =
+            resolve(
+                BasisIntent(
+                    control =
+                        ControlIntent(
+                            tokens =
+                                TokenOverrides.fromPaths(
+                                    "spacing.level4" to OverrideValue.Dp(DpValue(20f)),
+                                ),
+                        ),
+                ),
+            )
+
+        assertEquals(TokenOrigin.Override, overridden.report.provenance[ThemeMode.Light]?.get("spacing.level4"))
+        assertEquals(TokenOrigin.Override, overridden.report.provenance[ThemeMode.Dark]?.get("spacing.level4"))
+
+        val repaired =
+            resolve(
+                BasisIntent(
+                    control =
+                        ControlIntent(constraints = ConstraintsControl(minContrast = ContrastConstraint(21f))),
+                ),
+            )
+
+        assertEquals(
+            TokenOrigin.Enforce,
+            repaired.report.provenance[ThemeMode.Light]?.get("color.content.default"),
+        )
+    }
+
+    @Test
+    fun typographyPinProvenanceIsIdentity() {
+        val pin = TypographyIdentity(structure = FontFamilyRef.Catalog(GoogleFontId("inter")))
+        val pair = resolve(BasisIntent(identity = IdentityIntent(typography = pin)))
+
+        assertEquals(
+            TokenOrigin.Identity,
+            pair.report.provenance[ThemeMode.Light]?.get("typography.structure.level1"),
+        )
+        assertEquals(null, pair.report.provenance[ThemeMode.Light]?.get("typography.content.level1"))
     }
 }

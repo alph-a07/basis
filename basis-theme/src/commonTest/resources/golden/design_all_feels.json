@@ -1316,6 +1316,19 @@
                 "id": "google-sans"
             },
             "unusedCandidates": []
+        },
+        "provenance": {
+            "Light": {
+                "color.border.strong": "Enforce",
+                "typography.content.level3": "Enforce",
+                "typography.content.level4": "Enforce",
+                "typography.content.level5": "Enforce"
+            },
+            "Dark": {
+                "typography.content.level3": "Enforce",
+                "typography.content.level4": "Enforce",
+                "typography.content.level5": "Enforce"
+            }
         }
     }
 }

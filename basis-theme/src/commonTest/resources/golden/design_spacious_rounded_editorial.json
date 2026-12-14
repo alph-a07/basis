@@ -1300,6 +1300,21 @@
                 "id": "google-sans-flex"
             },
             "unusedCandidates": []
+        },
+        "provenance": {
+            "Light": {
+                "color.border.strong": "Enforce",
+                "typography.structure.level6": "Enforce",
+                "typography.content.level3": "Enforce",
+                "typography.content.level4": "Enforce",
+                "typography.content.level5": "Enforce"
+            },
+            "Dark": {
+                "typography.structure.level6": "Enforce",
+                "typography.content.level3": "Enforce",
+                "typography.content.level4": "Enforce",
+                "typography.content.level5": "Enforce"
+            }
         }
     }
 }

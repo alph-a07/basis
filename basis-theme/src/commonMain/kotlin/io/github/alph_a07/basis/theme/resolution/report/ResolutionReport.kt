@@ -19,6 +19,9 @@ import kotlinx.serialization.Serializable
  * @property baseVersion Version of the base tables the themes were derived from.
  * @property modes Modes present on the pair.
  * @property fontAssignments Font role assignments selected by the fonts stage.
+ * @property provenance Winning-axis origin per token path, scoped per mode. Only non-default
+ * origins are recorded; a path absent from a mode's map resolved as [TokenOrigin.Design]
+ * over the base tables or, when no derivation input touched it, the base value itself.
  */
 @Serializable
 public data class ResolutionReport(
@@ -26,7 +29,30 @@ public data class ResolutionReport(
     public val baseVersion: Int = BaseTables.CURRENT,
     public val modes: Set<ThemeMode>,
     public val fontAssignments: FontAssignmentReport,
+    public val provenance: Map<ThemeMode, Map<String, TokenOrigin>> = emptyMap(),
 )
+
+/**
+ * Winning axis that decided a resolved token's final value.
+ *
+ * Precedence, highest first: [Override] over [Enforce] repairs are applied last, over
+ * [Identity] anchors and pins, over [Design] derivation and base defaults. Absence from
+ * [ResolutionReport.provenance] means [Design].
+ */
+@Serializable
+public enum class TokenOrigin {
+    /** Value anchored by identity inputs (brand color, typography pins and candidates). */
+    Identity,
+
+    /** Value produced by design derivation over the base tables (the default origin). */
+    Design,
+
+    /** Value replaced by a control token override. */
+    Override,
+
+    /** Value repaired by constraint enforcement after derivation and overrides. */
+    Enforce,
+}
 
 /**
  * Diagnostic record for one intent input or enforcement repair.

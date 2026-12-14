@@ -10,6 +10,20 @@ import io.github.alph_a07.basis.theme.resolution.constants.NEUTRAL_HUE_DEGREES
 import io.github.alph_a07.basis.theme.resolution.report.ReportEntry
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
+import io.github.alph_a07.basis.theme.resolution.report.TokenOrigin
+import io.github.alph_a07.basis.theme.tokens.core.AvatarSizeTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.BorderWidthTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.ControlSizeTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.DotSizeTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.GradientTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.IconSizeTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.MotionTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.StateTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath
 
 /**
  * Base stage that initializes the draft token trees and neutral colors for a mode.
@@ -32,6 +46,7 @@ internal object BaseStage {
             }
 
         recordBaseReport(context, deriveColors, synthesizedHue)
+        seedProvenance(context, mode)
 
         val isLight = mode == ThemeMode.Light
         val tables = context.baseTables
@@ -97,4 +112,31 @@ internal object BaseStage {
             )
         }
     }
+}
+
+/** Seeds per-token provenance: derived defaults, then identity anchors and pins over them. */
+private fun seedProvenance(context: ResolutionContext, mode: ThemeMode) {
+    val allPaths =
+        ColorTokenPath.entries.map { it.path } +
+            GradientTokenPath.entries.map { it.path } +
+            SpacingTokenPath.entries.map { it.path } +
+            RadiusTokenPath.entries.map { it.path } +
+            DepthTokenPath.entries.map { it.path } +
+            TypographyTokenPath.entries.map { it.path } +
+            MotionTokenPath.entries.map { it.path } +
+            IconSizeTokenPath.entries.map { it.path } +
+            AvatarSizeTokenPath.entries.map { it.path } +
+            ControlSizeTokenPath.entries.map { it.path } +
+            DotSizeTokenPath.entries.map { it.path } +
+            BorderWidthTokenPath.entries.map { it.path } +
+            StateTokenPath.entries.map { it.path }
+    context.markProvenance(mode, allPaths, TokenOrigin.Design)
+
+    val identityPaths = mutableListOf<String>()
+    if (context.normalized.brandColor != null) {
+        identityPaths += ColorTokenPath.entries.filter { it.path.startsWith("color.brand.") }.map { it.path }
+        identityPaths += GradientTokenPath.Brand.path
+    }
+    identityPaths += context.identityTokenPaths
+    context.markProvenance(mode, identityPaths, TokenOrigin.Identity)
 }

@@ -2,6 +2,7 @@ package io.github.alph_a07.basis.theme.resolution.control
 
 import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.resolution.ResolutionContext
+import io.github.alph_a07.basis.theme.resolution.report.TokenOrigin
 
 /** Control stage applying token path overrides for a mode. */
 internal object ControlStage {
@@ -26,5 +27,6 @@ internal object ControlStage {
                 entries = context.entries,
                 lockedPaths = context.lockedPathsFor(mode),
             )
+        context.markProvenance(mode, context.lockedPathsFor(mode), TokenOrigin.Override)
     }
 }

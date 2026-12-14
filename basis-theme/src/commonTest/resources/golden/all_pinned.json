@@ -1404,6 +1404,38 @@
                 "id": "inter"
             },
             "unusedCandidates": []
+        },
+        "provenance": {
+            "Light": {
+                "color.surface.default": "Override",
+                "color.content.default": "Override",
+                "color.border.strong": "Enforce",
+                "spacing.level4": "Override",
+                "radius.level4": "Override",
+                "depth.level4": "Override",
+                "typography.content.level1": "Override",
+                "typography.content.level2": "Enforce",
+                "typography.content.level3": "Enforce",
+                "typography.content.level4": "Enforce",
+                "typography.content.level5": "Enforce",
+                "motion.feedback": "Override"
+            },
+            "Dark": {
+                "color.surface.default": "Override",
+                "color.content.default": "Enforce",
+                "color.icon.default": "Enforce",
+                "color.icon.muted": "Enforce",
+                "color.focus.ring": "Enforce",
+                "spacing.level4": "Override",
+                "radius.level4": "Override",
+                "depth.level4": "Override",
+                "typography.content.level1": "Override",
+                "typography.content.level2": "Enforce",
+                "typography.content.level3": "Enforce",
+                "typography.content.level4": "Enforce",
+                "typography.content.level5": "Enforce",
+                "motion.feedback": "Override"
+            }
         }
     }
 }

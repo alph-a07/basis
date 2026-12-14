@@ -12,6 +12,7 @@ import io.github.alph_a07.basis.theme.resolution.fonts.FontStage
 import io.github.alph_a07.basis.theme.resolution.identity.IdentityStage
 import io.github.alph_a07.basis.theme.resolution.normalize.NormalizeStage
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionReport
+import io.github.alph_a07.basis.theme.resolution.report.TokenOrigin
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedThemePair
 
 /**
@@ -65,6 +66,11 @@ public fun resolve(
                 baseVersion = context.baseTables.version,
                 modes = context.modes.toSet(),
                 fontAssignments = context.fontReport(),
+                provenance =
+                    context.provenanceByMode
+                        .filterKeys { it in context.modes }
+                        .mapValues { (_, origins) -> origins.filterValues { it != TokenOrigin.Design } }
+                        .filterValues { it.isNotEmpty() },
             ),
     )
 }
