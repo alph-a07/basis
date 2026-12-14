@@ -52,7 +52,7 @@ internal const val MAX_FOCUS_CHROMA: Float = 0.14f
 internal const val MAX_BRAND_CHROMA: Float = 0.12f
 
 /** Lightness of the elevated surface in light mode. */
-internal const val ELEVATED_LIGHT: Float = 1f
+internal const val ELEVATED_LIGHT: Float = 0.990f
 
 /** Lightness of the elevated surface in dark mode. */
 internal const val ELEVATED_DARK: Float = 0.22f

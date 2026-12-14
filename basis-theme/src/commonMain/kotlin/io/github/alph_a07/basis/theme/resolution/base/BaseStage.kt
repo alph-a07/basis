@@ -3,6 +3,7 @@ package io.github.alph_a07.basis.theme.resolution.base
 import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.core.format.formatDeterministic
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
+import io.github.alph_a07.basis.theme.intent.controls.DarkSurfaceStyle
 import io.github.alph_a07.basis.theme.resolution.ResolutionContext
 import io.github.alph_a07.basis.theme.resolution.ThemeDraft
 import io.github.alph_a07.basis.theme.resolution.constants.NEUTRAL_HUE_DEGREES
@@ -22,10 +23,10 @@ internal object BaseStage {
      */
     fun process(context: ResolutionContext, mode: ThemeMode) {
         val deriveColors = context.normalized.deriveColors
-        val synthesizedHue = NEUTRAL_HUE_DEGREES
+        val synthesizedHue = neutralToneHue(NEUTRAL_HUE_DEGREES, context.normalized.neutralTone)
         val synthesizedChromas =
             if (deriveColors) {
-                synthesizeNeutralChroma(NEUTRAL_CHROMA_AXIS)
+                synthesizeNeutralChroma(neutralToneChromaAxis(context.normalized.neutralTone))
             } else {
                 SynthesizedChroma(0f, 0f, 0f, 0f, 0f, 0f, 0f)
             }
@@ -34,10 +35,16 @@ internal object BaseStage {
 
         val isLight = mode == ThemeMode.Light
         val tables = context.baseTables
-        val neutralTargets = NeutralTargets(if (isLight) tables.lightNeutrals else tables.darkNeutrals, isLight)
+        val darkSurface =
+            context.normalized.control?.mode?.darkSurface ?: DarkSurfaceStyle.Tonal
+        val neutralTargets =
+            NeutralTargets(
+                if (isLight) tables.lightNeutrals else tables.darkNeutrals,
+                isLight,
+                darkSurface,
+            )
         val fonts = requireNotNull(context.fonts) { "Fonts must be planned before BaseStage." }
 
-        val neutralHue = NEUTRAL_HUE_DEGREES
         val brandTints = context.brandTints[mode]
 
         context.drafts[mode] =
@@ -65,7 +72,7 @@ internal object BaseStage {
                 motion = tables.motion,
                 stateAlphas = baseStateAlphas(),
                 borderWidth = baseBorderWidthTokens(),
-                neutralHue = neutralHue,
+                neutralHue = synthesizedHue,
                 brandTints = brandTints,
                 constraints = context.normalized.control?.constraints ?: ConstraintsControl(),
             )
@@ -90,6 +97,3 @@ internal object BaseStage {
         }
     }
 }
-
-/** Centered neutral chroma axis used until neutral-tone synthesis is wired. */
-private const val NEUTRAL_CHROMA_AXIS: Float = 0f

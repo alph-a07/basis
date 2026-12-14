@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "77878e6788168a8f8c060892d761517f8b8a745b"
+    "commit": "572ebd04a986b934a78c09b227fd81da28f1e72a"
   },
   "identity": {
     "presence": [
@@ -361,6 +361,15 @@
           "summary": "Set of theme modes to deliver in the resolved theme.",
           "type": "Set",
           "defaultValue": "setOf(ThemeMode.Light, ThemeMode.Dark)",
+          "since": "",
+          "deprecated": ""
+        },
+        {
+          "id": "darkSurface",
+          "label": "Dark Surface",
+          "summary": "Dark-mode surface style; authored, unlike host environment inputs.",
+          "type": "DarkSurfaceStyle",
+          "defaultValue": "DarkSurfaceStyle.Tonal",
           "since": "",
           "deprecated": ""
         }

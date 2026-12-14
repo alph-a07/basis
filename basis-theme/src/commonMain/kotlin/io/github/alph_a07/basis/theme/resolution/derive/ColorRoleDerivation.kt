@@ -126,4 +126,9 @@ private fun strengthen(color: Oklch, neutralHue: Float, weights: DerivationWeigh
     a = color.a,
 )
 
-private fun tint(color: Oklch, anchor: Oklch, amount: Float): Oklch = mixOklch(color, anchor, amount).gamutMapped()
+/** Mixes toward the brand anchor at fixed lightness so surface hierarchy order is preserved. */
+private fun tint(color: Oklch, anchor: Oklch, amount: Float): Oklch {
+    val mixed = mixOklch(color, anchor, amount)
+
+    return safeOklch(l = color.l, c = mixed.c, h = mixed.h, a = color.a).gamutMapped()
+}

@@ -1,5 +1,6 @@
 package io.github.alph_a07.basis.theme.resolution.base
 
+import io.github.alph_a07.basis.theme.intent.controls.DarkSurfaceStyle
 import io.github.alph_a07.basis.theme.resolution.constants.BORDER_CHROMA
 import io.github.alph_a07.basis.theme.resolution.constants.BORDER_DARK
 import io.github.alph_a07.basis.theme.resolution.constants.BORDER_LIGHT
@@ -68,8 +69,17 @@ internal data class NeutralTargets(
      * @param base Governance-owned surface and content targets for the mode.
      * @param isLight Whether the targets describe the light mode.
      */
-    constructor(base: BaseNeutrals, isLight: Boolean) : this(
-        surfaceL = base.surfaceL,
+    constructor(
+        base: BaseNeutrals,
+        isLight: Boolean,
+        darkSurface: DarkSurfaceStyle = DarkSurfaceStyle.Tonal,
+    ) : this(
+        surfaceL =
+            if (!isLight && darkSurface == DarkSurfaceStyle.OledBlack) {
+                OLED_BLACK_SURFACE_LIGHT
+            } else {
+                base.surfaceL
+            },
         surfaceC = base.surfaceC,
         elevatedL =
             if (isLight) {
@@ -137,3 +147,6 @@ internal data class NeutralTargets(
             },
     )
 }
+
+/** Default surface lightness for the true-black OLED treatment. */
+private const val OLED_BLACK_SURFACE_LIGHT: Float = 0f

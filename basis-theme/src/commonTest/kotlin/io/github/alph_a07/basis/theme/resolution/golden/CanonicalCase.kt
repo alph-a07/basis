@@ -23,6 +23,7 @@ import io.github.alph_a07.basis.theme.intent.TactileFeel
 import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.intent.controls.ContrastConstraint
+import io.github.alph_a07.basis.theme.intent.controls.DarkSurfaceStyle
 import io.github.alph_a07.basis.theme.intent.controls.ModeControl
 import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
@@ -109,6 +110,19 @@ internal val canonicalCases: List<CanonicalCase> =
             "environment_reduced_motion",
             BasisIntent(),
             environment = BasisEnvironment(reducedMotion = true),
+        ),
+
+        CanonicalCase(
+            "oled_black",
+            BasisIntent(
+                control =
+                    ControlIntent(
+                        mode =
+                            ModeControl(
+                                darkSurface = DarkSurfaceStyle.OledBlack,
+                            ),
+                    ),
+            ),
         ),
 
         CanonicalCase(

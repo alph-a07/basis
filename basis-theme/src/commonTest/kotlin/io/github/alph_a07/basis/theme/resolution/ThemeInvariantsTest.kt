@@ -1,14 +1,18 @@
 package io.github.alph_a07.basis.theme.resolution
 
 import io.github.alph_a07.basis.theme.core.DpValue
+import io.github.alph_a07.basis.theme.core.ThemeMode
+import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.contrastRatio
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
+import io.github.alph_a07.basis.theme.intent.NeutralTone
 import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.TypographyIdentity
+import io.github.alph_a07.basis.theme.intent.controls.DarkSurfaceStyle
 import io.github.alph_a07.basis.theme.resolution.constants.BaseTables
 import io.github.alph_a07.basis.theme.resolution.enforce.ContrastPair
 import io.github.alph_a07.basis.theme.resolution.enforce.ownedContrastPairs
@@ -221,24 +225,93 @@ class ThemeInvariantsTest {
         assertEquals(unstyledWeight, explicitWeight)
     }
 
+    @Test
+    fun pureNeutralToneIsAchromatic() {
+        val pair = resolve(BasisIntent(identity = IdentityIntent(neutralTone = NeutralTone.Pure)))
+        val surface = pair.light?.color?.surface
+        val content = pair.light?.color?.content
+
+        assertEquals(0f, surface?.default?.c)
+        assertEquals(0f, content?.default?.c)
+    }
+
+    @Test
+    fun warmAndCoolTonesShiftNeutralHue() {
+        val warm = resolve(BasisIntent(identity = IdentityIntent(neutralTone = NeutralTone.Warm)))
+        val cool = resolve(BasisIntent(identity = IdentityIntent(neutralTone = NeutralTone.Cool)))
+        val plain = resolve(BasisIntent())
+
+        fun surfaceHue(resolved: ResolvedThemePair): Float {
+            val surface = resolved.light?.color?.surface
+
+            return surface?.default?.h ?: 0f
+        }
+
+        val plainHue = surfaceHue(plain)
+        val warmHue = surfaceHue(warm)
+        val coolHue = surfaceHue(cool)
+
+        assertTrue(warmHue > plainHue, "warm tone rotates hue toward the warm anchor.")
+        assertTrue(coolHue < plainHue, "cool tone rotates hue away from the warm anchor.")
+    }
+
+    @Test
+    fun brandTintPreservesSurfaceLightness() {
+        val pair =
+            resolve(
+                BasisIntent(
+                    identity =
+                        IdentityIntent(
+                            brandColor = ColorSpec.Hex("#6750A4"),
+                            presence = BrandPresence.Strong,
+                        ),
+                ),
+            )
+
+        val surface = pair.light?.color?.surface
+        val elevatedL = surface?.elevated?.l ?: 0f
+        val defaultL = surface?.default?.l ?: 0f
+
+        assertTrue(
+            kotlin.math.abs(elevatedL - 0.990f) < 0.001f,
+            "elevated lightness stays at the fixed target under brand tint.",
+        )
+        assertTrue(
+            kotlin.math.abs(defaultL - 0.98f) < 0.001f,
+            "default lightness stays at the fixed target under brand tint.",
+        )
+    }
+
     private fun surfaceHierarchyViolations(
         id: String,
         intent: BasisIntent,
         pair: ResolvedThemePair,
     ): List<String> {
-        if (surfacePaths.any { it in pinnedPaths(intent) } || tintsElevatedSurface(intent)) {
+        if (surfacePaths.any { it in pinnedPaths(intent) }) {
             return emptyList()
         }
+
+        val oledBlack =
+            intent.control?.mode?.darkSurface == DarkSurfaceStyle.OledBlack
 
         return modes(pair).flatMap { theme ->
             val surface = theme.color.surface
             val label = "$id/${theme.mode.name.lowercase()}"
             buildList {
-                if (surface.elevated.l <= surface.default.l) {
-                    add("$label: surface.elevated.l (${surface.elevated.l}) must exceed surface.default.l.")
-                }
-                if (surface.default.l <= surface.recessed.l) {
-                    add("$label: surface.default.l (${surface.default.l}) must exceed surface.recessed.l.")
+                if (oledBlack && theme.mode == ThemeMode.Dark) {
+                    if (surface.default.l != 0f) {
+                        add("$label: OLED surface.default.l (${surface.default.l}) must be true black.")
+                    }
+                    if (surface.elevated.l <= surface.recessed.l) {
+                        add("$label: surface.elevated.l (${surface.elevated.l}) must exceed surface.recessed.l.")
+                    }
+                } else {
+                    if (surface.elevated.l <= surface.default.l) {
+                        add("$label: surface.elevated.l (${surface.elevated.l}) must exceed surface.default.l.")
+                    }
+                    if (surface.default.l <= surface.recessed.l) {
+                        add("$label: surface.default.l (${surface.default.l}) must exceed surface.recessed.l.")
+                    }
                 }
             }
         }
@@ -303,10 +376,6 @@ class ThemeInvariantsTest {
     private fun modes(pair: ResolvedThemePair): List<ResolvedTheme> = listOfNotNull(pair.light, pair.dark)
 
     private fun pinnedPaths(intent: BasisIntent): Set<String> = intent.control?.tokens?.paths?.keys ?: emptySet()
-
-    /** Brand presence that tints the elevated surface, which trades lightness separation for brand hue. */
-    private fun tintsElevatedSurface(intent: BasisIntent): Boolean =
-        intent.identity?.presence in setOf(BrandPresence.Strong, BrandPresence.Dominant)
 
     private fun ColorTokens.resolveColor(path: String): Oklch? =
         ColorTokenPath.entries.firstOrNull { it.path == path }?.resolveIn(this)
