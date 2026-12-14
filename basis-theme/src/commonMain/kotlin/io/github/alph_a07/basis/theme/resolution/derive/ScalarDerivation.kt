@@ -24,7 +24,7 @@ internal fun deriveSpacingTokens(spacing: SpacingTokens, weights: DerivationWeig
  * @return The scaled and grid-snapped spacing ladder.
  */
 internal fun deriveSpacingTokens(spacing: SpacingTokens, weights: ScalarWeights): SpacingTokens {
-    fun level(value: DpValue): DpValue = DpValue(snapToGrid(value.value * weights.spacing))
+    fun level(value: DpValue): DpValue = DpValue(snapToGrid(value.value.toDouble() * weights.spacing.toDouble()))
 
     return SpacingTokens(
         level1 = level(spacing.level1),
@@ -49,7 +49,7 @@ internal fun deriveRadiusTokens(radius: RadiusTokens, weights: DerivationWeights
  * @return The scaled and grid-snapped radius ladder.
  */
 internal fun deriveRadiusTokens(radius: RadiusTokens, weights: ScalarWeights): RadiusTokens {
-    fun level(value: DpValue): DpValue = DpValue(snapToGrid(value.value * weights.radius))
+    fun level(value: DpValue): DpValue = DpValue(snapToGrid(value.value.toDouble() * weights.radius.toDouble()))
 
     return radius.copy(
         level1 = level(radius.level1),
@@ -141,5 +141,5 @@ internal fun deriveSizeTokens(size: SizeTokens, weights: ScalarWeights): SizeTok
 }
 
 /** Snaps a scaled dp magnitude onto the whole-dp layout grid. */
-internal fun snapToGrid(value: Float): Float =
+internal fun snapToGrid(value: Double): Float =
     value.roundToInt().toFloat().coerceAtLeast(0f)

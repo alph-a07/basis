@@ -63,4 +63,4 @@ private const val SPRING_DAMPING: Float = 0.82f
 
 /** Rounds a scaled millisecond magnitude onto whole milliseconds. */
 internal fun scaleMilliseconds(milliseconds: Long, scale: Float): Long =
-    (milliseconds * scale).roundToInt().toLong().coerceAtLeast(0L)
+    (milliseconds.toDouble() * scale.toDouble()).roundToInt().toLong().coerceAtLeast(0L)

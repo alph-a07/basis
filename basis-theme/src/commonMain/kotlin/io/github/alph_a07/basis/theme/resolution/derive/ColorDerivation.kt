@@ -7,7 +7,6 @@ import io.github.alph_a07.basis.theme.core.color.OklchStop
 import io.github.alph_a07.basis.theme.core.color.gamutMapped
 import io.github.alph_a07.basis.theme.core.color.safeOklch
 import io.github.alph_a07.basis.theme.core.color.shiftHue
-import io.github.alph_a07.basis.theme.core.format.coerceToFloat32
 import io.github.alph_a07.basis.theme.core.format.toFloat32
 import io.github.alph_a07.basis.theme.resolution.identity.BrandTints
 import io.github.alph_a07.basis.theme.tokens.color.BrandColors
@@ -71,7 +70,7 @@ private fun deriveGradients(
     val fallbackHue = anchor.h.shiftHue(BRAND_GRADIENT_ROTATION)
     val second =
         (brand?.secondary ?: anchor.copy(h = fallbackHue))
-            .copy(c = anchor.c * weights.accentChromaScale)
+            .copy(c = (anchor.c.toDouble() * weights.accentChromaScale.toDouble()).toFloat32())
             .gamutMapped()
 
     return GradientColors(
@@ -98,7 +97,7 @@ private fun deriveHarmonicSecondary(primary: Oklch): Oklch? {
     if (primary.c <= 0.01f) return null
     return primary.copy(
         h = primary.h.shiftHue(SECONDARY_HUE_OFFSET),
-        c = (primary.c.coerceToFloat32().toDouble() * SECONDARY_CHROMA_SCALE.coerceToFloat32().toDouble()).toFloat32(),
+        c = (primary.c.toDouble() * SECONDARY_CHROMA_SCALE).toFloat32(),
     ).gamutMapped()
 }
 
@@ -106,7 +105,7 @@ private fun deriveHarmonicTertiary(primary: Oklch): Oklch? {
     if (primary.c <= 0.01f) return null
     return primary.copy(
         h = primary.h.shiftHue(TERTIARY_HUE_OFFSET),
-        c = (primary.c.coerceToFloat32().toDouble() * TERTIARY_CHROMA_SCALE.coerceToFloat32().toDouble()).toFloat32(),
+        c = (primary.c.toDouble() * TERTIARY_CHROMA_SCALE).toFloat32(),
     ).gamutMapped()
 }
 
@@ -114,7 +113,7 @@ private fun deriveHarmonicQuaternary(primary: Oklch): Oklch? {
     if (primary.c <= 0.01f) return null
     return primary.copy(
         h = primary.h.shiftHue(QUATERNARY_HUE_OFFSET),
-        c = (primary.c.coerceToFloat32().toDouble() * QUATERNARY_CHROMA_SCALE.coerceToFloat32().toDouble()).toFloat32(),
+        c = (primary.c.toDouble() * QUATERNARY_CHROMA_SCALE).toFloat32(),
     ).gamutMapped()
 }
 
@@ -122,13 +121,15 @@ private fun deriveFocus(
     anchor: Oklch,
     weights: DerivationWeights,
 ): FocusColors {
-    val chroma = (anchor.c + FOCUS_CHROMA_GAIN * weights.focusEmphasis) * weights.accentChromaScale
+    val chroma =
+        (anchor.c.toDouble() + FOCUS_CHROMA_GAIN * weights.focusEmphasis.toDouble()) *
+            weights.accentChromaScale.toDouble()
 
-    return FocusColors(ring = safeOklch(anchor.l, chroma, anchor.h).gamutMapped())
+    return FocusColors(ring = safeOklch(anchor.l, chroma.toFloat32(), anchor.h).gamutMapped())
 }
 
 /** Chroma boost applied to the focus ring per unit of focus emphasis. */
-private const val FOCUS_CHROMA_GAIN: Float = 0.12f
+private const val FOCUS_CHROMA_GAIN: Double = 0.12
 
 /** Hue rotation applied to the second brand gradient stop, in degrees. */
 private const val BRAND_GRADIENT_ROTATION: Float = 28f
@@ -137,16 +138,16 @@ private const val BRAND_GRADIENT_ROTATION: Float = 28f
 private const val SECONDARY_HUE_OFFSET: Float = 35f
 
 /** Chroma scale for secondary brand accent relative to primary. */
-private const val SECONDARY_CHROMA_SCALE: Float = 0.85f
+private const val SECONDARY_CHROMA_SCALE: Double = 0.85
 
 /** Hue rotation for tertiary contrasting brand accent, in degrees. */
 private const val TERTIARY_HUE_OFFSET: Float = 135f
 
 /** Chroma scale for tertiary brand accent relative to primary. */
-private const val TERTIARY_CHROMA_SCALE: Float = 0.75f
+private const val TERTIARY_CHROMA_SCALE: Double = 0.75
 
 /** Hue rotation for quaternary brand accent, in degrees. */
 private const val QUATERNARY_HUE_OFFSET: Float = 70f
 
 /** Chroma scale for quaternary brand accent relative to primary. */
-private const val QUATERNARY_CHROMA_SCALE: Float = 0.65f
+private const val QUATERNARY_CHROMA_SCALE: Double = 0.65

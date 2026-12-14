@@ -1,6 +1,7 @@
 package io.github.alph_a07.basis.theme.resolution.identity
 
 import io.github.alph_a07.basis.theme.core.color.Oklch
+import io.github.alph_a07.basis.theme.core.format.toFloat32
 import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.tokens.color.BrandColors
 
@@ -37,28 +38,28 @@ internal fun resolveBrandTints(
 
     return when (tier) {
         BrandPresence.Subtle -> {
-            BrandTints(0f, 0f, 0f, SUBTLE_SELECTION_TINT * lift)
+            BrandTints(0f, 0f, 0f, (SUBTLE_SELECTION_TINT.toDouble() * lift.toDouble()).toFloat32())
         }
 
         BrandPresence.Balanced -> {
-            BrandTints(0f, 0f, 0f, BALANCED_SELECTION_TINT * lift)
+            BrandTints(0f, 0f, 0f, (BALANCED_SELECTION_TINT.toDouble() * lift.toDouble()).toFloat32())
         }
 
         BrandPresence.Strong -> {
             BrandTints(
                 defaultSurface = 0f,
-                elevated = STRONG_ELEVATED_TINT * lift,
+                elevated = (STRONG_ELEVATED_TINT.toDouble() * lift.toDouble()).toFloat32(),
                 borderStrong = STRONG_BORDER_LEAN,
-                selection = STRONG_SELECTION_TINT * lift,
+                selection = (STRONG_SELECTION_TINT.toDouble() * lift.toDouble()).toFloat32(),
             )
         }
 
         BrandPresence.Dominant -> {
             BrandTints(
-                defaultSurface = DOMINANT_SURFACE_TINT * lift,
-                elevated = DOMINANT_ELEVATED_TINT * lift,
+                defaultSurface = (DOMINANT_SURFACE_TINT.toDouble() * lift.toDouble()).toFloat32(),
+                elevated = (DOMINANT_ELEVATED_TINT.toDouble() * lift.toDouble()).toFloat32(),
                 borderStrong = STRONG_BORDER_LEAN,
-                selection = DOMINANT_SELECTION_TINT * lift,
+                selection = (DOMINANT_SELECTION_TINT.toDouble() * lift.toDouble()).toFloat32(),
             )
         }
     }

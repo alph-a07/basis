@@ -4,6 +4,7 @@ import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.gamutMapped
 import io.github.alph_a07.basis.theme.core.color.mixOklch
 import io.github.alph_a07.basis.theme.core.color.safeOklch
+import io.github.alph_a07.basis.theme.core.format.toFloat32
 import io.github.alph_a07.basis.theme.resolution.identity.BrandTints
 import io.github.alph_a07.basis.theme.tokens.color.BorderColors
 import io.github.alph_a07.basis.theme.tokens.color.ContentColors
@@ -81,18 +82,20 @@ internal fun deriveStatus(
 ): StatusColors {
     val scale = weights.statusScale
 
+    val scaleDouble = scale.toDouble()
+
     return StatusColors(
-        surface = status.surface.copy(c = status.surface.c * scale),
-        content = status.content.copy(c = status.content.c * scale),
-        border = status.border.copy(c = status.border.c * scale),
-        icon = status.icon.copy(c = status.icon.c * scale),
+        surface = status.surface.copy(c = (status.surface.c.toDouble() * scaleDouble).toFloat32()),
+        content = status.content.copy(c = (status.content.c.toDouble() * scaleDouble).toFloat32()),
+        border = status.border.copy(c = (status.border.c.toDouble() * scaleDouble).toFloat32()),
+        icon = status.icon.copy(c = (status.icon.c.toDouble() * scaleDouble).toFloat32()),
     )
 }
 
 /** Applies the neutral chroma scale and the warmth hue shift. */
 private fun neutral(color: Oklch, neutralHue: Float, weights: DerivationWeights): Oklch = safeOklch(
     l = color.l,
-    c = color.c * weights.neutralChromaScale,
+    c = (color.c.toDouble() * weights.neutralChromaScale.toDouble()).toFloat32(),
     h = neutralHue,
     a = color.a,
 )
@@ -110,15 +113,15 @@ private fun scaleContent(
     weights: DerivationWeights,
 ): Oklch {
     val scaled = neutral(color, neutralHue, weights)
-    val delta = (surfaceL - scaled.l) * weights.lightnessDeltaScale
+    val delta = (surfaceL.toDouble() - scaled.l.toDouble()) * weights.lightnessDeltaScale.toDouble()
 
-    return safeOklch(l = surfaceL - delta, c = scaled.c, h = neutralHue, a = color.a)
+    return safeOklch(l = (surfaceL.toDouble() - delta).toFloat32(), c = scaled.c, h = neutralHue, a = color.a)
 }
 
 /** Applies the combined border strength multiplier and the warmth hue shift. */
 private fun strengthen(color: Oklch, neutralHue: Float, weights: DerivationWeights): Oklch = safeOklch(
     l = color.l,
-    c = color.c * weights.borderScale,
+    c = (color.c.toDouble() * weights.borderScale.toDouble()).toFloat32(),
     h = neutralHue,
     a = color.a,
 )
