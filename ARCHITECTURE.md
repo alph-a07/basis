@@ -152,6 +152,16 @@ touch targets stay at least 48dp physical at every density. Font scale is applie
 composition's density at render time, never baked into resolved `sp` tokens, so
 components read `LocalDensity` for adaptation and never re-derive scale from the theme.
 
+**Independent axes:** every component varies along three orthogonal axes — semantic
+variant, design language, and interaction state — resolved independently and never
+collapsed into one another. Styling is customized per component family or per component
+through theme overrides, never per instance through component parameters; design
+language is the one exception, selectable per instance because consumers legitimately
+mix languages. There are no `Defaults` objects: variant behavior is compiled into the
+resolved component table at resolution time. Components accept arbitrary modifiers
+pluggably, in any combination, at any stage; interaction modifiers wrap the component
+externally instead of the component growing interaction parameters.
+
 <a id="build-plane"></a>
 
 ## Build-time plane detail — generation + guards
