@@ -74,6 +74,8 @@ internal object ComponentStage {
                 depth = draft.depth,
                 size = draft.size,
                 motion = draft.motion,
+                stateAlphas = draft.stateAlphas,
+                borderWidth = draft.borderWidth,
             )
 
         reportRuleClashes(rules, context.entries)

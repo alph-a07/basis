@@ -4,9 +4,11 @@ import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.resolution.identity.BrandTints
 import io.github.alph_a07.basis.theme.tokens.color.ColorTokens
+import io.github.alph_a07.basis.theme.tokens.color.StateAlphas
 import io.github.alph_a07.basis.theme.tokens.components.ResolvedComponentTable
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
 import io.github.alph_a07.basis.theme.tokens.motion.MotionTokens
+import io.github.alph_a07.basis.theme.tokens.scalars.BorderWidthTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.RadiusTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.SizeTokens
@@ -41,6 +43,8 @@ internal data class ThemeDraft(
     val depth: DepthTokens,
     val size: SizeTokens,
     val motion: MotionTokens,
+    val stateAlphas: StateAlphas,
+    val borderWidth: BorderWidthTokens,
     val neutralHue: Float = 0f,
     val brandTints: BrandTints? = null,
     val components: ResolvedComponentTable = ResolvedComponentTable(),
@@ -56,6 +60,8 @@ internal data class ThemeDraft(
         depth = depth,
         size = size,
         motion = motion,
+        stateAlphas = stateAlphas,
+        borderWidth = borderWidth,
         components = components,
         constraints = constraints,
     )

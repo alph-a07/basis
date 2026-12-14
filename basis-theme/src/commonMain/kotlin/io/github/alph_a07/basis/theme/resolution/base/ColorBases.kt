@@ -69,6 +69,7 @@ internal fun baseColorTokens(
                 tertiary = null,
                 quaternary = null,
             ),
+        scrim = safeOklch(SCRIM_LIGHTNESS, chromas.surface, effectiveHue, SCRIM_ALPHA),
     )
 }
 
@@ -157,3 +158,9 @@ private fun flatGradient(
         direction = GradientDirection.Vertical,
     )
 }
+
+/** Lightness of the modal scrim overlay token. */
+private const val SCRIM_LIGHTNESS: Float = 0.12f
+
+/** Alpha of the modal scrim overlay token. */
+private const val SCRIM_ALPHA: Float = 0.4f

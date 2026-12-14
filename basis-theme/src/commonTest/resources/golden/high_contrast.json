@@ -257,6 +257,12 @@
                     "c": 0.084796816,
                     "h": 3.709076
                 }
+            },
+            "scrim": {
+                "l": 0.12,
+                "c": 0.0075,
+                "h": 255.0,
+                "a": 0.4
             }
         },
         "typography": {
@@ -550,6 +556,19 @@
                 "duration": 200,
                 "easing": "Standard"
             }
+        },
+        "stateAlphas": {
+            "pressed": 0.12,
+            "hovered": 0.08,
+            "focused": 0.12,
+            "dragged": 0.16,
+            "disabledContent": 0.38,
+            "disabledContainer": 0.12
+        },
+        "borderWidth": {
+            "hairline": 0.5,
+            "default": 1.0,
+            "bold": 2.0
         },
         "constraints": {
             "minContrast": {
@@ -815,6 +834,12 @@
                     "c": 0.084796816,
                     "h": 3.709076
                 }
+            },
+            "scrim": {
+                "l": 0.12,
+                "c": 0.0075,
+                "h": 255.0,
+                "a": 0.4
             }
         },
         "typography": {
@@ -1108,6 +1133,19 @@
                 "duration": 200,
                 "easing": "Standard"
             }
+        },
+        "stateAlphas": {
+            "pressed": 0.12,
+            "hovered": 0.08,
+            "focused": 0.12,
+            "dragged": 0.16,
+            "disabledContent": 0.38,
+            "disabledContainer": 0.12
+        },
+        "borderWidth": {
+            "hairline": 0.5,
+            "default": 1.0,
+            "bold": 2.0
         },
         "constraints": {
             "minContrast": {

@@ -22,6 +22,7 @@ import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
  * @property padding Outer content padding dimension.
  * @property gap Inner slot spacing dimension.
  * @property depth Elevation and shadow spec.
+ * @property borderWidth Border stroke width dimension.
  */
 internal data class ComposedStyle(
     val surface: Color? = null,
@@ -32,6 +33,7 @@ internal data class ComposedStyle(
     val padding: Dp? = null,
     val gap: Dp? = null,
     val depth: DepthSpec? = null,
+    val borderWidth: Dp? = null,
 )
 
 /**
@@ -54,4 +56,5 @@ internal fun ResolvedStyle.toComposedStyle(
     padding = padding?.toDp(),
     gap = gap?.toDp(),
     depth = depth,
+    borderWidth = borderWidth?.toDp(),
 )

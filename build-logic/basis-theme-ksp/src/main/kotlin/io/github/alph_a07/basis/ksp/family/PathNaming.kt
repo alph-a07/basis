@@ -3,12 +3,13 @@ package io.github.alph_a07.basis.ksp.family
 private const val TOKENS_SUFFIX = "Tokens"
 private const val COLORS_SUFFIX = "Colors"
 private const val SIZES_SUFFIX = "Sizes"
+private const val ALPHAS_SUFFIX = "Alphas"
 private const val KDOC_WIDTH = 112
 
 /**
  * Derives the generated enum name from the receiver type's simple name, e.g. `ColorTokens` becomes
  * `ColorTokenPath`, `IconSizes` becomes `IconSizeTokenPath`, and `GradientColors` becomes
- * `GradientTokenPath`.
+ * `GradientTokenPath`, and `StateAlphas` becomes `StateAlphaTokenPath`.
  */
 internal fun enumNameFor(receiverSimpleName: String): String = when {
     receiverSimpleName.endsWith(TOKENS_SUFFIX) -> {
@@ -16,6 +17,9 @@ internal fun enumNameFor(receiverSimpleName: String): String = when {
     }
     receiverSimpleName.endsWith(COLORS_SUFFIX) -> {
         receiverSimpleName.removeSuffix(COLORS_SUFFIX) + "TokenPath"
+    }
+    receiverSimpleName.endsWith(ALPHAS_SUFFIX) -> {
+        receiverSimpleName.removeSuffix(ALPHAS_SUFFIX) + "TokenPath"
     }
     receiverSimpleName.endsWith(SIZES_SUFFIX) -> {
         receiverSimpleName.removeSuffix(SIZES_SUFFIX) + "SizeTokenPath"

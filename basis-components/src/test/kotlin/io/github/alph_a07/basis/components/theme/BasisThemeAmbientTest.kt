@@ -58,5 +58,7 @@ internal class BasisThemeAmbientTest {
         motion = resolvedTheme.motion.toBasisMotionLocals(),
         components = BasisComponentLocals(ResolvedComponentTable()),
         constraints = constraints,
+        stateAlphas = resolvedTheme.stateAlphas,
+        borderWidth = resolvedTheme.borderWidth,
     )
 }

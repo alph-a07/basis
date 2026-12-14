@@ -21,6 +21,7 @@ import kotlinx.serialization.Serializable
  * @property padding Outer content padding dimension.
  * @property gap Inner slot spacing dimension.
  * @property depth Elevation and shadow spec.
+ * @property borderWidth Border stroke width dimension.
  */
 @Serializable
 public data class ResolvedStyle(
@@ -32,4 +33,5 @@ public data class ResolvedStyle(
     public val padding: DpValue? = null,
     public val gap: DpValue? = null,
     public val depth: DepthSpec? = null,
+    public val borderWidth: DpValue? = null,
 )

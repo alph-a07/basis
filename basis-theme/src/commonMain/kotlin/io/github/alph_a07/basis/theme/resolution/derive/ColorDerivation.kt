@@ -50,6 +50,7 @@ internal fun deriveColorTokens(
         info = deriveStatus(base.info, weights),
         gradient = deriveGradients(surfaces, anchor, brand, weights),
         brand = mapBrandGamut(brand ?: base.brand),
+        scrim = base.scrim,
     )
 }
 

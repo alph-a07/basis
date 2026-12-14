@@ -2,13 +2,19 @@ package io.github.alph_a07.basis.theme.resolution
 
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.color.ColorSpec
+import io.github.alph_a07.basis.theme.core.color.gamutMapped
 import io.github.alph_a07.basis.theme.core.color.toOklchOrNull
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.ControlIntent
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentRule
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentStylePatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideMode
 import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
+import io.github.alph_a07.basis.theme.tokens.core.BorderWidthTokenPath
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -116,5 +122,94 @@ class OverrideApplicationTest {
             ReportStatus.Rejected,
             pair.report.entries.first { it.path == "spacing.level1" }.status,
         )
+    }
+
+    @Test
+    fun borderWidthOverrideApplies() {
+        val intent =
+            BasisIntent(
+                control =
+                    ControlIntent(
+                        tokens =
+                            TokenOverrides.fromPaths("borderWidth.bold" to OverrideValue.Dp(DpValue(3f))),
+                    ),
+            )
+
+        val pair = resolve(intent)
+
+        assertEquals(DpValue(3f), pair.light?.borderWidth?.bold)
+        assertEquals(DpValue(1f), pair.light?.borderWidth?.default)
+    }
+
+    @Test
+    fun stateAlphaOverrideAppliesAndClamps() {
+        val intent =
+            BasisIntent(
+                control =
+                    ControlIntent(
+                        tokens =
+                            TokenOverrides.fromPaths(
+                                "stateAlpha.pressed" to OverrideValue.Float(0.2f),
+                                "stateAlpha.hovered" to OverrideValue.Float(1.5f),
+                            ),
+                    ),
+            )
+
+        val pair = resolve(intent)
+
+        assertEquals(0.2f, pair.light?.stateAlphas?.pressed)
+        assertEquals(1f, pair.light?.stateAlphas?.hovered)
+    }
+
+    @Test
+    fun scrimOverrideApplies() {
+        val intent =
+            BasisIntent(
+                control =
+                    ControlIntent(
+                        tokens =
+                            TokenOverrides.fromPaths(
+                                "color.scrim" to OverrideValue.Color(ColorSpec.Hex("#101010")),
+                            ),
+                    ),
+            )
+
+        val expected = ColorSpec.Hex("#101010").toOklchOrNull()?.gamutMapped()
+        val pair = resolve(intent)
+
+        assertEquals(expected, pair.light?.color?.scrim)
+    }
+
+    @Test
+    fun componentPatchBorderWidthResolves() {
+        val intent =
+            BasisIntent(
+                control =
+                    ControlIntent(
+                        components =
+                            ComponentOverrides(
+                                rules =
+                                    listOf(
+                                        ComponentRule(
+                                            component =
+                                                ComponentId.Surface,
+                                            patch =
+                                                ComponentStylePatch(
+                                                    borderWidth =
+                                                        BorderWidthTokenPath.Bold,
+                                                ),
+                                        ),
+                                    ),
+                            ),
+                    ),
+            )
+
+        val pair = resolve(intent)
+        val entry =
+            pair.light?.components?.entries?.first {
+                it.component == ComponentId.Surface
+            }
+
+        assertEquals(DpValue(2f), entry?.style?.borderWidth)
     }
 }

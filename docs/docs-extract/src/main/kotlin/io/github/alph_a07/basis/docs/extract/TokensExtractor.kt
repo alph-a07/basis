@@ -7,6 +7,7 @@ import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.resolution.resolve
 import io.github.alph_a07.basis.theme.tokens.core.AvatarSizeTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.BorderWidthTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ControlSizeTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
@@ -17,6 +18,7 @@ import io.github.alph_a07.basis.theme.tokens.core.MotionTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
 import io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.StateTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.resolveIn
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
@@ -82,6 +84,7 @@ public class TokensExtractor(
         )
     }
 
+    @Suppress("CyclomaticComplexMethod")
     private fun valueOf(
         theme: ResolvedTheme,
         enumName: String,
@@ -107,6 +110,16 @@ public class TokensExtractor(
                 RadiusTokenPath.entries.firstOrNull {
                     it.path == path
                 }?.resolveIn(theme.radius)?.let(::dpValue)
+
+            "BorderWidthTokenPath" ->
+                BorderWidthTokenPath.entries.firstOrNull {
+                    it.path == path
+                }?.resolveIn(theme.borderWidth)?.let(::dpValue)
+
+            "StateTokenPath" ->
+                StateTokenPath.entries.firstOrNull {
+                    it.path == path
+                }?.resolveIn(theme.stateAlphas)?.let(::alphaValue)
 
             "IconSizeTokenPath" ->
                 IconSizeTokenPath.entries.firstOrNull {
@@ -150,8 +163,11 @@ public class TokensExtractor(
         buildJsonObject {
             put("l", JsonPrimitive(color.l))
             put("c", JsonPrimitive(color.c))
-
             put("h", JsonPrimitive(color.h))
+
+            if (color.a != 1f) {
+                put("a", JsonPrimitive(color.a))
+            }
         }
 
     private fun gradientValue(gradient: OklchGradient) =
@@ -172,6 +188,8 @@ public class TokensExtractor(
         }
 
     private fun dpValue(value: DpValue) = JsonPrimitive(value.value)
+
+    private fun alphaValue(value: Float) = JsonPrimitive(value)
 
     private fun depthValue(spec: DepthSpec) =
         buildJsonObject {

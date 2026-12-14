@@ -30,6 +30,7 @@ public data class ColorTokens(
     public val info: StatusColors,
     public val gradient: GradientColors,
     public val brand: BrandColors,
+    public val scrim: Oklch,
 )
 
 /**

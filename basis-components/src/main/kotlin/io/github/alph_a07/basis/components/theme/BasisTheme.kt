@@ -34,8 +34,10 @@ import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionReport
 import io.github.alph_a07.basis.theme.resolution.resolve
+import io.github.alph_a07.basis.theme.tokens.color.StateAlphas
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedThemePair
+import io.github.alph_a07.basis.theme.tokens.scalars.BorderWidthTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.RadiusTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.SizeTokens
@@ -250,6 +252,16 @@ public object BasisTheme {
         @Composable @ReadOnlyComposable
         get() = requireAmbient().motion
 
+    /** Interaction state layer opacities. */
+    public val stateAlphas: StateAlphas
+        @Composable @ReadOnlyComposable
+        get() = requireAmbient().stateAlphas
+
+    /** Border stroke width ladder. */
+    public val borderWidth: BorderWidthTokens
+        @Composable @ReadOnlyComposable
+        get() = requireAmbient().borderWidth
+
     /** Pre-resolved component styles compiled during resolution. */
     public val components: BasisComponentLocals
         @Composable @ReadOnlyComposable
@@ -316,6 +328,8 @@ private fun buildAmbient(
         components = BasisComponentLocals(theme.components),
         constraints = theme.constraints,
         fontRegistry = fontRegistry,
+        stateAlphas = theme.stateAlphas,
+        borderWidth = theme.borderWidth,
     )
 }
 

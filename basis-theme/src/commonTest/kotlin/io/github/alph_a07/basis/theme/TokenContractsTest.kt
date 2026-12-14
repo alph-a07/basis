@@ -86,6 +86,7 @@ private fun colorTokens(): ColorTokens {
         info = status,
         gradient = GradientColors(gradient(), gradient()),
         brand = BrandColors(primary = oklch(25f), secondary = null, tertiary = null, quaternary = null),
+        scrim = oklch(255f),
     )
 }
 
@@ -163,6 +164,21 @@ private fun theme(mode: ThemeMode): ResolvedTheme {
         depth = DepthTokens(depthSpec, depthSpec, depthSpec, depthSpec),
         size = size,
         motion = MotionTokens(spec, spec, spec, spec, spec, spec),
+        stateAlphas =
+            io.github.alph_a07.basis.theme.tokens.color.StateAlphas(
+                pressed = 0.12f,
+                hovered = 0.08f,
+                focused = 0.12f,
+                dragged = 0.16f,
+                disabledContent = 0.38f,
+                disabledContainer = 0.12f,
+            ),
+        borderWidth =
+            io.github.alph_a07.basis.theme.tokens.scalars.BorderWidthTokens(
+                hairline = DpValue(0.5f),
+                default = DpValue(1f),
+                bold = DpValue(2f),
+            ),
     )
 }
 

@@ -31,6 +31,7 @@ import java.util.Objects
  * @property caution Caution status colors.
  * @property info Informational status colors.
  * @property brand Brand anchor colors retained for diagnostics and categorical use.
+ * @property scrim Modal scrim overlay color.
  */
 @Immutable
 public class BasisColorLocals(
@@ -45,6 +46,7 @@ public class BasisColorLocals(
     public val caution: BasisStatusColors,
     public val info: BasisStatusColors,
     public val brand: BasisBrandColors,
+    public val scrim: Color,
 ) {
     override fun equals(other: Any?): Boolean =
         other is BasisColorLocals &&
@@ -58,10 +60,11 @@ public class BasisColorLocals(
             negative == other.negative &&
             caution == other.caution &&
             info == other.info &&
-            brand == other.brand
+            brand == other.brand &&
+            scrim == other.scrim
 
     override fun hashCode(): Int =
-        Objects.hash(surface, content, icon, border, selection, focus, positive, negative, caution, info, brand)
+        Objects.hash(surface, content, icon, border, selection, focus, positive, negative, caution, info, brand, scrim)
 }
 
 /**

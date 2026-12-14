@@ -18,7 +18,7 @@ class PatchVocabularyExtractorTest {
         val extractor = PatchVocabularyExtractor(overridesDir)
         val doc = extractor.extract(commit = "test-commit")
 
-        assertEquals(8, doc.fields.size, "Patch fields count must be 8")
+        assertEquals(9, doc.fields.size, "Patch fields count must be 9")
         val fieldNames = doc.fields.map { it.name }.toSet()
         val expectedFields =
             setOf(
@@ -30,6 +30,7 @@ class PatchVocabularyExtractorTest {
                 "padding",
                 "gap",
                 "depth",
+                "borderWidth",
             )
         assertEquals(expectedFields, fieldNames)
 

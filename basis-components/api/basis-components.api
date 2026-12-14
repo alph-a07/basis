@@ -128,6 +128,7 @@ public final class io/github/alph_a07/basis/components/theme/BasisDiagnostics {
 public final class io/github/alph_a07/basis/components/theme/BasisTheme {
 	public static final field $stable I
 	public static final field INSTANCE Lio/github/alph_a07/basis/components/theme/BasisTheme;
+	public final fun getBorderWidth (Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/theme/tokens/scalars/BorderWidthTokens;
 	public final fun getColors (Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/components/theme/locals/BasisColorLocals;
 	public final fun getComponents (Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/components/theme/locals/BasisComponentLocals;
 	public final fun getConstraints (Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/theme/intent/controls/ConstraintsControl;
@@ -140,14 +141,16 @@ public final class io/github/alph_a07/basis/components/theme/BasisTheme {
 	public final fun getRadius (Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/theme/tokens/scalars/RadiusTokens;
 	public final fun getSize (Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/theme/tokens/scalars/SizeTokens;
 	public final fun getSpacing (Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/theme/tokens/scalars/SpacingTokens;
+	public final fun getStateAlphas (Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/theme/tokens/color/StateAlphas;
 	public final fun getTypography (Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/components/theme/locals/BasisTypographyLocals;
 }
 
 public final class io/github/alph_a07/basis/components/theme/BasisThemeAmbient {
 	public static final field $stable I
-	public fun <init> (Lio/github/alph_a07/basis/components/theme/locals/BasisColorLocals;Lio/github/alph_a07/basis/components/theme/locals/BasisTypographyLocals;Lio/github/alph_a07/basis/theme/tokens/scalars/SpacingTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/RadiusTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/DepthTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/SizeTokens;Lio/github/alph_a07/basis/components/theme/locals/BasisMotionLocals;Lio/github/alph_a07/basis/components/theme/locals/BasisComponentLocals;Lio/github/alph_a07/basis/theme/intent/controls/ConstraintsControl;Lio/github/alph_a07/basis/components/theme/font/FontFamilyRegistry;)V
-	public synthetic fun <init> (Lio/github/alph_a07/basis/components/theme/locals/BasisColorLocals;Lio/github/alph_a07/basis/components/theme/locals/BasisTypographyLocals;Lio/github/alph_a07/basis/theme/tokens/scalars/SpacingTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/RadiusTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/DepthTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/SizeTokens;Lio/github/alph_a07/basis/components/theme/locals/BasisMotionLocals;Lio/github/alph_a07/basis/components/theme/locals/BasisComponentLocals;Lio/github/alph_a07/basis/theme/intent/controls/ConstraintsControl;Lio/github/alph_a07/basis/components/theme/font/FontFamilyRegistry;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lio/github/alph_a07/basis/components/theme/locals/BasisColorLocals;Lio/github/alph_a07/basis/components/theme/locals/BasisTypographyLocals;Lio/github/alph_a07/basis/theme/tokens/scalars/SpacingTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/RadiusTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/DepthTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/SizeTokens;Lio/github/alph_a07/basis/components/theme/locals/BasisMotionLocals;Lio/github/alph_a07/basis/components/theme/locals/BasisComponentLocals;Lio/github/alph_a07/basis/theme/intent/controls/ConstraintsControl;Lio/github/alph_a07/basis/components/theme/font/FontFamilyRegistry;Lio/github/alph_a07/basis/theme/tokens/color/StateAlphas;Lio/github/alph_a07/basis/theme/tokens/scalars/BorderWidthTokens;)V
+	public synthetic fun <init> (Lio/github/alph_a07/basis/components/theme/locals/BasisColorLocals;Lio/github/alph_a07/basis/components/theme/locals/BasisTypographyLocals;Lio/github/alph_a07/basis/theme/tokens/scalars/SpacingTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/RadiusTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/DepthTokens;Lio/github/alph_a07/basis/theme/tokens/scalars/SizeTokens;Lio/github/alph_a07/basis/components/theme/locals/BasisMotionLocals;Lio/github/alph_a07/basis/components/theme/locals/BasisComponentLocals;Lio/github/alph_a07/basis/theme/intent/controls/ConstraintsControl;Lio/github/alph_a07/basis/components/theme/font/FontFamilyRegistry;Lio/github/alph_a07/basis/theme/tokens/color/StateAlphas;Lio/github/alph_a07/basis/theme/tokens/scalars/BorderWidthTokens;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBorderWidth ()Lio/github/alph_a07/basis/theme/tokens/scalars/BorderWidthTokens;
 	public final fun getColors ()Lio/github/alph_a07/basis/components/theme/locals/BasisColorLocals;
 	public final fun getComponents ()Lio/github/alph_a07/basis/components/theme/locals/BasisComponentLocals;
 	public final fun getConstraints ()Lio/github/alph_a07/basis/theme/intent/controls/ConstraintsControl;
@@ -157,6 +160,7 @@ public final class io/github/alph_a07/basis/components/theme/BasisThemeAmbient {
 	public final fun getRadius ()Lio/github/alph_a07/basis/theme/tokens/scalars/RadiusTokens;
 	public final fun getSize ()Lio/github/alph_a07/basis/theme/tokens/scalars/SizeTokens;
 	public final fun getSpacing ()Lio/github/alph_a07/basis/theme/tokens/scalars/SpacingTokens;
+	public final fun getStateAlphas ()Lio/github/alph_a07/basis/theme/tokens/color/StateAlphas;
 	public final fun getTypography ()Lio/github/alph_a07/basis/components/theme/locals/BasisTypographyLocals;
 	public fun hashCode ()I
 }
@@ -319,7 +323,7 @@ public final class io/github/alph_a07/basis/components/theme/locals/BasisBrandCo
 
 public final class io/github/alph_a07/basis/components/theme/locals/BasisColorLocals {
 	public static final field $stable I
-	public fun <init> (Lio/github/alph_a07/basis/components/theme/locals/BasisSurfaceColors;Lio/github/alph_a07/basis/components/theme/locals/BasisContentColors;Lio/github/alph_a07/basis/components/theme/locals/BasisIconColors;Lio/github/alph_a07/basis/components/theme/locals/BasisBorderColors;Lio/github/alph_a07/basis/components/theme/locals/BasisSelectionColors;Lio/github/alph_a07/basis/components/theme/locals/BasisFocusColors;Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;Lio/github/alph_a07/basis/components/theme/locals/BasisBrandColors;)V
+	public synthetic fun <init> (Lio/github/alph_a07/basis/components/theme/locals/BasisSurfaceColors;Lio/github/alph_a07/basis/components/theme/locals/BasisContentColors;Lio/github/alph_a07/basis/components/theme/locals/BasisIconColors;Lio/github/alph_a07/basis/components/theme/locals/BasisBorderColors;Lio/github/alph_a07/basis/components/theme/locals/BasisSelectionColors;Lio/github/alph_a07/basis/components/theme/locals/BasisFocusColors;Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;Lio/github/alph_a07/basis/components/theme/locals/BasisBrandColors;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBorder ()Lio/github/alph_a07/basis/components/theme/locals/BasisBorderColors;
 	public final fun getBrand ()Lio/github/alph_a07/basis/components/theme/locals/BasisBrandColors;
@@ -330,6 +334,7 @@ public final class io/github/alph_a07/basis/components/theme/locals/BasisColorLo
 	public final fun getInfo ()Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;
 	public final fun getNegative ()Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;
 	public final fun getPositive ()Lio/github/alph_a07/basis/components/theme/locals/BasisStatusColors;
+	public final fun getScrim-0d7_KjU ()J
 	public final fun getSelection ()Lio/github/alph_a07/basis/components/theme/locals/BasisSelectionColors;
 	public final fun getSurface ()Lio/github/alph_a07/basis/components/theme/locals/BasisSurfaceColors;
 	public fun hashCode ()I

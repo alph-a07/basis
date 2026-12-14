@@ -63,6 +63,8 @@ internal object BaseStage {
                 depth = baseDepthTokens(tables.depth),
                 size = baseSizeTokens(tables.iconSizes, tables.avatarSizes, tables.controlSizes, tables.dotSizes),
                 motion = tables.motion,
+                stateAlphas = baseStateAlphas(),
+                borderWidth = baseBorderWidthTokens(),
                 neutralHue = neutralHue,
                 brandTints = brandTints,
                 constraints = context.normalized.control?.constraints ?: ConstraintsControl(),

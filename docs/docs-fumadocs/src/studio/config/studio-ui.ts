@@ -85,7 +85,9 @@ export const FEEL_ICONS: Record<string, string> = {
 };
 
 export const NOT_VISUAL_ALLOWLIST: Record<string, string> = {
-  // If shorthand typography is broken down into sub-vars in CSS, shorthand var is allowable
+  // Modal scrim is consumed by Android component surfaces; the web scene has no modal layer yet.
+  '--b-color-scrim':
+    'Modal scrim overlay for Android component surfaces; the Studio scene renders no modal backdrop.',
 };
 
 export const STARTER_INTENTS: StarterIntent[] = [

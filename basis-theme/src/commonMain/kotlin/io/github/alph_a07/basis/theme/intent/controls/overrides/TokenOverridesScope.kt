@@ -6,6 +6,7 @@ import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.OklchGradient
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.tokens.core.AvatarSizeTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.BorderWidthTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ControlSizeTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
@@ -15,6 +16,7 @@ import io.github.alph_a07.basis.theme.tokens.core.IconSizeTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.MotionTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.StateTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
 import io.github.alph_a07.basis.theme.tokens.typography.TypeRole
@@ -82,6 +84,63 @@ public class TokenOverridesScope internal constructor() {
         value: Oklch,
     ) {
         color(token, OverrideMode.Both(value))
+    }
+
+    /**
+     * Overrides the modal scrim with a mode-scoped intake [value].
+     *
+     * @param value Mode-scoped replacement scrim color.
+     */
+    public fun scrim(value: OverrideMode<ColorSpec>) {
+        colorSpec(ColorTokenPath.Scrim, value)
+    }
+
+    /**
+     * Overrides the modal scrim in every generated mode.
+     *
+     * @param value Replacement scrim color shared by both modes.
+     */
+    public fun scrim(value: ColorSpec) {
+        colorSpec(ColorTokenPath.Scrim, value)
+    }
+
+    /**
+     * Overrides one interaction state alpha.
+     *
+     * @param token State alpha to replace.
+     * @param value Replacement alpha in `0..1`; out-of-range values clamp on application.
+     */
+    public fun stateAlpha(
+        token: StateTokenPath,
+        value: Float,
+    ) {
+        paths[token.path] = OverrideValue.Float(value)
+    }
+
+    /**
+     * Overrides one interaction state alpha with a mode-scoped [value].
+     *
+     * @param token State alpha to replace.
+     * @param value Mode-scoped replacement alpha in `0..1`.
+     */
+    public fun stateAlpha(
+        token: StateTokenPath,
+        value: OverrideMode<Float>,
+    ) {
+        paths[token.path] = OverrideValue.Float(value)
+    }
+
+    /**
+     * Overrides one border width level.
+     *
+     * @param token Border width level to replace.
+     * @param value Replacement magnitude in dp.
+     */
+    public fun borderWidth(
+        token: BorderWidthTokenPath,
+        value: DpValue,
+    ) {
+        paths[token.path] = OverrideValue.Dp(value)
     }
 
     /**

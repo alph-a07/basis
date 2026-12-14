@@ -283,6 +283,7 @@ internal class TokenPathsTest {
                 ColorTokenPath.BrandSecondary to "color.brand.secondary",
                 ColorTokenPath.BrandTertiary to "color.brand.tertiary",
                 ColorTokenPath.BrandQuaternary to "color.brand.quaternary",
+                ColorTokenPath.Scrim to "color.scrim",
             )
         assertEquals(ColorTokenPath.entries.size, expected.size)
 
@@ -316,6 +317,7 @@ internal class TokenPathsTest {
                 tertiary = tokens.oklch(),
                 quaternary = tokens.oklch(),
             ),
+        scrim = tokens.oklch(),
     )
 
     @Test

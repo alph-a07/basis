@@ -20,8 +20,10 @@ import io.github.alph_a07.basis.theme.resolution.ThemeDraft
 import io.github.alph_a07.basis.theme.resolution.report.ReportEntry
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
+import io.github.alph_a07.basis.theme.tokens.color.StateAlphas
 import io.github.alph_a07.basis.theme.tokens.color.replaceToken
 import io.github.alph_a07.basis.theme.tokens.core.AvatarSizeTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.BorderWidthTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ControlSizeTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
@@ -31,9 +33,11 @@ import io.github.alph_a07.basis.theme.tokens.core.IconSizeTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.MotionTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.StateTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath
 import io.github.alph_a07.basis.theme.tokens.motion.MotionTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.AvatarSizes
+import io.github.alph_a07.basis.theme.tokens.scalars.BorderWidthTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.ControlSizes
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthTokens
@@ -234,6 +238,12 @@ private fun applyDpPath(
         return draft.copy(size = draft.size.copy(dot = replaceDotSize(draft.size.dot, dotPath, value.value)))
     }
 
+    val borderWidthPath = BorderWidthTokenPath.entries.firstOrNull { it.path == path }
+    if (borderWidthPath != null) {
+        ctx.lockedPaths += path
+        return draft.copy(borderWidth = replaceBorderWidth(draft.borderWidth, borderWidthPath, value.value))
+    }
+
     ctx.entries += unknownPath(path)
     return draft
 }
@@ -268,17 +278,46 @@ private fun applyFloatPath(
     value: OverrideValue.Float,
     ctx: OverrideApplicationContext,
 ): ThemeDraft {
-    ctx.entries +=
-        ReportEntry(
-            path = path,
-            stage = ResolutionStage.Control,
-            status = ReportStatus.Rejected,
-            message = "Float override has no consuming token path yet and was rejected.",
-            requested = value.value.toString(),
-        )
+    val token = StateTokenPath.entries.firstOrNull { it.path == path }
+    if (token == null) {
+        ctx.entries += unknownPath(path)
+        return draft
+    }
 
-    return draft
+    val resolved = value.value.forMode(ctx.mode)
+    if (resolved == null) {
+        ctx.entries += skippedPath(path)
+        return draft
+    }
+
+    ctx.lockedPaths += path
+    val clamped = resolved.coerceIn(0f, 1f)
+
+    return draft.copy(stateAlphas = replaceStateAlpha(draft.stateAlphas, token, clamped))
 }
+
+private fun replaceBorderWidth(
+    borderWidth: BorderWidthTokens,
+    path: BorderWidthTokenPath,
+    value: DpValue,
+): BorderWidthTokens = borderWidth.copy(
+    hairline = if (path == BorderWidthTokenPath.Hairline) value else borderWidth.hairline,
+    default = if (path == BorderWidthTokenPath.Default) value else borderWidth.default,
+    bold = if (path == BorderWidthTokenPath.Bold) value else borderWidth.bold,
+)
+
+private fun replaceStateAlpha(
+    stateAlphas: StateAlphas,
+    path: StateTokenPath,
+    value: Float,
+): StateAlphas = stateAlphas.copy(
+    pressed = if (path == StateTokenPath.Pressed) value else stateAlphas.pressed,
+    hovered = if (path == StateTokenPath.Hovered) value else stateAlphas.hovered,
+    focused = if (path == StateTokenPath.Focused) value else stateAlphas.focused,
+    dragged = if (path == StateTokenPath.Dragged) value else stateAlphas.dragged,
+    disabledContent = if (path == StateTokenPath.DisabledContent) value else stateAlphas.disabledContent,
+    disabledContainer = if (path == StateTokenPath.DisabledContainer) value else stateAlphas.disabledContainer,
+)
 
 private fun applyDepthPatchPath(
     draft: ThemeDraft,
@@ -416,7 +455,7 @@ private fun OverrideValue.appliedSummary(mode: ThemeMode): String? = when (this)
     is OverrideValue.Dp -> formatDeterministic(value.value)
     is OverrideValue.Depth -> value.forMode(mode)?.depthSummary()
     is OverrideValue.DepthPatch -> value.depthPatchSummary()
-    is OverrideValue.Float -> null
+    is OverrideValue.Float -> value.forMode(mode)?.let { formatDeterministic(it.coerceIn(0f, 1f)) }
     is OverrideValue.Motion -> value.motionSummary()
     is OverrideValue.MotionPatch -> value.motionPatchSummary()
     is OverrideValue.Typography -> value.typeRoleSummary()

@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "52af03862172bd1a1d3a41a5e6f94aa0e56a39b6"
+    "commit": "4c9283651b7a4ec2fececbb4ea8ba46b92b02cc3"
   },
   "fields": [
     {
@@ -66,6 +66,14 @@
       "type": "tokenPath",
       "summary": "Depth level path defining elevation and shadow.",
       "pathType": "DepthTokenPath",
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "borderWidth",
+      "type": "tokenPath",
+      "summary": "Border width level path defining stroke thickness.",
+      "pathType": "BorderWidthTokenPath",
       "since": "",
       "deprecated": ""
     }
@@ -157,6 +165,17 @@
       "deprecated": ""
     },
     {
+      "pathType": "BorderWidthTokenPath",
+      "prefix": "borderWidth",
+      "ladder": [
+        "borderWidth.hairline",
+        "borderWidth.default",
+        "borderWidth.bold"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
       "pathType": "DepthTokenPath",
       "prefix": "depth",
       "ladder": [
@@ -164,6 +183,20 @@
         "depth.level2",
         "depth.level3",
         "depth.level4"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "pathType": "StateTokenPath",
+      "prefix": "stateAlpha",
+      "ladder": [
+        "stateAlpha.pressed",
+        "stateAlpha.hovered",
+        "stateAlpha.focused",
+        "stateAlpha.dragged",
+        "stateAlpha.disabledContent",
+        "stateAlpha.disabledContainer"
       ],
       "since": "",
       "deprecated": ""
@@ -209,7 +242,8 @@
         "color.brand.primary",
         "color.brand.secondary",
         "color.brand.tertiary",
-        "color.brand.quaternary"
+        "color.brand.quaternary",
+        "color.scrim"
       ],
       "since": "",
       "deprecated": ""

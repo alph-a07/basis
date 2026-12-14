@@ -91,6 +91,7 @@ internal fun ColorTokens.toBasisColorLocals(): BasisColorLocals =
                 tertiary = brand.tertiary?.toColor(),
                 quaternary = brand.quaternary?.toColor(),
             ),
+        scrim = scrim.toColor(),
     )
 
 private fun StatusColors.toBasisStatusColors(): BasisStatusColors = BasisStatusColors(

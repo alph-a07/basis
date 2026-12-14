@@ -51,6 +51,7 @@ public fun ColorTokens.replaceToken(path: ColorTokenPath, value: Oklch): ColorTo
     ColorTokenPath.BrandSecondary -> copy(brand = brand.copy(secondary = value))
     ColorTokenPath.BrandTertiary -> copy(brand = brand.copy(tertiary = value))
     ColorTokenPath.BrandQuaternary -> copy(brand = brand.copy(quaternary = value))
+    ColorTokenPath.Scrim -> copy(scrim = value)
 }
 
 /**

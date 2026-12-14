@@ -1,7 +1,9 @@
 package io.github.alph_a07.basis.theme.resolution.base
 
 import io.github.alph_a07.basis.theme.core.DpValue
+import io.github.alph_a07.basis.theme.tokens.color.StateAlphas
 import io.github.alph_a07.basis.theme.tokens.scalars.AvatarSizes
+import io.github.alph_a07.basis.theme.tokens.scalars.BorderWidthTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.ControlSizes
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthTokens
@@ -121,3 +123,47 @@ private const val FIRST_LEVEL: Int = 0
 
 /** Index of the last radius level in the base array. */
 private const val LAST_RADIUS_LEVEL: Int = 7
+
+/** Initializes the base interaction state layer opacities. */
+internal fun baseStateAlphas(): StateAlphas = StateAlphas(
+    pressed = PRESSED_ALPHA,
+    hovered = HOVERED_ALPHA,
+    focused = FOCUSED_ALPHA,
+    dragged = DRAGGED_ALPHA,
+    disabledContent = DISABLED_CONTENT_ALPHA,
+    disabledContainer = DISABLED_CONTAINER_ALPHA,
+)
+
+/** Initializes the base border stroke width ladder. */
+internal fun baseBorderWidthTokens(): BorderWidthTokens = BorderWidthTokens(
+    hairline = DpValue(BORDER_HAIRLINE_DP),
+    default = DpValue(BORDER_DEFAULT_DP),
+    bold = DpValue(BORDER_BOLD_DP),
+)
+
+/** Base pressed state alpha. */
+private const val PRESSED_ALPHA: Float = 0.12f
+
+/** Base hovered state alpha. */
+private const val HOVERED_ALPHA: Float = 0.08f
+
+/** Base focused state alpha. */
+private const val FOCUSED_ALPHA: Float = 0.12f
+
+/** Base dragged state alpha. */
+private const val DRAGGED_ALPHA: Float = 0.16f
+
+/** Base disabled content opacity multiplier. */
+private const val DISABLED_CONTENT_ALPHA: Float = 0.38f
+
+/** Base disabled container wash alpha. */
+private const val DISABLED_CONTAINER_ALPHA: Float = 0.12f
+
+/** Base hairline border width in dp. */
+private const val BORDER_HAIRLINE_DP: Float = 0.5f
+
+/** Base default border width in dp. */
+private const val BORDER_DEFAULT_DP: Float = 1f
+
+/** Base bold border width in dp. */
+private const val BORDER_BOLD_DP: Float = 2f

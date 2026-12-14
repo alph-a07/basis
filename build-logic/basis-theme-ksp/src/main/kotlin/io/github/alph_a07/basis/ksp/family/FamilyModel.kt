@@ -10,6 +10,7 @@ internal object TokenValueTypes {
             "io.github.alph_a07.basis.theme.core.DpValue" to "level",
             "io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec" to "spec",
             "io.github.alph_a07.basis.theme.core.motion.MotionSpec" to "spec",
+            "kotlin.Float" to "alpha",
         )
 }
 

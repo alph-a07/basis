@@ -1,5 +1,6 @@
 package io.github.alph_a07.basis.theme.intent.controls.overrides
 
+import io.github.alph_a07.basis.theme.tokens.core.BorderWidthTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
@@ -22,6 +23,7 @@ import kotlinx.serialization.Serializable
  * @property padding Outer content padding spacing path.
  * @property gap Inner slot spacing path.
  * @property depth Depth level path defining elevation and shadow.
+ * @property borderWidth Border width level path defining stroke thickness.
  */
 @Serializable
 public data class ComponentStylePatch(
@@ -33,4 +35,5 @@ public data class ComponentStylePatch(
     public val padding: SpacingTokenPath? = null,
     public val gap: SpacingTokenPath? = null,
     public val depth: DepthTokenPath? = null,
+    public val borderWidth: BorderWidthTokenPath? = null,
 )
