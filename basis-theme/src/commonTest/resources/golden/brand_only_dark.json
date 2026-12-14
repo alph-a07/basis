@@ -535,27 +535,27 @@
         "motion": {
             "feedback": {
                 "duration": 100,
-                "easing": "Standard"
+                "easing": "Decelerate"
             },
             "stateTransition": {
                 "duration": 160,
-                "easing": "Standard"
+                "easing": "Decelerate"
             },
             "transformation": {
                 "duration": 240,
-                "easing": "Standard"
+                "easing": "Decelerate"
             },
             "expansion": {
                 "duration": 300,
-                "easing": "Standard"
+                "easing": "Decelerate"
             },
             "reposition": {
                 "duration": 200,
-                "easing": "Standard"
+                "easing": "Decelerate"
             },
             "emphasis": {
                 "duration": 260,
-                "easing": "Standard"
+                "easing": "Decelerate"
             }
         },
         "stateAlphas": {

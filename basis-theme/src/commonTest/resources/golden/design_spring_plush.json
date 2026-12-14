@@ -542,7 +542,11 @@
             },
             "transformation": {
                 "duration": 156,
-                "easing": "Standard"
+                "easing": "Spring",
+                "spring": {
+                    "stiffness": 380.0,
+                    "dampingRatio": 0.82
+                }
             },
             "expansion": {
                 "duration": 195,
@@ -554,7 +558,11 @@
             },
             "reposition": {
                 "duration": 130,
-                "easing": "Standard"
+                "easing": "Spring",
+                "spring": {
+                    "stiffness": 380.0,
+                    "dampingRatio": 0.82
+                }
             },
             "emphasis": {
                 "duration": 169,
@@ -1122,7 +1130,11 @@
             },
             "transformation": {
                 "duration": 156,
-                "easing": "Standard"
+                "easing": "Spring",
+                "spring": {
+                    "stiffness": 380.0,
+                    "dampingRatio": 0.82
+                }
             },
             "expansion": {
                 "duration": 195,
@@ -1134,7 +1146,11 @@
             },
             "reposition": {
                 "duration": 130,
-                "easing": "Standard"
+                "easing": "Spring",
+                "spring": {
+                    "stiffness": 380.0,
+                    "dampingRatio": 0.82
+                }
             },
             "emphasis": {
                 "duration": 169,

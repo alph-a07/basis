@@ -70,13 +70,13 @@ public enum class TypographyFeel {
 /** Motion feel governing token durations and spring behavior. */
 @Serializable
 public enum class MotionFeel {
-    /** Quiet, longer motion with soft springs. */
+    /** Smooth emphasized easing with longer durations. */
     Calm,
 
-    /** Centered default motion with no spring emphasis. */
+    /** Centered default durations with fast decelerate easing. */
     Snappy,
 
-    /** Spring-driven motion with overshoot. */
+    /** Spring physics on spatial purposes with shortened durations. */
     Spring,
 }
 

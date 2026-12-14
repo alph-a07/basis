@@ -534,27 +534,27 @@
         "motion": {
             "feedback": {
                 "duration": 135,
-                "easing": "Standard"
+                "easing": "Emphasized"
             },
             "stateTransition": {
                 "duration": 216,
-                "easing": "Standard"
+                "easing": "Emphasized"
             },
             "transformation": {
                 "duration": 324,
-                "easing": "Standard"
+                "easing": "Emphasized"
             },
             "expansion": {
                 "duration": 405,
-                "easing": "Standard"
+                "easing": "Emphasized"
             },
             "reposition": {
                 "duration": 270,
-                "easing": "Standard"
+                "easing": "Emphasized"
             },
             "emphasis": {
                 "duration": 351,
-                "easing": "Standard"
+                "easing": "Emphasized"
             }
         },
         "stateAlphas": {
@@ -1106,27 +1106,27 @@
         "motion": {
             "feedback": {
                 "duration": 135,
-                "easing": "Standard"
+                "easing": "Emphasized"
             },
             "stateTransition": {
                 "duration": 216,
-                "easing": "Standard"
+                "easing": "Emphasized"
             },
             "transformation": {
                 "duration": 324,
-                "easing": "Standard"
+                "easing": "Emphasized"
             },
             "expansion": {
                 "duration": 405,
-                "easing": "Standard"
+                "easing": "Emphasized"
             },
             "reposition": {
                 "duration": 270,
-                "easing": "Standard"
+                "easing": "Emphasized"
             },
             "emphasis": {
                 "duration": 351,
-                "easing": "Standard"
+                "easing": "Emphasized"
             }
         },
         "stateAlphas": {

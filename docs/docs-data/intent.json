@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "572ebd04a986b934a78c09b227fd81da28f1e72a"
+    "commit": "f5f6440f1d082175bde93cb9218b15090cd5daf7"
   },
   "identity": {
     "presence": [
@@ -246,21 +246,21 @@
       {
         "id": "Calm",
         "label": "Calm",
-        "summary": "Quiet, longer motion with soft springs.",
+        "summary": "Smooth emphasized easing with longer durations.",
         "since": "",
         "deprecated": ""
       },
       {
         "id": "Snappy",
         "label": "Snappy",
-        "summary": "Centered default motion with no spring emphasis.",
+        "summary": "Centered default durations with fast decelerate easing.",
         "since": "",
         "deprecated": ""
       },
       {
         "id": "Spring",
         "label": "Spring",
-        "summary": "Spring-driven motion with overshoot.",
+        "summary": "Spring physics on spatial purposes with shortened durations.",
         "since": "",
         "deprecated": ""
       }

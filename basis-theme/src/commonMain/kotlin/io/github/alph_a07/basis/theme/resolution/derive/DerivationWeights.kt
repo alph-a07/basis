@@ -52,8 +52,6 @@ internal data class DerivationWeights(
     val structureWeightBias: Int,
     /** Duration multiplier. */
     val durationScale: Float,
-    /** Emphasis and expansion boost. */
-    val emphasisBoost: Float,
     /** Passthrough CTA hook for Derive. */
     val ctaEmphasis: Float,
     /** Passthrough focus hook for Derive. */
@@ -142,7 +140,6 @@ internal fun calculateDerivationWeights(design: DesignIntent): DerivationWeights
                 DerivationConstants.DURATION_LIVELY,
                 smoothstep(motionT),
             ).toFloat32(),
-        emphasisBoost = calculateEmphasisBoost(motionEnergy, playfulness).toFloat32(),
         ctaEmphasis = ctaEmphasisAxis.toFloat32(),
         focusEmphasis = focusEmphasisAxis.toFloat32(),
     )
@@ -166,12 +163,6 @@ private fun calculateDepthScale(contrast: Double, depthEmphasis: Double, playful
     return 1.0 + contrast * DerivationConstants.DEPTH_CONTRAST +
         depthEmphasis * DerivationConstants.DEPTH_EMPHASIS * emphasisAmp +
         playfulness * DerivationConstants.DEPTH_PLAY
-}
-
-private fun calculateEmphasisBoost(motionEnergy: Double, playfulness: Double): Double {
-    val linear = motionEnergy * DerivationConstants.EMPHASIS_MOTION + playfulness * DerivationConstants.EMPHASIS_PLAY
-    val cross = motionEnergy * playfulness * DerivationConstants.EMPHASIS_CROSS
-    return (linear + cross).coerceIn(AXIS_MIN, AXIS_MAX)
 }
 
 /** Centered axis for [DensityFeel]: `Compact` is `1`, `Spacious` is `-1`, `Balanced` is `0`. */
@@ -243,9 +234,3 @@ private fun smoothstep(t: Double): Double {
 private fun superlinear(x: Double): Double = 1.0 + x.coerceAtLeast(0.0) * DerivationConstants.SUPERLINEAR_GAIN
 
 private fun lerp(a: Double, b: Double, t: Double): Double = a + (b - a) * t.coerceIn(0.0, 1.0)
-
-/** Lower bound of every weight axis. */
-private const val AXIS_MIN: Double = -1.0
-
-/** Upper bound of every weight axis. */
-private const val AXIS_MAX: Double = 1.0

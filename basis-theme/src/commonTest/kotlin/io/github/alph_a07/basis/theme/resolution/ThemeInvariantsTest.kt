@@ -5,10 +5,13 @@ import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.contrastRatio
+import io.github.alph_a07.basis.theme.core.motion.EasingKind
+import io.github.alph_a07.basis.theme.intent.BasisEnvironment
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
+import io.github.alph_a07.basis.theme.intent.MotionFeel
 import io.github.alph_a07.basis.theme.intent.NeutralTone
 import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.TypographyIdentity
@@ -30,6 +33,7 @@ import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
 import io.github.alph_a07.basis.theme.tokens.typography.TypeRole
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
@@ -280,6 +284,43 @@ class ThemeInvariantsTest {
             kotlin.math.abs(defaultL - 0.98f) < 0.001f,
             "default lightness stays at the fixed target under brand tint.",
         )
+    }
+
+    @Test
+    fun motionFeelSelectsEasingDeterministically() {
+        fun motionFor(feel: MotionFeel) =
+            resolve(BasisIntent(design = DesignIntent(motion = feel))).light?.motion
+
+        val calm = motionFor(MotionFeel.Calm)
+        assertEquals(EasingKind.Emphasized, calm?.feedback?.easing)
+        assertEquals(EasingKind.Emphasized, calm?.expansion?.easing)
+
+        val snappy = motionFor(MotionFeel.Snappy)
+        assertEquals(EasingKind.Decelerate, snappy?.feedback?.easing)
+        assertEquals(EasingKind.Decelerate, snappy?.emphasis?.easing)
+
+        val spring = motionFor(MotionFeel.Spring)
+        assertEquals(EasingKind.Spring, spring?.transformation?.easing)
+        assertEquals(EasingKind.Spring, spring?.expansion?.easing)
+        assertEquals(EasingKind.Spring, spring?.reposition?.easing)
+        assertEquals(EasingKind.Spring, spring?.emphasis?.easing)
+        assertNotNull(spring?.expansion?.spring)
+        assertEquals(EasingKind.Standard, spring?.feedback?.easing)
+        assertEquals(EasingKind.Standard, spring?.stateTransition?.easing)
+    }
+
+    @Test
+    fun reducedMotionOverridesFeelEasing() {
+        val pair =
+            resolve(
+                BasisIntent(design = DesignIntent(motion = MotionFeel.Spring)),
+                BasisEnvironment(reducedMotion = true),
+            )
+
+        val expansion = pair.light?.motion?.expansion
+
+        assertEquals(EasingKind.Linear, expansion?.easing)
+        assertEquals(0L, expansion?.duration?.milliseconds)
     }
 
     private fun surfaceHierarchyViolations(

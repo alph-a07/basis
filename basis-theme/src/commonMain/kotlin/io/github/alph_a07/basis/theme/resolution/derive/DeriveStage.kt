@@ -30,7 +30,7 @@ internal object DeriveStage {
                 radius = deriveRadiusTokens(draft.radius, weights),
                 depth = deriveDepthTokens(draft.depth, weights),
                 size = deriveSizeTokens(draft.size, weights),
-                motion = deriveMotionTokens(draft.motion, weights),
+                motion = deriveMotionTokens(draft.motion, weights, context.normalized.design.motion),
             )
     }
 }

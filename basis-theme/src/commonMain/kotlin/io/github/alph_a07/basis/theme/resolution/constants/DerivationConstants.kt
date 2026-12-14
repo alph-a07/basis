@@ -33,7 +33,4 @@ internal object DerivationConstants {
     const val WEIGHT_THRESHOLD_HIGH: Double = 0.70
     const val DURATION_QUIET: Double = 1.35
     const val DURATION_LIVELY: Double = 0.65
-    const val EMPHASIS_MOTION: Double = 0.50
-    const val EMPHASIS_PLAY: Double = 0.40
-    const val EMPHASIS_CROSS: Double = 0.25
 }

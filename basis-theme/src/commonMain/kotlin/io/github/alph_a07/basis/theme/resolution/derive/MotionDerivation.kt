@@ -4,61 +4,71 @@ import io.github.alph_a07.basis.theme.core.DurationValue
 import io.github.alph_a07.basis.theme.core.motion.EasingKind
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.core.motion.SpringParams
+import io.github.alph_a07.basis.theme.intent.MotionFeel
 import io.github.alph_a07.basis.theme.tokens.motion.MotionTokens
 import kotlin.math.roundToInt
 
-internal fun deriveMotionTokens(motion: MotionTokens, weights: DerivationWeights): MotionTokens =
-    deriveMotionTokens(motion, weights.durationScale, weights.emphasisBoost)
+internal fun deriveMotionTokens(
+    motion: MotionTokens,
+    weights: DerivationWeights,
+    feel: MotionFeel,
+): MotionTokens = deriveMotionTokens(motion, weights.durationScale, feel)
 
 /**
- * Scales the motion durations and optionally applies spring easing to expansion and emphasis purposes.
+ * Scales durations and applies the [MotionFeel] easing mapping to every purpose.
+ *
+ * Mapping is deterministic per feel: `Calm` takes emphasized easing everywhere, `Snappy`
+ * takes decelerate easing everywhere, and `Spring` takes spring physics on spatial purposes
+ * (transformation, expansion, reposition, emphasis) while feedback and state crossfades
+ * keep the platform standard easing. Duration scaling comes from the feel's duration curve.
  *
  * @param motion Base motion tokens.
  * @param durationScale Multiplier on every motion duration.
- * @param emphasisBoost Emphasis boost in effect; if above the spring threshold, expansion and
- * emphasis purposes take a spring easing.
- * @return The scaled motion tokens.
+ * @param feel Motion feel governing easing selection.
+ * @return The scaled motion tokens with feel easings applied.
  */
 internal fun deriveMotionTokens(
     motion: MotionTokens,
     durationScale: Float,
-    emphasisBoost: Float,
+    feel: MotionFeel,
 ): MotionTokens {
-    val springy = emphasisBoost >= SPRING_EMPHASIS_THRESHOLD
-
-    fun spec(value: MotionSpec, emphasized: Boolean): MotionSpec {
+    fun spec(value: MotionSpec, spatial: Boolean): MotionSpec {
         val scaled =
             value.copy(
                 duration = DurationValue(scaleMilliseconds(value.duration.milliseconds, durationScale)),
             )
 
-        if (!emphasized || !springy) {
-            return scaled
-        }
-
-        return scaled.copy(
-            easing = EasingKind.Spring,
-            spring = SpringParams(SPRING_STIFFNESS, SPRING_DAMPING),
-        )
+        return scaled.withFeelEasing(feel, spatial)
     }
 
     return MotionTokens(
-        feedback = spec(motion.feedback, false),
-        stateTransition = spec(motion.stateTransition, false),
-        transformation = spec(motion.transformation, false),
-        expansion = spec(motion.expansion, true),
-        reposition = spec(motion.reposition, false),
-        emphasis = spec(motion.emphasis, true),
+        feedback = spec(motion.feedback, spatial = false),
+        stateTransition = spec(motion.stateTransition, spatial = false),
+        transformation = spec(motion.transformation, spatial = true),
+        expansion = spec(motion.expansion, spatial = true),
+        reposition = spec(motion.reposition, spatial = true),
+        emphasis = spec(motion.emphasis, spatial = true),
     )
 }
 
-/** Emphasis boost at or above which expansion and emphasis motion take a spring easing. */
-private const val SPRING_EMPHASIS_THRESHOLD: Float = 0.35f
+/** Applies the easing family [feel] selects for one purpose. */
+private fun MotionSpec.withFeelEasing(feel: MotionFeel, spatial: Boolean): MotionSpec = when (feel) {
+    MotionFeel.Calm -> copy(easing = EasingKind.Emphasized)
 
-/** Spring stiffness used when emphasis lifts a purpose onto a spring easing. */
+    MotionFeel.Snappy -> copy(easing = EasingKind.Decelerate)
+
+    MotionFeel.Spring ->
+        if (spatial) {
+            copy(easing = EasingKind.Spring, spring = SpringParams(SPRING_STIFFNESS, SPRING_DAMPING))
+        } else {
+            copy(easing = EasingKind.Standard)
+        }
+}
+
+/** Spring stiffness used for spatial purposes under the spring feel. */
 private const val SPRING_STIFFNESS: Float = 380f
 
-/** Spring damping ratio used when emphasis lifts a purpose onto a spring easing. */
+/** Spring damping ratio used for spatial purposes under the spring feel. */
 private const val SPRING_DAMPING: Float = 0.82f
 
 /** Rounds a scaled millisecond magnitude onto whole milliseconds. */
