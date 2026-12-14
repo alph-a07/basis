@@ -487,16 +487,23 @@ private fun OklchGradient.gradientSummary(): String =
         "${stop.color.oklchSummary()}@${formatDeterministic(stop.offset)}"
     }
 
-private fun DepthSpec.depthSummary(): String =
-    "DepthSpec(elevation=${formatDeterministic(elevation.value)}, " +
-        "shadowAlpha=${formatDeterministic(shadowAlpha)}, shadowBlur=${formatDeterministic(shadowBlur.value)}, " +
-        "shadowYOffset=${formatDeterministic(shadowYOffset.value)})"
+private fun DepthSpec.depthSummary(): String {
+    val layersSummary =
+        layers.joinToString(prefix = "[", postfix = "]") { layer ->
+            "Layer(offX=${formatDeterministic(
+                layer.offsetX.value,
+            )}, offY=${formatDeterministic(layer.offsetY.value)}, " +
+                "blur=${formatDeterministic(layer.blur.value)}, spread=${formatDeterministic(layer.spread.value)}, " +
+                "color=${layer.color.oklchSummary()}, alpha=${formatDeterministic(layer.alpha)})"
+        }
+
+    return "DepthSpec(elevation=${formatDeterministic(elevation.value)}, layers=$layersSummary)"
+}
 
 private fun DepthSpecPatch.depthPatchSummary(): String =
     "elevation=${elevation?.let { formatDeterministic(it.value) }}, " +
-        "shadowAlpha=${shadowAlpha?.modeSummary { formatDeterministic(it) }}, " +
-        "shadowBlur=${shadowBlur?.let { formatDeterministic(it.value) }}, " +
-        "shadowYOffset=${shadowYOffset?.let { formatDeterministic(it.value) }}"
+        "layers=${layers?.size}, " +
+        "shadowAlpha=${shadowAlpha?.modeSummary { formatDeterministic(it) }}"
 
 private fun MotionSpec.motionSummary(): String =
     "durationMs=${duration.milliseconds}, easing=$easing"
@@ -585,12 +592,19 @@ private fun replaceDepthPatch(
             DepthTokenPath.Level4 -> depth.level4
         }
     val patched = current.copyWithPatch(value)
-    val shadowAlpha = value.shadowAlpha?.forMode(mode) ?: patched.shadowAlpha
+    val alpha = value.shadowAlpha?.forMode(mode)
+    val adjusted =
+        if (alpha == null) {
+            patched
+        } else {
+            val clamped = alpha.coerceIn(0f, 1f)
+            patched.copy(layers = patched.layers.map { it.copy(alpha = clamped) })
+        }
     return depth.copy(
-        level1 = if (path == DepthTokenPath.Level1) patched.copy(shadowAlpha = shadowAlpha) else depth.level1,
-        level2 = if (path == DepthTokenPath.Level2) patched.copy(shadowAlpha = shadowAlpha) else depth.level2,
-        level3 = if (path == DepthTokenPath.Level3) patched.copy(shadowAlpha = shadowAlpha) else depth.level3,
-        level4 = if (path == DepthTokenPath.Level4) patched.copy(shadowAlpha = shadowAlpha) else depth.level4,
+        level1 = if (path == DepthTokenPath.Level1) adjusted else depth.level1,
+        level2 = if (path == DepthTokenPath.Level2) adjusted else depth.level2,
+        level3 = if (path == DepthTokenPath.Level3) adjusted else depth.level3,
+        level4 = if (path == DepthTokenPath.Level4) adjusted else depth.level4,
     )
 }
 

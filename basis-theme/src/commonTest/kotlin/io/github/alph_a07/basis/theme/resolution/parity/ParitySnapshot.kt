@@ -50,9 +50,11 @@ internal fun captureThemeSnapshot(pair: ResolvedThemePair): String {
         sb.appendLine("[depth]")
         for (path in DepthTokenPath.entries.sortedBy { it.name }) {
             val spec = path.resolveIn(theme.depth)
+            val layer = spec.layers.first()
             sb.appendLine(
                 "${path.path}=elev:${formatDeterministic(spec.elevation.value)}," +
-                    "alpha:${formatDeterministic(spec.shadowAlpha)}",
+                    "blur:${formatDeterministic(layer.blur.value)}," +
+                    "alpha:${formatDeterministic(layer.alpha)}",
             )
         }
 

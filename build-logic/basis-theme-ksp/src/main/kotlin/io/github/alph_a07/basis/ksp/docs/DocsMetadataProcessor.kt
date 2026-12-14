@@ -123,11 +123,17 @@ internal class DocsMetadataProcessor(
                 val resolved = prop.type.resolve()
                 val decl = resolved.declaration as? KSClassDeclaration
                 val typeName = cleanTypeName(resolved)
-                val kind =
-                    if (decl?.classKind == ClassKind.ENUM_CLASS && !typeName.endsWith("TokenPath")) {
-                        "enum"
+                val sealedSubclasses: List<String> =
+                    if (decl != null && decl.classKind == ClassKind.INTERFACE) {
+                        decl.getSealedSubclasses().map { it.simpleName.asString() }.toList()
                     } else {
-                        "tokenPath"
+                        emptyList()
+                    }
+                val kind =
+                    when {
+                        decl?.classKind == ClassKind.ENUM_CLASS && !typeName.endsWith("TokenPath") -> "enum"
+                        sealedSubclasses.isNotEmpty() -> "sealed"
+                        else -> "tokenPath"
                     }
                 val doc = prop.docString ?: universalTags[name]
 
@@ -138,6 +144,7 @@ internal class DocsMetadataProcessor(
                     summary = doc.firstSentence(),
                     since = prop.sinceTag(),
                     deprecated = prop.deprecatedTag(),
+                    values = sealedSubclasses,
                 )
             }
             ?.toList()

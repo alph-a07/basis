@@ -3,6 +3,7 @@ package io.github.alph_a07.basis.theme.resolution
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.ThemeMode
 import io.github.alph_a07.basis.theme.core.color.ColorSpec
+import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.contrastRatio
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.BrandPresence
@@ -15,11 +16,17 @@ import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.TypographyIdentity
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.intent.controls.ContrastConstraint
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentOverrides
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentRule
+import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentStylePatch
 import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
 import io.github.alph_a07.basis.theme.resolution.report.TokenOrigin
+import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
+import io.github.alph_a07.basis.theme.tokens.scalars.SurfaceFinish
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
 import kotlin.test.Test
@@ -221,5 +228,83 @@ class PrecedenceTest {
             pair.report.provenance[ThemeMode.Light]?.get("typography.structure.level1"),
         )
         assertEquals(null, pair.report.provenance[ThemeMode.Light]?.get("typography.content.level1"))
+    }
+
+    @Test
+    fun translucentFinishRepairsContentAgainstWorstCaseBackdrop() {
+        val finish =
+            SurfaceFinish.Translucent(
+                alpha = 0.4f,
+                blurRadius = DpValue(12f),
+                fallbackSurface = Oklch(0.98f, 0.01f, 255f),
+            )
+        val intent =
+            BasisIntent(
+                control =
+                    ControlIntent(
+                        components =
+                            ComponentOverrides(
+                                rules =
+                                    listOf(
+                                        ComponentRule(
+                                            component = ComponentId.Surface,
+                                            patch = ComponentStylePatch(finish = finish),
+                                        ),
+                                    ),
+                            ),
+                    ),
+            )
+
+        val pair = resolve(intent)
+        val entry = pair.light?.components?.entries?.first { it.component == ComponentId.Surface }
+
+        assertNotNull(entry?.style?.content)
+        assertTrue(
+            pair.report.entries.any {
+                it.path.startsWith("components.surface") && it.status == ReportStatus.OverriddenByConstraint
+            },
+            "translucent worst-case repair must be reported",
+        )
+    }
+
+    @Test
+    fun translucentFinishReportsPinnedContentViolation() {
+        val finish =
+            SurfaceFinish.Translucent(
+                alpha = 0.4f,
+                blurRadius = DpValue(12f),
+                fallbackSurface = Oklch(0.98f, 0.01f, 255f),
+            )
+        val intent =
+            BasisIntent(
+                control =
+                    ControlIntent(
+                        components =
+                            ComponentOverrides(
+                                rules =
+                                    listOf(
+                                        ComponentRule(
+                                            component = ComponentId.Surface,
+                                            patch =
+                                                ComponentStylePatch(
+                                                    content = ColorTokenPath.ContentDefault,
+                                                    finish = finish,
+                                                ),
+                                        ),
+                                    ),
+                            ),
+                    ),
+            )
+
+        val pair = resolve(intent)
+        val light = pair.light
+        assertNotNull(light)
+        val entry = light.components.entries.first { it.component == ComponentId.Surface }
+
+        assertEquals(light.color.content.default, entry.style.content)
+        assertTrue(
+            pair.report.entries.any { it.status == ReportStatus.ContrastViolation },
+            "pinned content failing a worst-case backdrop must be reported, not moved",
+        )
     }
 }

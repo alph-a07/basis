@@ -71,13 +71,16 @@ public fun formatSp(sp: SpValue): String = "${formatDeterministic(sp.value)}px"
  * @param spec Depth specification to format.
  * @return CSS `box-shadow` string.
  */
-public fun formatDepth(spec: DepthSpec): String {
-    val y = "${formatDeterministic(spec.shadowYOffset.value)}px"
-    val blur = "${formatDeterministic(spec.shadowBlur.value)}px"
-    val alpha = formatDeterministic(spec.shadowAlpha)
+public fun formatDepth(spec: DepthSpec): String =
+    spec.layers.joinToString(separator = ", ") { layer ->
+        val x = "${formatDeterministic(layer.offsetX.value)}px"
+        val y = "${formatDeterministic(layer.offsetY.value)}px"
+        val blur = "${formatDeterministic(layer.blur.value)}px"
+        val spread = "${formatDeterministic(layer.spread.value)}px"
+        val color = formatColor(layer.color.copy(a = layer.color.a * layer.alpha))
 
-    return "0 $y $blur rgb(0 0 0 / $alpha)"
-}
+        "$x $y $blur $spread $color"
+    }
 
 /**
  * Formats a [MotionSpec] as a CSS transition shorthand value.

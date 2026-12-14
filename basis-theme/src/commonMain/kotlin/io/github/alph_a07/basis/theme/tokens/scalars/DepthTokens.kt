@@ -2,6 +2,7 @@ package io.github.alph_a07.basis.theme.tokens.scalars
 
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.codegen.BasisTokenPathFamily
+import io.github.alph_a07.basis.theme.core.color.Oklch
 import kotlinx.serialization.Serializable
 
 /** Depth ladders. */
@@ -15,23 +16,43 @@ public data class DepthTokens(
 )
 
 /**
- * Depth specification for a depth level.
+ * Depth specification for a depth level: an elevation plus ordered shadow layers.
  *
  * @property elevation Elevation in dp.
- * @property shadowAlpha Shadow alpha in `0..1`.
- * @property shadowBlur Shadow blur in dp.
- * @property shadowYOffset Shadow vertical offset in dp.
+ * @property layers Shadow layers drawn in order, lowest first.
  */
 @Serializable
 public data class DepthSpec(
     public val elevation: DpValue,
-    public val shadowAlpha: Float,
-    public val shadowBlur: DpValue,
-    public val shadowYOffset: DpValue,
+    public val layers: List<ShadowLayer>,
 ) {
     init {
-        require(shadowAlpha.isFinite() && shadowAlpha in 0f..1f) {
-            "DepthSpec.shadowAlpha must be in 0..1, was $shadowAlpha."
+        require(layers.isNotEmpty()) { "DepthSpec requires at least one shadow layer." }
+    }
+}
+
+/**
+ * One shadow layer of a [DepthSpec].
+ *
+ * @property offsetX Horizontal shadow offset in dp.
+ * @property offsetY Vertical shadow offset in dp.
+ * @property blur Shadow blur radius in dp; zero draws a hard offset shadow.
+ * @property spread Shadow spread in dp.
+ * @property color Shadow color before alpha modulation.
+ * @property alpha Shadow alpha in `0..1`.
+ */
+@Serializable
+public data class ShadowLayer(
+    public val offsetX: DpValue,
+    public val offsetY: DpValue,
+    public val blur: DpValue,
+    public val spread: DpValue,
+    public val color: Oklch,
+    public val alpha: Float,
+) {
+    init {
+        require(alpha.isFinite() && alpha in 0f..1f) {
+            "ShadowLayer.alpha must be in 0..1, was $alpha."
         }
     }
 }

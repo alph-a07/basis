@@ -54,30 +54,44 @@ public class PatchVocabularyExtractor(
                 propTags[field.name]?.let { KDocParser.extractFirstSentence(it) }.orEmpty()
             }
 
-        if (field.kind == "enum") {
-            return PatchFieldDoc(
-                name = field.name,
-                type = "enum",
-                typeName = field.typeName,
-                summary = summary,
-                values = enumValues(field.typeName),
-                since = field.since,
-                deprecated = field.deprecated,
-            )
+        return when (field.kind) {
+            "enum" ->
+                PatchFieldDoc(
+                    name = field.name,
+                    type = "enum",
+                    typeName = field.typeName,
+                    summary = summary,
+                    values = enumValues(field.typeName),
+                    since = field.since,
+                    deprecated = field.deprecated,
+                )
+
+            "sealed" ->
+                PatchFieldDoc(
+                    name = field.name,
+                    type = "value",
+                    typeName = field.typeName,
+                    summary = summary,
+                    values = field.values,
+                    since = field.since,
+                    deprecated = field.deprecated,
+                )
+
+            else -> {
+                val pathType =
+                    metadata.tokenPathsByEnum(field.typeName)?.enumName
+                        ?: error("Docs metadata is missing token path family '${field.typeName}' for '${field.name}'.")
+
+                PatchFieldDoc(
+                    name = field.name,
+                    type = "tokenPath",
+                    pathType = pathType,
+                    summary = summary,
+                    since = field.since,
+                    deprecated = field.deprecated,
+                )
+            }
         }
-
-        val pathType =
-            metadata.tokenPathsByEnum(field.typeName)?.enumName
-                ?: error("Docs metadata is missing token path family '${field.typeName}' for '${field.name}'.")
-
-        return PatchFieldDoc(
-            name = field.name,
-            type = "tokenPath",
-            pathType = pathType,
-            summary = summary,
-            since = field.since,
-            deprecated = field.deprecated,
-        )
     }
 
     private fun enumValues(typeName: String): List<String> {

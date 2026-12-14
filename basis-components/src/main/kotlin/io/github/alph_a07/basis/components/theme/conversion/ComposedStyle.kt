@@ -7,6 +7,7 @@ import io.github.alph_a07.basis.components.theme.font.FontFamilyRegistry
 import io.github.alph_a07.basis.components.theme.locals.BasisColorLocals
 import io.github.alph_a07.basis.theme.resolution.component.ResolvedStyle
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
+import io.github.alph_a07.basis.theme.tokens.scalars.SurfaceFinish
 
 /**
  * Compose-ready representation of a [ResolvedStyle].
@@ -23,6 +24,7 @@ import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
  * @property gap Inner slot spacing dimension.
  * @property depth Elevation and shadow spec.
  * @property borderWidth Border stroke width dimension.
+ * @property finish Rendering finish for the surface fill, or null for the language default.
  */
 internal data class ComposedStyle(
     val surface: Color? = null,
@@ -34,6 +36,7 @@ internal data class ComposedStyle(
     val gap: Dp? = null,
     val depth: DepthSpec? = null,
     val borderWidth: Dp? = null,
+    val finish: SurfaceFinish? = null,
 )
 
 /**
@@ -57,4 +60,5 @@ internal fun ResolvedStyle.toComposedStyle(
     gap = gap?.toDp(),
     depth = depth,
     borderWidth = borderWidth?.toDp(),
+    finish = finish,
 )

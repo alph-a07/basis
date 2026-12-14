@@ -39,6 +39,7 @@ import io.github.alph_a07.basis.theme.tokens.scalars.DepthTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.DotSizes
 import io.github.alph_a07.basis.theme.tokens.scalars.IconSizes
 import io.github.alph_a07.basis.theme.tokens.scalars.RadiusTokens
+import io.github.alph_a07.basis.theme.tokens.scalars.ShadowLayer
 import io.github.alph_a07.basis.theme.tokens.scalars.SizeTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.SpacingTokens
 import io.github.alph_a07.basis.theme.tokens.typography.ContentType
@@ -81,9 +82,17 @@ internal class TokenPathsTest {
 
             return DepthSpec(
                 elevation = DpValue(n.toFloat()),
-                shadowAlpha = 0.2f,
-                shadowBlur = DpValue(n.toFloat()),
-                shadowYOffset = DpValue(1f),
+                layers =
+                    listOf(
+                        ShadowLayer(
+                            offsetX = DpValue(0f),
+                            offsetY = DpValue(1f),
+                            blur = DpValue(n.toFloat()),
+                            spread = DpValue(0f),
+                            color = Oklch(0f, 0f, 0f),
+                            alpha = 0.2f,
+                        ),
+                    ),
             )
         }
 

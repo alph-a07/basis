@@ -8,8 +8,7 @@ import io.github.alph_a07.basis.theme.intent.controls.overrides.DepthSpecPatch
  */
 public fun DepthSpec.copyWithPatch(patch: DepthSpecPatch): DepthSpec {
     val elevation = patch.elevation ?: this.elevation
-    val shadowBlur = patch.shadowBlur ?: this.shadowBlur
-    val shadowYOffset = patch.shadowYOffset ?: this.shadowYOffset
+    val layers = patch.layers ?: this.layers
 
-    return DepthSpec(elevation, this.shadowAlpha, shadowBlur, shadowYOffset)
+    return DepthSpec(elevation, layers)
 }

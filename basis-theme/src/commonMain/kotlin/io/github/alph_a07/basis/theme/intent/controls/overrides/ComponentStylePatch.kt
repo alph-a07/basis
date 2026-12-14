@@ -6,6 +6,7 @@ import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath
+import io.github.alph_a07.basis.theme.tokens.scalars.SurfaceFinish
 import kotlinx.serialization.Serializable
 
 /**
@@ -24,6 +25,7 @@ import kotlinx.serialization.Serializable
  * @property gap Inner slot spacing path.
  * @property depth Depth level path defining elevation and shadow.
  * @property borderWidth Border width level path defining stroke thickness.
+ * @property finish Rendering finish for the surface fill, or null for the language default.
  */
 @Serializable
 public data class ComponentStylePatch(
@@ -36,4 +38,5 @@ public data class ComponentStylePatch(
     public val gap: SpacingTokenPath? = null,
     public val depth: DepthTokenPath? = null,
     public val borderWidth: BorderWidthTokenPath? = null,
+    public val finish: SurfaceFinish? = null,
 )

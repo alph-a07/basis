@@ -55,6 +55,7 @@ public data class PatchFieldMetadata(
     val summary: String,
     val since: String = "",
     val deprecated: String = "",
+    val values: List<String> = emptyList(),
 )
 
 /** One component extra patch family extending the flat patch. */

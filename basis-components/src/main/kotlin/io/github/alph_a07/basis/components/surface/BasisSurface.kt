@@ -11,17 +11,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import io.github.alph_a07.basis.components.annotation.BasisComponentDoc
 import io.github.alph_a07.basis.components.modifiers.basisSurface
 import io.github.alph_a07.basis.components.theme.BasisTheme
 import io.github.alph_a07.basis.components.theme.conversion.ComposedStyle
+import io.github.alph_a07.basis.components.theme.conversion.toColor
 import io.github.alph_a07.basis.components.theme.conversion.toComposedStyle
 import io.github.alph_a07.basis.components.theme.conversion.toDp
+import io.github.alph_a07.basis.components.theme.locals.LocalBasisBackdropColor
 import io.github.alph_a07.basis.components.theme.locals.LocalBasisContentColor
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
 import io.github.alph_a07.basis.theme.intent.controls.overrides.StateId
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
+import io.github.alph_a07.basis.theme.tokens.scalars.SurfaceFinish
 
 /**
  * Renders a foundational surface container with semantic presentation styling.
@@ -76,12 +80,29 @@ public fun BasisSurface(
         }
 
     val surfaceColor = resolveSurfaceColor(color, variant, resolvedStyle.surface)
-    val effectiveContentColor = resolveContentColor(contentColor, variant, resolvedStyle.content)
+    val resolvedContent = resolveContentColor(contentColor, variant, resolvedStyle.content)
+    val finish = resolvedStyle.finish
+    val parentBackdrop = LocalBasisBackdropColor.current.takeIf { it.isSpecified } ?: colors.surface.default
+    val effectiveContentColor =
+        if (!contentColor.isSpecified && finish is SurfaceFinish.Translucent) {
+            resolveTranslucentContentColor(finish, parentBackdrop, resolvedContent, colors.content.inverse)
+        } else {
+            resolvedContent
+        }
+    val effectiveBackdrop =
+        if (finish is SurfaceFinish.Translucent) {
+            compositeOver(finish.fallbackSurface.toColor().copy(alpha = finish.alpha), parentBackdrop)
+        } else {
+            surfaceColor
+        }
     val resolvedBorder = resolveBorder(border, variant, resolvedStyle.border)
     val depthSpec = resolveDepth(depth, variant, resolvedStyle.depth)
     val effectiveShape = resolveShape(shape, variant, resolvedStyle.radius)
 
-    CompositionLocalProvider(LocalBasisContentColor provides effectiveContentColor) {
+    CompositionLocalProvider(
+        LocalBasisContentColor provides effectiveContentColor,
+        LocalBasisBackdropColor provides effectiveBackdrop,
+    ) {
         Box(
             modifier =
                 modifier.basisSurface(
@@ -233,3 +254,39 @@ public object BasisSurfaceDefaults {
             else -> null
         }
 }
+
+/** Composites [foreground] over [backdrop] per channel, returning an opaque color. */
+internal fun compositeOver(foreground: Color, backdrop: Color): Color {
+    val alpha = foreground.alpha
+
+    return Color(
+        red = foreground.red * alpha + backdrop.red * (1f - alpha),
+        green = foreground.green * alpha + backdrop.green * (1f - alpha),
+        blue = foreground.blue * alpha + backdrop.blue * (1f - alpha),
+    )
+}
+
+/**
+ * Picks the content color that contrasts better against a translucent finish composited
+ * over the actual [backdrop] behind this surface.
+ */
+internal fun resolveTranslucentContentColor(
+    finish: SurfaceFinish.Translucent,
+    backdrop: Color,
+    resolvedContent: Color,
+    inverseContent: Color,
+): Color {
+    val effective = compositeOver(finish.fallbackSurface.toColor().copy(alpha = finish.alpha), backdrop)
+
+    fun ratio(candidate: Color): Float {
+        val high = maxOf(candidate.luminance(), effective.luminance())
+        val low = minOf(candidate.luminance(), effective.luminance())
+
+        return (high + CONTRAST_EPSILON) / (low + CONTRAST_EPSILON)
+    }
+
+    return if (ratio(resolvedContent) >= ratio(inverseContent)) resolvedContent else inverseContent
+}
+
+/** Luminance offset in the WCAG contrast ratio formula. */
+private const val CONTRAST_EPSILON: Float = 0.05f

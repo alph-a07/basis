@@ -2,10 +2,12 @@ package io.github.alph_a07.basis.theme.resolution.constants
 
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.DurationValue
+import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.motion.EasingKind
 import io.github.alph_a07.basis.theme.core.motion.MotionSpec
 import io.github.alph_a07.basis.theme.tokens.motion.MotionTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
+import io.github.alph_a07.basis.theme.tokens.scalars.ShadowLayer
 
 /** Base tables specifying foundational token scales, metrics, and colors across versions. */
 internal object BaseTables {
@@ -31,27 +33,59 @@ internal object BaseTables {
                 listOf(
                     DepthSpec(
                         elevation = DpValue(1f),
-                        shadowAlpha = 0.15f,
-                        shadowBlur = DpValue(2f),
-                        shadowYOffset = DpValue(1f),
+                        layers =
+                            listOf(
+                                ShadowLayer(
+                                    offsetX = DpValue(0f),
+                                    offsetY = DpValue(1f),
+                                    blur = DpValue(2f),
+                                    spread = DpValue(0f),
+                                    color = Oklch(0f, 0f, 0f),
+                                    alpha = 0.15f,
+                                ),
+                            ),
                     ),
                     DepthSpec(
                         elevation = DpValue(2f),
-                        shadowAlpha = 0.18f,
-                        shadowBlur = DpValue(4f),
-                        shadowYOffset = DpValue(2f),
+                        layers =
+                            listOf(
+                                ShadowLayer(
+                                    offsetX = DpValue(0f),
+                                    offsetY = DpValue(2f),
+                                    blur = DpValue(4f),
+                                    spread = DpValue(0f),
+                                    color = Oklch(0f, 0f, 0f),
+                                    alpha = 0.18f,
+                                ),
+                            ),
                     ),
                     DepthSpec(
                         elevation = DpValue(4f),
-                        shadowAlpha = 0.22f,
-                        shadowBlur = DpValue(8f),
-                        shadowYOffset = DpValue(3f),
+                        layers =
+                            listOf(
+                                ShadowLayer(
+                                    offsetX = DpValue(0f),
+                                    offsetY = DpValue(3f),
+                                    blur = DpValue(8f),
+                                    spread = DpValue(0f),
+                                    color = Oklch(0f, 0f, 0f),
+                                    alpha = 0.22f,
+                                ),
+                            ),
                     ),
                     DepthSpec(
                         elevation = DpValue(8f),
-                        shadowAlpha = 0.28f,
-                        shadowBlur = DpValue(16f),
-                        shadowYOffset = DpValue(4f),
+                        layers =
+                            listOf(
+                                ShadowLayer(
+                                    offsetX = DpValue(0f),
+                                    offsetY = DpValue(4f),
+                                    blur = DpValue(16f),
+                                    spread = DpValue(0f),
+                                    color = Oklch(0f, 0f, 0f),
+                                    alpha = 0.28f,
+                                ),
+                            ),
                     ),
                 ),
             iconSizes = floatArrayOf(12f, 16f, 20f, 24f, 32f),

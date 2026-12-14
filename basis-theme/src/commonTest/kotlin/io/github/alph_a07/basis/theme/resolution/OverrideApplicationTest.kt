@@ -2,6 +2,7 @@ package io.github.alph_a07.basis.theme.resolution
 
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.color.ColorSpec
+import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.gamutMapped
 import io.github.alph_a07.basis.theme.core.color.toOklchOrNull
 import io.github.alph_a07.basis.theme.intent.BasisIntent
@@ -16,6 +17,7 @@ import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.tokens.core.BorderWidthTokenPath
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
+import io.github.alph_a07.basis.theme.tokens.scalars.ShadowLayer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -77,9 +79,17 @@ class OverrideApplicationTest {
         val spec =
             DepthSpec(
                 elevation = DpValue(9f),
-                shadowAlpha = 0.3f,
-                shadowBlur = DpValue(20f),
-                shadowYOffset = DpValue(3f),
+                layers =
+                    listOf(
+                        ShadowLayer(
+                            offsetX = DpValue(0f),
+                            offsetY = DpValue(3f),
+                            blur = DpValue(20f),
+                            spread = DpValue(0f),
+                            color = Oklch(0f, 0f, 0f),
+                            alpha = 0.3f,
+                        ),
+                    ),
             )
         val intent =
             BasisIntent(

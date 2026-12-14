@@ -80,12 +80,22 @@ internal fun deriveDepthTokens(depth: DepthTokens, weights: ScalarWeights): Dept
     level4 = depth.level4.scaled(weights.depth),
 )
 
-private fun DepthSpec.scaled(scale: Float): DepthSpec = DepthSpec(
-    elevation = DpValue((elevation.value.toDouble() * scale.toDouble()).toFloat32()),
-    shadowAlpha = shadowAlpha,
-    shadowBlur = DpValue((shadowBlur.value.toDouble() * scale.toDouble()).toFloat32()),
-    shadowYOffset = DpValue((shadowYOffset.value.toDouble() * scale.toDouble()).toFloat32()),
-)
+private fun DepthSpec.scaled(scale: Float): DepthSpec {
+    val scaleDouble = scale.toDouble()
+
+    return DepthSpec(
+        elevation = DpValue((elevation.value.toDouble() * scaleDouble).toFloat32()),
+        layers =
+            layers.map { layer ->
+                layer.copy(
+                    offsetX = DpValue((layer.offsetX.value.toDouble() * scaleDouble).toFloat32()),
+                    offsetY = DpValue((layer.offsetY.value.toDouble() * scaleDouble).toFloat32()),
+                    blur = DpValue((layer.blur.value.toDouble() * scaleDouble).toFloat32()),
+                    spread = DpValue((layer.spread.value.toDouble() * scaleDouble).toFloat32()),
+                )
+            },
+    )
+}
 
 internal fun deriveSizeTokens(size: SizeTokens, weights: DerivationWeights): SizeTokens =
     deriveSizeTokens(size, weights.toScalarWeights())

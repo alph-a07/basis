@@ -1,5 +1,8 @@
 package io.github.alph_a07.basis.components.surface
 
+import androidx.compose.ui.graphics.Color
+import io.github.alph_a07.basis.theme.core.DpValue
+import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.ControlIntent
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
@@ -12,6 +15,7 @@ import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.resolveIn
+import io.github.alph_a07.basis.theme.tokens.scalars.SurfaceFinish
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import org.junit.Test
@@ -20,6 +24,34 @@ import org.junit.Test
  * Unit tests for [BasisSurface] and [SurfaceVariant].
  */
 class BasisSurfaceTest {
+
+    @Test
+    fun translucentContentAdaptsToBackdrop() {
+        val finish =
+            SurfaceFinish.Translucent(
+                alpha = 0.4f,
+                blurRadius = DpValue(12f),
+                fallbackSurface = Oklch(0.98f, 0.01f, 255f),
+            )
+        val resolvedContent = Color.Black
+        val inverseContent = Color.White
+
+        val overDarkBackdrop = resolveTranslucentContentColor(finish, Color.Black, resolvedContent, inverseContent)
+        val overLightBackdrop = resolveTranslucentContentColor(finish, Color.White, resolvedContent, inverseContent)
+
+        // Light fallback at 40% over black still composites light enough for white content;
+        // over a white backdrop the composite is near-white and black content wins instead.
+        assertEquals(Color.White, overDarkBackdrop)
+        assertEquals(Color.Black, overLightBackdrop)
+    }
+
+    @Test
+    fun compositeOverBlendsPerChannel() {
+        val composited = compositeOver(Color.White.copy(alpha = 0.5f), Color.Black)
+
+        assertEquals(0.5f, composited.red, 0.01f)
+        assertEquals(1f, composited.alpha, 0.001f)
+    }
 
     @Test
     fun surfaceVariant_allVariantsExposed() {

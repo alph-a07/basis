@@ -34,6 +34,7 @@ import io.github.alph_a07.basis.theme.tokens.scalars.DepthTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.DotSizes
 import io.github.alph_a07.basis.theme.tokens.scalars.IconSizes
 import io.github.alph_a07.basis.theme.tokens.scalars.RadiusTokens
+import io.github.alph_a07.basis.theme.tokens.scalars.ShadowLayer
 import io.github.alph_a07.basis.theme.tokens.scalars.SizeTokens
 import io.github.alph_a07.basis.theme.tokens.scalars.SpacingTokens
 import io.github.alph_a07.basis.theme.tokens.typography.ContentType
@@ -151,7 +152,7 @@ private fun theme(mode: ThemeMode): ResolvedTheme {
             level8 = DpValue(32f),
             full = DpValue(9999f),
         )
-    val depthSpec = DepthSpec(DpValue(2f), 0.2f, DpValue(4f), DpValue(1f))
+    val depthSpec = sampleDepthSpec()
     val size = sizeTokens()
     val spec = MotionSpec(DurationValue(200L), EasingKind.Standard)
 
@@ -181,6 +182,21 @@ private fun theme(mode: ThemeMode): ResolvedTheme {
             ),
     )
 }
+
+private fun sampleDepthSpec(): DepthSpec = DepthSpec(
+    elevation = DpValue(2f),
+    layers =
+        listOf(
+            ShadowLayer(
+                offsetX = DpValue(0f),
+                offsetY = DpValue(1f),
+                blur = DpValue(4f),
+                spread = DpValue(0f),
+                color = Oklch(0f, 0f, 0f),
+                alpha = 0.2f,
+            ),
+        ),
+)
 
 internal class TokenContractsTest {
     @Test

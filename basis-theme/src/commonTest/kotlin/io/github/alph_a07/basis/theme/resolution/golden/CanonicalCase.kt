@@ -28,6 +28,7 @@ import io.github.alph_a07.basis.theme.intent.controls.ModeControl
 import io.github.alph_a07.basis.theme.intent.controls.overrides.OverrideValue
 import io.github.alph_a07.basis.theme.intent.controls.overrides.TokenOverrides
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
+import io.github.alph_a07.basis.theme.tokens.scalars.ShadowLayer
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
 import io.github.alph_a07.basis.theme.tokens.typography.TypeColorRef
@@ -154,9 +155,17 @@ private fun allPinnedIntent(): BasisIntent =
                             OverrideValue.Depth(
                                 DepthSpec(
                                     elevation = DpValue(8f),
-                                    shadowAlpha = 0.2f,
-                                    shadowBlur = DpValue(24f),
-                                    shadowYOffset = DpValue(4f),
+                                    layers =
+                                        listOf(
+                                            ShadowLayer(
+                                                offsetX = DpValue(0f),
+                                                offsetY = DpValue(4f),
+                                                blur = DpValue(24f),
+                                                spread = DpValue(0f),
+                                                color = Oklch(0f, 0f, 0f),
+                                                alpha = 0.2f,
+                                            ),
+                                        ),
                                 ),
                             ),
                         "motion.feedback" to

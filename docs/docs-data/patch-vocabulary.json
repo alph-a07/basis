@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "34662d5de395be40b9f31318b85ea8f94efa4558"
+    "commit": "1c87fa7774fe322bf6a44812a41e839865d1fc3f"
   },
   "fields": [
     {
@@ -74,6 +74,19 @@
       "type": "tokenPath",
       "summary": "Border width level path defining stroke thickness.",
       "pathType": "BorderWidthTokenPath",
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "finish",
+      "type": "value",
+      "typeName": "SurfaceFinish",
+      "summary": "Rendering finish for the surface fill, or null for the language default.",
+      "values": [
+        "Gradient",
+        "Solid",
+        "Translucent"
+      ],
       "since": "",
       "deprecated": ""
     }

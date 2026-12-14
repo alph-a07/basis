@@ -194,10 +194,22 @@ public class TokensExtractor(
     private fun depthValue(spec: DepthSpec) =
         buildJsonObject {
             put("elevation", JsonPrimitive(spec.elevation.value))
-            put("shadowAlpha", JsonPrimitive(spec.shadowAlpha))
-            put("shadowBlur", JsonPrimitive(spec.shadowBlur.value))
 
-            put("shadowYOffset", JsonPrimitive(spec.shadowYOffset.value))
+            putJsonArray("layers") {
+                spec.layers.forEach { layer ->
+                    add(
+                        buildJsonObject {
+                            put("offsetX", JsonPrimitive(layer.offsetX.value))
+                            put("offsetY", JsonPrimitive(layer.offsetY.value))
+                            put("blur", JsonPrimitive(layer.blur.value))
+                            put("spread", JsonPrimitive(layer.spread.value))
+                            put("color", colorValue(layer.color))
+
+                            put("alpha", JsonPrimitive(layer.alpha))
+                        },
+                    )
+                }
+            }
         }
 
     private fun motionValue(spec: MotionSpec) =

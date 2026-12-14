@@ -3,6 +3,7 @@ package io.github.alph_a07.basis.theme.resolution.component
 import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.tokens.scalars.DepthSpec
+import io.github.alph_a07.basis.theme.tokens.scalars.SurfaceFinish
 import io.github.alph_a07.basis.theme.tokens.typography.TypeRole
 import kotlinx.serialization.Serializable
 
@@ -22,6 +23,7 @@ import kotlinx.serialization.Serializable
  * @property gap Inner slot spacing dimension.
  * @property depth Elevation and shadow spec.
  * @property borderWidth Border stroke width dimension.
+ * @property finish Rendering finish for the surface fill, or null for the language default.
  */
 @Serializable
 public data class ResolvedStyle(
@@ -34,4 +36,5 @@ public data class ResolvedStyle(
     public val gap: DpValue? = null,
     public val depth: DepthSpec? = null,
     public val borderWidth: DpValue? = null,
+    public val finish: SurfaceFinish? = null,
 )

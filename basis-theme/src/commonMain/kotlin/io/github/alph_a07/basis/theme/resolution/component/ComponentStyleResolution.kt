@@ -30,6 +30,7 @@ internal fun mergeStylePatches(patches: List<ComponentStylePatch>): ComponentSty
                 gap = patch.gap ?: merged.gap,
                 depth = patch.depth ?: merged.depth,
                 borderWidth = patch.borderWidth ?: merged.borderWidth,
+                finish = patch.finish ?: merged.finish,
             )
     }
 
@@ -56,6 +57,7 @@ internal fun resolveStyle(
     gap = patch.gap?.resolveIn(theme.spacing),
     depth = patch.depth?.resolveIn(theme.depth),
     borderWidth = patch.borderWidth?.resolveIn(theme.borderWidth),
+    finish = patch.finish,
 )
 
 /**

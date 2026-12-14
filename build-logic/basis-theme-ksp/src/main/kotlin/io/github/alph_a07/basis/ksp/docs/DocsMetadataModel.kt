@@ -46,6 +46,7 @@ internal data class PatchFieldDoc(
     val summary: String,
     val since: String,
     val deprecated: String,
+    val values: List<String> = emptyList(),
 )
 
 /** One component extra patch family extending universal styling. */
@@ -135,10 +136,13 @@ internal object DocsMetadataEmitter {
             """"entries": [$entries]}"""
     }
 
-    private fun emitPatchField(field: PatchFieldDoc): String =
-        """{"name": ${field.name.q()}, "kind": ${field.kind.q()}, "typeName": ${field.typeName.q()}, """ +
+    private fun emitPatchField(field: PatchFieldDoc): String {
+        val values = field.values.joinToString(", ") { it.q() }
+
+        return """{"name": ${field.name.q()}, "kind": ${field.kind.q()}, "typeName": ${field.typeName.q()}, """ +
             """"summary": ${field.summary.q()}, "since": ${field.since.q()}, """ +
-            """"deprecated": ${field.deprecated.q()}}"""
+            """"deprecated": ${field.deprecated.q()}, "values": [$values]}"""
+    }
 
     private fun emitExtraFamily(family: ExtraFamilyDoc): String {
         val fields = family.fields.joinToString(", ", transform = ::emitPatchField)

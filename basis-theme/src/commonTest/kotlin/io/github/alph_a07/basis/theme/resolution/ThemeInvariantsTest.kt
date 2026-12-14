@@ -116,15 +116,23 @@ class ThemeInvariantsTest {
                 "$label: depth elevations must strictly increase.",
             )
             assertTrue(
-                levels.zipWithNext().all { (lower, higher) -> higher.shadowBlur.value > lower.shadowBlur.value },
+                levels.zipWithNext().all { (lower, higher) ->
+                    higher.layers.first().blur.value >
+                        lower.layers.first().blur.value
+                },
                 "$label: depth shadow blurs must strictly increase.",
             )
             assertTrue(
-                levels.zipWithNext().all { (lower, higher) -> higher.shadowYOffset.value > lower.shadowYOffset.value },
+                levels.zipWithNext().all { (lower, higher) ->
+                    higher.layers.first().offsetY.value >
+                        lower.layers.first().offsetY.value
+                },
                 "$label: depth shadow offsets must strictly increase.",
             )
             assertTrue(
-                levels.zipWithNext().all { (lower, higher) -> higher.shadowAlpha > lower.shadowAlpha },
+                levels.zipWithNext().all { (lower, higher) ->
+                    higher.layers.first().alpha > lower.layers.first().alpha
+                },
                 "$label: depth shadow alphas must strictly increase.",
             )
         }
