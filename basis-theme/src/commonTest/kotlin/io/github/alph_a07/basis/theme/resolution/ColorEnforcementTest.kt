@@ -2,6 +2,7 @@ package io.github.alph_a07.basis.theme.resolution
 
 import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.contrastRatio
+import io.github.alph_a07.basis.theme.core.color.isInGamut
 import io.github.alph_a07.basis.theme.resolution.enforce.enforceContrast
 import io.github.alph_a07.basis.theme.resolution.enforce.meetsContrast
 import io.github.alph_a07.basis.theme.resolution.enforce.ownedContrastPairs
@@ -54,6 +55,21 @@ class ColorEnforcementTest {
 
         val resultUnlocked = repairContrast(fg, bg, extremeRatio, backgroundLocked = false)
         assertTrue(resultUnlocked.background.l < bg.l)
+    }
+
+    @Test
+    fun solverReportsPostGamutAchievedRatio() {
+        val fg = Oklch(l = 0.55f, c = 0.35f, h = 250f)
+        val bg = Oklch(l = 0.5f, c = 0.05f, h = 250f)
+
+        val result = repairContrast(fg, bg, 4.5f, backgroundLocked = false)
+
+        assertEquals(
+            contrastRatio(result.foreground, result.background),
+            result.achievedRatio,
+            0.001f,
+        )
+        assertTrue(result.foreground.isInGamut())
     }
 
     @Test

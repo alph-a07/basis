@@ -5474,7 +5474,7 @@ typography.structure|Fonts|Absent|null|catalog:merriweather
 typography.content|Fonts|Absent|null|catalog:inter
 typography.metadata|Fonts|Absent|null|catalog:google-sans
 color.derivation|Base|Honored|null|255
-color.focus.ring|Enforce|OverriddenByConstraint|3|3.0474
+color.focus.ring|Enforce|OverriddenByConstraint|3|3.0702
 color.border.strong|Enforce|OverriddenByConstraint|3|3.0956
 color.border.strong|Enforce|OverriddenByConstraint|3|3.0977
 typography.structure.level5|Enforce|OverriddenByConstraint|10.8336|11

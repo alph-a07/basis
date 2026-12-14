@@ -616,7 +616,7 @@
             "icon": {
                 "default": {
                     "l": 0.6100003,
-                    "c": 0.035,
+                    "c": 0.034120608,
                     "h": 255.0
                 },
                 "muted": {
@@ -1335,7 +1335,7 @@
                 "status": "OverriddenByConstraint",
                 "message": "Contrast floor 4.5 could not be met without moving a Control-locked token.",
                 "requested": "4.5",
-                "enforced": "4.5739"
+                "enforced": "4.574"
             },
             {
                 "path": "color.icon.default",
@@ -1343,7 +1343,7 @@
                 "status": "OverriddenByConstraint",
                 "message": "Contrast floor 4.5 applied by lifting lightness.",
                 "requested": "4.5",
-                "enforced": "4.5747"
+                "enforced": "4.5746"
             },
             {
                 "path": "color.icon.muted",

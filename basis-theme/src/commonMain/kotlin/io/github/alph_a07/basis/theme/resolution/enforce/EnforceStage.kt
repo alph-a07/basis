@@ -156,7 +156,7 @@ internal object EnforceStage {
         materializeBacking: Boolean,
     ): ResolvedStyle {
         val repair =
-            repairContrast(
+            ContrastSolver.solve(
                 foreground = validation.foregroundValue,
                 background = validation.backing,
                 minRatio = validation.floor,
