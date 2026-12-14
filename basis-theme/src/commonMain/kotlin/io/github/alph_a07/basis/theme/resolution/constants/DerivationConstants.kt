@@ -3,7 +3,6 @@ package io.github.alph_a07.basis.theme.resolution.constants
 /** Mathematical coefficients and thresholds used in token derivation weights. */
 internal object DerivationConstants {
     const val MAX_NEUTRAL_HUE_SHIFT_DEGREES: Double = 25.0
-    const val MAX_BRAND_HUE_SHIFT_DEGREES: Double = 6.0
     const val ACCENT_CHROMA: Double = 0.40
     const val ACCENT_CHROMA_PULLBACK: Double = 0.12
     const val NEUTRAL_CHROMA: Double = 0.15

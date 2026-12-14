@@ -67,14 +67,29 @@ private fun deriveGradients(
     brand: BrandColors?,
     weights: DerivationWeights,
 ): GradientColors {
-    val fallbackHue = anchor.h.shiftHue(BRAND_GRADIENT_ROTATION)
-    val second =
-        (brand?.secondary ?: anchor.copy(h = fallbackHue))
+    val supporting =
+        listOfNotNull(brand?.secondary, brand?.tertiary, brand?.quaternary).map { stop ->
+            stop
+                .copy(c = (stop.c.toDouble() * weights.accentChromaScale.toDouble()).toFloat32())
+                .gamutMapped()
+        }
+    val fallback =
+        anchor
+            .copy(h = anchor.h.shiftHue(BRAND_GRADIENT_ROTATION))
             .copy(c = (anchor.c.toDouble() * weights.accentChromaScale.toDouble()).toFloat32())
             .gamutMapped()
+    val stops = listOf(anchor) + supporting.ifEmpty { listOf(fallback) }
+    val lastIndex = stops.size - 1
 
     return GradientColors(
-        brand = verticalGradient(anchor, second),
+        brand =
+            OklchGradient(
+                stops =
+                    stops.mapIndexed { index, color ->
+                        OklchStop(color, if (lastIndex == 0) 0f else index.toFloat() / lastIndex.toFloat())
+                    },
+                direction = GradientDirection.Vertical,
+            ),
         surface = verticalGradient(surfaces.default, surfaces.elevated),
     )
 }
@@ -121,15 +136,10 @@ private fun deriveFocus(
     anchor: Oklch,
     weights: DerivationWeights,
 ): FocusColors {
-    val chroma =
-        (anchor.c.toDouble() + FOCUS_CHROMA_GAIN * weights.focusEmphasis.toDouble()) *
-            weights.accentChromaScale.toDouble()
+    val chroma = anchor.c.toDouble() * weights.accentChromaScale.toDouble()
 
     return FocusColors(ring = safeOklch(anchor.l, chroma.toFloat32(), anchor.h).gamutMapped())
 }
-
-/** Chroma boost applied to the focus ring per unit of focus emphasis. */
-private const val FOCUS_CHROMA_GAIN: Double = 0.12
 
 /** Hue rotation applied to the second brand gradient stop, in degrees. */
 private const val BRAND_GRADIENT_ROTATION: Float = 28f

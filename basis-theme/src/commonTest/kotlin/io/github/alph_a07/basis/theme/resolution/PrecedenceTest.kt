@@ -4,10 +4,12 @@ import io.github.alph_a07.basis.theme.core.DpValue
 import io.github.alph_a07.basis.theme.core.color.ColorSpec
 import io.github.alph_a07.basis.theme.core.color.contrastRatio
 import io.github.alph_a07.basis.theme.intent.BasisIntent
+import io.github.alph_a07.basis.theme.intent.BrandPresence
 import io.github.alph_a07.basis.theme.intent.ControlIntent
 import io.github.alph_a07.basis.theme.intent.DensityFeel
 import io.github.alph_a07.basis.theme.intent.DesignIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
+import io.github.alph_a07.basis.theme.intent.SupportingColors
 import io.github.alph_a07.basis.theme.intent.TypographyFeel
 import io.github.alph_a07.basis.theme.intent.TypographyIdentity
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
@@ -99,6 +101,54 @@ class PrecedenceTest {
 
         assertTrue(compactSpacing < plainSpacing, "compact feel must beat the derived default spacing")
         assertEquals(plain.light?.spacing, balanced.light?.spacing)
+    }
+
+    @Test
+    fun supportingAnchorsAppearAsBrandGradientStops() {
+        val intent =
+            BasisIntent(
+                identity =
+                    IdentityIntent(
+                        brandColor = ColorSpec.Hex("#6750A4"),
+                        supportingColors =
+                            SupportingColors(
+                                secondary = ColorSpec.Hex("#388E3C"),
+                                tertiary = ColorSpec.Hex("#F57C00"),
+                                quaternary = ColorSpec.Hex("#7B1FA2"),
+                            ),
+                    ),
+            )
+
+        val pair = resolve(intent)
+        val gradient = pair.light?.color?.gradient?.brand
+        val stops = gradient?.stops
+
+        assertEquals(4, stops?.size)
+        assertEquals(0f, stops?.first()?.offset)
+        assertEquals(1f, stops?.last()?.offset)
+    }
+
+    @Test
+    fun dominantPresenceTintsDefaultSurfaceMoreThanBalanced() {
+        fun defaultChroma(presence: BrandPresence): Float {
+            val intent =
+                BasisIntent(
+                    identity =
+                        IdentityIntent(
+                            brandColor = ColorSpec.Hex("#6750A4"),
+                            presence = presence,
+                        ),
+                )
+
+            val surface = resolve(intent).light?.color?.surface
+
+            return surface?.default?.c ?: 0f
+        }
+
+        assertTrue(
+            defaultChroma(BrandPresence.Dominant) > defaultChroma(BrandPresence.Balanced),
+            "dominant presence must tint the default surface harder than balanced.",
+        )
     }
 
     @Test

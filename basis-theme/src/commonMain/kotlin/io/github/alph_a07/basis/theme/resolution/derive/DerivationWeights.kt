@@ -14,8 +14,6 @@ import kotlin.math.sqrt
 internal data class DerivationWeights(
     /** Hue shift in degrees for non-anchor neutrals, borders and surfaces. */
     val neutralHueShiftDegrees: Float,
-    /** Max hue drift in degrees allowed for brand derivatives. */
-    val brandDerivativeMaxShiftDegrees: Float,
     /** Accent and status chroma multiplier. */
     val accentChromaScale: Float,
     /** Neutral chroma multiplier. */
@@ -52,10 +50,6 @@ internal data class DerivationWeights(
     val structureWeightBias: Int,
     /** Duration multiplier. */
     val durationScale: Float,
-    /** Passthrough CTA hook for Derive. */
-    val ctaEmphasis: Float,
-    /** Passthrough focus hook for Derive. */
-    val focusEmphasis: Float,
 ) {
     /** Combined border strength multiplier from mood contrast and influence clarity. */
     val borderScale: Float
@@ -87,8 +81,6 @@ internal fun calculateDerivationWeights(design: DesignIntent): DerivationWeights
     val depthEmphasis = 0.0
     val inputHeaviness = 0.0
     val avatarBias = 0.0
-    val ctaEmphasisAxis = 0.0
-    val focusEmphasisAxis = 0.0
     val typographyExpressiveness01 = (typographyExpressiveness + 1.0) / 2.0
     val densityT = (density + 1.0) / 2.0
     val roundnessT = (roundness + 1.0) / 2.0
@@ -97,8 +89,6 @@ internal fun calculateDerivationWeights(design: DesignIntent): DerivationWeights
     return DerivationWeights(
         neutralHueShiftDegrees =
             (warmth * DerivationConstants.MAX_NEUTRAL_HUE_SHIFT_DEGREES).toFloat32(),
-        brandDerivativeMaxShiftDegrees =
-            (warmth * DerivationConstants.MAX_BRAND_HUE_SHIFT_DEGREES).toFloat32(),
         accentChromaScale = calculateAccentChroma(chroma, contrast).toFloat32(),
         neutralChromaScale = (1.0 + chroma * DerivationConstants.NEUTRAL_CHROMA).toFloat32(),
         lightnessDeltaScale = calculateLightnessDelta(contrast, chroma).toFloat32(),
@@ -140,8 +130,6 @@ internal fun calculateDerivationWeights(design: DesignIntent): DerivationWeights
                 DerivationConstants.DURATION_LIVELY,
                 smoothstep(motionT),
             ).toFloat32(),
-        ctaEmphasis = ctaEmphasisAxis.toFloat32(),
-        focusEmphasis = focusEmphasisAxis.toFloat32(),
     )
 }
 

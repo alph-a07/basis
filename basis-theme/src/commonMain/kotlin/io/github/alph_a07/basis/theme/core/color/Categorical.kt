@@ -54,6 +54,8 @@ public fun ResolvedTheme.categorical(
 
     val baseHue = color.brand.primary.h
     val baseIsDark = mode == ThemeMode.Dark
+    val supportingHues =
+        listOfNotNull(color.brand.secondary?.h, color.brand.tertiary?.h, color.brand.quaternary?.h)
 
     return List(count) { index ->
         val hue =
@@ -63,7 +65,11 @@ public fun ResolvedTheme.categorical(
                 }
 
                 CategoricalStrategy.BrandAnchored -> {
-                    (baseHue + index * (360f / count)) % 360f
+                    if (index == 0) {
+                        baseHue
+                    } else {
+                        supportingHues.getOrNull(index - 1) ?: ((baseHue + index * (360f / count)) % 360f)
+                    }
                 }
 
                 CategoricalStrategy.AccessibleQualitative -> {

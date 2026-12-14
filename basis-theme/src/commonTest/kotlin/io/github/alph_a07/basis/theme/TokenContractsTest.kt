@@ -191,6 +191,35 @@ internal class TokenContractsTest {
     }
 
     @Test
+    fun categoricalBrandAnchoredSeedsFromSupportingAnchors() {
+        val base = theme(ThemeMode.Light)
+        val primary = base.color.brand.primary
+        val secondary = primary.copy(h = 120f)
+        val tertiary = primary.copy(h = 200f)
+        val quaternary = primary.copy(h = 300f)
+        val seeded =
+            base.copy(
+                color =
+                    base.color.copy(
+                        brand =
+                            BrandColors(
+                                primary = primary,
+                                secondary = secondary,
+                                tertiary = tertiary,
+                                quaternary = quaternary,
+                            ),
+                    ),
+            )
+
+        val swatches = seeded.categorical(4, CategoricalStrategy.BrandAnchored)
+
+        assertEquals(primary.h, swatches[0].main.h)
+        assertEquals(secondary.h, swatches[1].main.h)
+        assertEquals(tertiary.h, swatches[2].main.h)
+        assertEquals(quaternary.h, swatches[3].main.h)
+    }
+
+    @Test
     fun categoricalRespectsCountAndStrategies() {
         val light = theme(ThemeMode.Light)
         val series = light.categorical(4)
