@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "a06aff55d216287f4f98b90ac4ca2fc84bfaf59d",
-  "generatedAt": "2026-12-14T08:05:38.223Z",
+  "gitCommitHash": "999c6afd739a8c6148a9753dad3d70f6d9f7834e",
+  "generatedAt": "2026-12-14T09:09:12.771Z",
   "files": {
     ".agents/skills/basis-create-component/SKILL.md": {
       "filePath": ".agents/skills/basis-create-component/SKILL.md",
@@ -215,12 +215,12 @@
     },
     "ARCHITECTURE.md": {
       "filePath": "ARCHITECTURE.md",
-      "contentHash": "2f39bf6eb7cc21efe2a71b4482a647b3c73fb6985e00d34a04bc6fe4dd09553e",
+      "contentHash": "d95ae1e6aab2f61021d9e6fc8b843e1cf45c0b1e42eb3ff8bc1f8a3787f1ba23",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 225,
+      "totalLines": 237,
       "hasStructuralAnalysis": false
     },
     "CHANGELOG.md": {
@@ -9621,7 +9621,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/core/FontWeightValue.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/core/FontWeightValue.kt",
-      "contentHash": "921083c05d906a4b3f3ae52941734e685474b965957e19f2a9f3586399e64a0b",
+      "contentHash": "0c0d76ee3f5169cb58ef7883ee308f395261a125da78c1a820e9a899a2d7da5d",
       "functions": [],
       "classes": [
         {
@@ -9631,7 +9631,7 @@
             "weight"
           ],
           "exported": true,
-          "lineCount": 15
+          "lineCount": 14
         }
       ],
       "imports": [
@@ -9651,7 +9651,7 @@
       "exports": [
         "FontWeightValue"
       ],
-      "totalLines": 26,
+      "totalLines": 28,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/core/Lifecycle.kt": {
@@ -9810,7 +9810,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/core/color/Categorical.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/core/color/Categorical.kt",
-      "contentHash": "b92ddc5f541ef96ca38a205815ac1edec5f90e8f70dfb3b755bc92926b321876",
+      "contentHash": "00538b4f5d9dddad1b170b036d59d5ea36ed0446e973957ac99d77584de31c5c",
       "functions": [
         {
           "name": "categorical",
@@ -9820,7 +9820,7 @@
           ],
           "returnType": "List<CategoricalSwatch>",
           "exported": true,
-          "lineCount": 54
+          "lineCount": 60
         }
       ],
       "classes": [
@@ -9863,7 +9863,7 @@
         "CategoricalSwatch",
         "categorical"
       ],
-      "totalLines": 103,
+      "totalLines": 109,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/core/color/ColorSpec.kt": {
@@ -10632,7 +10632,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/DesignIntent.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/DesignIntent.kt",
-      "contentHash": "47f9805fcd4099ad257e4ba63d6ca8255f65b398f40c1ab50ca71a719841852f",
+      "contentHash": "e57399dbcfcb1efa1c79bbd687db43cac7198c0a8fa0765f5f3252ad6ba81fc9",
       "functions": [],
       "classes": [
         {
@@ -11102,17 +11102,25 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/ModeControl.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/ModeControl.kt",
-      "contentHash": "782ac6f0af8ca1558361252b6fb0dcff9dbaffc34033bee38e354e323ac22fe5",
+      "contentHash": "85827317fb9104578c5c0c4c809d066e07d211c57f69f595a6ba2ce9a489baa6",
       "functions": [],
       "classes": [
         {
           "name": "ModeControl",
           "methods": [],
           "properties": [
-            "targets"
+            "targets",
+            "darkSurface"
           ],
           "exported": true,
-          "lineCount": 4
+          "lineCount": 5
+        },
+        {
+          "name": "DarkSurfaceStyle",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
         }
       ],
       "imports": [
@@ -11130,9 +11138,10 @@
         }
       ],
       "exports": [
-        "ModeControl"
+        "ModeControl",
+        "DarkSurfaceStyle"
       ],
-      "totalLines": 15,
+      "totalLines": 27,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides/ComponentId.kt": {
@@ -12037,7 +12046,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides/TypeRolePatch.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/intent/controls/overrides/TypeRolePatch.kt",
-      "contentHash": "78652133f4c3139321b93efa3a64ac47a258d06e085de818d0bb83894e35b1d8",
+      "contentHash": "002c436cb2bdd58ffc3809e1cbc135f23169413312972e8b36aceee8ae616258",
       "functions": [],
       "classes": [
         {
@@ -12258,7 +12267,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/ResolutionContext.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/ResolutionContext.kt",
-      "contentHash": "d523fbe527dc32b6688ebec541ce7fc71066c4f014630130a3907766fdf81d23",
+      "contentHash": "d3252027c52cdf85547cc7501f100f376a7b15764798866215be6b0d4c4f0602",
       "functions": [
         {
           "name": "lockedPathsFor",
@@ -12268,6 +12277,25 @@
           "returnType": "MutableSet<String>",
           "exported": true,
           "lineCount": 1
+        },
+        {
+          "name": "provenanceFor",
+          "params": [
+            "mode"
+          ],
+          "returnType": "MutableMap<String, TokenOrigin>",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "markProvenance",
+          "params": [
+            "mode",
+            "paths",
+            "origin"
+          ],
+          "exported": true,
+          "lineCount": 8
         },
         {
           "name": "report",
@@ -12298,6 +12326,8 @@
           "name": "ResolutionContext",
           "methods": [
             "lockedPathsFor",
+            "provenanceFor",
+            "markProvenance",
             "report",
             "reportAll",
             "fontReport"
@@ -12314,10 +12344,12 @@
             "brand",
             "brandTints",
             "drafts",
-            "entries"
+            "entries",
+            "identityTokenPaths",
+            "provenanceByMode"
           ],
           "exported": true,
-          "lineCount": 56
+          "lineCount": 76
         }
       ],
       "imports": [
@@ -12382,6 +12414,12 @@
           ]
         },
         {
+          "source": "io.github.alph_a07.basis.theme.resolution.report.TokenOrigin",
+          "specifiers": [
+            "TokenOrigin"
+          ]
+        },
+        {
           "source": "io.github.alph_a07.basis.theme.tokens.color.BrandColors",
           "specifiers": [
             "BrandColors"
@@ -12397,17 +12435,21 @@
         "brandTints",
         "drafts",
         "entries",
+        "identityTokenPaths",
+        "provenanceByMode",
+        "provenanceFor",
+        "markProvenance",
         "report",
         "reportAll",
         "fontReport",
         "ResolutionContext"
       ],
-      "totalLines": 82,
+      "totalLines": 103,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/ResolutionPipeline.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/ResolutionPipeline.kt",
-      "contentHash": "d18ba7d0d8f27a3d30459d7229ab83d07d34f518b44d3ab858cf869d393894bc",
+      "contentHash": "e9e78ebcb67c6a3818766a512d2db73fcc141e283359b83af461a85663c25e7c",
       "functions": [
         {
           "name": "resolve",
@@ -12426,7 +12468,7 @@
           ],
           "returnType": "ResolvedThemePair",
           "exported": true,
-          "lineCount": 34
+          "lineCount": 39
         }
       ],
       "classes": [],
@@ -12504,6 +12546,12 @@
           ]
         },
         {
+          "source": "io.github.alph_a07.basis.theme.resolution.report.TokenOrigin",
+          "specifiers": [
+            "TokenOrigin"
+          ]
+        },
+        {
           "source": "io.github.alph_a07.basis.theme.tokens.core.ResolvedThemePair",
           "specifiers": [
             "ResolvedThemePair"
@@ -12514,7 +12562,7 @@
         "resolve",
         "resolve"
       ],
-      "totalLines": 71,
+      "totalLines": 77,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/ThemeDraft.kt": {
@@ -12650,7 +12698,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/base/BaseStage.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/base/BaseStage.kt",
-      "contentHash": "3174c5991459e7262d1e6908fdcd9b9c56c5d4d018fa2baf80a03ec3372796e1",
+      "contentHash": "7c492230a03d5ff05da502df76028c7c25de543167168e7c908cbdeb765cf25a",
       "functions": [
         {
           "name": "process",
@@ -12659,7 +12707,7 @@
             "mode"
           ],
           "exported": true,
-          "lineCount": 50
+          "lineCount": 58
         },
         {
           "name": "recordBaseReport",
@@ -12670,6 +12718,15 @@
           ],
           "exported": false,
           "lineCount": 18
+        },
+        {
+          "name": "seedProvenance",
+          "params": [
+            "context",
+            "mode"
+          ],
+          "exported": false,
+          "lineCount": 25
         }
       ],
       "classes": [
@@ -12681,7 +12738,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 77
+          "lineCount": 85
         }
       ],
       "imports": [
@@ -12701,6 +12758,12 @@
           "source": "io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl",
           "specifiers": [
             "ConstraintsControl"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.controls.DarkSurfaceStyle",
+          "specifiers": [
+            "DarkSurfaceStyle"
           ]
         },
         {
@@ -12738,13 +12801,97 @@
           "specifiers": [
             "ResolutionStage"
           ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.resolution.report.TokenOrigin",
+          "specifiers": [
+            "TokenOrigin"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.AvatarSizeTokenPath",
+          "specifiers": [
+            "AvatarSizeTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.BorderWidthTokenPath",
+          "specifiers": [
+            "BorderWidthTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath",
+          "specifiers": [
+            "ColorTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.ControlSizeTokenPath",
+          "specifiers": [
+            "ControlSizeTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath",
+          "specifiers": [
+            "DepthTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.DotSizeTokenPath",
+          "specifiers": [
+            "DotSizeTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.GradientTokenPath",
+          "specifiers": [
+            "GradientTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.IconSizeTokenPath",
+          "specifiers": [
+            "IconSizeTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.MotionTokenPath",
+          "specifiers": [
+            "MotionTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath",
+          "specifiers": [
+            "RadiusTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.SpacingTokenPath",
+          "specifiers": [
+            "SpacingTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.StateTokenPath",
+          "specifiers": [
+            "StateTokenPath"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath",
+          "specifiers": [
+            "TypographyTokenPath"
+          ]
         }
       ],
       "exports": [
         "process",
         "BaseStage"
       ],
-      "totalLines": 96,
+      "totalLines": 143,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/base/ColorBases.kt": {
@@ -13016,7 +13163,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/base/NeutralColorSynthesis.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/base/NeutralColorSynthesis.kt",
-      "contentHash": "0ef956632b07d0d3bbd479537b85be77c8f50c0cbb6a48a531ff8336697772ea",
+      "contentHash": "c2a74960a6189726ed2d5093d8ddf2cc5898e83ce947432a1d450b828f2186ec",
       "functions": [
         {
           "name": "synthesizeNeutralChroma",
@@ -13026,6 +13173,53 @@
           "returnType": "SynthesizedChroma",
           "exported": true,
           "lineCount": 20
+        },
+        {
+          "name": "neutralToneChromaAxis",
+          "params": [
+            "tone"
+          ],
+          "returnType": "Float",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "neutralToneHue",
+          "params": [
+            "baseHue",
+            "tone"
+          ],
+          "returnType": "Float",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "warmHueStep",
+          "params": [
+            "baseHue"
+          ],
+          "returnType": "Float",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "shortestAngleDelta",
+          "params": [
+            "from",
+            "to"
+          ],
+          "returnType": "Float",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "wrapHue",
+          "params": [
+            "hue"
+          ],
+          "returnType": "Float",
+          "exported": false,
+          "lineCount": 1
         }
       ],
       "classes": [],
@@ -13040,6 +13234,12 @@
           "source": "io.github.alph_a07.basis.theme.core.format.toFloat32",
           "specifiers": [
             "toFloat32"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.NeutralTone",
+          "specifiers": [
+            "NeutralTone"
           ]
         },
         {
@@ -13086,14 +13286,16 @@
         }
       ],
       "exports": [
-        "synthesizeNeutralChroma"
+        "synthesizeNeutralChroma",
+        "neutralToneChromaAxis",
+        "neutralToneHue"
       ],
-      "totalLines": 39,
+      "totalLines": 120,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/base/NeutralTargets.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/base/NeutralTargets.kt",
-      "contentHash": "c9b6e0f4a44bfeb19cf4759cc21c40dde2860ecbab08dd8d7dc82c981d1ff64f",
+      "contentHash": "c657ec40166dc3a71f5efa3030986f93303ad963e120bc8e24a101322d677320",
       "functions": [],
       "classes": [
         {
@@ -13118,10 +13320,16 @@
             "selectionContentL"
           ],
           "exported": true,
-          "lineCount": 93
+          "lineCount": 102
         }
       ],
       "imports": [
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.controls.DarkSurfaceStyle",
+          "specifiers": [
+            "DarkSurfaceStyle"
+          ]
+        },
         {
           "source": "io.github.alph_a07.basis.theme.resolution.constants.BORDER_CHROMA",
           "specifiers": [
@@ -13264,7 +13472,7 @@
       "exports": [
         "NeutralTargets"
       ],
-      "totalLines": 140,
+      "totalLines": 153,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/base/ScalarBases.kt": {
@@ -13441,19 +13649,39 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/base/TypographyBases.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/base/TypographyBases.kt",
-      "contentHash": "678c25a7db73f51245d27564c08fc3e5b88f53a6631b891f244d4d18ee88883c",
+      "contentHash": "0653f3e44544da1845a3f800f52b764b8945a117d9fa760ade38efc29888d441",
       "functions": [
         {
           "name": "baseTypographyTokens",
           "params": [
             "metrics",
+            "feel",
             "structure",
             "content",
             "metadata"
           ],
           "returnType": "TypographyTokens",
           "exported": true,
-          "lineCount": 52
+          "lineCount": 53
+        },
+        {
+          "name": "structureEndpoints",
+          "params": [
+            "feel"
+          ],
+          "returnType": "Pair<Float, Float>",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "feelLadder",
+          "params": [
+            "feel",
+            "levels"
+          ],
+          "returnType": "List<Float>",
+          "exported": false,
+          "lineCount": 6
         }
       ],
       "classes": [],
@@ -13486,6 +13714,12 @@
           "source": "io.github.alph_a07.basis.theme.core.format.toFloat32",
           "specifiers": [
             "toFloat32"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.TypographyFeel",
+          "specifiers": [
+            "TypographyFeel"
           ]
         },
         {
@@ -13546,7 +13780,7 @@
       "exports": [
         "baseTypographyTokens"
       ],
-      "totalLines": 100,
+      "totalLines": 132,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/component/ComponentStage.kt": {
@@ -13890,7 +14124,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/BaseSchema.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/BaseSchema.kt",
-      "contentHash": "9a7cd5d47b5a905d9a2bee5744130c0106261b82e9559eacd323f0b716681ab0",
+      "contentHash": "a14db1be5e214ef43c41b8c5b55082997c9e879948a7682ea5545125b1e58665",
       "functions": [
         {
           "name": "toString",
@@ -13947,15 +14181,13 @@
           "name": "BaseTypeMetrics",
           "methods": [],
           "properties": [
-            "structureSizeDp",
             "contentSizeDp",
-            "metadataSizeDp",
             "weight",
             "lineHeight",
             "letterSpacingEm"
           ],
           "exported": true,
-          "lineCount": 8
+          "lineCount": 6
         },
         {
           "name": "BaseNeutrals",
@@ -14009,12 +14241,12 @@
         "BaseNeutrals",
         "BaseStatus"
       ],
-      "totalLines": 103,
+      "totalLines": 101,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/BaseTables.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/BaseTables.kt",
-      "contentHash": "786ecfad4c3bd52819b5779348f50a71250bcf9c32b945eeea2394dff3af2412",
+      "contentHash": "70426a0bea18707485cf898befdd26f8f5e6963dbcfb1f6c6b2112f32c65f546",
       "functions": [
         {
           "name": "get",
@@ -14023,7 +14255,7 @@
           ],
           "returnType": "BaseSchema",
           "exported": true,
-          "lineCount": 95
+          "lineCount": 93
         }
       ],
       "classes": [
@@ -14036,7 +14268,7 @@
             "CURRENT"
           ],
           "exported": true,
-          "lineCount": 107
+          "lineCount": 105
         }
       ],
       "imports": [
@@ -14082,12 +14314,12 @@
         "get",
         "BaseTables"
       ],
-      "totalLines": 118,
+      "totalLines": 116,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/ColorTables.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/ColorTables.kt",
-      "contentHash": "43753cd0c76ecf2f8f820cba35321e266b5147ef017a07588e0e9da5f035b84f",
+      "contentHash": "7d9d39054031f29c4686c5e0b2045042745882b29209ab3f0d11d7966ac8c872",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -14139,7 +14371,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/DerivationConstants.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/DerivationConstants.kt",
-      "contentHash": "ca04a7372f314ad65d23081578995559064a78d8b492955a1717254170605d73",
+      "contentHash": "942ae2d0390cdb76ce7f0a97bfe364bd0ea221c32b7ea40f11aa5eb7d4f68a9d",
       "functions": [],
       "classes": [
         {
@@ -14147,7 +14379,6 @@
           "methods": [],
           "properties": [
             "MAX_NEUTRAL_HUE_SHIFT_DEGREES",
-            "MAX_BRAND_HUE_SHIFT_DEGREES",
             "ACCENT_CHROMA",
             "ACCENT_CHROMA_PULLBACK",
             "NEUTRAL_CHROMA",
@@ -14169,26 +14400,20 @@
             "CONTROL_DENSITY",
             "AVATAR_BIAS",
             "ICON_DENSITY",
-            "DISPLAY_SCALE",
-            "RATIO_SCALE",
             "BODY_DENSITY",
             "TRACKING_SCALE",
             "WEIGHT_THRESHOLD_LOW",
             "WEIGHT_THRESHOLD_HIGH",
             "DURATION_QUIET",
-            "DURATION_LIVELY",
-            "EMPHASIS_MOTION",
-            "EMPHASIS_PLAY",
-            "EMPHASIS_CROSS"
+            "DURATION_LIVELY"
           ],
           "exported": true,
-          "lineCount": 36
+          "lineCount": 30
         }
       ],
       "imports": [],
       "exports": [
         "MAX_NEUTRAL_HUE_SHIFT_DEGREES",
-        "MAX_BRAND_HUE_SHIFT_DEGREES",
         "ACCENT_CHROMA",
         "ACCENT_CHROMA_PULLBACK",
         "NEUTRAL_CHROMA",
@@ -14210,25 +14435,20 @@
         "CONTROL_DENSITY",
         "AVATAR_BIAS",
         "ICON_DENSITY",
-        "DISPLAY_SCALE",
-        "RATIO_SCALE",
         "BODY_DENSITY",
         "TRACKING_SCALE",
         "WEIGHT_THRESHOLD_LOW",
         "WEIGHT_THRESHOLD_HIGH",
         "DURATION_QUIET",
         "DURATION_LIVELY",
-        "EMPHASIS_MOTION",
-        "EMPHASIS_PLAY",
-        "EMPHASIS_CROSS",
         "DerivationConstants"
       ],
-      "totalLines": 40,
+      "totalLines": 34,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/FontTables.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/constants/FontTables.kt",
-      "contentHash": "198615bf4f574f738014ecbf79e02c8bb7b9689c4a6ac1f44a1894672f9700dd",
+      "contentHash": "88757a81d8bd24b4bebeb0b690bd26f4fe01de28c7817b7b5031bade299e1742",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -14238,7 +14458,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/control/ControlStage.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/control/ControlStage.kt",
-      "contentHash": "3f31708d4182b44af21e0e825bd55136f5b26e580adec261c35035c1fec58dc6",
+      "contentHash": "8f20eb709112cb521949229536683b6abeb788e7d792d1c0c101232e6d06812e",
       "functions": [
         {
           "name": "process",
@@ -14247,7 +14467,7 @@
             "mode"
           ],
           "exported": true,
-          "lineCount": 13
+          "lineCount": 14
         }
       ],
       "classes": [
@@ -14258,7 +14478,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 24
+          "lineCount": 25
         }
       ],
       "imports": [
@@ -14273,13 +14493,19 @@
           "specifiers": [
             "ResolutionContext"
           ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.resolution.report.TokenOrigin",
+          "specifiers": [
+            "TokenOrigin"
+          ]
         }
       ],
       "exports": [
         "process",
         "ControlStage"
       ],
-      "totalLines": 31,
+      "totalLines": 33,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/control/OverrideModeScoping.kt": {
@@ -15139,7 +15365,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ColorDerivation.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ColorDerivation.kt",
-      "contentHash": "93140c0087d0e748d53c1566c8c46197882815ea30ed04f0f6fdca379d6ae49f",
+      "contentHash": "a594e6528b2375d20658cc2c1dbb722572b73636e11d43e77c492a3625f42af0",
       "functions": [
         {
           "name": "deriveColorTokens",
@@ -15174,7 +15400,7 @@
           ],
           "returnType": "GradientColors",
           "exported": false,
-          "lineCount": 17
+          "lineCount": 32
         },
         {
           "name": "mapBrandGamut",
@@ -15268,12 +15494,6 @@
           ]
         },
         {
-          "source": "io.github.alph_a07.basis.theme.core.format.coerceToFloat32",
-          "specifiers": [
-            "coerceToFloat32"
-          ]
-        },
-        {
           "source": "io.github.alph_a07.basis.theme.core.format.toFloat32",
           "specifiers": [
             "toFloat32"
@@ -15320,12 +15540,12 @@
         "deriveColorTokens",
         "verticalGradient"
       ],
-      "totalLines": 153,
+      "totalLines": 164,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ColorRoleDerivation.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ColorRoleDerivation.kt",
-      "contentHash": "e54408b56457f50e7cf8d9567d41b812ee3b99c9ce0f9c520bf92531eb823266",
+      "contentHash": "d1801e5da42e749ef3f7574b0715ab342b3fbf3a37793332f633983d2307746b",
       "functions": [
         {
           "name": "deriveSurfaces",
@@ -15398,7 +15618,7 @@
           ],
           "returnType": "StatusColors",
           "exported": true,
-          "lineCount": 13
+          "lineCount": 15
         },
         {
           "name": "neutral",
@@ -15443,7 +15663,7 @@
           ],
           "returnType": "Oklch",
           "exported": false,
-          "lineCount": 1
+          "lineCount": 5
         }
       ],
       "classes": [],
@@ -15470,6 +15690,12 @@
           "source": "io.github.alph_a07.basis.theme.core.color.safeOklch",
           "specifiers": [
             "safeOklch"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.core.format.toFloat32",
+          "specifiers": [
+            "toFloat32"
           ]
         },
         {
@@ -15523,12 +15749,12 @@
         "deriveSelection",
         "deriveStatus"
       ],
-      "totalLines": 127,
+      "totalLines": 135,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/DerivationWeights.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/DerivationWeights.kt",
-      "contentHash": "e1af26e2f21f594e34d4be856a812aaadaa156355c3d47b105e42882427f6d94",
+      "contentHash": "f23078c7262e9e16d5b9b493b9fb80416168a95cd3e00a689f948e17ea4e4d5e",
       "functions": [
         {
           "name": "calculateDerivationWeights",
@@ -15537,7 +15763,7 @@
           ],
           "returnType": "DerivationWeights",
           "exported": true,
-          "lineCount": 77
+          "lineCount": 61
         },
         {
           "name": "calculateAccentChroma",
@@ -15545,7 +15771,7 @@
             "chroma",
             "contrast"
           ],
-          "returnType": "Float",
+          "returnType": "Double",
           "exported": false,
           "lineCount": 5
         },
@@ -15555,7 +15781,7 @@
             "contrast",
             "chroma"
           ],
-          "returnType": "Float",
+          "returnType": "Double",
           "exported": false,
           "lineCount": 6
         },
@@ -15566,19 +15792,9 @@
             "depthEmphasis",
             "playfulness"
           ],
-          "returnType": "Float",
+          "returnType": "Double",
           "exported": false,
           "lineCount": 6
-        },
-        {
-          "name": "calculateEmphasisBoost",
-          "params": [
-            "motionEnergy",
-            "playfulness"
-          ],
-          "returnType": "Float",
-          "exported": false,
-          "lineCount": 5
         },
         {
           "name": "calculateWeightBias",
@@ -15590,11 +15806,20 @@
           "lineCount": 5
         },
         {
+          "name": "centeredRadiusScale",
+          "params": [
+            "roundnessT"
+          ],
+          "returnType": "Double",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
           "name": "smoothstep",
           "params": [
             "t"
           ],
-          "returnType": "Float",
+          "returnType": "Double",
           "exported": false,
           "lineCount": 4
         },
@@ -15603,7 +15828,7 @@
           "params": [
             "x"
           ],
-          "returnType": "Float",
+          "returnType": "Double",
           "exported": false,
           "lineCount": 1
         },
@@ -15614,7 +15839,7 @@
             "b",
             "t"
           ],
-          "returnType": "Float",
+          "returnType": "Double",
           "exported": false,
           "lineCount": 1
         }
@@ -15625,7 +15850,6 @@
           "methods": [],
           "properties": [
             "neutralHueShiftDegrees",
-            "brandDerivativeMaxShiftDegrees",
             "accentChromaScale",
             "neutralChromaScale",
             "lightnessDeltaScale",
@@ -15638,27 +15862,22 @@
             "controlScale",
             "avatarScale",
             "iconDotScale",
-            "structureDisplayScale",
-            "typeRatioScale",
             "contentBodyScale",
             "structureTrackingScale",
             "structureWeightBias",
             "durationScale",
-            "emphasisBoost",
-            "ctaEmphasis",
-            "focusEmphasis",
             "borderScale",
             "statusScale"
           ],
           "exported": true,
-          "lineCount": 56
+          "lineCount": 44
         }
       ],
       "imports": [
         {
-          "source": "io.github.alph_a07.basis.theme.core.format.coerceToFloat32",
+          "source": "io.github.alph_a07.basis.theme.core.format.toFloat32",
           "specifiers": [
-            "coerceToFloat32"
+            "toFloat32"
           ]
         },
         {
@@ -15716,12 +15935,12 @@
         "DerivationWeights",
         "calculateDerivationWeights"
       ],
-      "totalLines": 240,
+      "totalLines": 217,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/DeriveStage.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/DeriveStage.kt",
-      "contentHash": "29c16334f5f46712e1246094716839d6608a24c9e23bdf3570fd7bfc5b7e9e66",
+      "contentHash": "aa0b2624f1c6d40ca6dd54b820ac2db4160768962de1790b9266c62eb3d41626",
       "functions": [
         {
           "name": "process",
@@ -15767,28 +15986,39 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/MotionDerivation.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/MotionDerivation.kt",
-      "contentHash": "513f79f97fa3f59d1d37609ca395fd76a08e0363c6231dc7300ff839876092ca",
+      "contentHash": "023bfff3a6792998840ebec8758b9dfa82d0d9dc0116f33f985eaed9d72357cd",
       "functions": [
         {
           "name": "deriveMotionTokens",
           "params": [
             "motion",
-            "weights"
+            "weights",
+            "feel"
           ],
           "returnType": "MotionTokens",
           "exported": true,
-          "lineCount": 2
+          "lineCount": 5
         },
         {
           "name": "deriveMotionTokens",
           "params": [
             "motion",
             "durationScale",
-            "emphasisBoost"
+            "feel"
           ],
           "returnType": "MotionTokens",
           "exported": true,
-          "lineCount": 32
+          "lineCount": 23
+        },
+        {
+          "name": "withFeelEasing",
+          "params": [
+            "feel",
+            "spatial"
+          ],
+          "returnType": "MotionSpec",
+          "exported": false,
+          "lineCount": 12
         },
         {
           "name": "scaleMilliseconds",
@@ -15828,6 +16058,12 @@
           ]
         },
         {
+          "source": "io.github.alph_a07.basis.theme.intent.MotionFeel",
+          "specifiers": [
+            "MotionFeel"
+          ]
+        },
+        {
           "source": "io.github.alph_a07.basis.theme.tokens.motion.MotionTokens",
           "specifiers": [
             "MotionTokens"
@@ -15845,12 +16081,12 @@
         "deriveMotionTokens",
         "scaleMilliseconds"
       ],
-      "totalLines": 67,
+      "totalLines": 77,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ScalarDerivation.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/ScalarDerivation.kt",
-      "contentHash": "bff98591c7fc608118836b412729a7af8862045b3ce0ded9cd2a2a31cf34103e",
+      "contentHash": "388d38af13987941d5c628343ae237fb7e80db044c8e3f2e9dc0e4ad8e29af6a",
       "functions": [
         {
           "name": "deriveSpacingTokens",
@@ -16078,7 +16314,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/TypographyDerivation.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/derive/TypographyDerivation.kt",
-      "contentHash": "2ca5bdcc13e0238d7f9875635c7a6c88d6d77f7f9f183957e431f768a1e03195",
+      "contentHash": "96a196d466bcb23b6535ac3be469fff04b8af4a1945a82c93d2895f1e11af65d",
       "functions": [
         {
           "name": "deriveTypographyTokens",
@@ -16088,7 +16324,7 @@
           ],
           "returnType": "TypographyTokens",
           "exported": true,
-          "lineCount": 62
+          "lineCount": 52
         }
       ],
       "classes": [],
@@ -16109,6 +16345,18 @@
           "source": "io.github.alph_a07.basis.theme.core.format.toFloat32",
           "specifiers": [
             "toFloat32"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.resolution.constants.FONT_WEIGHT_STEP",
+          "specifiers": [
+            "FONT_WEIGHT_STEP"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.resolution.fonts.isVariableWeightFont",
+          "specifiers": [
+            "isVariableWeightFont"
           ]
         },
         {
@@ -16146,23 +16394,17 @@
           "specifiers": [
             "TypographyTokens"
           ]
-        },
-        {
-          "source": "kotlin.math.pow",
-          "specifiers": [
-            "pow"
-          ]
         }
       ],
       "exports": [
         "deriveTypographyTokens"
       ],
-      "totalLines": 83,
+      "totalLines": 74,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/ColorEnforcement.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/ColorEnforcement.kt",
-      "contentHash": "8bd9ae05a5ea577e6d02b65504f47ee6a9a859b9780de79cf7ca5bf650fe0b06",
+      "contentHash": "0968d062a3286c85dda8021d3bea8da7e5489c0057c7706000aeb88599de79eb",
       "functions": [
         {
           "name": "enforceContrast",
@@ -16187,52 +16429,6 @@
           "returnType": "ColorTokens",
           "exported": false,
           "lineCount": 49
-        },
-        {
-          "name": "repairContrast",
-          "params": [
-            "foreground",
-            "background",
-            "minRatio",
-            "backgroundLocked"
-          ],
-          "returnType": "ContrastRepairResult",
-          "exported": true,
-          "lineCount": 65
-        },
-        {
-          "name": "meetsContrast",
-          "params": [
-            "foreground",
-            "background",
-            "minRatio"
-          ],
-          "returnType": "Boolean",
-          "exported": true,
-          "lineCount": 2
-        },
-        {
-          "name": "achievableContrast",
-          "params": [
-            "foreground",
-            "background",
-            "lighten"
-          ],
-          "returnType": "Float",
-          "exported": false,
-          "lineCount": 13
-        },
-        {
-          "name": "liftLightness",
-          "params": [
-            "foreground",
-            "background",
-            "minRatio",
-            "direction"
-          ],
-          "returnType": "Oklch",
-          "exported": false,
-          "lineCount": 24
         },
         {
           "name": "ownedContrastPairs",
@@ -16280,18 +16476,6 @@
           "lineCount": 5
         },
         {
-          "name": "ContrastRepairResult",
-          "methods": [],
-          "properties": [
-            "foreground",
-            "background",
-            "achievedRatio",
-            "ratioMet"
-          ],
-          "exported": true,
-          "lineCount": 6
-        },
-        {
           "name": "ContrastPair",
           "methods": [],
           "properties": [
@@ -16318,27 +16502,9 @@
       ],
       "imports": [
         {
-          "source": "io.github.alph_a07.basis.theme.core.color.Oklch",
-          "specifiers": [
-            "Oklch"
-          ]
-        },
-        {
           "source": "io.github.alph_a07.basis.theme.core.color.contrastRatio",
           "specifiers": [
             "contrastRatio"
-          ]
-        },
-        {
-          "source": "io.github.alph_a07.basis.theme.core.color.gamutMapped",
-          "specifiers": [
-            "gamutMapped"
-          ]
-        },
-        {
-          "source": "io.github.alph_a07.basis.theme.core.color.safeOklch",
-          "specifiers": [
-            "safeOklch"
           ]
         },
         {
@@ -16398,19 +16564,140 @@
       ],
       "exports": [
         "enforceContrast",
-        "repairContrast",
-        "meetsContrast",
-        "ContrastRepairResult",
         "ownedContrastPairs",
         "ContrastPair",
         "OwnedContrastPair"
       ],
-      "totalLines": 462,
+      "totalLines": 302,
+      "hasStructuralAnalysis": true
+    },
+    "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/ContrastSolver.kt": {
+      "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/ContrastSolver.kt",
+      "contentHash": "f0b530a75d2bf0f36f0469077d375b857dc84a2a833722817c1383557046a872",
+      "functions": [
+        {
+          "name": "solve",
+          "params": [
+            "foreground",
+            "background",
+            "minRatio",
+            "backgroundLocked"
+          ],
+          "returnType": "ContrastRepairResult",
+          "exported": true,
+          "lineCount": 72
+        },
+        {
+          "name": "achievableContrast",
+          "params": [
+            "foreground",
+            "background",
+            "lighten"
+          ],
+          "returnType": "Float",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "liftLightness",
+          "params": [
+            "foreground",
+            "background",
+            "minRatio",
+            "direction"
+          ],
+          "returnType": "Oklch",
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "meetsContrast",
+          "params": [
+            "foreground",
+            "background",
+            "minRatio"
+          ],
+          "returnType": "Boolean",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "repairContrast",
+          "params": [
+            "foreground",
+            "background",
+            "minRatio",
+            "backgroundLocked"
+          ],
+          "returnType": "ContrastRepairResult",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [
+        {
+          "name": "ContrastSolver",
+          "methods": [
+            "solve",
+            "achievableContrast",
+            "liftLightness"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 124
+        },
+        {
+          "name": "ContrastRepairResult",
+          "methods": [],
+          "properties": [
+            "foreground",
+            "background",
+            "achievedRatio",
+            "ratioMet"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "io.github.alph_a07.basis.theme.core.color.Oklch",
+          "specifiers": [
+            "Oklch"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.core.color.contrastRatio",
+          "specifiers": [
+            "contrastRatio"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.core.color.gamutMapped",
+          "specifiers": [
+            "gamutMapped"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.core.color.safeOklch",
+          "specifiers": [
+            "safeOklch"
+          ]
+        }
+      ],
+      "exports": [
+        "solve",
+        "ContrastSolver",
+        "meetsContrast",
+        "repairContrast",
+        "ContrastRepairResult"
+      ],
+      "totalLines": 199,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/EnforceStage.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/EnforceStage.kt",
-      "contentHash": "354a62678ed3912f24ff71eb0b0b9aae615df6f77f5ee8ac38149a2660350182",
+      "contentHash": "850497abe20b306c8d3f288655796b0e6a7d466ba3a90e431eed7e28c13a74c5",
       "functions": [
         {
           "name": "processTokens",
@@ -16419,7 +16706,7 @@
             "mode"
           ],
           "exported": true,
-          "lineCount": 21
+          "lineCount": 23
         },
         {
           "name": "processComponents",
@@ -16428,7 +16715,17 @@
             "mode"
           ],
           "exported": true,
-          "lineCount": 9
+          "lineCount": 11
+        },
+        {
+          "name": "markEnforcedPaths",
+          "params": [
+            "context",
+            "mode",
+            "entryCountBefore"
+          ],
+          "exported": false,
+          "lineCount": 13
         },
         {
           "name": "effectiveMinContrast",
@@ -16505,6 +16802,7 @@
           "methods": [
             "processTokens",
             "processComponents",
+            "markEnforcedPaths",
             "effectiveMinContrast",
             "enforceEntry",
             "validateContrast",
@@ -16514,7 +16812,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 250
+          "lineCount": 269
         }
       ],
       "imports": [
@@ -16603,6 +16901,12 @@
           ]
         },
         {
+          "source": "io.github.alph_a07.basis.theme.resolution.report.TokenOrigin",
+          "specifiers": [
+            "TokenOrigin"
+          ]
+        },
+        {
           "source": "io.github.alph_a07.basis.theme.tokens.components.ResolvedComponentEntry",
           "specifiers": [
             "ResolvedComponentEntry"
@@ -16614,7 +16918,7 @@
         "processComponents",
         "EnforceStage"
       ],
-      "totalLines": 307,
+      "totalLines": 327,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/MotionEnforcement.kt": {
@@ -16850,7 +17154,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/TypographyEnforcement.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/enforce/TypographyEnforcement.kt",
-      "contentHash": "66d6ff9cdff8e7b30a57a94928b2f1dd58d441adc090b96dfaa93881bc682603",
+      "contentHash": "8a99c7c8dccd2b7c357bded241f703570ec7d9cf638cd89d519267574de831a4",
       "functions": [
         {
           "name": "enforceTypographyConstraints",
@@ -16863,7 +17167,19 @@
           ],
           "returnType": "TypographyTokens",
           "exported": true,
-          "lineCount": 84
+          "lineCount": 111
+        },
+        {
+          "name": "sweepSeparation",
+          "params": [
+            "roles",
+            "paths",
+            "entries",
+            "lockedPaths"
+          ],
+          "returnType": "List<TypeRole>",
+          "exported": false,
+          "lineCount": 32
         }
       ],
       "classes": [],
@@ -16956,12 +17272,12 @@
       "exports": [
         "enforceTypographyConstraints"
       ],
-      "totalLines": 118,
+      "totalLines": 196,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/FontAssignment.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/FontAssignment.kt",
-      "contentHash": "f1775737e78d1d450ce7674d8b1586111c6a64b06c30133b2d4199125996f8d8",
+      "contentHash": "4997b2e74955771f89502b05669667f709fd79ece5f690f80fb725418c970138",
       "functions": [
         {
           "name": "resolveFontRoles",
@@ -17262,7 +17578,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/FontCatalogDerivation.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/FontCatalogDerivation.kt",
-      "contentHash": "2ba71767758db05332491e6645b5c131d44c9896a361faa2c2adf09ad880f4b5",
+      "contentHash": "a605d2d014be7abe1a8f1c72d9deb9c823fc30a2f0b5cfa5618ffa59e3a963b2",
       "functions": [
         {
           "name": "deriveStructure",
@@ -17285,11 +17601,12 @@
         {
           "name": "deriveMetadata",
           "params": [
-            "design"
+            "design",
+            "tabular"
           ],
           "returnType": "FontFamilyRef",
           "exported": true,
-          "lineCount": 21
+          "lineCount": 28
         },
         {
           "name": "scoreStructureEntry",
@@ -17361,7 +17678,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 140
+          "lineCount": 147
         }
       ],
       "imports": [
@@ -17516,7 +17833,7 @@
         "deriveMetadata",
         "FontCatalogDerivation"
       ],
-      "totalLines": 178,
+      "totalLines": 185,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/FontCatalogEntry.kt": {
@@ -17606,7 +17923,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/FontStage.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/FontStage.kt",
-      "contentHash": "1e1104c52f4108b542d48f1ec35125d5d24349bed6296628e3fc8b0adcbf8d2d",
+      "contentHash": "42f717d1d4b49e1fdf7dc906e0186255d29518851a79a81534585fcfefaa51b0",
       "functions": [
         {
           "name": "plan",
@@ -17614,7 +17931,7 @@
             "context"
           ],
           "exported": true,
-          "lineCount": 5
+          "lineCount": 11
         },
         {
           "name": "process",
@@ -17635,7 +17952,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 34
+          "lineCount": 40
         }
       ],
       "imports": [
@@ -17650,6 +17967,18 @@
           "specifiers": [
             "ResolutionContext"
           ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.resolution.report.ReportStatus",
+          "specifiers": [
+            "ReportStatus"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath",
+          "specifiers": [
+            "TypographyTokenPath"
+          ]
         }
       ],
       "exports": [
@@ -17657,7 +17986,7 @@
         "process",
         "FontStage"
       ],
-      "totalLines": 43,
+      "totalLines": 51,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/GoogleFontCatalog.kt": {
@@ -17769,7 +18098,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/ResolvedFontApplication.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/ResolvedFontApplication.kt",
-      "contentHash": "099bcd190d3ef3e9ff75c6cef7999704a61c449398a461fa9fbadaff311288f8",
+      "contentHash": "bb5db78e05232625d64daa66256dfb1c062f045c6ef006f895e4c16e943ef212",
       "functions": [
         {
           "name": "applyResolvedFonts",
@@ -17787,20 +18116,22 @@
           "name": "offsetWeight",
           "params": [
             "weight",
-            "steps"
+            "deltaUnits",
+            "variable"
           ],
           "returnType": "FontWeightValue",
           "exported": true,
-          "lineCount": 4
+          "lineCount": 9
         },
         {
           "name": "clampWeight",
           "params": [
-            "weight"
+            "weight",
+            "variable"
           ],
           "returnType": "FontWeightValue",
           "exported": true,
-          "lineCount": 1
+          "lineCount": 6
         },
         {
           "name": "roundedWeight",
@@ -17814,11 +18145,19 @@
         {
           "name": "clamp",
           "params": [
-            "weight"
+            "weight",
+            "variable"
           ],
           "returnType": "FontWeightValue",
           "exported": false,
           "lineCount": 6
+        },
+        {
+          "name": "isVariableWeightFont",
+          "params": [],
+          "returnType": "Boolean",
+          "exported": true,
+          "lineCount": 4
         }
       ],
       "classes": [],
@@ -17899,9 +18238,10 @@
       "exports": [
         "applyResolvedFonts",
         "offsetWeight",
-        "clampWeight"
+        "clampWeight",
+        "isVariableWeightFont"
       ],
-      "totalLines": 107,
+      "totalLines": 137,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/fonts/ResolvedFonts.kt": {
@@ -17974,7 +18314,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/identity/BrandTints.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/identity/BrandTints.kt",
-      "contentHash": "21569f4c829e72663f8d19b61a4832ca7a7299cceea0ed107ba46c09e6fbf06a",
+      "contentHash": "5ea8bf5c8036f4678492052310cbcc23707d685a22cadc6fa17b27a751139783",
       "functions": [
         {
           "name": "resolveBrandTints",
@@ -18029,6 +18369,12 @@
           ]
         },
         {
+          "source": "io.github.alph_a07.basis.theme.core.format.toFloat32",
+          "specifiers": [
+            "toFloat32"
+          ]
+        },
+        {
           "source": "io.github.alph_a07.basis.theme.intent.BrandPresence",
           "specifiers": [
             "BrandPresence"
@@ -18047,7 +18393,7 @@
         "inferPresenceFromChroma",
         "brandAnchors"
       ],
-      "totalLines": 138,
+      "totalLines": 139,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/identity/IdentityStage.kt": {
@@ -18802,7 +19148,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/report/ResolutionReport.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/report/ResolutionReport.kt",
-      "contentHash": "1952799d9149be807f546a819708c5f59c63f4e4e7209f27af3200808c5dcfe5",
+      "contentHash": "baf3f131ffa75e09f464760c4bf7626a25260f02b4a1d65f9fc5cf6d52a01f59",
       "functions": [],
       "classes": [
         {
@@ -18812,10 +19158,18 @@
             "entries",
             "baseVersion",
             "modes",
-            "fontAssignments"
+            "fontAssignments",
+            "provenance"
           ],
           "exported": true,
-          "lineCount": 7
+          "lineCount": 8
+        },
+        {
+          "name": "TokenOrigin",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 14
         },
         {
           "name": "ReportEntry",
@@ -18885,11 +19239,12 @@
       ],
       "exports": [
         "ResolutionReport",
+        "TokenOrigin",
         "ReportEntry",
         "ReportStatus",
         "FontAssignmentReport"
       ],
-      "totalLines": 90,
+      "totalLines": 116,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/resolution/report/ResolutionStage.kt": {
@@ -19995,7 +20350,7 @@
     },
     "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/tokens/typography/TypographyTokens.kt": {
       "filePath": "basis-theme/src/commonMain/kotlin/io/github/alph_a07/basis/theme/tokens/typography/TypographyTokens.kt",
-      "contentHash": "0a3294a9fa435fe971cda2be1192fb16395891fa82a148f8b5ec7b22291a01d5",
+      "contentHash": "d268abdd69e7be6069b06c13b5c924e1da80b797d8f0ceafe35c300b1fcefc6e",
       "functions": [],
       "classes": [
         {
@@ -20554,7 +20909,7 @@
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/TokenContractsTest.kt": {
       "filePath": "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/TokenContractsTest.kt",
-      "contentHash": "1e3b90e2a41a0d1a0269d3fc1b9d8b2067134d623082a908ae432868549dbbd1",
+      "contentHash": "f4afa2ea6f0b3696bc61a3f8c3c98e833fda475c831d3896e33ee19a351a0b8b",
       "functions": [
         {
           "name": "oklch",
@@ -20616,6 +20971,12 @@
           "lineCount": 6
         },
         {
+          "name": "categoricalBrandAnchoredSeedsFromSupportingAnchors",
+          "params": [],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
           "name": "categoricalRespectsCountAndStrategies",
           "params": [],
           "exported": true,
@@ -20625,7 +20986,7 @@
           "name": "primitivesRejectOutOfRange",
           "params": [],
           "exported": true,
-          "lineCount": 7
+          "lineCount": 34
         }
       ],
       "classes": [
@@ -20633,12 +20994,13 @@
           "name": "TokenContractsTest",
           "methods": [
             "representativeTreeConstructsAndComparesEqual",
+            "categoricalBrandAnchoredSeedsFromSupportingAnchors",
             "categoricalRespectsCountAndStrategies",
             "primitivesRejectOutOfRange"
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 27
+          "lineCount": 83
         }
       ],
       "imports": [
@@ -20933,11 +21295,12 @@
       ],
       "exports": [
         "representativeTreeConstructsAndComparesEqual",
+        "categoricalBrandAnchoredSeedsFromSupportingAnchors",
         "categoricalRespectsCountAndStrategies",
         "primitivesRejectOutOfRange",
         "TokenContractsTest"
       ],
-      "totalLines": 212,
+      "totalLines": 268,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/TokenPathsTest.kt": {
@@ -21929,7 +22292,7 @@
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/ColorEnforcementTest.kt": {
       "filePath": "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/ColorEnforcementTest.kt",
-      "contentHash": "e066c66a1a6e8da6a18ac5a76380e2ae67e5ae1ae1e5d3fda3779b8aef3810a5",
+      "contentHash": "801cc2e0bb7768e4ceca4706e72a533a51b381ab043e1ccb2ec647968713b3a0",
       "functions": [
         {
           "name": "alreadyMeetingContrastReturnsUnchanged",
@@ -21948,6 +22311,12 @@
           "params": [],
           "exported": true,
           "lineCount": 12
+        },
+        {
+          "name": "solverReportsPostGamutAchievedRatio",
+          "params": [],
+          "exported": true,
+          "lineCount": 14
         },
         {
           "name": "ownedContrastPairsContainsExpectedEntries",
@@ -21981,6 +22350,7 @@
             "alreadyMeetingContrastReturnsUnchanged",
             "lightnessAloneLiftsForegroundWithoutRelaxingChroma",
             "lockedBackgroundPreventsBackgroundShiftWhenExtremeContrastNeeded",
+            "solverReportsPostGamutAchievedRatio",
             "ownedContrastPairsContainsExpectedEntries",
             "enforceContrastRepairsOwnedPairsInThemeDraft",
             "terminalBehaviorReportsBestEffortWhenRatioCannotBeMet",
@@ -21988,7 +22358,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 137
+          "lineCount": 152
         }
       ],
       "imports": [
@@ -22002,6 +22372,12 @@
           "source": "io.github.alph_a07.basis.theme.core.color.contrastRatio",
           "specifiers": [
             "contrastRatio"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.core.color.isInGamut",
+          "specifiers": [
+            "isInGamut"
           ]
         },
         {
@@ -22075,13 +22451,14 @@
         "alreadyMeetingContrastReturnsUnchanged",
         "lightnessAloneLiftsForegroundWithoutRelaxingChroma",
         "lockedBackgroundPreventsBackgroundShiftWhenExtremeContrastNeeded",
+        "solverReportsPostGamutAchievedRatio",
         "ownedContrastPairsContainsExpectedEntries",
         "enforceContrastRepairsOwnedPairsInThemeDraft",
         "terminalBehaviorReportsBestEffortWhenRatioCannotBeMet",
         "contentHierarchySeparationPreserved",
         "ColorEnforcementTest"
       ],
-      "totalLines": 154,
+      "totalLines": 170,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/OverrideApplicationTest.kt": {
@@ -22287,7 +22664,7 @@
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/PrecedenceTest.kt": {
       "filePath": "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/PrecedenceTest.kt",
-      "contentHash": "637dad79112ff86fcc4b34b0f13fa7ef3bbf25283d620f8d0eb589630ab4c82a",
+      "contentHash": "377ac93c556b498733973e855a0f1ca85e417e0f093f94d16f10ec63f5f30a23",
       "functions": [
         {
           "name": "controlOverrideReportsItsWinOnceAcrossModes",
@@ -22314,10 +22691,34 @@
           "lineCount": 12
         },
         {
+          "name": "supportingAnchorsAppearAsBrandGradientStops",
+          "params": [],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "dominantPresenceTintsDefaultSurfaceMoreThanBalanced",
+          "params": [],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
           "name": "constraintsRepairDerivedTokensAndReportIt",
           "params": [],
           "exported": true,
           "lineCount": 20
+        },
+        {
+          "name": "provenanceTracesWinningAxisPerToken",
+          "params": [],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "typographyPinProvenanceIsIdentity",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
         }
       ],
       "classes": [
@@ -22328,11 +22729,15 @@
             "controlBeatsDesignDerivedSpacing",
             "identityTypographyPinBeatsDesignDerivation",
             "designFeelsBeatDerivedDefaultsAndDefaultsMatchBase",
-            "constraintsRepairDerivedTokensAndReportIt"
+            "supportingAnchorsAppearAsBrandGradientStops",
+            "dominantPresenceTintsDefaultSurfaceMoreThanBalanced",
+            "constraintsRepairDerivedTokensAndReportIt",
+            "provenanceTracesWinningAxisPerToken",
+            "typographyPinProvenanceIsIdentity"
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 94
+          "lineCount": 191
         }
       ],
       "imports": [
@@ -22340,6 +22745,12 @@
           "source": "io.github.alph_a07.basis.theme.core.DpValue",
           "specifiers": [
             "DpValue"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.core.ThemeMode",
+          "specifiers": [
+            "ThemeMode"
           ]
         },
         {
@@ -22358,6 +22769,12 @@
           "source": "io.github.alph_a07.basis.theme.intent.BasisIntent",
           "specifiers": [
             "BasisIntent"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.BrandPresence",
+          "specifiers": [
+            "BrandPresence"
           ]
         },
         {
@@ -22382,6 +22799,12 @@
           "source": "io.github.alph_a07.basis.theme.intent.IdentityIntent",
           "specifiers": [
             "IdentityIntent"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.SupportingColors",
+          "specifiers": [
+            "SupportingColors"
           ]
         },
         {
@@ -22433,6 +22856,12 @@
           ]
         },
         {
+          "source": "io.github.alph_a07.basis.theme.resolution.report.TokenOrigin",
+          "specifiers": [
+            "TokenOrigin"
+          ]
+        },
+        {
           "source": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef",
           "specifiers": [
             "FontFamilyRef"
@@ -22474,10 +22903,14 @@
         "controlBeatsDesignDerivedSpacing",
         "identityTypographyPinBeatsDesignDerivation",
         "designFeelsBeatDerivedDefaultsAndDefaultsMatchBase",
+        "supportingAnchorsAppearAsBrandGradientStops",
+        "dominantPresenceTintsDefaultSurfaceMoreThanBalanced",
         "constraintsRepairDerivedTokensAndReportIt",
+        "provenanceTracesWinningAxisPerToken",
+        "typographyPinProvenanceIsIdentity",
         "PrecedenceTest"
       ],
-      "totalLines": 125,
+      "totalLines": 226,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/PresenceChromaInferenceTest.kt": {
@@ -23548,7 +23981,7 @@
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/ThemeInvariantsTest.kt": {
       "filePath": "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/ThemeInvariantsTest.kt",
-      "contentHash": "55a66f76ac768cc958fde46fd4277861a817935d48be70cf2c2a9326a357a5f0",
+      "contentHash": "9a1c03063142ae67dcce7b9d660e2fb4d955946ea22fe5d0923939ce81bcab4c",
       "functions": [
         {
           "name": "resolutionIsDeterministic",
@@ -23587,6 +24020,84 @@
           "lineCount": 27
         },
         {
+          "name": "neutralSpacingAndRadiusMatchBaseTables",
+          "params": [],
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "balancedTypographyBiasIsCentered",
+          "params": [],
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "pureNeutralToneIsAchromatic",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "warmAndCoolTonesShiftNeutralHue",
+          "params": [],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "brandTintPreservesSurfaceLightness",
+          "params": [],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "motionFeelSelectsEasingDeterministically",
+          "params": [],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "reducedMotionOverridesFeelEasing",
+          "params": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "typographyFeelCalibratesStructureLadderEndpoints",
+          "params": [],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "ladderSizesStayMonotonicallySeparated",
+          "params": [],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "role",
+          "params": [
+            "level"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "role",
+          "params": [
+            "level"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "role",
+          "params": [
+            "level"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
           "name": "surfaceHierarchyViolations",
           "params": [
             "id",
@@ -23595,7 +24106,7 @@
           ],
           "returnType": "List<String>",
           "exported": false,
-          "lineCount": 22
+          "lineCount": 34
         },
         {
           "name": "contrastViolations",
@@ -23651,15 +24162,6 @@
           "lineCount": 1
         },
         {
-          "name": "tintsElevatedSurface",
-          "params": [
-            "intent"
-          ],
-          "returnType": "Boolean",
-          "exported": false,
-          "lineCount": 2
-        },
-        {
           "name": "resolveColor",
           "params": [
             "path"
@@ -23686,13 +24188,24 @@
             "textRolesMeetReadableFloor",
             "depthLadderIsStrictlyProgressive",
             "motionDurationsAreDistinct",
+            "neutralSpacingAndRadiusMatchBaseTables",
+            "balancedTypographyBiasIsCentered",
+            "pureNeutralToneIsAchromatic",
+            "warmAndCoolTonesShiftNeutralHue",
+            "brandTintPreservesSurfaceLightness",
+            "motionFeelSelectsEasingDeterministically",
+            "reducedMotionOverridesFeelEasing",
+            "typographyFeelCalibratesStructureLadderEndpoints",
+            "ladderSizesStayMonotonicallySeparated",
+            "role",
+            "role",
+            "role",
             "surfaceHierarchyViolations",
             "contrastViolations",
             "contrastViolation",
             "textFloorViolations",
             "modes",
             "pinnedPaths",
-            "tintsElevatedSurface",
             "resolveColor",
             "roles"
           ],
@@ -23700,10 +24213,28 @@
             "corpus"
           ],
           "exported": true,
-          "lineCount": 233
+          "lineCount": 478
         }
       ],
       "imports": [
+        {
+          "source": "io.github.alph_a07.basis.theme.core.DpValue",
+          "specifiers": [
+            "DpValue"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.core.ThemeMode",
+          "specifiers": [
+            "ThemeMode"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.core.color.ColorSpec",
+          "specifiers": [
+            "ColorSpec"
+          ]
+        },
         {
           "source": "io.github.alph_a07.basis.theme.core.color.Oklch",
           "specifiers": [
@@ -23717,6 +24248,18 @@
           ]
         },
         {
+          "source": "io.github.alph_a07.basis.theme.core.motion.EasingKind",
+          "specifiers": [
+            "EasingKind"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.BasisEnvironment",
+          "specifiers": [
+            "BasisEnvironment"
+          ]
+        },
+        {
           "source": "io.github.alph_a07.basis.theme.intent.BasisIntent",
           "specifiers": [
             "BasisIntent"
@@ -23726,6 +24269,54 @@
           "source": "io.github.alph_a07.basis.theme.intent.BrandPresence",
           "specifiers": [
             "BrandPresence"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.DesignIntent",
+          "specifiers": [
+            "DesignIntent"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.IdentityIntent",
+          "specifiers": [
+            "IdentityIntent"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.MotionFeel",
+          "specifiers": [
+            "MotionFeel"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.NeutralTone",
+          "specifiers": [
+            "NeutralTone"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.TypographyFeel",
+          "specifiers": [
+            "TypographyFeel"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.TypographyIdentity",
+          "specifiers": [
+            "TypographyIdentity"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.intent.controls.DarkSurfaceStyle",
+          "specifiers": [
+            "DarkSurfaceStyle"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.resolution.constants.BaseTables",
+          "specifiers": [
+            "BaseTables"
           ]
         },
         {
@@ -23783,6 +24374,48 @@
           ]
         },
         {
+          "source": "io.github.alph_a07.basis.theme.tokens.scalars.RadiusTokens",
+          "specifiers": [
+            "RadiusTokens"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.scalars.SpacingTokens",
+          "specifiers": [
+            "SpacingTokens"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.typography.ContentType",
+          "specifiers": [
+            "ContentType"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef",
+          "specifiers": [
+            "FontFamilyRef"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId",
+          "specifiers": [
+            "GoogleFontId"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.typography.MetadataType",
+          "specifiers": [
+            "MetadataType"
+          ]
+        },
+        {
+          "source": "io.github.alph_a07.basis.theme.tokens.typography.StructureType",
+          "specifiers": [
+            "StructureType"
+          ]
+        },
+        {
           "source": "io.github.alph_a07.basis.theme.tokens.typography.TypeRole",
           "specifiers": [
             "TypeRole"
@@ -23801,6 +24434,12 @@
           ]
         },
         {
+          "source": "kotlin.test.assertNotNull",
+          "specifiers": [
+            "assertNotNull"
+          ]
+        },
+        {
           "source": "kotlin.test.assertTrue",
           "specifiers": [
             "assertTrue"
@@ -23814,9 +24453,18 @@
         "textRolesMeetReadableFloor",
         "depthLadderIsStrictlyProgressive",
         "motionDurationsAreDistinct",
+        "neutralSpacingAndRadiusMatchBaseTables",
+        "balancedTypographyBiasIsCentered",
+        "pureNeutralToneIsAchromatic",
+        "warmAndCoolTonesShiftNeutralHue",
+        "brandTintPreservesSurfaceLightness",
+        "motionFeelSelectsEasingDeterministically",
+        "reducedMotionOverridesFeelEasing",
+        "typographyFeelCalibratesStructureLadderEndpoints",
+        "ladderSizesStayMonotonicallySeparated",
         "ThemeInvariantsTest"
       ],
-      "totalLines": 261,
+      "totalLines": 527,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/component/ComponentStyleResolutionTest.kt": {
@@ -24116,7 +24764,7 @@
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/golden/CanonicalCase.kt": {
       "filePath": "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/golden/CanonicalCase.kt",
-      "contentHash": "938c57a476fe53f6ab78378a82bd13df420ec1a3e65899f22e831b50cca4fbfb",
+      "contentHash": "f08500e5e66c32b3623b358d58bbd1ea576bb3ad17b0c1958e63a649a5d792cd",
       "functions": [
         {
           "name": "allPinnedIntent",
@@ -24279,6 +24927,12 @@
           ]
         },
         {
+          "source": "io.github.alph_a07.basis.theme.intent.controls.DarkSurfaceStyle",
+          "specifiers": [
+            "DarkSurfaceStyle"
+          ]
+        },
+        {
           "source": "io.github.alph_a07.basis.theme.intent.controls.ModeControl",
           "specifiers": [
             "ModeControl"
@@ -24330,7 +24984,7 @@
       "exports": [
         "CanonicalCase"
       ],
-      "totalLines": 166,
+      "totalLines": 180,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/golden/GoldenFileAccess.kt": {
@@ -24820,12 +25474,12 @@
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/parity/ParityGoldens.kt": {
       "filePath": "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/parity/ParityGoldens.kt",
-      "contentHash": "3e2c23cbffbcf0e1b16769525918d48b7896059458cd80226b1eeb00d00f379a",
+      "contentHash": "a34ac0a4f4e872bfb2d9b3c2fb3c0a36a48fde18f53d10aa4398fe129bfb5ec1",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 8994,
+      "totalLines": 8954,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/commonTest/kotlin/io/github/alph_a07/basis/theme/resolution/parity/ParitySnapshot.kt": {
@@ -24928,117 +25582,37 @@
     },
     "basis-theme/src/commonTest/resources/golden/all_pinned.json": {
       "filePath": "basis-theme/src/commonTest/resources/golden/all_pinned.json",
-      "contentHash": "27763fd64afd62a410e7cd8f945192fdcbe6d82f93516543467b1ebef95d1041",
+      "contentHash": "780e0ba993bbaab86f1d73cd352787d6328ab3765c716d37a532d118cf7a1153",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 1425,
+      "totalLines": 1441,
       "hasStructuralAnalysis": false
     },
     "basis-theme/src/commonTest/resources/golden/brand_only_dark.json": {
       "filePath": "basis-theme/src/commonTest/resources/golden/brand_only_dark.json",
-      "contentHash": "644e8532fd68898a558ebf10ba57f01782befcd1eb07e6ead55eaee2168c356b",
+      "contentHash": "a2b3319e9cdcd444c2a12764c7e0339bb2a5e755258a2e7a47b1d0967bb3d9b8",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 693,
+      "totalLines": 698,
       "hasStructuralAnalysis": false
     },
     "basis-theme/src/commonTest/resources/golden/brand_only_light.json": {
       "filePath": "basis-theme/src/commonTest/resources/golden/brand_only_light.json",
-      "contentHash": "b054641e20a58d3c2b1785b6958da146bdea3c293135ca90703360bd786f1cf8",
+      "contentHash": "b562104954e86ea64b54370ca0a07b3134d6b768fc0c4f161817677aad8a6c13",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 709,
+      "totalLines": 715,
       "hasStructuralAnalysis": false
     },
     "basis-theme/src/commonTest/resources/golden/design_all_feels.json": {
       "filePath": "basis-theme/src/commonTest/resources/golden/design_all_feels.json",
-      "contentHash": "e5911fc18d7673acc48f0bd9b4f168859ab4f4e29ba52fe4dd15a13acf5b85cb",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 1241,
-      "hasStructuralAnalysis": false
-    },
-    "basis-theme/src/commonTest/resources/golden/design_balanced.json": {
-      "filePath": "basis-theme/src/commonTest/resources/golden/design_balanced.json",
-      "contentHash": "4b0997625a2131888bfca815e6403a3aa8dd50e0b3294350a7213a0cc62d9fd9",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 1321,
-      "hasStructuralAnalysis": false
-    },
-    "basis-theme/src/commonTest/resources/golden/design_calm_subtle.json": {
-      "filePath": "basis-theme/src/commonTest/resources/golden/design_calm_subtle.json",
-      "contentHash": "6fafc039a7079ef6993fe08c959ac9004842f26eceefeb416d6245167140624c",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 1321,
-      "hasStructuralAnalysis": false
-    },
-    "basis-theme/src/commonTest/resources/golden/design_compact_sharp.json": {
-      "filePath": "basis-theme/src/commonTest/resources/golden/design_compact_sharp.json",
-      "contentHash": "bca5aa350382512ec9e2715981e8e8ca50e3cf9ac5adc735579401111fc1dd73",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 1321,
-      "hasStructuralAnalysis": false
-    },
-    "basis-theme/src/commonTest/resources/golden/design_spacious_rounded_editorial.json": {
-      "filePath": "basis-theme/src/commonTest/resources/golden/design_spacious_rounded_editorial.json",
-      "contentHash": "7e40ac22444ddeebb9e6d3d6f69a107ab609cf8414c1b0ac1f80e7bbfb1727a8",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 1369,
-      "hasStructuralAnalysis": false
-    },
-    "basis-theme/src/commonTest/resources/golden/design_spring_plush.json": {
-      "filePath": "basis-theme/src/commonTest/resources/golden/design_spring_plush.json",
-      "contentHash": "c596d3c53142336436c0d72f28c4971d4ad14097e064b45e4d29b3fbca6afb72",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 1337,
-      "hasStructuralAnalysis": false
-    },
-    "basis-theme/src/commonTest/resources/golden/empty_default.json": {
-      "filePath": "basis-theme/src/commonTest/resources/golden/empty_default.json",
-      "contentHash": "b83b801ffd770f6b1f2b1bf227c4c1e05b2c0140c959d9c3a246e93a0ee53f95",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 1321,
-      "hasStructuralAnalysis": false
-    },
-    "basis-theme/src/commonTest/resources/golden/environment_high_contrast.json": {
-      "filePath": "basis-theme/src/commonTest/resources/golden/environment_high_contrast.json",
-      "contentHash": "73dc36e6d6b54787e69ebff3e20e2abb10f4219ec28bc681aa4ad007d848e37f",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 1322,
-      "hasStructuralAnalysis": false
-    },
-    "basis-theme/src/commonTest/resources/golden/environment_reduced_motion.json": {
-      "filePath": "basis-theme/src/commonTest/resources/golden/environment_reduced_motion.json",
-      "contentHash": "39df94fec81d13d0ecd0815abe459cca516cc1ab6290ace2b192853eea85b56a",
+      "contentHash": "613fb247597ded1dca0a97a28d81674c9bb7121767edaa8e78d35cdeff013d42",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -25046,14 +25620,104 @@
       "totalLines": 1334,
       "hasStructuralAnalysis": false
     },
-    "basis-theme/src/commonTest/resources/golden/high_contrast.json": {
-      "filePath": "basis-theme/src/commonTest/resources/golden/high_contrast.json",
-      "contentHash": "867cdf2a12853d8402787f524bb966edf6dabf1adf5829eb8245fffee6044e67",
+    "basis-theme/src/commonTest/resources/golden/design_balanced.json": {
+      "filePath": "basis-theme/src/commonTest/resources/golden/design_balanced.json",
+      "contentHash": "b8ba04e0927a96c761b3080f6861a13a2a0121b9ede5ac04ad7b05997f60445a",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 1339,
+      "totalLines": 1320,
+      "hasStructuralAnalysis": false
+    },
+    "basis-theme/src/commonTest/resources/golden/design_calm_subtle.json": {
+      "filePath": "basis-theme/src/commonTest/resources/golden/design_calm_subtle.json",
+      "contentHash": "ee7984f20fefd35b148ebcb438a49669e14171ef3ab013c1b5cafae6cd7488e9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1320,
+      "hasStructuralAnalysis": false
+    },
+    "basis-theme/src/commonTest/resources/golden/design_compact_sharp.json": {
+      "filePath": "basis-theme/src/commonTest/resources/golden/design_compact_sharp.json",
+      "contentHash": "2f08d47f96b8ac95eacae3c5078bce0c6671e8cc50e0e60e56fe8821eb8724aa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1374,
+      "hasStructuralAnalysis": false
+    },
+    "basis-theme/src/commonTest/resources/golden/design_spacious_rounded_editorial.json": {
+      "filePath": "basis-theme/src/commonTest/resources/golden/design_spacious_rounded_editorial.json",
+      "contentHash": "9c83aceed6f56ed2a68400d3600647a1a135f3506069dfafc7be5fc67ed6b291",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1320,
+      "hasStructuralAnalysis": false
+    },
+    "basis-theme/src/commonTest/resources/golden/design_spring_plush.json": {
+      "filePath": "basis-theme/src/commonTest/resources/golden/design_spring_plush.json",
+      "contentHash": "5a76dc4a47a87ef11a8107118d0edcefbf2754b03c8c3d29204e0724dccef014",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1352,
+      "hasStructuralAnalysis": false
+    },
+    "basis-theme/src/commonTest/resources/golden/empty_default.json": {
+      "filePath": "basis-theme/src/commonTest/resources/golden/empty_default.json",
+      "contentHash": "23520c6bdc7699c1935386af29767c8081198d9fc89d72fb30994fa5d3a3bc91",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1320,
+      "hasStructuralAnalysis": false
+    },
+    "basis-theme/src/commonTest/resources/golden/environment_high_contrast.json": {
+      "filePath": "basis-theme/src/commonTest/resources/golden/environment_high_contrast.json",
+      "contentHash": "a91ee1b82f9e205c3b5c3e3f55a3a540eafe8c995017a112e0a5d198c6ef762e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1321,
+      "hasStructuralAnalysis": false
+    },
+    "basis-theme/src/commonTest/resources/golden/environment_reduced_motion.json": {
+      "filePath": "basis-theme/src/commonTest/resources/golden/environment_reduced_motion.json",
+      "contentHash": "86cc0f47841de45078a38472ec68201901881799429eea62054c00aa3cb3c0c0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1333,
+      "hasStructuralAnalysis": false
+    },
+    "basis-theme/src/commonTest/resources/golden/high_contrast.json": {
+      "filePath": "basis-theme/src/commonTest/resources/golden/high_contrast.json",
+      "contentHash": "6757e578a16d4f28d568174ce8d4af3abdf8c23c8a7cb92ec3d38394ee65c1bf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1348,
+      "hasStructuralAnalysis": false
+    },
+    "basis-theme/src/commonTest/resources/golden/oled_black.json": {
+      "filePath": "basis-theme/src/commonTest/resources/golden/oled_black.json",
+      "contentHash": "76b8e856cd7dd005081c02d6bfa60577e8e57ca9768abef69baf9eb5b84a68c7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1320,
       "hasStructuralAnalysis": false
     },
     "basis-theme/src/jsMain/kotlin/io/github/alph_a07/basis/theme/core/format/FloatPrecision.js.kt": {
@@ -25284,7 +25948,7 @@
     },
     "basis-theme/src/jvmTest/kotlin/io/github/alph_a07/basis/theme/resolution/FontAssignmentTest.kt": {
       "filePath": "basis-theme/src/jvmTest/kotlin/io/github/alph_a07/basis/theme/resolution/FontAssignmentTest.kt",
-      "contentHash": "73f6bd1aaad76a246f16c31d3c13719036178a2d62c63de20a075373523fbbcc",
+      "contentHash": "83905fb962354643e654ead6c6e4b866ca4dc995fdc1a10eb541364573657a4f",
       "functions": [
         {
           "name": "catalogLoadsAllVendoredFamilies",
@@ -25459,6 +26123,12 @@
           "params": [],
           "exported": true,
           "lineCount": 11
+        },
+        {
+          "name": "tabularMetadataPrefersMonospaceMetadataFamily",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
         }
       ],
       "classes": [
@@ -25493,11 +26163,12 @@
             "brandColorOnlyIntentTriggersDynamicDerivation",
             "typographyCandidateOnlyIntentTriggersDynamicDerivation",
             "contentLadderDerivationExcludesSubFloorOpticalDensityFonts",
-            "displayFontCandidatesNeverAssignedToContentLadder"
+            "displayFontCandidatesNeverAssignedToContentLadder",
+            "tabularMetadataPrefersMonospaceMetadataFamily"
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 663
+          "lineCount": 679
         }
       ],
       "imports": [
@@ -25676,9 +26347,10 @@
         "typographyCandidateOnlyIntentTriggersDynamicDerivation",
         "contentLadderDerivationExcludesSubFloorOpticalDensityFonts",
         "displayFontCandidatesNeverAssignedToContentLadder",
+        "tabularMetadataPrefersMonospaceMetadataFamily",
         "FontAssignmentTest"
       ],
-      "totalLines": 691,
+      "totalLines": 707,
       "hasStructuralAnalysis": true
     },
     "basis-theme/src/jvmTest/kotlin/io/github/alph_a07/basis/theme/resolution/golden/GoldenFileAccess.kt": {
@@ -29715,7 +30387,7 @@
     },
     "docs/docs-data/components.json": {
       "filePath": "docs/docs-data/components.json",
-      "contentHash": "d369c10424440b10a1265dd529fe0667b373b9ea71f9a7d69f8d9a808c30eaf9",
+      "contentHash": "3f21584ee89e050f8d9a244ccf1cbc9aa74723fbbb21189e7a0decad5553d5c2",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -29725,17 +30397,17 @@
     },
     "docs/docs-data/intent.json": {
       "filePath": "docs/docs-data/intent.json",
-      "contentHash": "3ef5d8faa0fb040edd0479cbb61ef7c66d64470ab24f7444a54be7b8ceeac692",
+      "contentHash": "d8df10dce43ab6bc8a0cc9af4698ecccdba1ea97231057f0b06a671032c4e81a",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 546,
+      "totalLines": 555,
       "hasStructuralAnalysis": false
     },
     "docs/docs-data/modifiers.json": {
       "filePath": "docs/docs-data/modifiers.json",
-      "contentHash": "bc86e30d62bd02835b930cfb8aaec6139bb8bec1da6d4d89fcd23d063d1b81f8",
+      "contentHash": "4dbdaf7689fb042ba8cdcb1c489c9eb952e38096d811831d42731b0aed7dc17b",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -29745,7 +30417,7 @@
     },
     "docs/docs-data/patch-vocabulary.json": {
       "filePath": "docs/docs-data/patch-vocabulary.json",
-      "contentHash": "abac54745cf3d318ecbfbd2c7496eb298940db048fb001330ec5294f687de08a",
+      "contentHash": "41ece0a0bfcfc155ff7f7a9fec8df47aeea04c7bcd6baf0a1f1b93a6f0889e36",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -29755,17 +30427,17 @@
     },
     "docs/docs-data/references.json": {
       "filePath": "docs/docs-data/references.json",
-      "contentHash": "8d0ef0c37cea53afae4d17867b1e505d87ab404167961e25bc1318ec504d3a55",
+      "contentHash": "08452d0720a82a4eef2c1cd19fe4949b09b89429eab2fb36aeef54b7edc586d0",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 988,
+      "totalLines": 1006,
       "hasStructuralAnalysis": false
     },
     "docs/docs-data/samples.json": {
       "filePath": "docs/docs-data/samples.json",
-      "contentHash": "ae820aad9a6db78f07650af530bf97c5419e381405d69a45f88b5fe73484d197",
+      "contentHash": "34cfe6aef6cc199291efd5d7074ae7af5a1cd8ac84452e20dcdc7a03d90d68be",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -29775,7 +30447,7 @@
     },
     "docs/docs-data/tokens.json": {
       "filePath": "docs/docs-data/tokens.json",
-      "contentHash": "d3933a41d1086d6b00c69052feb160ba35134704fd213ad92071e8c632ded374",
+      "contentHash": "4d359c40126b478623fbae160083b039cd9ebd23b303f2982805046bfe0d591a",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -32154,7 +32826,7 @@
     },
     "docs/docs-extract/src/main/kotlin/io/github/alph_a07/basis/docs/extract/ReferenceCatalog.kt": {
       "filePath": "docs/docs-extract/src/main/kotlin/io/github/alph_a07/basis/docs/extract/ReferenceCatalog.kt",
-      "contentHash": "b05147f98f33c83eb745caccb21210e67d47f47eaa7c1f319533ed00d37b62b2",
+      "contentHash": "47764aabf7207d3e8143de62508a45cbe0477ed39450736ade91725554fc6cf0",
       "functions": [
         {
           "name": "internalRef",
@@ -32194,7 +32866,7 @@
             "externalEntries"
           ],
           "exported": true,
-          "lineCount": 400
+          "lineCount": 403
         }
       ],
       "imports": [],
@@ -32203,7 +32875,7 @@
         "externalEntries",
         "ReferenceCatalog"
       ],
-      "totalLines": 403,
+      "totalLines": 406,
       "hasStructuralAnalysis": true
     },
     "docs/docs-extract/src/main/kotlin/io/github/alph_a07/basis/docs/extract/ReferenceExtractor.kt": {
