@@ -175,6 +175,7 @@ const SCHEMA_PROPERTIES: Record<string, PropertyDescriptor[]> = {
     { name: 'typography', detail: 'TypographyFeel', info: 'Typography expressiveness feel' },
     { name: 'motion', detail: 'MotionFeel', info: 'Motion feel' },
     { name: 'tactile', detail: 'TactileFeel', info: 'Tactile feedback feel' },
+    { name: 'language', detail: 'DesignLanguage', info: 'Global surface design language' },
   ],
   'identity.supportingColors': [
     { name: 'secondary', detail: 'ColorSpec', info: 'Secondary brand anchor', isObject: true },
@@ -256,6 +257,12 @@ const SCHEMA_VALUES: Record<string, ValueDescriptor[]> = {
     { value: 'Subtle', detail: 'TactileFeel', info: 'Overlay-only indication with no detent' },
     { value: 'Standard', detail: 'TactileFeel', info: 'Centered default indication with a light detent' },
     { value: 'Plush', detail: 'TactileFeel', info: 'Prominent indication with a pronounced detent' },
+  ],
+  language: [
+    { value: 'Tonal', detail: 'DesignLanguage', info: 'Standard tonal rendering' },
+    { value: 'Flat', detail: 'DesignLanguage', info: 'Flat rendering without shadows' },
+    { value: 'Neo', detail: 'DesignLanguage', info: 'Hard offset shadows' },
+    { value: 'Glass', detail: 'DesignLanguage', info: 'See-through glass surfaces' },
   ],
   neutralTone: [
     { value: 'Auto', detail: 'NeutralTone', info: 'Neutral hue follows the brand anchor when present' },

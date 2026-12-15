@@ -1,5 +1,6 @@
 package io.github.alph_a07.basis.theme.intent
 
+import io.github.alph_a07.basis.theme.tokens.scalars.DesignLanguage
 import kotlinx.serialization.Serializable
 
 /**
@@ -9,8 +10,8 @@ import kotlinx.serialization.Serializable
  * resolves identically to its default. Defaults reproduce the neutral resolution: [DensityFeel.Balanced],
  * [RadiusFeel.Balanced], [TypographyFeel.Balanced], [MotionFeel.Snappy], and [TactileFeel.Standard].
  *
- * Surface rendering is selected through component surface overrides under `control`, not
- * through this axis.
+ * Surface language may be overridden per component through control component patches;
+ * this axis holds the theme-wide default.
  *
  * @property density Spatial density feel.
  * @property radius Corner radius feel; scales radius levels `level1..8` only, leaving the
@@ -18,6 +19,8 @@ import kotlinx.serialization.Serializable
  * @property typography Typography expressiveness feel.
  * @property motion Motion feel governing duration and spring behavior.
  * @property tactile Tactile feedback feel governing pressed-state response.
+ * @property language Optional global design language for surfaces; null selects [DesignLanguage.Tonal]
+ * unless a component patch or composable parameter overrides it per occasion.
  */
 @Serializable
 public data class DesignIntent(
@@ -26,6 +29,7 @@ public data class DesignIntent(
     public val typography: TypographyFeel = TypographyFeel.Balanced,
     public val motion: MotionFeel = MotionFeel.Snappy,
     public val tactile: TactileFeel = TactileFeel.Standard,
+    public val language: DesignLanguage? = null,
 )
 
 /** Spatial density feel for spacing and control sizing. */

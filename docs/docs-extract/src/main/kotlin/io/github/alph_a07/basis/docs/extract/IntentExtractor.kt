@@ -63,6 +63,7 @@ public class IntentExtractor(
             typography = metadata.choices("TypographyFeel"),
             motion = metadata.choices("MotionFeel"),
             tactile = metadata.choices("TactileFeel"),
+            language = metadata.choices("DesignLanguage"),
         )
     }
 

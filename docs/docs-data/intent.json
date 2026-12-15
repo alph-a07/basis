@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "1c87fa7774fe322bf6a44812a41e839865d1fc3f"
+    "commit": "3f4452591f918ed52b34b40c231168f856a26e1b"
   },
   "identity": {
     "presence": [
@@ -171,6 +171,15 @@
         "defaultValue": "TactileFeel.Standard",
         "since": "",
         "deprecated": ""
+      },
+      {
+        "id": "language",
+        "label": "Language",
+        "summary": "Optional global design language for surfaces; null selects [DesignLanguage.Tonal] unless a component patch or composable parameter overrides it per occasion.",
+        "type": "DesignLanguage?",
+        "defaultValue": "null",
+        "since": "",
+        "deprecated": ""
       }
     ],
     "density": [
@@ -284,6 +293,36 @@
         "id": "Plush",
         "label": "Plush",
         "summary": "Prominent indication with a pronounced detent.",
+        "since": "",
+        "deprecated": ""
+      }
+    ],
+    "language": [
+      {
+        "id": "Flat",
+        "label": "Flat",
+        "summary": "Flat rendering: shadows suppressed, border-only separation.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Glass",
+        "label": "Glass",
+        "summary": "See-through glass surface composited over the ambient backdrop.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Neo",
+        "label": "Neo",
+        "summary": "Neo-brutalist rendering: zero-blur hard offset shadows.",
+        "since": "",
+        "deprecated": ""
+      },
+      {
+        "id": "Tonal",
+        "label": "Tonal",
+        "summary": "Standard tonal rendering with resolved depth shadows.",
         "since": "",
         "deprecated": ""
       }

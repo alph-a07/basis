@@ -129,8 +129,10 @@ class ComponentStyleResolutionTest {
         assertNotNull(recessed)
         assertEquals(ColorTokenPath.SurfaceRecessed.resolveIn(theme.color), recessed.surface)
 
-        // A different variant entry does not match, and no general rule was declared.
-        assertNull(theme.components.lookup(ComponentId.Surface, TestSurfaceVariant.Elevated))
+        // Other variants resolve to their compiled defaults, never to the recessed rule.
+        val elevated = theme.components.lookup(ComponentId.Surface, TestSurfaceVariant.Elevated)
+        assertNotNull(elevated)
+        assertEquals(ColorTokenPath.SurfaceElevated.resolveIn(theme.color), elevated.surface)
         assertNull(theme.components.lookup(ComponentId.Surface))
     }
 
@@ -149,6 +151,36 @@ class ComponentStyleResolutionTest {
 
         assertNotNull(style)
         assertEquals(DepthTokenPath.Level3.resolveIn(theme.depth), style.depth)
+    }
+
+    @Test
+    fun darkModeElevationDepth_liftsSurfaceLightnessMonotonicallyAcrossLevels() {
+        fun elevatedDarkLightness(level: DepthTokenPath): Float {
+            val pair =
+                resolveWithRules(
+                    ComponentRule(
+                        component = ComponentId.Surface,
+                        variant = VariantId.of(TestSurfaceVariant.Elevated),
+                        patch =
+                            ComponentStylePatch(
+                                surface = ColorTokenPath.SurfaceElevated,
+                                depth = level,
+                            ),
+                    ),
+                )
+            val surfaceEntry =
+                pair.dark!!.components.lookup(ComponentId.Surface, TestSurfaceVariant.Elevated)
+            return surfaceEntry!!.surface!!.l
+        }
+
+        val l1 = elevatedDarkLightness(DepthTokenPath.Level1)
+        val l2 = elevatedDarkLightness(DepthTokenPath.Level2)
+        val l3 = elevatedDarkLightness(DepthTokenPath.Level3)
+        val l4 = elevatedDarkLightness(DepthTokenPath.Level4)
+
+        assertTrue(l2 > l1, "Expected Dark Level2 ($l2) > Level1 ($l1)")
+        assertTrue(l3 > l2, "Expected Dark Level3 ($l3) > Level2 ($l2)")
+        assertTrue(l4 > l3, "Expected Dark Level4 ($l4) > Level3 ($l3)")
     }
 
     @Test

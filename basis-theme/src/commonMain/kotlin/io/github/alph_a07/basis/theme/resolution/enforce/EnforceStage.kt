@@ -17,7 +17,7 @@ import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
 import io.github.alph_a07.basis.theme.resolution.report.TokenOrigin
 import io.github.alph_a07.basis.theme.tokens.components.ResolvedComponentEntry
-import io.github.alph_a07.basis.theme.tokens.scalars.SurfaceFinish
+import io.github.alph_a07.basis.theme.tokens.scalars.DesignLanguage
 
 /**
  * Enforcement stage applying hard constraint floors to a mode in two passes.
@@ -138,7 +138,7 @@ internal object EnforceStage {
                 ),
             )
 
-        val finished = enforceTranslucentContent(validated, draft, minContrast, entries, key)
+        val finished = enforceGlassContent(validated, draft, minContrast, entries, key)
 
         return entry.copy(style = finished)
     }
@@ -150,19 +150,19 @@ internal object EnforceStage {
      * the floor against both extremes (the scrim floor). Pinned content that cannot meet
      * either extreme is reported as a violation instead of being moved.
      */
-    private fun enforceTranslucentContent(
+    private fun enforceGlassContent(
         style: ResolvedStyle,
         draft: ThemeDraft,
         minContrast: Float,
         entries: MutableList<ReportEntry>,
         key: EntryKey,
     ): ResolvedStyle {
-        val finish = style.finish as? SurfaceFinish.Translucent
+        val finish = style.language as? DesignLanguage.Glass
 
         return if (finish == null) {
             style
         } else {
-            enforceTranslucentFinish(TranslucentValidation(style, finish, draft, minContrast, entries, key))
+            enforceGlassFinish(GlassValidation(style, finish, draft, minContrast, entries, key))
         }
     }
 
@@ -170,7 +170,7 @@ internal object EnforceStage {
      * Repairs or reports content contrast over one translucent finish against both backdrop
      * extremes (pure black and pure white composited under the fallback surface).
      */
-    private fun enforceTranslucentFinish(validation: TranslucentValidation): ResolvedStyle {
+    private fun enforceGlassFinish(validation: GlassValidation): ResolvedStyle {
         val style = validation.style
         val finish = validation.finish
         val entries = validation.entries
@@ -193,7 +193,7 @@ internal object EnforceStage {
                         stage = ResolutionStage.Enforce,
                         status = ReportStatus.ContrastViolation,
                         message =
-                            "Pinned content over translucent finish achieved " +
+                            "Pinned content over glass finish achieved " +
                                 "${formatDeterministic(achieved)} below floor ${formatDeterministic(minContrast)} " +
                                 "against a worst-case backdrop; content may not move.",
                         requested = formatDeterministic(minContrast),
@@ -222,7 +222,7 @@ internal object EnforceStage {
                         stage = ResolutionStage.Enforce,
                         status = ReportStatus.OverriddenByConstraint,
                         message =
-                            "Translucent content repaired against worst-case backdrop to " +
+                            "Glass content repaired against worst-case backdrop to " +
                                 "${formatDeterministic(repairedRatio)} (floor ${formatDeterministic(minContrast)}).",
                         requested = formatDeterministic(minContrast),
                         enforced = formatDeterministic(repairedRatio),
@@ -238,15 +238,15 @@ internal object EnforceStage {
  * Resolved inputs for validating content over one translucent finish.
  *
  * @property style Entry style before translucent validation.
- * @property finish Translucent finish being enforced.
+ * @property finish Glass language being enforced.
  * @property draft Draft tree supplying the default content color.
  * @property minContrast Contrast floor for this pair.
  * @property entries Accumulator of report entries.
  * @property key Selector key of the entry being validated.
  */
-private data class TranslucentValidation(
+private data class GlassValidation(
     val style: ResolvedStyle,
-    val finish: SurfaceFinish.Translucent,
+    val finish: DesignLanguage.Glass,
     val draft: ThemeDraft,
     val minContrast: Float,
     val entries: MutableList<ReportEntry>,
@@ -255,11 +255,14 @@ private data class TranslucentValidation(
     /** Content to validate: the pinned value, or the token-tree default. */
     val content: Oklch get() = style.content ?: draft.color.content.default
 
+    /** Resolved frost surface for glass validation: explicit override or elevated theme surface. */
+    private val effectiveFallback: Oklch get() = finish.fallbackSurface ?: draft.color.surface.elevated
+
     /** Fallback surface composited over pure black. */
-    val overBlack: Oklch get() = mixOklch(BLACK_SCRIM, finish.fallbackSurface, finish.alpha)
+    val overBlack: Oklch get() = mixOklch(BLACK_SCRIM, effectiveFallback, finish.alpha)
 
     /** Fallback surface composited over pure white. */
-    val overWhite: Oklch get() = mixOklch(WHITE_BACKDROP, finish.fallbackSurface, finish.alpha)
+    val overWhite: Oklch get() = mixOklch(WHITE_BACKDROP, effectiveFallback, finish.alpha)
 
     /** Achieved ratio against the black extreme. */
     val ratioBlack: Float get() = contrastRatio(content, overBlack)

@@ -26,19 +26,20 @@ Use the knowledge graph (`.ua/knowledge-graph.json`) and context graph (`graphif
 
 ## 0. Verification & Tooling Targets
 
-Any target marked `PENDING` makes its dependent gate `HUMAN` until Phase 1/2 lands; never mark a `PENDING` gate `PASS`.
+Stages **0, 1, 2A, 2B**, and **Foundation Surface (`BasisSurfaceNode`, `DesignLanguage`, `SurfaceFinish`, `Modifier.basisBackdrop`)** are active. Targets marked for upcoming stages use the active fallback until those stages land; never mark an unbuilt target `PASS`.
 
-- **UI tests:** `./gradlew tests` (runs unit tests + instrumentation tests on connected device via `adb` / `ANDROID_SERIAL`)
+- **UI tests:** `./gradlew tests` or `./gradlew :basis-components:connectedDebugAndroidTest` (connected physical Android device via `adb` / `ANDROID_SERIAL`)
 - **Screenshot & anatomy sync:** `./gradlew :basis-components:syncComponentScreenshots`
-- **Demo registry:** `io.github.alph_a07.basis.demo.registry.ComponentDemoRegistry` in `demo-app` (`PENDING` Phase 1 implementation)
-- **Multi-preview annotation:** `BasisMultiPreview` (`PENDING` Phase 1 implementation)
-- **Benchmark task:** `PENDING` Phase 2 conversion of `:basis-benchmark` from `android.library` to `androidx.benchmark.junit4`
-- **Baseline profile task:** `PENDING` Phase 2 conversion of `:basis-baseline-profile` from `android.library` to `com.android.test` + `androidx.baselineprofile`
-- **Reference device:** Physical low/mid-range Android device used for all performance numbers (never an emulator)
+- **Docs extraction & parity:** `./gradlew :docs:docs-extract:generateDocsJson` (`verifyDocsJson` in `verifyAll`), `npm test --prefix docs/docs-model`, `npm test --workspace @basis/docs-fumadocs`
+- **Visual & device evaluation:** [`basis-evaluate-component`](../basis-evaluate-component/SKILL.md) (physical-device Light/Dark sweeps, two-way semantic/versatility showcase, and `dumpsys gfxinfo` profiling)
+- **Demo registry:** `ComponentDemoRegistry` in `demo-app` (scheduled **Stage 3 `K8`**; active showcase location is `demo-app/src/main/kotlin/io/github/alph_a07/basis/demo/screens/<Name>ShowcaseScreen.kt`)
+- **Multi-preview annotation:** `BasisMultiPreview` (scheduled **Stage 3 `K6b`/`K8`**; use standard Compose `@Preview` light/dark/fontScale annotations meanwhile)
+- **Benchmark & Baseline Profile:** `:basis-benchmark` (`BenchmarkRule`) and `:basis-baseline-profile` (`com.android.test`) currently exist as `android.library` placeholders (scheduled **Stage 4 `A7`**); satisfy G10 Measured via `basis-evaluate-component` `dumpsys gfxinfo` hardware profiling meanwhile
+- **Reference device:** Physical Android device used for all visual & performance measurements (never an emulator)
 
 ## 1. Plan before code (Docs-First & Zero Phantom Components)
 
-1. **Author the pre-implementation spec first** in `docs/architecture/specs/<id>.spec.md` (unindexed by `docs-model`/`docs-fumadocs` so zero phantom components leak into the published catalog). State the consumer responsibility in one sentence, and what the component is not responsible for. Start from the consumer problem, not from parameters.
+1. **Author the pre-implementation spec first** in `scratch/architecture/specs/<id>.spec.md` (unindexed by `docs-model`/`docs-fumadocs` so zero phantom components leak into the published catalog). State the consumer responsibility in one sentence, and what the component is not responsible for. Start from the consumer problem, not from parameters.
 2. Search the catalogue first (components, foundation modifiers, tokens). Take the first option that works: use as-is,
    compose around existing components, extract a reusable part, modify an existing component.
 3. A dependant's convenience never justifies modifying an existing component. Test: would the change make sense for that
@@ -56,7 +57,7 @@ Any target marked `PENDING` makes its dependent gate `HUMAN` until Phase 1/2 lan
    | Content | Consumer data | label text, item data |
 
    Never turn content differences into variants.
-5. Write down in `docs/architecture/specs/<id>.spec.md` before coding:
+5. Write down in `scratch/architecture/specs/<id>.spec.md` before coding:
    - Consumer responsibility & explicit non-goals
    - Anatomy (every visual part has a reason to exist)
    - Typed variants (`basis-theme` `ComponentVariant` enum for `ComponentId.<Name>`), configurations, and states (`Default`, `Pressed`, `Hovered`, `Focused`, `Disabled`, `Selected`, `Error`, `Loading`)
@@ -126,6 +127,9 @@ val textStyle = BasisTheme.typography.content.level1
 val paddingHorizontal = BasisTheme.spacing.level4.toDp()
 val cornerRadius = BasisTheme.radius.level2.toDp()
 val motionSpec = BasisTheme.motion.feedback
+val borderStrokeWidth = BasisTheme.borderWidth.default.toDp()
+val pressedAlpha = BasisTheme.stateAlphas.pressed
+val scrimColor = BasisTheme.colors.scrim
 ```
 
 Motion roles exposed by `BasisTheme.motion` are `feedback`, `stateTransition`, `transformation`, `expansion`, `reposition`, and `emphasis` (never invent non-existent roles like `interactive.spatial`).
@@ -140,12 +144,13 @@ toggleable behaviour: the modifiers give touch target, focus, and a11y actions b
 - **No duplicate interaction nodes:** `basisClickable`, `basisSelectable`, and `basisToggleable` already bundle `basisFocusRing`, indication (`LocalIndication.current` / `createBasisIndication`), and `basisMinTouchTarget`. Never chain `.basisIndication().basisClickable()` or `.basisFocusRing().basisClickable()`.
 - **Enforced touch-target floor:** `basisMinTouchTarget` must clamp `max(callSiteMin, constraintFloor)`—never allow a call-site `Dp` to shrink below `ConstraintsControl.minTouchTarget`. Prefer `PointerInputModifierNode.touchBoundsExpansion` when expanding pointer hit bounds without distorting visual bounds.
 - **Single-node consolidation & zero-alloc draw:** `Modifier.Node` (`ModifierNodeElement` + `CompositionLocalConsumerModifierNode`) must cache `Outline`, `Stroke`, and `Brush` outside `draw()`, delete artificial `delay()` / `job.join()` chains in tap feedback, and short-circuit animations under `preferReducedMotion`.
-- **Content-color propagation:** Only `@Composable BasisSurface` (not `Modifier.basisSurface`) provides `LocalBasisContentColor`; text/icon composables resolve color via explicit param → contrasting `LocalBasisContentColor` → `style.color` → `BasisTheme.colors.content.default`.
+- **Content-color propagation:** Only `@Composable BasisSurface` (via `LocalBasisContentColor` / `LocalBasisBackdropColor` / `LocalBasisBackdrop`) provides surface-aware ambient content and backdrop tracking; text/icon composables resolve color via explicit param → contrasting `LocalBasisContentColor` → `style.color` → `BasisTheme.colors.content.default`.
 
 | Concern         | Modifier                                  | Role                                                          |
 |-----------------|-------------------------------------------|---------------------------------------------------------------|
 | Base            | `Modifier.basisModifier()`                | Common root for all Basis modifiers and components            |
-| Surface         | `Modifier.basisSurface(...)`              | Fill, clipping, and ambient content color                     |
+| Surface         | `BasisSurface(...)` (`BasisSurfaceNode`)  | Foundational container: tonal/flat/neo/glass draw, clip, ink  |
+| Backdrop        | `Modifier.basisBackdrop(state)`           | Live background layer capture for `DesignLanguage.Glass` blur |
 | Click           | `Modifier.basisClickable(...)`            | Touch handling, focus ring, indication, and a11y click action |
 | Selection       | `Modifier.basisSelectable(...)`           | Radio and chip selection with focus ring and indication       |
 | Toggle          | `Modifier.basisToggleable(...)`           | Switch and checkbox toggling with focus ring and indication   |
@@ -170,11 +175,11 @@ Theme-level component/family customizations enter **solely** through `BasisInten
 - **Read pre-resolved `@Immutable` locals:** Components read pre-resolved, `EnforceStage`-validated styles from `BasisTheme.components` (memoized once at the `BasisTheme` boundary with `fontRegistry`). Never call unmemoized `resolveComponentStyle(...)` inside a component body, and never eagerly allocate `RoundedCornerShape` or `BorderStroke` in composable default parameters (use `null` defaults and resolve from `BasisTheme.components.<family>`):
 
 ```kotlin
-val defaults = BasisTheme.components.surface.forVariant(variant)
-val effectiveShape = shape ?: defaults.shape
+val defaults = BasisTheme.components.lookup(ComponentId.Surface, variant)
+val effectiveRadius = defaults?.radius?.toDp() ?: BasisTheme.radius.level2.toDp()
 ```
 
-Overrides must never bypass `EnforceStage` constraints (contrast, touch target, reduced motion).
+Respect `DesignLanguage` (`Tonal`, `Flat`, `Glass`, `Neo`), `SurfaceFinish`, and dark-mode color-driven depth resolved by `ComponentStage` + `EnforceStage`. Overrides must never bypass `EnforceStage` constraints (contrast, touch target, reduced motion).
 
 ## 7. Public API rules
 
@@ -211,7 +216,7 @@ KDoc on every public declaration:
 Documentation is created and updated in lockstep in the same task as the implementation (**Spec → KMP Contracts → Compose Component → Sidecar → Extract & Validate**):
 
 1. **Pre-implementation spec vs. published catalog boundary:**
-    - Author design specs in `docs/architecture/specs/<id>.spec.md` (unindexed by `docs-model`/`docs-fumadocs`) before writing code.
+    - Author design specs in `scratch/architecture/specs/<id>.spec.md` (unindexed by `docs-model`/`docs-fumadocs`) before writing code.
     - Add `ComponentId.<Name>`, typed `*Variant` (`basis-theme`), and `docs-runtime` `--b-comp-*` CSS emission **only in the same task** as the implemented Compose component.
 2. **Document at the source (Single Source of Truth):**
     - Components: Annotate with `@BasisComponentDoc(id = "<id>", family = "<Family>", role = "<Role>", ...)` from
@@ -346,15 +351,13 @@ dedicated script, only when the shared inputs cannot express the component; stat
 
 ### G8 Demo app entry [PUBLIC]
 
-- [ ] Registered in `<DEMO_REGISTRY>` (`ComponentDemoRegistry`) under the correct family with `ComponentStatus.Implemented`
-- [ ] Dedicated demo screen authored under `demo-app/src/main/kotlin/io/github/alph_a07/basis/demo/screens/<Name>DemoScreen.kt`
-- [ ] Features interactive live preview with active state badges, `[Playground | Code | Docs]` tabs, and property controls
-- [ ] Shows every variant, key states (disabled, loading, skeleton, error, selected), meaningful configurations, long
-  content, and one dynamic scenario (live state change)
-- [ ] Public API only. If the demo needs internals, that is an API gap: flag it
-- [ ] Follows the global theme mode and intent; no literals
-- [ ] These scenes are what G4 captures (single source)
-- [ ] The demo app assembles and the entry launches without a crash (`./gradlew :demo-app:assembleDebug`)
+- [ ] Registered in `ComponentDemoRegistry` once **Stage 3 (`K8`)** lands; until then authored under `demo-app/src/main/kotlin/io/github/alph_a07/basis/demo/screens/<Name>ShowcaseScreen.kt`
+- [ ] Structured per [`basis-evaluate-component`](../basis-evaluate-component/SKILL.md): Way 1 full semantic matrix (all variants, `DesignLanguage`s, depth/finishes/states, 100+ stress grid) + Way 2 design-language emulation probe
+- [ ] Features clear Light & Dark polarity rendering, unclipped labels, and system bar clearance (`statusBarsPadding`, `navigationBarsPadding`); once `K8` lands includes interactive `[Playground | Code | Docs]` tabs
+- [ ] Public API only. If the demo needs internals, that is a lower-layer/API gap: flag it
+- [ ] Follows the global theme mode and intent; zero hardcoded styling hacks or `@Suppress` complexity waivers
+- [ ] These scenes align with G4 captures (single source)
+- [ ] The demo app installs and launches without a crash on physical hardware (`./gradlew :demo-app:installDebug`)
 
 ### G9 Theme and overrides
 
@@ -392,15 +395,12 @@ artificial delays.
 - [ ] State: ownership clear, no duplicate source of truth, effects scoped and keyed. Internal state the user can see (
   expanded, selected, entered text) survives configuration change and process death (state restoration test)
 
-**Measured (applies when** a `[PUBLIC]` component animates, appears in lists, or is heavy: images, text-heavy, shadows.
+**Measured (applies when** a `[PUBLIC]` component animates, appears in lists, or is heavy: images, text-heavy, shadows, blur.
 Otherwise `N/A` with reason.)
 
-- [ ] Run `<BENCHMARK_TASK>` on `<REFERENCE_DEVICE>` in a release-like build (minified, baseline profile applied).
-  Scenarios: scroll a list of at least 100 instances; trigger every animated state change; first composition
-- [ ] Frame timing: P95 `frameDurationCpuMs` within the frame budget and P95 `frameOverrunMs` <= 0. Record P50/P95/P99
-  in §11
-- [ ] The component's primary journeys are in the baseline profile generator. If the module has none, flag it as a
-  repo-level gap
+- [ ] Run [`basis-evaluate-component`](../basis-evaluate-component/SKILL.md) physical-device profiling (`dumpsys gfxinfo ... framestats` + Perfetto frame-timeline trace loop across active 100+ instance scrolls in Light and Dark) until **Stage 4 (`A7`)** `:basis-benchmark` / `:basis-baseline-profile` Gradle modules convert from `android.library` to `BenchmarkRule` / `com.android.test`
+- [ ] Visual, Perfetto hotspot, & frame thresholds from `basis-evaluate-component` met (`GPU P95 <= 8ms / P99 <= 10ms`; UI release `P99 <= 16.6ms` or debug dev sanity `P50 <= 10ms / P95 <= 24ms`, build type explicitly labeled; performance beats elegance on conflict); flag any breach under `Evaluate flags` in §12
+- [ ] Full Light & Dark scroll sweep screenshots inspected top-to-bottom on physical hardware with night mode restored; minimal failure flags zeroed or escalated before sign-off
 
 ### G11 Keyboard and pointer input
 
@@ -439,10 +439,10 @@ Run in order. Each step must pass before the next.
 
 1. `./gradlew ktlintFormat` then `./gradlew ktlintCheck`
 2. `./gradlew detekt` (0 issues allowed)
-3. `./gradlew :basis-components:releaseApiDump` (and `:basis-theme:apiDump` once BCV is enabled), then inspect `git diff *.api`. The dump accepts any change, so it is not a check by itself: for pre-existing symbols there must be no removed or changed lines. Any removal or change means stop and flag
+3. `./gradlew :basis-components:releaseApiDump` (note `:basis-theme` BCV `apiDump` activates at Stage 2C `O5`), then inspect `git diff *.api`. The dump accepts any change, so it is not a check by itself: for pre-existing symbols there must be no removed or changed lines. Any removal or change means stop and flag
 4. `./gradlew :docs:docs-extract:generateDocsJson` (and `verifyDocsJson`), then `npm test --prefix docs/docs-model`
 5. `npm test --workspace @basis/docs-fumadocs`
-6. Gate commands: `./gradlew tests` (G3), `./gradlew :basis-components:syncComponentScreenshots` (G4), and Phase 2 `<BENCHMARK_TASK>` on `<REFERENCE_DEVICE>` (G10, when it applies)
+6. Gate commands: `./gradlew tests` or `./gradlew :basis-components:connectedDebugAndroidTest` (G3), `./gradlew :basis-components:syncComponentScreenshots` (G4), and `basis-evaluate-component` device visual sweep + `dumpsys gfxinfo` (G8/G10; paired with Stage 4 `A7` benchmark once converted)
 7. `./gradlew verifyAll` and `./gradlew test` across all modules (must pass 100%; refresh `/understand` and `/graphify --update` when adding components)
 
 ## 12. Report
@@ -466,9 +466,10 @@ Component: <name>   Classification: <foundational|compound|public>   Public API:
 | G10 Performance (60 fps) + state | | P50/P95/P99 frameDurationCpuMs on <device>, or N/A reason |
 | G11 Keyboard + pointer | | |
 
-HUMAN items: <list, e.g. TalkBack pass, hardware keyboard pass, unfilled placeholders>
+HUMAN items: <list, e.g. TalkBack pass, hardware keyboard pass, Stage 3/4 pending targets>
+Evaluate flags: <minimal FAIL/BLOCKED list + threshold misses or lower-layer gaps from `basis-evaluate-component`, or none>
 Decisions needed: <list, or none>
 Theme proposals: <tokens or theme attributes missing from BasisTheme that should be added to the theme engine, or none>
 Graph impact: <nodes/edges to add or change, or none>
-Verdict: DONE only if no FAIL and every HUMAN item is listed; otherwise NOT DONE
+Verdict: DONE only if no FAIL, Evaluate flags is `none` (or solely accepted lower-layer deferrals), and every HUMAN item is listed; otherwise NOT DONE
 ```

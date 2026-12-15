@@ -27,7 +27,8 @@ class IntentExtractorTest {
         assertEquals(3, doc.design.typography.size, "TypographyFeel count must be 3")
         assertEquals(3, doc.design.motion.size, "MotionFeel count must be 3")
         assertEquals(3, doc.design.tactile.size, "TactileFeel count must be 3")
-        assertEquals(5, doc.design.fields.size, "DesignIntent fields count must be 5")
+        assertEquals(4, doc.design.language.size, "DesignLanguage count must be 4")
+        assertEquals(6, doc.design.fields.size, "DesignIntent fields count must be 6")
 
         assertEquals(5, doc.control.fields.size, "ControlIntent fields count must be 5")
 

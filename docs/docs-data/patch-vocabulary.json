@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "1c87fa7774fe322bf6a44812a41e839865d1fc3f"
+    "commit": "3f4452591f918ed52b34b40c231168f856a26e1b"
   },
   "fields": [
     {
@@ -84,8 +84,21 @@
       "summary": "Rendering finish for the surface fill, or null for the language default.",
       "values": [
         "Gradient",
-        "Solid",
-        "Translucent"
+        "Solid"
+      ],
+      "since": "",
+      "deprecated": ""
+    },
+    {
+      "name": "language",
+      "type": "value",
+      "typeName": "DesignLanguage",
+      "summary": "Design language override for matching entries, or null to inherit the global language.",
+      "values": [
+        "Flat",
+        "Glass",
+        "Neo",
+        "Tonal"
       ],
       "since": "",
       "deprecated": ""

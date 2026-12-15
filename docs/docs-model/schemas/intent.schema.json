@@ -187,7 +187,8 @@
         "radius",
         "typography",
         "motion",
-        "tactile"
+        "tactile",
+        "language"
       ],
       "properties": {
         "fields": {
@@ -372,6 +373,35 @@
           }
         },
         "tactile": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "summary"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "since": {
+                "type": "string"
+              },
+              "deprecated": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "language": {
           "type": "array",
           "items": {
             "type": "object",

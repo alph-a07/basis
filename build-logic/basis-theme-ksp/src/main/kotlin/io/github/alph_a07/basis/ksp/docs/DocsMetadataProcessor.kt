@@ -34,10 +34,13 @@ internal class DocsMetadataProcessor(
         val roots = ROOT_CLASSES.mapNotNull { resolver.classDeclaration(it) }
         val (classDecls, enumDecls) = DocsMetadataWalker.collectReachableTypes(roots)
 
+        val sealedInterfaces =
+            classDecls.filter { it.classKind == ClassKind.INTERFACE && it.getSealedSubclasses().any() }
+
         val model =
             DocsMetadataModel(
                 classes = classDecls.map(::classDoc),
-                enums = enumDecls.map(::enumDoc),
+                enums = enumDecls.map(::enumDoc) + sealedInterfaces.map(::sealedEnumDoc),
                 patches = patches(resolver),
                 tokenPaths = tokenPaths(resolver),
             )
@@ -87,6 +90,29 @@ internal class DocsMetadataProcessor(
             declaration.declarations
                 .filterIsInstance<KSClassDeclaration>()
                 .filter { it.classKind == ClassKind.ENUM_ENTRY }
+                .map { entry ->
+                    EntryDoc(
+                        id = entry.simpleName.asString(),
+                        summary = entry.docString.firstSentence(),
+                        since = entry.sinceTag(),
+                        deprecated = entry.deprecatedTag(),
+                    )
+                }
+                .toList()
+
+        return EnumDoc(
+            name = declaration.simpleName.asString(),
+            summary = declaration.docString.firstSentence(),
+            since = declaration.sinceTag(),
+            deprecated = declaration.deprecatedTag(),
+            entries = entries,
+        )
+    }
+
+    private fun sealedEnumDoc(declaration: KSClassDeclaration): EnumDoc {
+        val entries =
+            declaration
+                .getSealedSubclasses()
                 .map { entry ->
                     EntryDoc(
                         id = entry.simpleName.asString(),

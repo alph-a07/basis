@@ -219,6 +219,7 @@ export function buildControlRegistry(intentDoc: any = {}): Map<string, ControlDe
     typography: intentDoc.design?.typography || [],
     motion: intentDoc.design?.motion || [],
     tactile: intentDoc.design?.tactile || [],
+    language: intentDoc.design?.language || [],
   };
   const designMutations: Record<string, ControlMutation[]> = {
     density: [
@@ -241,6 +242,29 @@ export function buildControlRegistry(intentDoc: any = {}): Map<string, ControlDe
       { label: 'Subtle', value: 'Subtle' },
       { label: 'Plush', value: 'Plush' },
     ],
+    language: [
+      {
+        label: 'Tonal',
+        value: { type: 'io.github.alph_a07.basis.theme.tokens.scalars.DesignLanguage.Tonal' },
+      },
+      {
+        label: 'Flat',
+        value: { type: 'io.github.alph_a07.basis.theme.tokens.scalars.DesignLanguage.Flat' },
+      },
+      {
+        label: 'Neo',
+        value: { type: 'io.github.alph_a07.basis.theme.tokens.scalars.DesignLanguage.Neo' },
+      },
+      {
+        label: 'Glass',
+        value: {
+          type: 'io.github.alph_a07.basis.theme.tokens.scalars.DesignLanguage.Glass',
+          alpha: 0.4,
+          blurRadius: 12.0,
+          fallbackSurface: { l: 0.98, c: 0.01, h: 255.0, a: 1.0 },
+        },
+      },
+    ],
   };
   const designFields = intentDoc.design?.fields || [];
   for (const field of designFields) {
@@ -254,6 +278,12 @@ export function buildControlRegistry(intentDoc: any = {}): Map<string, ControlDe
       controlKind: 'choice',
       choices: designChoices[field.id] || [],
       mutations: designMutations[field.id] || [],
+      ...(field.id === 'language'
+        ? {
+            intentionallyInert:
+              'Design language changes Android surface rendering (skew geometry, glass compositing, hard shadows); resolved tokens and the web preview are unchanged by language alone.',
+          }
+        : {}),
     });
   }
 

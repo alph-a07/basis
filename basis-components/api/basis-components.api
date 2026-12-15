@@ -17,8 +17,21 @@ public abstract interface annotation class io/github/alph_a07/basis/components/a
 	public abstract fun touchTargetEnforced ()Z
 }
 
+public final class io/github/alph_a07/basis/components/modifiers/BackdropModifierKt {
+	public static final fun basisBackdrop (Landroidx/compose/ui/Modifier;Lio/github/alph_a07/basis/components/modifiers/BasisBackdropState;)Landroidx/compose/ui/Modifier;
+}
+
 public final class io/github/alph_a07/basis/components/modifiers/BaseModifierKt {
 	public static final fun basisModifier (Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+}
+
+public final class io/github/alph_a07/basis/components/modifiers/BasisBackdropState {
+	public static final field $stable I
+}
+
+public final class io/github/alph_a07/basis/components/modifiers/BasisBackdropStateKt {
+	public static final fun getLocalBasisBackdrop ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun rememberBasisBackdropState (Landroidx/compose/runtime/Composer;I)Lio/github/alph_a07/basis/components/modifiers/BasisBackdropState;
 }
 
 public final class io/github/alph_a07/basis/components/modifiers/BorderModifierKt {
@@ -76,11 +89,6 @@ public final class io/github/alph_a07/basis/components/modifiers/SemanticsModifi
 	public static synthetic fun basisSemantics$default (Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }
 
-public final class io/github/alph_a07/basis/components/modifiers/SurfaceModifierKt {
-	public static final fun basisSurface-FNF3uiM (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;JLandroidx/compose/foundation/BorderStroke;Lio/github/alph_a07/basis/theme/tokens/scalars/DepthSpec;Z)Landroidx/compose/ui/Modifier;
-	public static synthetic fun basisSurface-FNF3uiM$default (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;JLandroidx/compose/foundation/BorderStroke;Lio/github/alph_a07/basis/theme/tokens/scalars/DepthSpec;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;
-}
-
 public final class io/github/alph_a07/basis/components/modifiers/ToggleableModifierKt {
 	public static final fun basisToggleable-hoGz1lA (Landroidx/compose/ui/Modifier;ZZLandroidx/compose/ui/semantics/Role;Landroidx/compose/foundation/interaction/MutableInteractionSource;Landroidx/compose/ui/graphics/Shape;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
 }
@@ -91,18 +99,8 @@ public final class io/github/alph_a07/basis/components/modifiers/TouchTargetModi
 	public static final fun basisMinTouchTarget-ch3aPfs (Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;
 }
 
-public final class io/github/alph_a07/basis/components/surface/BasisSurfaceDefaults {
-	public static final field $stable I
-	public static final field INSTANCE Lio/github/alph_a07/basis/components/surface/BasisSurfaceDefaults;
-	public final fun border (Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/runtime/Composer;II)Landroidx/compose/foundation/BorderStroke;
-	public final fun color-wmQWz5c (Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/runtime/Composer;II)J
-	public final fun contentColor-wmQWz5c (Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/runtime/Composer;II)J
-	public final fun depth (Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/runtime/Composer;II)Lio/github/alph_a07/basis/theme/tokens/scalars/DepthSpec;
-	public final fun shape (Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/graphics/Shape;
-}
-
 public final class io/github/alph_a07/basis/components/surface/BasisSurfaceKt {
-	public static final fun BasisSurface-LHOAhiI (Landroidx/compose/ui/Modifier;Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Landroidx/compose/ui/graphics/Shape;JJLandroidx/compose/foundation/BorderStroke;Lio/github/alph_a07/basis/theme/tokens/scalars/DepthSpec;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun BasisSurface (Landroidx/compose/ui/Modifier;Lio/github/alph_a07/basis/components/surface/SurfaceVariant;Lio/github/alph_a07/basis/theme/tokens/scalars/DesignLanguage;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class io/github/alph_a07/basis/components/surface/SurfaceVariant : java/lang/Enum {

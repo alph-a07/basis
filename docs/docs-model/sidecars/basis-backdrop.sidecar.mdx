@@ -1,0 +1,16 @@
+---
+id: basis-backdrop
+guidelines:
+  do:
+    - Attach `basisBackdrop` only to dedicated background layers (such as gradients, images, or wallpaper boxes) behind `DesignLanguage.Glass` surfaces.
+    - Pair `basisBackdrop` with `LocalBasisBackdrop` and `LocalBasisBackdropColor` so overlaid glass cards receive live blur and accessible ink contrast.
+  dont:
+    - Do not wrap the glass foreground surface itself in `basisBackdrop`, which would create redundant self-recording passes.
+    - Do not attach `basisBackdrop` inside large homogeneous list cells; use it selectively for decorative backdrops.
+  notes:
+    - Live backdrop blur applies hardware `RenderEffect` on API 31+ and falls back to optical frost gradients and specular highlights on API 24–30.
+---
+
+## Accessibility
+
+`basisBackdrop` operates strictly on visual background rendering and does not alter semantic trees, focus order, or touch bounds. Contrast for overlaid foreground content remains managed via `LocalBasisBackdropColor` and `BasisSurface`.

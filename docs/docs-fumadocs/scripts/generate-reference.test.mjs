@@ -18,8 +18,11 @@ const sidecarsDir = path.resolve(__dirname, '../../docs-model/sidecars');
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'basis-reference-'));
 try {
   const generated = generateReference({ dataDir, outDir: tmpDir, sidecarsDir });
+  const expectedModifiers = JSON.parse(fs.readFileSync(path.join(dataDir, 'modifiers.json'), 'utf-8')).modifiers.map(
+    (entry) => entry.id,
+  );
   assert.deepEqual(generated.components, ['surface']);
-  assert.equal(generated.modifiers.length, 13);
+  assert.deepEqual(generated.modifiers, expectedModifiers);
 
   const page = fs.readFileSync(path.join(tmpDir, 'components', 'surface.mdx'), 'utf-8');
   assert.match(page, /title: "BasisSurface"/);

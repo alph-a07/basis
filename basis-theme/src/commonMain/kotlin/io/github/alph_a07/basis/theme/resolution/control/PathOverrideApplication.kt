@@ -268,7 +268,9 @@ private fun applyDepthPath(
     }
 
     ctx.lockedPaths += path
-    return draft.copy(depth = replaceDepth(draft.depth, token, resolved))
+    val clamped = resolved.copy(layers = resolved.layers.map { it.copy(alpha = it.alpha.coerceIn(0f, 1f)) })
+
+    return draft.copy(depth = replaceDepth(draft.depth, token, clamped))
 }
 
 @Suppress("ReturnCount")
@@ -595,7 +597,7 @@ private fun replaceDepthPatch(
     val alpha = value.shadowAlpha?.forMode(mode)
     val adjusted =
         if (alpha == null) {
-            patched
+            patched.copy(layers = patched.layers.map { it.copy(alpha = it.alpha.coerceIn(0f, 1f)) })
         } else {
             val clamped = alpha.coerceIn(0f, 1f)
             patched.copy(layers = patched.layers.map { it.copy(alpha = clamped) })

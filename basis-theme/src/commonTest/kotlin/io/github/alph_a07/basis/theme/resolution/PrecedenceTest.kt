@@ -26,7 +26,7 @@ import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
 import io.github.alph_a07.basis.theme.resolution.report.TokenOrigin
 import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
-import io.github.alph_a07.basis.theme.tokens.scalars.SurfaceFinish
+import io.github.alph_a07.basis.theme.tokens.scalars.DesignLanguage
 import io.github.alph_a07.basis.theme.tokens.typography.FontFamilyRef
 import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
 import kotlin.test.Test
@@ -231,9 +231,9 @@ class PrecedenceTest {
     }
 
     @Test
-    fun translucentFinishRepairsContentAgainstWorstCaseBackdrop() {
+    fun glassLanguageRepairsContentAgainstWorstCaseBackdrop() {
         val finish =
-            SurfaceFinish.Translucent(
+            DesignLanguage.Glass(
                 alpha = 0.4f,
                 blurRadius = DpValue(12f),
                 fallbackSurface = Oklch(0.98f, 0.01f, 255f),
@@ -248,7 +248,7 @@ class PrecedenceTest {
                                     listOf(
                                         ComponentRule(
                                             component = ComponentId.Surface,
-                                            patch = ComponentStylePatch(finish = finish),
+                                            patch = ComponentStylePatch(language = finish),
                                         ),
                                     ),
                             ),
@@ -268,9 +268,9 @@ class PrecedenceTest {
     }
 
     @Test
-    fun translucentFinishReportsPinnedContentViolation() {
+    fun glassLanguageReportsPinnedContentViolation() {
         val finish =
-            SurfaceFinish.Translucent(
+            DesignLanguage.Glass(
                 alpha = 0.4f,
                 blurRadius = DpValue(12f),
                 fallbackSurface = Oklch(0.98f, 0.01f, 255f),
@@ -288,7 +288,7 @@ class PrecedenceTest {
                                             patch =
                                                 ComponentStylePatch(
                                                     content = ColorTokenPath.ContentDefault,
-                                                    finish = finish,
+                                                    language = finish,
                                                 ),
                                         ),
                                     ),

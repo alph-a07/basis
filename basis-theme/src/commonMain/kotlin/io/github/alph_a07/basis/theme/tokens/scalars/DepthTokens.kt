@@ -19,17 +19,13 @@ public data class DepthTokens(
  * Depth specification for a depth level: an elevation plus ordered shadow layers.
  *
  * @property elevation Elevation in dp.
- * @property layers Shadow layers drawn in order, lowest first.
+ * @property layers Shadow layers drawn in order, lowest first; empty renders no shadow.
  */
 @Serializable
 public data class DepthSpec(
     public val elevation: DpValue,
     public val layers: List<ShadowLayer>,
-) {
-    init {
-        require(layers.isNotEmpty()) { "DepthSpec requires at least one shadow layer." }
-    }
-}
+)
 
 /**
  * One shadow layer of a [DepthSpec].
@@ -39,7 +35,7 @@ public data class DepthSpec(
  * @property blur Shadow blur radius in dp; zero draws a hard offset shadow.
  * @property spread Shadow spread in dp.
  * @property color Shadow color before alpha modulation.
- * @property alpha Shadow alpha in `0..1`.
+ * @property alpha Shadow alpha in `0..1`; out-of-range values clamp on application.
  */
 @Serializable
 public data class ShadowLayer(
@@ -49,10 +45,4 @@ public data class ShadowLayer(
     public val spread: DpValue,
     public val color: Oklch,
     public val alpha: Float,
-) {
-    init {
-        require(alpha.isFinite() && alpha in 0f..1f) {
-            "ShadowLayer.alpha must be in 0..1, was $alpha."
-        }
-    }
-}
+)

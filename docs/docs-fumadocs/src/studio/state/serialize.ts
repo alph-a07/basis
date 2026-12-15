@@ -55,6 +55,12 @@ export interface BasisIntentState {
     typography?: string;
     motion?: string;
     tactile?: string;
+    language?: string | {
+      type: string;
+      alpha?: number;
+      blurRadius?: number;
+      fallbackSurface?: { l: number; c: number; h: number; a?: number };
+    };
   };
   control?: {
     mode?: {

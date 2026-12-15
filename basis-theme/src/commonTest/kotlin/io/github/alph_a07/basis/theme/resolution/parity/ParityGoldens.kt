@@ -202,11 +202,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "density_compact" to
@@ -407,6 +409,7 @@ typography.content.level3|Enforce|OverriddenByConstraint|11.6144|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.3565|14
 typography.metadata.level2|Enforce|OverriddenByConstraint|11.52|12
 typography.metadata.level1|Enforce|OverriddenByConstraint|12.48|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.0994|11
 typography.content.level5|Enforce|OverriddenByConstraint|8.7821|11
 typography.metadata.level3|Enforce|OverriddenByConstraint|10.56|11
@@ -415,6 +418,7 @@ typography.content.level3|Enforce|OverriddenByConstraint|11.6144|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.3565|14
 typography.metadata.level2|Enforce|OverriddenByConstraint|11.52|12
 typography.metadata.level1|Enforce|OverriddenByConstraint|12.48|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "density_balanced" to
@@ -612,11 +616,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "density_spacious" to
@@ -813,10 +819,12 @@ typography.content.level4|Enforce|OverriddenByConstraint|10.9411|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.514|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.5822|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.9411|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.514|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.5822|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "radius_sharp" to
@@ -1014,11 +1022,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:roboto-slab,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "radius_balanced" to
@@ -1216,11 +1226,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "radius_rounded" to
@@ -1418,11 +1430,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:fraunces,cnt:catalog:google-sans-flex,meta:catalog:google-sans-flex
             """.trimIndent(),
         "typography_restrained" to
@@ -1620,11 +1634,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:roboto-condensed,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "typography_balanced" to
@@ -1822,11 +1838,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "typography_editorial" to
@@ -2024,11 +2042,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:lemonada,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "motion_calm" to
@@ -2226,11 +2246,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "motion_snappy" to
@@ -2428,11 +2450,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "motion_spring" to
@@ -2630,11 +2654,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "tactile_subtle" to
@@ -2832,11 +2858,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "tactile_standard" to
@@ -3034,11 +3062,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "tactile_plush" to
@@ -3236,11 +3266,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "design_compact_sharp" to
@@ -3441,6 +3473,7 @@ typography.content.level3|Enforce|OverriddenByConstraint|11.6144|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.3565|14
 typography.metadata.level2|Enforce|OverriddenByConstraint|11.52|12
 typography.metadata.level1|Enforce|OverriddenByConstraint|12.48|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.0994|11
 typography.content.level5|Enforce|OverriddenByConstraint|8.7821|11
 typography.metadata.level3|Enforce|OverriddenByConstraint|10.56|11
@@ -3449,6 +3482,7 @@ typography.content.level3|Enforce|OverriddenByConstraint|11.6144|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.3565|14
 typography.metadata.level2|Enforce|OverriddenByConstraint|11.52|12
 typography.metadata.level1|Enforce|OverriddenByConstraint|12.48|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:roboto-slab,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "design_spacious_rounded" to
@@ -3645,10 +3679,12 @@ typography.content.level4|Enforce|OverriddenByConstraint|10.9411|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.514|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.5822|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.9411|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.514|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.5822|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:fraunces,cnt:catalog:google-sans-flex,meta:catalog:google-sans-flex
             """.trimIndent(),
         "design_editorial_spring" to
@@ -3846,11 +3882,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:lemonada,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "design_calm_restrained" to
@@ -4048,11 +4086,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:roboto-condensed,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "environment_high_contrast" to
@@ -4250,11 +4290,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "environment_reduced_motion" to
@@ -4453,12 +4495,14 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 motion|Enforce|OverriddenByConstraint|null|null
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "brand_malformed_hex" to
@@ -4657,11 +4701,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "brand_achromatic_gray" to
@@ -4854,11 +4900,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_achromatic_black" to
@@ -5051,12 +5099,14 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 color.focus.ring|Enforce|OverriddenByConstraint|3|3.0986
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_achromatic_white" to
@@ -5250,11 +5300,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_out_of_gamut_high_chroma" to
@@ -5454,11 +5506,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_with_supporting_single" to
@@ -5658,11 +5712,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_with_supporting_three" to
@@ -5864,11 +5920,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_with_supporting_partial" to
@@ -6068,11 +6126,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_presence_subtle" to
@@ -6271,11 +6331,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_presence_balanced" to
@@ -6474,11 +6536,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_presence_strong" to
@@ -6677,11 +6741,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_presence_dominant" to
@@ -6880,11 +6946,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6476
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:merriweather,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "brand_derive_colors_false" to
@@ -7076,11 +7144,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6482
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2938
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "feels_extreme_positive" to
@@ -7282,6 +7352,7 @@ typography.content.level3|Enforce|OverriddenByConstraint|11.6144|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.3565|14
 typography.metadata.level2|Enforce|OverriddenByConstraint|11.52|12
 typography.metadata.level1|Enforce|OverriddenByConstraint|12.48|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.structure.level6|Enforce|OverriddenByConstraint|16|18
 typography.content.level4|Enforce|OverriddenByConstraint|10.0994|11
 typography.content.level5|Enforce|OverriddenByConstraint|8.7821|11
@@ -7291,6 +7362,7 @@ typography.content.level3|Enforce|OverriddenByConstraint|11.6144|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.3565|14
 typography.metadata.level2|Enforce|OverriddenByConstraint|11.52|12
 typography.metadata.level1|Enforce|OverriddenByConstraint|12.48|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:doto,cnt:catalog:google-sans-flex,meta:catalog:google-sans-flex
             """.trimIndent(),
         "feels_extreme_negative" to
@@ -7487,10 +7559,12 @@ typography.content.level4|Enforce|OverriddenByConstraint|10.9411|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.514|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.5822|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.9411|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.514|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.5822|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:roboto-slab,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "feels_extreme_mixed" to
@@ -7691,6 +7765,7 @@ typography.content.level3|Enforce|OverriddenByConstraint|11.6144|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.3565|14
 typography.metadata.level2|Enforce|OverriddenByConstraint|11.52|12
 typography.metadata.level1|Enforce|OverriddenByConstraint|12.48|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.0994|11
 typography.content.level5|Enforce|OverriddenByConstraint|8.7821|11
 typography.metadata.level3|Enforce|OverriddenByConstraint|10.56|11
@@ -7699,6 +7774,7 @@ typography.content.level3|Enforce|OverriddenByConstraint|11.6144|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.3565|14
 typography.metadata.level2|Enforce|OverriddenByConstraint|11.52|12
 typography.metadata.level1|Enforce|OverriddenByConstraint|12.48|13
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:josefin-slab,cnt:catalog:inter,meta:catalog:google-sans
             """.trimIndent(),
         "constraints_high_contrast" to
@@ -7896,11 +7972,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "constraints_touch_target_and_scale" to
@@ -8106,6 +8184,7 @@ typography.content.level2|Enforce|OverriddenByConstraint|14|17
 typography.content.level1|Enforce|OverriddenByConstraint|16|18
 typography.metadata.level2|Enforce|OverriddenByConstraint|14|15
 typography.metadata.level1|Enforce|OverriddenByConstraint|14|16
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|14
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|14
@@ -8119,6 +8198,7 @@ typography.content.level2|Enforce|OverriddenByConstraint|14|17
 typography.content.level1|Enforce|OverriddenByConstraint|16|18
 typography.metadata.level2|Enforce|OverriddenByConstraint|14|15
 typography.metadata.level1|Enforce|OverriddenByConstraint|14|16
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "constraints_motion_reduced" to
@@ -8317,12 +8397,14 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 motion|Enforce|OverriddenByConstraint|null|null
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "mode_light_only" to
@@ -8433,6 +8515,7 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "mode_dark_only" to
@@ -8541,6 +8624,7 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "mode_light_and_dark" to
@@ -8738,11 +8822,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
         "overrides_token_color_and_radius" to
@@ -8943,11 +9029,13 @@ typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|1.6474
 typography.content.level4|Enforce|OverriddenByConstraint|10.5203|11
 typography.content.level5|Enforce|OverriddenByConstraint|9.1481|11
 typography.content.level4|Enforce|OverriddenByConstraint|11|12
 typography.content.level3|Enforce|OverriddenByConstraint|12.0983|13
 typography.content.level2|Enforce|OverriddenByConstraint|13.913|14
+components.surface.outlined.border|Enforce|ContrastViolation|3|2.2959
 fonts=str:catalog:inter,cnt:catalog:inter,meta:catalog:inter
             """.trimIndent(),
     )

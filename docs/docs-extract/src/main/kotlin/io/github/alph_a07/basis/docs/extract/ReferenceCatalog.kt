@@ -46,6 +46,11 @@ internal object ReferenceCatalog {
                 "TypographyIdentity",
             ),
             internalRef("DesignIntent", "/docs/intent#design", "DesignIntent"),
+            internalRef("DesignLanguage", "/docs/intent#design-language", "DesignLanguage"),
+            internalRef("DesignLanguage.Tonal", "/docs/intent#design-language", "DesignLanguage.Tonal"),
+            internalRef("DesignLanguage.Flat", "/docs/intent#design-language", "DesignLanguage.Flat"),
+            internalRef("DesignLanguage.Glass", "/docs/intent#design-language", "DesignLanguage.Glass"),
+            internalRef("DesignLanguage.Neo", "/docs/intent#design-language", "DesignLanguage.Neo"),
             internalRef("SupportingColors", "/docs/intent#identity", "SupportingColors"),
             internalRef("NeutralTone", "/docs/intent#identity", "NeutralTone"),
             internalRef("DensityFeel", "/docs/intent#design-density", "DensityFeel"),
@@ -88,7 +93,6 @@ internal object ReferenceCatalog {
             internalRef("SurfaceFinish", "/docs/tokens", "SurfaceFinish"),
             internalRef("SurfaceFinish.Solid", "/docs/tokens", "SurfaceFinish.Solid"),
             internalRef("SurfaceFinish.Gradient", "/docs/tokens", "SurfaceFinish.Gradient"),
-            internalRef("SurfaceFinish.Translucent", "/docs/tokens", "SurfaceFinish.Translucent"),
             internalRef("FontControl", "/docs/intent#control-fonts", "FontControl"),
             internalRef("BrandPresence", "/docs/theming/set-brand", "BrandPresence"),
             internalRef("BrandPresence.Balanced", "/docs/theming/set-brand", "BrandPresence.Balanced"),
@@ -162,8 +166,15 @@ internal object ReferenceCatalog {
                 "/docs/modifiers/basis-min-touch-target",
                 "Modifier.basisMinTouchTarget",
             ),
-            internalRef("basisModifier", "/docs/modifiers/basis-surface", "basisModifier root extension"),
-            internalRef("Modifier.basisModifier", "/docs/modifiers/basis-surface", "Modifier.basisModifier"),
+            internalRef("basisModifier", "/docs/modifiers", "basisModifier root extension"),
+            internalRef("Modifier.basisModifier", "/docs/modifiers", "Modifier.basisModifier"),
+            internalRef("BasisBackdropState", "/docs/modifiers/basis-backdrop", "BasisBackdropState"),
+            internalRef(
+                "rememberBasisBackdropState",
+                "/docs/modifiers/basis-backdrop",
+                "rememberBasisBackdropState",
+            ),
+            internalRef("LocalBasisBackdrop", "/docs/modifiers/basis-backdrop", "LocalBasisBackdrop"),
         )
 
     val externalEntries: List<ReferenceEntryDoc> =

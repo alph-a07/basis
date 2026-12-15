@@ -74,10 +74,22 @@ export const EditorTab: React.FC<EditorTabProps> = ({
         typography: 'TypographyFeel',
         motion: 'MotionFeel',
         tactile: 'TactileFeel',
+        language: 'DesignLanguage',
       };
       for (const [k, v] of Object.entries(intentObj.design)) {
         if (v !== undefined && v !== null) {
-          lines.push(`        ${k} = ${feelTypes[k]}.${v},`);
+          if (k === 'language' && typeof v === 'object') {
+            const glass = v as { type?: string; alpha?: number; blurRadius?: number };
+            if (glass.type?.endsWith('Glass')) {
+              lines.push(
+                `        language = DesignLanguage.Glass(alpha = ${glass.alpha ?? 0.4}f, blurRadius = DpValue(${glass.blurRadius ?? 12}f), fallbackSurface = Oklch(0.98f, 0.01f, 255f)),`,
+              );
+            } else {
+              lines.push(`        language = DesignLanguage.${glass.type?.split('.').pop() ?? 'Tonal'},`);
+            }
+          } else {
+            lines.push(`        ${k} = ${feelTypes[k]}.${v},`);
+          }
         }
       }
       lines.push('    ),');

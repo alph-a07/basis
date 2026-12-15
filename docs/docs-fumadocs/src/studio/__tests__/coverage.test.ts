@@ -29,9 +29,9 @@ for (const f of identityFields) {
 }
 
 // 2. Design feels
-console.log('\n2. Verifying Design axis leaf coverage (5 feels)...');
+console.log('\n2. Verifying Design axis leaf coverage (6 feels)...');
 const designFields = intentDoc.design?.fields || [];
-assert.strictEqual(designFields.length, 5, 'Design axis must declare all 5 feels');
+assert.strictEqual(designFields.length, 6, 'Design axis must declare all 6 feels');
 for (const f of designFields) {
   const pointer = `/design/${f.id}`;
   const ctrl = registry.get(pointer);
@@ -39,7 +39,11 @@ for (const f of designFields) {
   assert.strictEqual(ctrl.path, pointer);
   assert(ctrl.label && ctrl.label.length > 0, `Control ${pointer} must have a label`);
   assert(ctrl.summary && ctrl.summary.length > 0, `Control ${pointer} must have a KDoc summary`);
-  assert.strictEqual(ctrl.choices?.length, 3, `Design feel ${pointer} must have exactly 3 choices`);
+  assert.strictEqual(
+    ctrl.choices?.length,
+    f.id === 'language' ? 4 : 3,
+    `Design feel ${pointer} must have the expected choice count`,
+  );
   assert(ctrl.mutations && ctrl.mutations.length >= 2, `Control ${pointer} must define >= 2 mutations`);
   console.log(`   \u2705 Leaf covered: ${pointer} (${ctrl.label})`);
 }

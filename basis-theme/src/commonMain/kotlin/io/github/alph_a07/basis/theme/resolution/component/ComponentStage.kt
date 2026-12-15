@@ -13,7 +13,12 @@ import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
 import io.github.alph_a07.basis.theme.tokens.components.ResolvedComponentEntry
 import io.github.alph_a07.basis.theme.tokens.components.ResolvedComponentTable
+import io.github.alph_a07.basis.theme.tokens.core.BorderWidthTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
+import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.ResolvedTheme
+import io.github.alph_a07.basis.theme.tokens.scalars.DesignLanguage
 
 /**
  * Selector key of one compiled component entry: a component family with optional variant and state axes.
@@ -87,12 +92,32 @@ internal object ComponentStage {
     private fun compileEntries(
         scope: EntryScope,
         rules: List<ComponentRule>,
-    ): List<ResolvedComponentEntry> = rules.groupBy { it.component }.entries.flatMap { (component, componentRules) ->
-        val variants = (componentRules.map { it.variant } + null).distinct()
+    ): List<ResolvedComponentEntry> = componentsToCompile(rules).flatMap { (component, componentRules) ->
+        val ruleVariants = componentRules.map { it.variant }
+        val surfaceDefaults =
+            if (component == ComponentId.Surface) {
+                DEFAULT_SURFACE_VARIANTS.map { VariantId(it) }
+            } else {
+                emptyList()
+            }
+        val variants = (ruleVariants + surfaceDefaults + null).distinct()
         val states = (componentRules.map { it.state } + null).distinct()
 
         variants.flatMap { variant ->
             states.mapNotNull { state -> compileEntry(scope, rules, EntryKey(component, variant, state)) }
+        }
+    }
+
+    /** Rule groups plus the surface family, whose variant defaults always compile. */
+    private fun componentsToCompile(
+        rules: List<ComponentRule>,
+    ): Map<ComponentId, List<ComponentRule>> {
+        val grouped = rules.groupBy { it.component }
+
+        return if (ComponentId.Surface in grouped) {
+            grouped
+        } else {
+            grouped + (ComponentId.Surface to emptyList())
         }
     }
 
@@ -101,18 +126,83 @@ internal object ComponentStage {
         rules: List<ComponentRule>,
         key: EntryKey,
     ): ResolvedComponentEntry? {
-        val merged = mergedPatch(rules, key.component, key.variant, key.state)
+        val ruleMerged = mergedPatch(rules, key.component, key.variant, key.state)
+        val defaultPatch = defaultSurfacePatch(key)
+        val merged =
+            if (defaultPatch != null) {
+                mergeStylePatches(listOf(defaultPatch, ruleMerged))
+            } else {
+                ruleMerged
+            }
 
         if (merged == ComponentStylePatch()) {
             return null
         }
 
+        val style = resolveStyle(merged, scope.theme)
+
         return ResolvedComponentEntry(
             component = key.component,
             variant = key.variant,
             state = key.state,
-            style = resolveStyle(merged, scope.theme),
+            style = withLanguage(style, merged, scope),
         )
+    }
+
+    /** Resolves the entry language: patch over global intent over tonal. */
+    private fun withLanguage(style: ResolvedStyle, merged: ComponentStylePatch, scope: EntryScope): ResolvedStyle {
+        val language = merged.language ?: scope.context.normalized.design.language ?: DesignLanguage.Tonal
+
+        return style.copy(language = language)
+    }
+
+    /** Compiled-at-resolution default patch for one surface variant, or null when none applies. */
+    private fun defaultSurfacePatch(key: EntryKey): ComponentStylePatch? {
+        if (key.component != ComponentId.Surface || key.state != null) {
+            return null
+        }
+
+        return when (key.variant?.name) {
+            "default" ->
+                ComponentStylePatch(
+                    surface = ColorTokenPath.SurfaceDefault,
+                    content = ColorTokenPath.ContentDefault,
+                    radius = RadiusTokenPath.Level2,
+                )
+
+            "elevated" ->
+                ComponentStylePatch(
+                    surface = ColorTokenPath.SurfaceElevated,
+                    content = ColorTokenPath.ContentDefault,
+                    radius = RadiusTokenPath.Level2,
+                    depth = DepthTokenPath.Level1,
+                )
+
+            "recessed" ->
+                ComponentStylePatch(
+                    surface = ColorTokenPath.SurfaceRecessed,
+                    content = ColorTokenPath.ContentDefault,
+                    radius = RadiusTokenPath.Level2,
+                )
+
+            "outlined" ->
+                ComponentStylePatch(
+                    surface = ColorTokenPath.SurfaceDefault,
+                    content = ColorTokenPath.ContentDefault,
+                    border = ColorTokenPath.BorderDefault,
+                    radius = RadiusTokenPath.Level2,
+                    borderWidth = BorderWidthTokenPath.Default,
+                )
+
+            "inverse" ->
+                ComponentStylePatch(
+                    surface = ColorTokenPath.SurfaceInverse,
+                    content = ColorTokenPath.ContentInverse,
+                    radius = RadiusTokenPath.Level2,
+                )
+
+            else -> null
+        }
     }
 
     private fun reportRuleClashes(
@@ -167,5 +257,11 @@ internal object ComponentStage {
             "padding" to { it.padding != null },
             "gap" to { it.gap != null },
             "depth" to { it.depth != null },
+            "borderWidth" to { it.borderWidth != null },
+            "finish" to { it.finish != null },
+            "language" to { it.language != null },
         )
 }
+
+/** Surface variant names whose default entries are compiled at resolution. */
+private val DEFAULT_SURFACE_VARIANTS: List<String> = listOf("default", "elevated", "recessed", "outlined", "inverse")

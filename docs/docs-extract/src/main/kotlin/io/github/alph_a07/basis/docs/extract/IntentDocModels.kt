@@ -121,6 +121,7 @@ public data class FieldDoc(
  * @property typography Typography expressiveness feel choices.
  * @property motion Motion feel choices.
  * @property tactile Tactile feedback feel choices.
+ * @property language Design language choices.
  */
 @Serializable
 public data class DesignDoc(
@@ -130,6 +131,7 @@ public data class DesignDoc(
     public val typography: List<ChoiceDoc>,
     public val motion: List<ChoiceDoc>,
     public val tactile: List<ChoiceDoc>,
+    public val language: List<ChoiceDoc>,
 )
 
 /**

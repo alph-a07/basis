@@ -1,5 +1,6 @@
 package io.github.alph_a07.basis.demo.snippets
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,9 +10,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import io.github.alph_a07.basis.components.modifiers.basisClickable
 import io.github.alph_a07.basis.components.modifiers.basisMinTouchTarget
-import io.github.alph_a07.basis.components.modifiers.basisSurface
+import io.github.alph_a07.basis.components.surface.BasisSurface
+import io.github.alph_a07.basis.components.surface.SurfaceVariant
 import io.github.alph_a07.basis.components.theme.BasisTheme
 import io.github.alph_a07.basis.components.theme.conversion.toDp
 import io.github.alph_a07.basis.theme.core.color.ColorSpec
@@ -40,10 +43,8 @@ public fun BasisButton(
     Box(
         modifier =
             modifier
-                .basisSurface(
-                    shape = RoundedCornerShape(BasisTheme.radius.level2.toDp()),
-                    color = BasisTheme.colors.brand.primary,
-                )
+                .clip(RoundedCornerShape(BasisTheme.radius.level2.toDp()))
+                .background(BasisTheme.colors.brand.primary)
                 .basisClickable(onClick = onClick)
                 .basisMinTouchTarget()
                 .padding(
@@ -66,19 +67,13 @@ public fun QuickstartApp() {
                     .fillMaxSize()
                     .padding(BasisTheme.spacing.level4.toDp()),
         ) {
-            Box(
-                modifier =
-                    Modifier
-                        .basisSurface(
-                            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp()),
-                            color = BasisTheme.colors.surface.elevated,
-                        )
-                        .padding(BasisTheme.spacing.level3.toDp()),
-            ) {
-                BasicText(
-                    text = "Welcome to Basis",
-                    style = BasisTheme.typography.content.level1,
-                )
+            BasisSurface(variant = SurfaceVariant.Elevated) {
+                Box(modifier = Modifier.padding(BasisTheme.spacing.level3.toDp())) {
+                    BasicText(
+                        text = "Welcome to Basis",
+                        style = BasisTheme.typography.content.level1,
+                    )
+                }
             }
 
             BasisButton(
@@ -126,15 +121,7 @@ public val FullAppIntent: BasisIntent =
 public fun DarkModeApp() {
     // Defaults to isSystemInDarkTheme(), adapting to Android device settings
     BasisTheme(useDarkTheme = isSystemInDarkTheme()) {
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .basisSurface(
-                        shape = RoundedCornerShape(0),
-                        color = BasisTheme.colors.surface.default,
-                    ),
-        ) {
+        BasisSurface(modifier = Modifier.fillMaxSize()) {
             BasicText(
                 text = "Adapts automatically to system dark mode",
                 style = BasisTheme.typography.content.level1,
@@ -157,15 +144,7 @@ public fun UserSettingThemedApp(userSetting: AppThemeMode) {
         }
 
     BasisTheme(useDarkTheme = isDark) {
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .basisSurface(
-                        shape = RoundedCornerShape(0),
-                        color = BasisTheme.colors.surface.default,
-                    ),
-        ) {
+        BasisSurface(modifier = Modifier.fillMaxSize()) {
             BasicText(
                 text = "Follows user preference setting",
                 style = BasisTheme.typography.content.level1,
@@ -180,15 +159,7 @@ public fun UserSettingThemedApp(userSetting: AppThemeMode) {
 public fun PinnedDarkModeApp() {
     // Pin UI to dark mode regardless of device settings
     BasisTheme(useDarkTheme = true) {
-        Box(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .basisSurface(
-                        shape = RoundedCornerShape(0),
-                        color = BasisTheme.colors.surface.default,
-                    ),
-        ) {
+        BasisSurface(modifier = Modifier.fillMaxSize()) {
             BasicText(
                 text = "Always rendered with dark surface tokens",
                 style = BasisTheme.typography.content.level1,

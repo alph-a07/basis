@@ -629,6 +629,128 @@
             "hairline": 0.5,
             "default": 1.0,
             "bold": 2.0
+        },
+        "components": {
+            "entries": [
+                {
+                    "component": "Surface",
+                    "variant": {
+                        "name": "default"
+                    },
+                    "style": {
+                        "surface": {
+                            "l": 0.98,
+                            "c": 0.0075,
+                            "h": 255.0
+                        },
+                        "content": {
+                            "l": 0.2,
+                            "c": 0.03,
+                            "h": 255.0
+                        },
+                        "radius": 2.0
+                    }
+                },
+                {
+                    "component": "Surface",
+                    "variant": {
+                        "name": "elevated"
+                    },
+                    "style": {
+                        "surface": {
+                            "l": 0.99,
+                            "c": 0.004776857,
+                            "h": 255.0
+                        },
+                        "content": {
+                            "l": 0.2,
+                            "c": 0.03,
+                            "h": 255.0
+                        },
+                        "radius": 2.0,
+                        "depth": {
+                            "elevation": 1.0,
+                            "layers": [
+                                {
+                                    "offsetX": 0.0,
+                                    "offsetY": 1.0,
+                                    "blur": 2.0,
+                                    "spread": 0.0,
+                                    "color": {
+                                        "l": 0.0,
+                                        "c": 0.0,
+                                        "h": 0.0
+                                    },
+                                    "alpha": 0.15
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "component": "Surface",
+                    "variant": {
+                        "name": "recessed"
+                    },
+                    "style": {
+                        "surface": {
+                            "l": 0.94,
+                            "c": 0.0075,
+                            "h": 255.0
+                        },
+                        "content": {
+                            "l": 0.2,
+                            "c": 0.03,
+                            "h": 255.0
+                        },
+                        "radius": 2.0
+                    }
+                },
+                {
+                    "component": "Surface",
+                    "variant": {
+                        "name": "outlined"
+                    },
+                    "style": {
+                        "surface": {
+                            "l": 0.98,
+                            "c": 0.0075,
+                            "h": 255.0
+                        },
+                        "content": {
+                            "l": 0.2,
+                            "c": 0.03,
+                            "h": 255.0
+                        },
+                        "border": {
+                            "l": 0.82,
+                            "c": 0.015,
+                            "h": 255.0
+                        },
+                        "radius": 2.0,
+                        "borderWidth": 1.0
+                    }
+                },
+                {
+                    "component": "Surface",
+                    "variant": {
+                        "name": "inverse"
+                    },
+                    "style": {
+                        "surface": {
+                            "l": 0.18,
+                            "c": 0.0075,
+                            "h": 255.0
+                        },
+                        "content": {
+                            "l": 0.96,
+                            "c": 0.03,
+                            "h": 255.0
+                        },
+                        "radius": 2.0
+                    }
+                }
+            ]
         }
     },
     "dark": {
@@ -1261,6 +1383,128 @@
             "hairline": 0.5,
             "default": 1.0,
             "bold": 2.0
+        },
+        "components": {
+            "entries": [
+                {
+                    "component": "Surface",
+                    "variant": {
+                        "name": "default"
+                    },
+                    "style": {
+                        "surface": {
+                            "l": 0.16,
+                            "c": 0.0075,
+                            "h": 255.0
+                        },
+                        "content": {
+                            "l": 0.93,
+                            "c": 0.03,
+                            "h": 255.0
+                        },
+                        "radius": 2.0
+                    }
+                },
+                {
+                    "component": "Surface",
+                    "variant": {
+                        "name": "elevated"
+                    },
+                    "style": {
+                        "surface": {
+                            "l": 0.22,
+                            "c": 0.0075,
+                            "h": 255.0
+                        },
+                        "content": {
+                            "l": 0.93,
+                            "c": 0.03,
+                            "h": 255.0
+                        },
+                        "radius": 2.0,
+                        "depth": {
+                            "elevation": 1.0,
+                            "layers": [
+                                {
+                                    "offsetX": 0.0,
+                                    "offsetY": 1.0,
+                                    "blur": 2.0,
+                                    "spread": 0.0,
+                                    "color": {
+                                        "l": 0.0,
+                                        "c": 0.0,
+                                        "h": 0.0
+                                    },
+                                    "alpha": 0.15
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "component": "Surface",
+                    "variant": {
+                        "name": "recessed"
+                    },
+                    "style": {
+                        "surface": {
+                            "l": 0.12,
+                            "c": 0.0075,
+                            "h": 255.0
+                        },
+                        "content": {
+                            "l": 0.93,
+                            "c": 0.03,
+                            "h": 255.0
+                        },
+                        "radius": 2.0
+                    }
+                },
+                {
+                    "component": "Surface",
+                    "variant": {
+                        "name": "outlined"
+                    },
+                    "style": {
+                        "surface": {
+                            "l": 0.16,
+                            "c": 0.0075,
+                            "h": 255.0
+                        },
+                        "content": {
+                            "l": 0.93,
+                            "c": 0.03,
+                            "h": 255.0
+                        },
+                        "border": {
+                            "l": 0.42,
+                            "c": 0.015,
+                            "h": 255.0
+                        },
+                        "radius": 2.0,
+                        "borderWidth": 1.0
+                    }
+                },
+                {
+                    "component": "Surface",
+                    "variant": {
+                        "name": "inverse"
+                    },
+                    "style": {
+                        "surface": {
+                            "l": 0.92,
+                            "c": 0.0075,
+                            "h": 255.0
+                        },
+                        "content": {
+                            "l": 0.18,
+                            "c": 0.03,
+                            "h": 255.0
+                        },
+                        "radius": 2.0
+                    }
+                }
+            ]
         }
     },
     "report": {
@@ -1354,6 +1598,14 @@
                 "enforced": "13"
             },
             {
+                "path": "components.surface.outlined.border",
+                "stage": "Enforce",
+                "status": "ContrastViolation",
+                "message": "Dual-pinned component contrast pair achieved 1.6474 below floor 3; neither side may move.",
+                "requested": "3",
+                "enforced": "1.6474"
+            },
+            {
                 "path": "typography.content.level4",
                 "stage": "Enforce",
                 "status": "OverriddenByConstraint",
@@ -1384,6 +1636,14 @@
                 "message": "Monotonic separation sweep raised size to keep levels at least 1.0sp apart.",
                 "requested": "12.5822",
                 "enforced": "13"
+            },
+            {
+                "path": "components.surface.outlined.border",
+                "stage": "Enforce",
+                "status": "ContrastViolation",
+                "message": "Dual-pinned component contrast pair achieved 2.2959 below floor 3; neither side may move.",
+                "requested": "3",
+                "enforced": "2.2959"
             }
         ],
         "modes": [
@@ -1410,12 +1670,14 @@
                 "color.border.strong": "Enforce",
                 "typography.content.level3": "Enforce",
                 "typography.content.level4": "Enforce",
-                "typography.content.level5": "Enforce"
+                "typography.content.level5": "Enforce",
+                "components.surface.outlined.border": "Enforce"
             },
             "Dark": {
                 "typography.content.level3": "Enforce",
                 "typography.content.level4": "Enforce",
-                "typography.content.level5": "Enforce"
+                "typography.content.level5": "Enforce",
+                "components.surface.outlined.border": "Enforce"
             }
         }
     }

@@ -1,12 +1,10 @@
 package io.github.alph_a07.basis.components.surface
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,7 +19,6 @@ import io.github.alph_a07.basis.components.screenshot.AnatomyPartSpec
 import io.github.alph_a07.basis.components.screenshot.AnatomyPartType
 import io.github.alph_a07.basis.components.screenshot.ArrowDirection
 import io.github.alph_a07.basis.components.screenshot.ComponentAnatomyHarness
-import io.github.alph_a07.basis.components.theme.BasisTheme
 import io.github.alph_a07.basis.components.theme.locals.LocalBasisContentColor
 import org.junit.Rule
 import org.junit.Test
@@ -100,9 +97,6 @@ class BasisSurfaceScreenshotTest {
         BasisSurface(
             modifier = Modifier.testTag("surface_container"),
             variant = SurfaceVariant.Elevated,
-            shape = RoundedCornerShape(16.dp),
-            border = BorderStroke(1.dp, BasisTheme.colors.border.default),
-            depth = BasisTheme.depth.level3,
         ) {
             Box(modifier = Modifier.padding(horizontal = 36.dp, vertical = 24.dp)) {
                 Column(

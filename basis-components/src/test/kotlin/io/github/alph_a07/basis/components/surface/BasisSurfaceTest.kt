@@ -1,8 +1,11 @@
 package io.github.alph_a07.basis.components.surface
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import io.github.alph_a07.basis.theme.core.DpValue
+import io.github.alph_a07.basis.theme.core.color.GradientDirection
 import io.github.alph_a07.basis.theme.core.color.Oklch
+import io.github.alph_a07.basis.theme.core.color.OklchStop
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.ControlIntent
 import io.github.alph_a07.basis.theme.intent.controls.overrides.ComponentId
@@ -15,6 +18,7 @@ import io.github.alph_a07.basis.theme.tokens.core.ColorTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.DepthTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
 import io.github.alph_a07.basis.theme.tokens.core.resolveIn
+import io.github.alph_a07.basis.theme.tokens.scalars.DesignLanguage
 import io.github.alph_a07.basis.theme.tokens.scalars.SurfaceFinish
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -28,7 +32,7 @@ class BasisSurfaceTest {
     @Test
     fun translucentContentAdaptsToBackdrop() {
         val finish =
-            SurfaceFinish.Translucent(
+            DesignLanguage.Glass(
                 alpha = 0.4f,
                 blurRadius = DpValue(12f),
                 fallbackSurface = Oklch(0.98f, 0.01f, 255f),
@@ -36,13 +40,73 @@ class BasisSurfaceTest {
         val resolvedContent = Color.Black
         val inverseContent = Color.White
 
-        val overDarkBackdrop = resolveTranslucentContentColor(finish, Color.Black, resolvedContent, inverseContent)
-        val overLightBackdrop = resolveTranslucentContentColor(finish, Color.White, resolvedContent, inverseContent)
+        val overDarkBackdrop =
+            resolveGlassContentColor(finish, Color.Black, resolvedContent, inverseContent, Color.Black)
+        val overLightBackdrop =
+            resolveGlassContentColor(finish, Color.White, resolvedContent, inverseContent, Color.Black)
 
         // Light fallback at 40% over black still composites light enough for white content;
         // over a white backdrop the composite is near-white and black content wins instead.
         assertEquals(Color.White, overDarkBackdrop)
         assertEquals(Color.Black, overLightBackdrop)
+    }
+
+    @Test
+    fun gradientContentAdaptsToStopAverage() {
+        val darkGradient =
+            SurfaceFinish.Gradient(
+                stops =
+                    listOf(
+                        OklchStop(Oklch(0.2f, 0.05f, 255f), 0f),
+                        OklchStop(Oklch(0.3f, 0.05f, 255f), 1f),
+                    ),
+                direction = GradientDirection.Vertical,
+            )
+        val lightGradient =
+            SurfaceFinish.Gradient(
+                stops =
+                    listOf(
+                        OklchStop(Oklch(0.95f, 0.01f, 255f), 0f),
+                        OklchStop(Oklch(0.9f, 0.01f, 255f), 1f),
+                    ),
+                direction = GradientDirection.Vertical,
+            )
+
+        assertEquals(Color.White, resolveGradientContentColor(darkGradient, Color.Black, Color.White, Color.Black))
+        assertEquals(Color.Black, resolveGradientContentColor(lightGradient, Color.Black, Color.White, Color.Black))
+    }
+
+    @Test
+    fun glassContentFallsBackToDefaultWhenVariantInksCoincide() {
+        val finish =
+            DesignLanguage.Glass(
+                alpha = 0.4f,
+                blurRadius = DpValue(12f),
+                fallbackSurface = Oklch(0.98f, 0.01f, 255f),
+            )
+
+        // Inverse variant in Light mode: resolved and inverse inks are both white, but the
+        // composited glass is near-white, so the default (dark) ink must win.
+        val picked = resolveGlassContentColor(finish, Color.White, Color.White, Color.White, Color.Black)
+
+        assertEquals(Color.Black, picked)
+    }
+
+    @Test
+    fun glassSurfaceColorAdaptsToPolarityWhenFallbackOmitted() {
+        val autoGlass = DesignLanguage.Glass(alpha = 0.4f, blurRadius = DpValue(16f))
+        val lightFrost = resolveGlassSurfaceColor(autoGlass, isDark = false, elevatedSurface = Color(0xFFFBFBFD))
+        val darkFrost = resolveGlassSurfaceColor(autoGlass, isDark = true, elevatedSurface = Color(0xFF1D1F24))
+
+        kotlin.test.assertTrue(
+            lightFrost.luminance() > 0.7f,
+            "Expected light frost luminance > 0.7, got ${lightFrost.luminance()}",
+        )
+
+        kotlin.test.assertTrue(
+            darkFrost.luminance() < 0.15f,
+            "Expected dark frost luminance < 0.15, got ${darkFrost.luminance()}",
+        )
     }
 
     @Test
@@ -141,7 +205,9 @@ class BasisSurfaceTest {
             ColorTokenPath.SurfaceRecessed.resolveIn(theme.color),
             resolved.surface,
         )
-        // No general rule was declared, so other variants resolve to nothing.
-        assertEquals(null, theme.components.lookup(ComponentId.Surface, SurfaceVariant.Default))
+        // Other variants resolve to their compiled defaults, never to the recessed rule.
+        val default = theme.components.lookup(ComponentId.Surface, SurfaceVariant.Default)
+        assertNotNull(default)
+        assertEquals(ColorTokenPath.SurfaceDefault.resolveIn(theme.color), default.surface)
     }
 }

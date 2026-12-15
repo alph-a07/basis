@@ -16,6 +16,7 @@ import io.github.alph_a07.basis.theme.intent.isWellFormed
 import io.github.alph_a07.basis.theme.resolution.report.ReportEntry
 import io.github.alph_a07.basis.theme.resolution.report.ReportStatus
 import io.github.alph_a07.basis.theme.resolution.report.ResolutionStage
+import io.github.alph_a07.basis.theme.tokens.scalars.DesignLanguage
 
 /**
  * Validates and converts intent before base token initialization and mode resolution.
@@ -41,13 +42,34 @@ internal fun normalizeIntent(
         supportingColors = supportingColors(identity, entries),
         presence = if (brand == null) null else identity.presence,
         typography = identity.typography.deduped(),
-        design = intent.design ?: DesignIntent(),
+        design = (intent.design ?: DesignIntent()).sanitizedLanguage(entries),
         designSpecified = intent.design != null,
         neutralTone = identity.neutralTone,
         control = intent.control?.sanitized(entries),
         deriveColors = intent.identity?.deriveColors ?: true,
         entries = entries,
     )
+}
+
+/** Clamps a glass language alpha into `0..1`, reporting the correction. */
+private fun DesignIntent.sanitizedLanguage(entries: MutableList<ReportEntry>): DesignIntent {
+    val glass = language as? DesignLanguage.Glass ?: return this
+    if (glass.alpha.isFinite() && glass.alpha in 0f..1f) {
+        return this
+    }
+
+    val clamped = if (glass.alpha.isFinite()) glass.alpha.coerceIn(0f, 1f) else 0f
+    entries +=
+        ReportEntry(
+            path = "design.language.alpha",
+            stage = ResolutionStage.Normalize,
+            status = ReportStatus.Modulated,
+            message = "Glass alpha clamped into [0, 1] during normalization.",
+            requested = formatDeterministic(glass.alpha),
+            enforced = formatDeterministic(clamped),
+        )
+
+    return copy(language = glass.copy(alpha = clamped))
 }
 
 private fun supportingColors(identity: IdentityIntent, entries: MutableList<ReportEntry>): List<Oklch> {

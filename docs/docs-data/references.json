@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "1c87fa7774fe322bf6a44812a41e839865d1fc3f"
+    "commit": "3f4452591f918ed52b34b40c231168f856a26e1b"
   },
   "references": [
     {
@@ -28,6 +28,12 @@
       "kind": "internal",
       "href": "/docs/theming/set-brand",
       "title": "BrandPresence.Balanced"
+    },
+    {
+      "symbol": "BasisBackdropState",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-backdrop",
+      "title": "BasisBackdropState"
     },
     {
       "symbol": "BasisIntent",
@@ -294,6 +300,36 @@
       "title": "DesignIntent"
     },
     {
+      "symbol": "DesignLanguage",
+      "kind": "internal",
+      "href": "/docs/intent#design-language",
+      "title": "DesignLanguage"
+    },
+    {
+      "symbol": "DesignLanguage.Flat",
+      "kind": "internal",
+      "href": "/docs/intent#design-language",
+      "title": "DesignLanguage.Flat"
+    },
+    {
+      "symbol": "DesignLanguage.Glass",
+      "kind": "internal",
+      "href": "/docs/intent#design-language",
+      "title": "DesignLanguage.Glass"
+    },
+    {
+      "symbol": "DesignLanguage.Neo",
+      "kind": "internal",
+      "href": "/docs/intent#design-language",
+      "title": "DesignLanguage.Neo"
+    },
+    {
+      "symbol": "DesignLanguage.Tonal",
+      "kind": "internal",
+      "href": "/docs/intent#design-language",
+      "title": "DesignLanguage.Tonal"
+    },
+    {
       "symbol": "Double",
       "kind": "external",
       "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin/-double/",
@@ -390,6 +426,12 @@
       "title": "kotlin.collections.List"
     },
     {
+      "symbol": "LocalBasisBackdrop",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-backdrop",
+      "title": "LocalBasisBackdrop"
+    },
+    {
       "symbol": "LocalBasisContentColor",
       "kind": "internal",
       "href": "/docs/theming/customize-components",
@@ -430,6 +472,12 @@
       "kind": "external",
       "href": "https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier",
       "title": "androidx.compose.ui.Modifier"
+    },
+    {
+      "symbol": "Modifier.basisBackdrop",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-backdrop",
+      "title": "Modifier.basisBackdrop"
     },
     {
       "symbol": "Modifier.basisBorder",
@@ -482,7 +530,7 @@
     {
       "symbol": "Modifier.basisModifier",
       "kind": "internal",
-      "href": "/docs/modifiers/basis-surface",
+      "href": "/docs/modifiers",
       "title": "Modifier.basisModifier"
     },
     {
@@ -502,12 +550,6 @@
       "kind": "internal",
       "href": "/docs/modifiers/basis-semantics",
       "title": "Modifier.basisSemantics"
-    },
-    {
-      "symbol": "Modifier.basisSurface",
-      "kind": "internal",
-      "href": "/docs/modifiers/basis-surface",
-      "title": "Modifier.basisSurface"
     },
     {
       "symbol": "Modifier.basisToggleable",
@@ -768,12 +810,6 @@
       "title": "SurfaceFinish.Solid"
     },
     {
-      "symbol": "SurfaceFinish.Translucent",
-      "kind": "internal",
-      "href": "/docs/tokens",
-      "title": "SurfaceFinish.Translucent"
-    },
-    {
       "symbol": "SurfaceVariant",
       "kind": "internal",
       "href": "/docs/components/surface",
@@ -918,6 +954,12 @@
       "title": "VariantId"
     },
     {
+      "symbol": "basisBackdrop",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-backdrop",
+      "title": "basisBackdrop modifier"
+    },
+    {
       "symbol": "basisBorder",
       "kind": "internal",
       "href": "/docs/modifiers/basis-border",
@@ -968,7 +1010,7 @@
     {
       "symbol": "basisModifier",
       "kind": "internal",
-      "href": "/docs/modifiers/basis-surface",
+      "href": "/docs/modifiers",
       "title": "basisModifier root extension"
     },
     {
@@ -988,12 +1030,6 @@
       "kind": "internal",
       "href": "/docs/modifiers/basis-semantics",
       "title": "basisSemantics modifier"
-    },
-    {
-      "symbol": "basisSurface",
-      "kind": "internal",
-      "href": "/docs/modifiers/basis-surface",
-      "title": "basisSurface modifier"
     },
     {
       "symbol": "basisToggleable",
@@ -1018,6 +1054,12 @@
       "kind": "external",
       "href": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/empty-map.html",
       "title": "kotlin.collections.emptyMap"
+    },
+    {
+      "symbol": "rememberBasisBackdropState",
+      "kind": "internal",
+      "href": "/docs/modifiers/basis-backdrop",
+      "title": "rememberBasisBackdropState"
     },
     {
       "symbol": "setOf",

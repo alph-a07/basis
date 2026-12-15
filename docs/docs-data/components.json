@@ -2,7 +2,7 @@
   "schemaVersion": "0.2.0",
   "provenance": "generated",
   "source": {
-    "commit": "1c87fa7774fe322bf6a44812a41e839865d1fc3f"
+    "commit": "3f4452591f918ed52b34b40c231168f856a26e1b"
   },
   "components": [
     {
@@ -15,9 +15,9 @@
         "addedIn": "0.1.0"
       },
       "summary": "Renders a foundational surface container with semantic presentation styling.",
-      "description": "Renders a foundational surface container with semantic presentation styling. Coordinates corner shape, background fill, boundary border, elevation depth shadow, and ambient [LocalBasisContentColor] for descendant content. Styling comes from the pre-resolved component table compiled during theme resolution; this composable never re-runs rule resolution.",
+      "description": "Renders a foundational surface container with semantic presentation styling. Styling comes entirely from the pre-resolved component table compiled during theme resolution (variant defaults included); this composable never re-runs rule resolution and accepts no per-instance styling parameters. The one exception is [language], which consumers may set per instance; it overrides the patch and global intent language for this surface only.",
       "package": "io.github.alph_a07.basis.components.surface",
-      "sourceUrl": "https://github.com/alph-a07/basis/blob/1c87fa7774fe322bf6a44812a41e839865d1fc3f/basis-components/src/main/kotlin/io/github/alph_a07/basis/components/surface/BasisSurface.kt",
+      "sourceUrl": "https://github.com/alph-a07/basis/blob/3f4452591f918ed52b34b40c231168f856a26e1b/basis-components/src/main/kotlin/io/github/alph_a07/basis/components/surface/BasisSurface.kt",
       "overview": {
         "quickStartSample": "BasisSurface(\n    variant = SurfaceVariant.Elevated,\n) {\n    BasicText(\"Elevated Surface\")\n}",
         "anatomy": {
@@ -130,38 +130,6 @@
         ],
         "tokens": [
           {
-            "path": "color.border.default",
-            "summary": "Standard border."
-          },
-          {
-            "path": "color.content.default",
-            "summary": "Primary text on surfaces."
-          },
-          {
-            "path": "color.content.inverse",
-            "summary": "Text on [SurfaceColors.inverse]."
-          },
-          {
-            "path": "color.surface.default",
-            "summary": "Primary background."
-          },
-          {
-            "path": "color.surface.elevated",
-            "summary": "Raised background above [default]."
-          },
-          {
-            "path": "color.surface.inverse",
-            "summary": "High-inversion surface pairing with `content.inverse`."
-          },
-          {
-            "path": "color.surface.recessed",
-            "summary": "Sunken background below [default]."
-          },
-          {
-            "path": "depth.level1",
-            "summary": ""
-          },
-          {
             "path": "radius.level2",
             "summary": ""
           }
@@ -172,13 +140,13 @@
         "signatures": [
           {
             "name": "BasisSurface",
-            "declaration": "@Composable\npublic fun BasisSurface(\n    modifier: Modifier = Modifier,\n    variant: SurfaceVariant = SurfaceVariant.Default,\n    shape: Shape? = null,\n    color: Color = Color.Unspecified,\n    contentColor: Color = Color.Unspecified,\n    border: BorderStroke? = null,\n    depth: DepthSpec? = null,\n    clip: Boolean = true,\n    content: @Composable () -> Unit\n): Unit",
+            "declaration": "@Composable\npublic fun BasisSurface(\n    modifier: Modifier = Modifier,\n    variant: SurfaceVariant = SurfaceVariant.Default,\n    language: DesignLanguage? = null,\n    content: @Composable () -> Unit\n): Unit",
             "parameters": [
               {
                 "name": "modifier",
                 "type": "Modifier",
                 "defaultValue": "Modifier",
-                "description": "Composable [Modifier] applied to the outer container.",
+                "description": "Composable [Modifier] applied to the outer container. Modifiers compose around the surface in standard order; interaction modifiers wrap externally.",
                 "optional": true
               },
               {
@@ -189,45 +157,10 @@
                 "optional": true
               },
               {
-                "name": "shape",
-                "type": "Shape?",
+                "name": "language",
+                "type": "DesignLanguage?",
                 "defaultValue": "null",
-                "description": "Corner [Shape] conforming to the surface container, or null to use the resolved radius (falling back to [BasisSurfaceDefaults.shape]).",
-                "optional": true
-              },
-              {
-                "name": "color",
-                "type": "Color",
-                "defaultValue": "Color.Unspecified",
-                "description": "Explicit background fill color overriding variant styling when specified.",
-                "optional": true
-              },
-              {
-                "name": "contentColor",
-                "type": "Color",
-                "defaultValue": "Color.Unspecified",
-                "description": "Explicit content color overriding variant styling when specified.",
-                "optional": true
-              },
-              {
-                "name": "border",
-                "type": "BorderStroke?",
-                "defaultValue": "null",
-                "description": "Boundary [BorderStroke] framing the perimeter of the surface container.",
-                "optional": true
-              },
-              {
-                "name": "depth",
-                "type": "DepthSpec?",
-                "defaultValue": "null",
-                "description": "Elevation [DepthSpec] casting ambient shadow beneath the surface container.",
-                "optional": true
-              },
-              {
-                "name": "clip",
-                "type": "Boolean",
-                "defaultValue": "true",
-                "description": "Whether to clip container children to [shape]. Defaults to true.",
+                "description": "Design language override for this instance, or null to inherit the resolved style's language.",
                 "optional": true
               },
               {
@@ -238,7 +171,7 @@
               }
             ],
             "returnType": "Unit",
-            "kdoc": "/**\n * Renders a foundational surface container with semantic presentation styling.\n *\n * Coordinates corner shape, background fill, boundary border, elevation depth shadow, and\n * ambient [LocalBasisContentColor] for descendant content. Styling comes from the pre-resolved\n * component table compiled during theme resolution; this composable never re-runs rule resolution.\n *\n * @param modifier Composable [Modifier] applied to the outer container.\n * @param variant Semantic presentation variant defining surface and content styling.\n * @param shape Corner [Shape] conforming to the surface container, or null to use the resolved\n * radius (falling back to [BasisSurfaceDefaults.shape]).\n * @param color Explicit background fill color overriding variant styling when specified.\n * @param contentColor Explicit content color overriding variant styling when specified.\n * @param border Boundary [BorderStroke] framing the perimeter of the surface container.\n * @param depth Elevation [DepthSpec] casting ambient shadow beneath the surface container.\n * @param clip Whether to clip container children to [shape]. Defaults to true.\n * @param content Composable slot hosted within the surface container.\n */"
+            "kdoc": "/**\n * Renders a foundational surface container with semantic presentation styling.\n *\n * Styling comes entirely from the pre-resolved component table compiled during theme\n * resolution (variant defaults included); this composable never re-runs rule resolution\n * and accepts no per-instance styling parameters. The one exception is [language],\n * which consumers may set per instance; it overrides the patch and global intent\n * language for this surface only.\n *\n * @param modifier Composable [Modifier] applied to the outer container. Modifiers compose\n * around the surface in standard order; interaction modifiers wrap externally.\n * @param variant Semantic presentation variant defining surface and content styling.\n * @param language Design language override for this instance, or null to inherit the\n * resolved style's language.\n * @param content Composable slot hosted within the surface container.\n */"
           }
         ],
         "samples": [

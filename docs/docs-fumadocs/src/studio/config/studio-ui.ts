@@ -74,7 +74,7 @@ export const RAIL_CATEGORIES: RailCategoryMeta[] = [
   },
 ];
 
-export const DESIGN_FEEL_ORDER = ['density', 'radius', 'typography', 'motion', 'tactile'] as const;
+export const DESIGN_FEEL_ORDER = ['density', 'radius', 'typography', 'motion', 'tactile', 'language'] as const;
 
 export const FEEL_ICONS: Record<string, string> = {
   density: 'align-justify',
@@ -82,6 +82,7 @@ export const FEEL_ICONS: Record<string, string> = {
   typography: 'type',
   motion: 'zap',
   tactile: 'pointer',
+  language: 'sparkles',
 };
 
 export const NOT_VISUAL_ALLOWLIST: Record<string, string> = {
