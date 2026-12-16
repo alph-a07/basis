@@ -534,7 +534,7 @@
       "package": "io.github.alph_a07.basis.components.modifiers",
       "sourceUrl": "https://github.com/alph-a07/basis/blob/3f4452591f918ed52b34b40c231168f856a26e1b/basis-components/src/main/kotlin/io/github/alph_a07/basis/components/modifiers/FocusRingModifier.kt",
       "overview": {
-        "quickStartSample": "Box(\n    modifier = Modifier\n        .basisFocusRing(shape = RoundedCornerShape(BasisTheme.radius.level1.toDp()))\n        .basisClickable { /* action */ }\n) {\n    BasicText(\"Focusable Target\")\n}",
+        "quickStartSample": "Box(\n    modifier = Modifier\n        .focusable()\n        .basisFocusRing(shape = RoundedCornerShape(BasisTheme.radius.level1.toDp()))\n) {\n    BasicText(\"Focusable Target\")\n}",
         "anatomy": {
           "parts": []
         },
@@ -612,7 +612,7 @@
           {
             "id": "basis-focus-ring-sample",
             "title": "Standard Usage",
-            "code": "Box(\n    modifier = Modifier\n        .basisFocusRing(shape = RoundedCornerShape(BasisTheme.radius.level1.toDp()))\n        .basisClickable { /* action */ }\n) {\n    BasicText(\"Focusable Target\")\n}",
+            "code": "Box(\n    modifier = Modifier\n        .focusable()\n        .basisFocusRing(shape = RoundedCornerShape(BasisTheme.radius.level1.toDp()))\n) {\n    BasicText(\"Focusable Target\")\n}",
             "description": "Idiomatic call-site usage for basisFocusRing."
           }
         ]
@@ -753,7 +753,7 @@
       "package": "io.github.alph_a07.basis.components.modifiers",
       "sourceUrl": "https://github.com/alph-a07/basis/blob/3f4452591f918ed52b34b40c231168f856a26e1b/basis-components/src/main/kotlin/io/github/alph_a07/basis/components/modifiers/IndicationModifier.kt",
       "overview": {
-        "quickStartSample": "val interactionSource = remember { MutableInteractionSource() }\n\nBox(\n    modifier = Modifier\n        .basisIndication(\n            interactionSource = interactionSource,\n            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n        )\n        .basisClickable(interactionSource = interactionSource) { /* action */ }\n) {\n    BasicText(\"Custom Indication Box\")\n}",
+        "quickStartSample": "val interactionSource = remember { MutableInteractionSource() }\n\nBox(\n    modifier = Modifier\n        .basisFocusable(\n            interactionSource = interactionSource,\n            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n        )\n        .basisIndication(\n            interactionSource = interactionSource,\n            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n        )\n) {\n    BasicText(\"Custom Indication Box\")\n}",
         "anatomy": {
           "parts": []
         },
@@ -832,7 +832,7 @@
           {
             "id": "basis-indication-sample",
             "title": "Standard Usage",
-            "code": "val interactionSource = remember { MutableInteractionSource() }\n\nBox(\n    modifier = Modifier\n        .basisIndication(\n            interactionSource = interactionSource,\n            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n        )\n        .basisClickable(interactionSource = interactionSource) { /* action */ }\n) {\n    BasicText(\"Custom Indication Box\")\n}",
+            "code": "val interactionSource = remember { MutableInteractionSource() }\n\nBox(\n    modifier = Modifier\n        .basisFocusable(\n            interactionSource = interactionSource,\n            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n        )\n        .basisIndication(\n            interactionSource = interactionSource,\n            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n        )\n) {\n    BasicText(\"Custom Indication Box\")\n}",
             "description": "Idiomatic call-site usage for basisIndication."
           }
         ]
@@ -1310,7 +1310,7 @@
       "package": "io.github.alph_a07.basis.components.modifiers",
       "sourceUrl": "https://github.com/alph-a07/basis/blob/3f4452591f918ed52b34b40c231168f856a26e1b/basis-components/src/main/kotlin/io/github/alph_a07/basis/components/modifiers/TouchTargetModifier.kt",
       "overview": {
-        "quickStartSample": "// Visual size stays 24.dp; the hit target expands to at least 48.dp.\nBox(\n    modifier = Modifier\n        .size(24.dp)\n        .basisMinTouchTarget()\n        .basisClickable { /* action */ }\n) {\n    BasicText(\"Close\")\n}",
+        "quickStartSample": "// Visual size stays 24.dp; the hit target expands to at least 48.dp.\nBox(\n    modifier = Modifier\n        .size(24.dp)\n        .basisMinTouchTarget()\n        .basisFocusable()\n) {\n    BasicText(\"Close\")\n}",
         "anatomy": {
           "parts": []
         },
@@ -1355,7 +1355,7 @@
           {
             "id": "basis-min-touch-target-sample",
             "title": "Standard Usage",
-            "code": "// Visual size stays 24.dp; the hit target expands to at least 48.dp.\nBox(\n    modifier = Modifier\n        .size(24.dp)\n        .basisMinTouchTarget()\n        .basisClickable { /* action */ }\n) {\n    BasicText(\"Close\")\n}",
+            "code": "// Visual size stays 24.dp; the hit target expands to at least 48.dp.\nBox(\n    modifier = Modifier\n        .size(24.dp)\n        .basisMinTouchTarget()\n        .basisFocusable()\n) {\n    BasicText(\"Close\")\n}",
             "description": "Idiomatic call-site usage for basisMinTouchTarget."
           }
         ]

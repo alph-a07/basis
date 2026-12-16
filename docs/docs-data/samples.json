@@ -272,7 +272,7 @@
     },
     {
       "id": "annotation_basis_focus_ring",
-      "source": "Box(\n    modifier = Modifier\n        .basisFocusRing(shape = RoundedCornerShape(BasisTheme.radius.level1.toDp()))\n        .basisClickable { /* action */ }\n) {\n    BasicText(\"Focusable Target\")\n}",
+      "source": "Box(\n    modifier = Modifier\n        .focusable()\n        .basisFocusRing(shape = RoundedCornerShape(BasisTheme.radius.level1.toDp()))\n) {\n    BasicText(\"Focusable Target\")\n}",
       "imports": [
         "import androidx.compose.foundation.BorderStroke",
         "import androidx.compose.foundation.interaction.MutableInteractionSource",
@@ -378,7 +378,7 @@
     },
     {
       "id": "annotation_basis_indication",
-      "source": "val interactionSource = remember { MutableInteractionSource() }\n\nBox(\n    modifier = Modifier\n        .basisIndication(\n            interactionSource = interactionSource,\n            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n        )\n        .basisClickable(interactionSource = interactionSource) { /* action */ }\n) {\n    BasicText(\"Custom Indication Box\")\n}",
+      "source": "val interactionSource = remember { MutableInteractionSource() }\n\nBox(\n    modifier = Modifier\n        .basisFocusable(\n            interactionSource = interactionSource,\n            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n        )\n        .basisIndication(\n            interactionSource = interactionSource,\n            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n        )\n) {\n    BasicText(\"Custom Indication Box\")\n}",
       "imports": [
         "import androidx.compose.foundation.BorderStroke",
         "import androidx.compose.foundation.interaction.MutableInteractionSource",
@@ -431,7 +431,7 @@
     },
     {
       "id": "annotation_basis_min_touch_target",
-      "source": "// Visual size stays 24.dp; the hit target expands to at least 48.dp.\nBox(\n    modifier = Modifier\n        .size(24.dp)\n        .basisMinTouchTarget()\n        .basisClickable { /* action */ }\n) {\n    BasicText(\"Close\")\n}",
+      "source": "// Visual size stays 24.dp; the hit target expands to at least 48.dp.\nBox(\n    modifier = Modifier\n        .size(24.dp)\n        .basisMinTouchTarget()\n        .basisFocusable()\n) {\n    BasicText(\"Close\")\n}",
       "imports": [
         "import androidx.compose.foundation.BorderStroke",
         "import androidx.compose.foundation.interaction.MutableInteractionSource",
@@ -749,7 +749,7 @@
     },
     {
       "id": "check_theme_ci",
-      "source": "public fun verifyThemeInCi() {\n    val brandIntent =\n        BasisIntent(\n            identity =\n                IdentityIntent(\n                    brandColor = ColorSpec.Hex(\"#0284C7\"),\n                    presence = BrandPresence.Balanced,\n                ),\n        )\n\n    val result = resolve(brandIntent)\n    val entries = result.report.entries\n\n    // Strict policy: fail on any rejected intent values\n    val rejected = entries.filter { it.status == ReportStatus.Rejected }\n\n    check(rejected.isEmpty()) {\n        \"Theme intent contains ${rejected.size} rejected inputs: \" +\n            rejected.joinToString { \"${it.path}: ${it.message}\" }\n    }\n\n    // Optional policy: verify or fail on constraint-overridden values\n    val overridden = entries.filter { it.status == ReportStatus.OverriddenByConstraint }\n\n    check(overridden.isEmpty()) {\n        \"Theme intent contains ${overridden.size} values modified by constraints: \" +\n            overridden.joinToString { \"${it.path}: ${it.message}\" }\n    }\n}",
+      "source": "/** Resolves a sample brand intent and fails when the report contains rejected or constraint-overridden entries. */\npublic fun verifyThemeInCi() {\n    val brandIntent =\n        BasisIntent(\n            identity =\n                IdentityIntent(\n                    brandColor = ColorSpec.Hex(\"#0284C7\"),\n                    presence = BrandPresence.Balanced,\n                ),\n        )\n\n    val result = resolve(brandIntent)\n    val entries = result.report.entries\n\n    // Strict policy: fail on any rejected intent values\n    val rejected = entries.filter { it.status == ReportStatus.Rejected }\n\n    check(rejected.isEmpty()) {\n        \"Theme intent contains ${rejected.size} rejected inputs: \" +\n            rejected.joinToString { \"${it.path}: ${it.message}\" }\n    }\n\n    // Optional policy: verify or fail on constraint-overridden values\n    val overridden = entries.filter { it.status == ReportStatus.OverriddenByConstraint }\n\n    check(overridden.isEmpty()) {\n        \"Theme intent contains ${overridden.size} values modified by constraints: \" +\n            overridden.joinToString { \"${it.path}: ${it.message}\" }\n    }\n}",
       "imports": [
         "import androidx.compose.foundation.background",
         "import androidx.compose.foundation.isSystemInDarkTheme",
@@ -791,7 +791,7 @@
     },
     {
       "id": "customize_components",
-      "source": "public val CustomInteractiveIntent: BasisIntent =\n    BasisIntent(\n        control =\n            ControlIntent(\n                components =\n                    ComponentOverrides(\n                        rules =\n                            listOf(\n                                ComponentRule(\n                                    component = ComponentId.Surface,\n                                    patch = ComponentStylePatch(radius = RadiusTokenPath.Level2),\n                                ),\n                            ),\n                    ),\n            ),\n    )",
+      "source": "/** Sample intent overriding the surface component radius through a component rule. */\npublic val CustomInteractiveIntent: BasisIntent =\n    BasisIntent(\n        control =\n            ControlIntent(\n                components =\n                    ComponentOverrides(\n                        rules =\n                            listOf(\n                                ComponentRule(\n                                    component = ComponentId.Surface,\n                                    patch = ComponentStylePatch(radius = RadiusTokenPath.Level2),\n                                ),\n                            ),\n                    ),\n            ),\n    )",
       "imports": [
         "import androidx.compose.foundation.background",
         "import androidx.compose.foundation.isSystemInDarkTheme",
@@ -833,7 +833,7 @@
     },
     {
       "id": "dark_mode_pinned",
-      "source": "@Composable\npublic fun PinnedDarkModeApp() {\n    // Pin UI to dark mode regardless of device settings\n    BasisTheme(useDarkTheme = true) {\n        BasisSurface(modifier = Modifier.fillMaxSize()) {\n            BasicText(\n                text = \"Always rendered with dark surface tokens\",\n                style = BasisTheme.typography.content.level1,\n            )\n        }\n    }\n}",
+      "source": "/** Displays a surface pinned to the dark tree regardless of the system setting. */\n@Composable\npublic fun PinnedDarkModeApp() {\n    // Pin UI to dark mode regardless of device settings\n    BasisTheme(useDarkTheme = true) {\n        BasisSurface(modifier = Modifier.fillMaxSize()) {\n            BasicText(\n                text = \"Always rendered with dark surface tokens\",\n                style = BasisTheme.typography.content.level1,\n            )\n        }\n    }\n}",
       "imports": [
         "import androidx.compose.foundation.background",
         "import androidx.compose.foundation.isSystemInDarkTheme",
@@ -875,7 +875,7 @@
     },
     {
       "id": "dark_mode_user_setting",
-      "source": "public enum class AppThemeMode { Light, Dark, System }\n\n@Composable\npublic fun UserSettingThemedApp(userSetting: AppThemeMode) {\n    val isDark =\n        when (userSetting) {\n            AppThemeMode.Light -> false\n            AppThemeMode.Dark -> true\n            AppThemeMode.System -> isSystemInDarkTheme()\n        }\n\n    BasisTheme(useDarkTheme = isDark) {\n        BasisSurface(modifier = Modifier.fillMaxSize()) {\n            BasicText(\n                text = \"Follows user preference setting\",\n                style = BasisTheme.typography.content.level1,\n            )\n        }\n    }\n}",
+      "source": "/** User-selectable theme mode for pinned or system light/dark rendering. */\npublic enum class AppThemeMode {\n    /** Always renders the light tree. */\n    Light,\n\n    /** Always renders the dark tree. */\n    Dark,\n\n    /** Follows the system dark-mode setting. */\n    System,\n}\n\n/** Displays a surface themed by the user-selected [AppThemeMode]. */\n@Composable\npublic fun UserSettingThemedApp(userSetting: AppThemeMode) {\n    val isDark =\n        when (userSetting) {\n            AppThemeMode.Light -> false\n            AppThemeMode.Dark -> true\n            AppThemeMode.System -> isSystemInDarkTheme()\n        }\n\n    BasisTheme(useDarkTheme = isDark) {\n        BasisSurface(modifier = Modifier.fillMaxSize()) {\n            BasicText(\n                text = \"Follows user preference setting\",\n                style = BasisTheme.typography.content.level1,\n            )\n        }\n    }\n}",
       "imports": [
         "import androidx.compose.foundation.background",
         "import androidx.compose.foundation.isSystemInDarkTheme",
@@ -917,7 +917,7 @@
     },
     {
       "id": "design_intent",
-      "source": "public val FullAppIntent: BasisIntent =\n    BasisIntent(\n        identity =\n            IdentityIntent(\n                brandColor = ColorSpec.Hex(\"#0284C7\"),\n            ),\n        design =\n            DesignIntent(\n                density = DensityFeel.Compact,\n                typography = TypographyFeel.Restrained,\n            ),\n    )",
+      "source": "/** Sample intent combining a blue brand identity with compact density and restrained typography. */\npublic val FullAppIntent: BasisIntent =\n    BasisIntent(\n        identity =\n            IdentityIntent(\n                brandColor = ColorSpec.Hex(\"#0284C7\"),\n            ),\n        design =\n            DesignIntent(\n                density = DensityFeel.Compact,\n                typography = TypographyFeel.Restrained,\n            ),\n    )",
       "imports": [
         "import androidx.compose.foundation.background",
         "import androidx.compose.foundation.isSystemInDarkTheme",
@@ -959,7 +959,7 @@
     },
     {
       "id": "quickstart_app",
-      "source": "@Composable\npublic fun QuickstartApp() {\n    BasisTheme {\n        Column(\n            modifier =\n                Modifier\n                    .fillMaxSize()\n                    .padding(BasisTheme.spacing.level4.toDp()),\n        ) {\n            BasisSurface(variant = SurfaceVariant.Elevated) {\n                Box(modifier = Modifier.padding(BasisTheme.spacing.level3.toDp())) {\n                    BasicText(\n                        text = \"Welcome to Basis\",\n                        style = BasisTheme.typography.content.level1,\n                    )\n                }\n            }\n\n            BasisButton(\n                onClick = { /* trigger action */ },\n                modifier = Modifier.padding(top = BasisTheme.spacing.level3.toDp()),\n            ) {\n                BasicText(\n                    text = \"Get Started\",\n                    style = BasisTheme.typography.content.level1.copy(color = BasisTheme.colors.content.inverse),\n                )\n            }\n        }\n    }\n}",
+      "source": "/** Displays the quickstart sample with a themed welcome surface and call-to-action button. */\n@Composable\npublic fun QuickstartApp() {\n    BasisTheme {\n        Column(\n            modifier =\n                Modifier\n                    .fillMaxSize()\n                    .padding(BasisTheme.spacing.level4.toDp()),\n        ) {\n            BasisSurface(variant = SurfaceVariant.Elevated) {\n                Box(modifier = Modifier.padding(BasisTheme.spacing.level3.toDp())) {\n                    BasicText(\n                        text = \"Welcome to Basis\",\n                        style = BasisTheme.typography.content.level1,\n                    )\n                }\n            }\n\n            BasisButton(\n                onClick = { /* trigger action */ },\n                modifier = Modifier.padding(top = BasisTheme.spacing.level3.toDp()),\n            ) {\n                BasicText(\n                    text = \"Get Started\",\n                    style = BasisTheme.typography.content.level1.copy(color = BasisTheme.colors.surface.default),\n                )\n            }\n        }\n    }\n}",
       "imports": [
         "import androidx.compose.foundation.background",
         "import androidx.compose.foundation.isSystemInDarkTheme",
@@ -1001,7 +1001,7 @@
     },
     {
       "id": "quickstart_button",
-      "source": "@Composable\npublic fun BasisButton(\n    onClick: () -> Unit,\n    modifier: Modifier = Modifier,\n    content: @Composable () -> Unit,\n) {\n    Box(\n        modifier =\n            modifier\n                .clip(RoundedCornerShape(BasisTheme.radius.level2.toDp()))\n                .background(BasisTheme.colors.brand.primary)\n                .basisClickable(onClick = onClick)\n                .basisMinTouchTarget()\n                .padding(\n                    horizontal = BasisTheme.spacing.level4.toDp(),\n                    vertical = BasisTheme.spacing.level2.toDp(),\n                ),\n    ) {\n        content()\n    }\n}",
+      "source": "/** Displays a brand-filled sample button composed from theme tokens and the shared click interaction. */\n@Composable\npublic fun BasisButton(\n    onClick: () -> Unit,\n    modifier: Modifier = Modifier,\n    content: @Composable () -> Unit,\n) {\n    Box(\n        modifier =\n            modifier\n                .clip(RoundedCornerShape(BasisTheme.radius.level2.toDp()))\n                .background(BasisTheme.colors.brand.primary)\n                .basisClickable(onClick = onClick)\n                .padding(\n                    horizontal = BasisTheme.spacing.level4.toDp(),\n                    vertical = BasisTheme.spacing.level2.toDp(),\n                ),\n    ) {\n        content()\n    }\n}",
       "imports": [
         "import androidx.compose.foundation.background",
         "import androidx.compose.foundation.isSystemInDarkTheme",
@@ -1043,7 +1043,7 @@
     },
     {
       "id": "set_brand_intent",
-      "source": "public val BrandIntent: BasisIntent =\n    BasisIntent(\n        identity =\n            IdentityIntent(\n                brandColor = ColorSpec.Hex(\"#0284C7\"),\n                presence = BrandPresence.Balanced,\n            ),\n    )",
+      "source": "/** Sample intent with a balanced blue brand identity. */\npublic val BrandIntent: BasisIntent =\n    BasisIntent(\n        identity =\n            IdentityIntent(\n                brandColor = ColorSpec.Hex(\"#0284C7\"),\n                presence = BrandPresence.Balanced,\n            ),\n    )",
       "imports": [
         "import androidx.compose.foundation.background",
         "import androidx.compose.foundation.isSystemInDarkTheme",
@@ -1085,7 +1085,7 @@
     },
     {
       "id": "support_dark_mode",
-      "source": "@Composable\npublic fun DarkModeApp() {\n    // Defaults to isSystemInDarkTheme(), adapting to Android device settings\n    BasisTheme(useDarkTheme = isSystemInDarkTheme()) {\n        BasisSurface(modifier = Modifier.fillMaxSize()) {\n            BasicText(\n                text = \"Adapts automatically to system dark mode\",\n                style = BasisTheme.typography.content.level1,\n            )\n        }\n    }\n}",
+      "source": "/** Displays a surface that follows the system dark-mode setting. */\n@Composable\npublic fun DarkModeApp() {\n    // Defaults to isSystemInDarkTheme(), adapting to Android device settings\n    BasisTheme(useDarkTheme = isSystemInDarkTheme()) {\n        BasisSurface(modifier = Modifier.fillMaxSize()) {\n            BasicText(\n                text = \"Adapts automatically to system dark mode\",\n                style = BasisTheme.typography.content.level1,\n            )\n        }\n    }\n}",
       "imports": [
         "import androidx.compose.foundation.background",
         "import androidx.compose.foundation.isSystemInDarkTheme",

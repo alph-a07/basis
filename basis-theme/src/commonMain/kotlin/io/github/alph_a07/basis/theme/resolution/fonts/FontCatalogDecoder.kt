@@ -4,7 +4,6 @@ import io.github.alph_a07.basis.theme.tokens.typography.GoogleFontId
 
 internal object FontCatalogDecoder {
 
-    @Suppress("LongMethod", "MagicNumber")
     fun decode(bytes: ByteArray): List<FontCatalogEntry> {
         check(bytes.size >= HEADER_SIZE_BYTES) { "Font catalog buffer too small." }
 

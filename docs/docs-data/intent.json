@@ -369,7 +369,7 @@
       {
         "id": "constraints",
         "label": "Constraints",
-        "summary": "Non-negotiable floors applied after all overrides.",
+        "summary": "Enforced floors applied after all overrides.",
         "type": "ConstraintsControl?",
         "defaultValue": "null",
         "since": "",

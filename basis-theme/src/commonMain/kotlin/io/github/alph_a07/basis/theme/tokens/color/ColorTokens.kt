@@ -5,7 +5,23 @@ import io.github.alph_a07.basis.theme.core.color.Oklch
 import io.github.alph_a07.basis.theme.core.color.OklchGradient
 import kotlinx.serialization.Serializable
 
-/** Semantic color tree with OKLCH tokens. */
+/**
+ * Semantic color tree with OKLCH tokens.
+ *
+ * @property surface Surface fills from recessed through inverse.
+ * @property content Text content colors.
+ * @property icon Icon tint colors.
+ * @property border Border colors.
+ * @property selection Selection state colors.
+ * @property focus Focus indicator colors.
+ * @property positive Positive status colors.
+ * @property negative Negative status colors.
+ * @property caution Caution status colors.
+ * @property info Info status colors.
+ * @property gradient Brand and surface gradient tokens.
+ * @property brand Brand anchor colors.
+ * @property scrim Scrim color behind overlays.
+ */
 @BasisTokenPathFamily(
     prefix = "color",
     kind = "color token",

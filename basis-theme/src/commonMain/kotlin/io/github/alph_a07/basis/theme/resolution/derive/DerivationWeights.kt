@@ -62,7 +62,6 @@ internal data class DerivationWeights(
  *
  * @param design Design feels carrying density, radius, typography, and motion axes.
  */
-@Suppress("LongMethod")
 internal fun calculateDerivationWeights(design: DesignIntent): DerivationWeights {
     val warmth = 0.0
     val chroma = 0.0

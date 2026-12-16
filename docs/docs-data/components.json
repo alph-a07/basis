@@ -131,7 +131,7 @@
         "tokens": [
           {
             "path": "radius.level2",
-            "summary": ""
+            "summary": "Corner radius at level 2, in dp."
           }
         ],
         "gallery": []

@@ -1,6 +1,12 @@
 package io.github.alph_a07.basis.docs.runtime
 
+import io.github.alph_a07.basis.theme.intent.BasisIntent
+import io.github.alph_a07.basis.theme.intent.ControlIntent
+import io.github.alph_a07.basis.theme.intent.controls.FontControl
+import io.github.alph_a07.basis.theme.intent.controls.FontFeatureSpec
 import io.github.alph_a07.basis.theme.interchange.ThemeInterchange
+import io.github.alph_a07.basis.theme.resolution.resolve
+import io.github.alph_a07.basis.theme.tokens.core.TypographyTokenPath
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -54,6 +60,31 @@ class DocsRuntimeTest {
         val lightSurface = response.tokens.light["--d-color-surface-default"]
         assertNotNull(lightSurface)
         assertTrue(lightSurface.startsWith("oklch("))
+    }
+
+    @Test
+    fun emitsFontFeatureSettingsForFeatureRoles() {
+        val theme =
+            resolve(
+                BasisIntent(
+                    control =
+                        ControlIntent(
+                            fonts =
+                                FontControl(
+                                    features =
+                                        mapOf(
+                                            TypographyTokenPath.MetadataLevel1 to
+                                                FontFeatureSpec(setOf("tnum")),
+                                        ),
+                                ),
+                        ),
+                ),
+            ).light!!
+
+        val css = emitThemeCss(theme, ":root", "b")
+
+        assertTrue(css.contains("--b-typography-metadata-level1-features: \"tnum\" 1;"))
+        assertFalse(css.contains("--b-typography-content-level1-features:"))
     }
 
     @Test

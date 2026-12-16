@@ -180,6 +180,7 @@ private val DEPRECATED_TAG_REGEX = Regex("""//\s*@deprecated:\s*(.+)""")
 private val SAMPLE_IMPORTS =
     listOf(
         "import androidx.compose.foundation.BorderStroke",
+        "import androidx.compose.foundation.focusable",
         "import androidx.compose.foundation.interaction.MutableInteractionSource",
         "import androidx.compose.foundation.layout.Box",
         "import androidx.compose.foundation.layout.Column",

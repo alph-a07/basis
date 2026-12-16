@@ -65,6 +65,20 @@ class TypographyConversionsTest {
     }
 
     @Test
+    fun toTextStyle_withFeatures_mapsFontFeatureSettings() {
+        val theme = resolve(BasisIntent()).light!!
+        val locals = theme.color.toBasisColorLocals()
+        val featured = role.copy(features = setOf("tnum", "ss01"))
+
+        val settings = featured.toTextStyle(locals, registry).fontFeatureSettings
+
+        assertNotNull(settings)
+        assertTrue(settings.contains("\"tnum\" 1"))
+        assertTrue(settings.contains("\"ss01\" 1"))
+        assertTrue(role.toTextStyle(locals, registry).fontFeatureSettings.isNullOrEmpty())
+    }
+
+    @Test
     fun toTextStyle_unregisteredCustomFamily_throws() {
         val unregisteredRole = role.copy(family = FontFamilyRef.Custom(CustomFontKey("not-registered")))
         val theme = resolve(BasisIntent()).light!!

@@ -68,6 +68,7 @@ public class FontFamilyRegistry internal constructor(
         )
     }
 
+    /** Prebuilt registry instances. */
     public companion object {
         /** Default registry with automatic Google Fonts downloading enabled. */
         public val Default: FontFamilyRegistry = FontFamilyRegistry()

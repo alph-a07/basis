@@ -115,7 +115,7 @@ public fun CustomActionTile(
         BasicText(
             text = label,
             style = BasisTheme.typography.content.level1.copy(
-                color = BasisTheme.colors.content.inverse,
+                color = BasisTheme.colors.surface.default,
             ),
         )
     }

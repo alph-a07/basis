@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import io.github.alph_a07.basis.components.modifiers.basisClickable
-import io.github.alph_a07.basis.components.modifiers.basisMinTouchTarget
 import io.github.alph_a07.basis.components.surface.BasisSurface
 import io.github.alph_a07.basis.components.surface.SurfaceVariant
 import io.github.alph_a07.basis.components.theme.BasisTheme
@@ -34,6 +33,8 @@ import io.github.alph_a07.basis.theme.resolution.resolve
 import io.github.alph_a07.basis.theme.tokens.core.RadiusTokenPath
 
 // region quickstart_button
+
+/** Displays a brand-filled sample button composed from theme tokens and the shared click interaction. */
 @Composable
 public fun BasisButton(
     onClick: () -> Unit,
@@ -46,7 +47,6 @@ public fun BasisButton(
                 .clip(RoundedCornerShape(BasisTheme.radius.level2.toDp()))
                 .background(BasisTheme.colors.brand.primary)
                 .basisClickable(onClick = onClick)
-                .basisMinTouchTarget()
                 .padding(
                     horizontal = BasisTheme.spacing.level4.toDp(),
                     vertical = BasisTheme.spacing.level2.toDp(),
@@ -58,6 +58,8 @@ public fun BasisButton(
 // endregion quickstart_button
 
 // region quickstart_app
+
+/** Displays the quickstart sample with a themed welcome surface and call-to-action button. */
 @Composable
 public fun QuickstartApp() {
     BasisTheme {
@@ -82,7 +84,7 @@ public fun QuickstartApp() {
             ) {
                 BasicText(
                     text = "Get Started",
-                    style = BasisTheme.typography.content.level1.copy(color = BasisTheme.colors.content.inverse),
+                    style = BasisTheme.typography.content.level1.copy(color = BasisTheme.colors.surface.default),
                 )
             }
         }
@@ -91,6 +93,8 @@ public fun QuickstartApp() {
 // endregion quickstart_app
 
 // region set_brand_intent
+
+/** Sample intent with a balanced blue brand identity. */
 public val BrandIntent: BasisIntent =
     BasisIntent(
         identity =
@@ -102,6 +106,8 @@ public val BrandIntent: BasisIntent =
 // endregion set_brand_intent
 
 // region design_intent
+
+/** Sample intent combining a blue brand identity with compact density and restrained typography. */
 public val FullAppIntent: BasisIntent =
     BasisIntent(
         identity =
@@ -117,6 +123,8 @@ public val FullAppIntent: BasisIntent =
 // endregion design_intent
 
 // region support_dark_mode
+
+/** Displays a surface that follows the system dark-mode setting. */
 @Composable
 public fun DarkModeApp() {
     // Defaults to isSystemInDarkTheme(), adapting to Android device settings
@@ -132,8 +140,20 @@ public fun DarkModeApp() {
 // endregion support_dark_mode
 
 // region dark_mode_user_setting
-public enum class AppThemeMode { Light, Dark, System }
 
+/** User-selectable theme mode for pinned or system light/dark rendering. */
+public enum class AppThemeMode {
+    /** Always renders the light tree. */
+    Light,
+
+    /** Always renders the dark tree. */
+    Dark,
+
+    /** Follows the system dark-mode setting. */
+    System,
+}
+
+/** Displays a surface themed by the user-selected [AppThemeMode]. */
 @Composable
 public fun UserSettingThemedApp(userSetting: AppThemeMode) {
     val isDark =
@@ -155,6 +175,8 @@ public fun UserSettingThemedApp(userSetting: AppThemeMode) {
 // endregion dark_mode_user_setting
 
 // region dark_mode_pinned
+
+/** Displays a surface pinned to the dark tree regardless of the system setting. */
 @Composable
 public fun PinnedDarkModeApp() {
     // Pin UI to dark mode regardless of device settings
@@ -170,6 +192,8 @@ public fun PinnedDarkModeApp() {
 // endregion dark_mode_pinned
 
 // region customize_components
+
+/** Sample intent overriding the surface component radius through a component rule. */
 public val CustomInteractiveIntent: BasisIntent =
     BasisIntent(
         control =
@@ -189,6 +213,8 @@ public val CustomInteractiveIntent: BasisIntent =
 // endregion customize_components
 
 // region check_theme_ci
+
+/** Resolves a sample brand intent and fails when the report contains rejected or constraint-overridden entries. */
 public fun verifyThemeInCi() {
     val brandIntent =
         BasisIntent(

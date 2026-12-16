@@ -73,7 +73,7 @@ comments:
     matchDeclarationsOrder: true
     allowParamOnConstructorProperties: false
   UndocumentedPublicClass:
-    active: false
+    active: true
     excludes: [ '**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**' ]
     searchInNestedClass: true
     searchInInnerClass: true
@@ -81,11 +81,11 @@ comments:
     searchInInnerInterface: true
     searchInProtectedClass: false
   UndocumentedPublicFunction:
-    active: false
+    active: true
     excludes: [ '**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**' ]
     searchProtectedFunction: false
   UndocumentedPublicProperty:
-    active: false
+    active: true
     excludes: [ '**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/jsTest/**', '**/iosTest/**' ]
     searchProtectedProperty: false
 
@@ -106,6 +106,7 @@ complexity:
   CyclomaticComplexMethod:
     active: true
     threshold: 15
+    excludes: [ '**/theme/resolution/constants/BaseSchema.kt', '**/theme/tokens/color/ColorTokenReplacement.kt' ]
     ignoreSingleWhenExpression: false
     ignoreSimpleWhenEntries: false
     ignoreNestingFunctions: false
@@ -130,7 +131,7 @@ complexity:
     threshold: 60
     # `deriveScheme` is a single linear OKLCH derivation: each step feeds the next, and
     # splitting it would scatter one auditable transformation across several functions.
-    excludes: [ '**/tokens/src/**/OklchDerivation.kt' ]
+    excludes: [ '**/tokens/src/**/OklchDerivation.kt', '**/theme/resolution/constants/BaseTables.kt', '**/theme/resolution/derive/DerivationWeights.kt', '**/theme/resolution/fonts/FontCatalogDecoder.kt', '**/theme/tokens/color/ColorTokenReplacement.kt' ]
   LongParameterList:
     active: true
     excludes: [ '**/theme/resolution/fonts/FontAssignment.kt', '**/theme/resolution/derive/ColorRoleDerivation.kt', '**/components/primitives/**', '**/components/theme/BasisTheme.kt', '**/components/modifiers/**', '**/components/**/Basis*.kt' ]

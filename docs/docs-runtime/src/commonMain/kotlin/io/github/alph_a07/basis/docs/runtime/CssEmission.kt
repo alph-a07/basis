@@ -139,8 +139,11 @@ public fun extractTokenMetadata(prefix: String = ""): Pair<Map<String, String>, 
         groups["$varName-letter-spacing"] = "typography"
 
         kinds["$varName-family"] = "font-family"
-
         groups["$varName-family"] = "typography"
+
+        kinds["$varName-features"] = "font-feature"
+
+        groups["$varName-features"] = "typography"
     }
 
     return Pair(kinds, groups)
@@ -162,6 +165,10 @@ private fun putTypographyProperties(
         "${io.github.alph_a07.basis.theme.core.format.formatDeterministic(role.letterSpacing.em)}em"
 
     map["$varName-family"] = formatFontFamily(role.family)
+
+    if (role.features.isNotEmpty()) {
+        map["$varName-features"] = role.features.joinToString(", ") { "\"$it\" 1" }
+    }
 }
 
 /**

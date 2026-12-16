@@ -20,6 +20,7 @@ import kotlinx.serialization.Serializable
 public data class TokenOverrides(
     public val paths: Map<String, OverrideValue> = emptyMap(),
 ) {
+    /** Factory and raw-map constructors for [TokenOverrides]. */
     public companion object {
 
         /**

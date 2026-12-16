@@ -56,6 +56,7 @@ public class GoogleFontDownloader(
         }
     }
 
+    /** Shared defaults for [GoogleFontDownloader]. */
     public companion object {
         /** Default typographic weights synthesized for Google Fonts catalog families. */
         public val DEFAULT_WEIGHTS: List<FontWeight> =

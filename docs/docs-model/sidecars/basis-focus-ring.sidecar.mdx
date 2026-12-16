@@ -3,7 +3,7 @@ id: basis-focus-ring
 guidelines:
   do:
     - Pass the corner shape matching the underlying composable container.
-    - Rely on `Color.Unspecified` to inherit the guaranteed 3.0:1 contrast focus color.
+    - Rely on `Color.Unspecified` to inherit the focus color verified at 3.0:1 contrast against the surface.
   dont:
     - Do not hide or suppress focus rings on keyboard-focusable elements.
     - Do not position elements with less than 2dp margins if focus rings might be clipped.

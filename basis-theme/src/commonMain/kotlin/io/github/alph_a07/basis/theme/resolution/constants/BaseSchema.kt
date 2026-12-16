@@ -24,7 +24,6 @@ internal data class BaseSchema(
     override fun toString(): String = "BaseSchema(v=$version)"
 
     /** Equality compares version + content; arrays compared structurally. */
-    @Suppress("CyclomaticComplexMethod")
     override fun equals(other: Any?): Boolean {
         if (this === other) {
             return true

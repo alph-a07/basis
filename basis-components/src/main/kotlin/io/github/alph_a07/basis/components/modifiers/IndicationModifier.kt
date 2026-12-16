@@ -53,11 +53,14 @@ import kotlinx.coroutines.launch
         "val interactionSource = remember { MutableInteractionSource() }\n\n" +
             "Box(\n" +
             "    modifier = Modifier\n" +
+            "        .basisFocusable(\n" +
+            "            interactionSource = interactionSource,\n" +
+            "            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n" +
+            "        )\n" +
             "        .basisIndication(\n" +
             "            interactionSource = interactionSource,\n" +
             "            shape = RoundedCornerShape(BasisTheme.radius.level2.toDp())\n" +
             "        )\n" +
-            "        .basisClickable(interactionSource = interactionSource) { /* action */ }\n" +
             ") {\n" +
             "    BasicText(\"Custom Indication Box\")\n" +
             "}",

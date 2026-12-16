@@ -21,7 +21,6 @@ internal object BaseTables {
      * @return The versioned [BaseSchema].
      * @throws IllegalArgumentException if the version is unknown.
      */
-    @Suppress("LongMethod", "MagicNumber")
     fun get(version: Int = CURRENT): BaseSchema {
         require(version == CURRENT) { "Unknown BaseTables version: $version" }
 

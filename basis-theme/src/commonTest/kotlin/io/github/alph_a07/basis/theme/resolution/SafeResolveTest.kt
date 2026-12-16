@@ -9,6 +9,7 @@ import io.github.alph_a07.basis.theme.intent.BasisEnvironment
 import io.github.alph_a07.basis.theme.intent.BasisIntent
 import io.github.alph_a07.basis.theme.intent.ControlIntent
 import io.github.alph_a07.basis.theme.intent.IdentityIntent
+import io.github.alph_a07.basis.theme.intent.TypographyIdentity
 import io.github.alph_a07.basis.theme.intent.controls.ConstraintsControl
 import io.github.alph_a07.basis.theme.intent.controls.ContrastConstraint
 import io.github.alph_a07.basis.theme.intent.controls.FontControl
@@ -143,6 +144,45 @@ class SafeResolveTest {
             ReportStatus.Modulated,
             pair.report.entries.first { it.path == "control.fonts.features.typography.content.level1" }.status,
         )
+    }
+
+    @Test
+    fun fontFeaturesLandOnResolvedTypeRoles() {
+        val raw =
+            BasisIntent(
+                control =
+                    ControlIntent(
+                        fonts =
+                            FontControl(
+                                features =
+                                    mapOf(
+                                        TypographyTokenPath.MetadataLevel1 to FontFeatureSpec(setOf("tnum")),
+                                        TypographyTokenPath.ContentLevel1 to FontFeatureSpec(setOf("ss01")),
+                                    ),
+                            ),
+                    ),
+            )
+
+        val resolved = resolve(raw).light!!.typography
+
+        assertEquals(setOf("tnum"), resolved.metadata.level1.features)
+        assertEquals(setOf("ss01"), resolved.content.level1.features)
+        assertTrue(resolved.structure.level1.features.isEmpty())
+        assertTrue(resolved.metadata.level2.features.isEmpty())
+    }
+
+    @Test
+    fun tabularMetadataUnionsTnumOnMetadataLevels() {
+        val raw =
+            BasisIntent(
+                identity = IdentityIntent(typography = TypographyIdentity(tabularMetadata = true)),
+            )
+
+        val resolved = resolve(raw).light!!.typography
+
+        assertTrue(resolved.metadata.level1.features.contains("tnum"))
+        assertTrue(resolved.metadata.level3.features.contains("tnum"))
+        assertTrue(resolved.content.level1.features.isEmpty())
     }
 
     @Test

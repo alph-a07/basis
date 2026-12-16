@@ -116,5 +116,6 @@ gradle.projectsEvaluated {
     val buildLogic = gradle.includedBuild("build-logic")
     unitTests.configure {
         dependsOn(buildLogic.task(":basis-theme-ksp:test"))
+        dependsOn(buildLogic.task(":basis-detekt-rules:test"))
     }
 }

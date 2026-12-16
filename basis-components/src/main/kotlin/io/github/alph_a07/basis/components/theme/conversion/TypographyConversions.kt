@@ -41,6 +41,7 @@ public fun TypeRole.toTextStyle(colors: BasisColorLocals, registry: FontFamilyRe
         fontWeight = FontWeight(weight.weight),
         lineHeight = lineHeight.multiplier.em,
         letterSpacing = letterSpacing.em.em,
+        fontFeatureSettings = features.takeIf { it.isNotEmpty() }?.joinToString(", ") { "\"$it\" 1" },
         color = resolvedColor,
     )
 }

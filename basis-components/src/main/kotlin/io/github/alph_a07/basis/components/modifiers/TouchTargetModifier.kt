@@ -54,7 +54,7 @@ private val DEFAULT_MIN_TOUCH_TARGET_DP: Dp = 48.dp
             "    modifier = Modifier\n" +
             "        .size(24.dp)\n" +
             "        .basisMinTouchTarget()\n" +
-            "        .basisClickable { /* action */ }\n" +
+            "        .basisFocusable()\n" +
             ") {\n" +
             "    BasicText(\"Close\")\n" +
             "}",

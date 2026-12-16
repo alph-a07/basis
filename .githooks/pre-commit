@@ -3,11 +3,41 @@
 # contributor's IDE has reformat-on-save disabled. Skipped when no Kotlin file is staged, so
 # unrelated commits stay fast.
 #
+# A fast staged zero-defect audit (scripts/agent/audit_zero_defect.py --staged, sub-2s) runs first:
+# it blocks @Suppress, manual generated/ edits, dead knobs, ABI leaks, duplicate interaction
+# modifiers, contrast traps, and banned style words in the staged diff (plus global contracts).
+#
 # `ktlintCheck` inspects the working tree rather than the index. That is deliberate: a check scoped to
 # staged content would need a scratch index to avoid also flagging unstaged work, and the tree is what
 # `ktlintFormat` rewrites anyway. CI re-runs the same rule over the whole tree and is the authority.
 # Bypass locally with `git commit --no-verify`.
 
+set -u
+
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root" || exit 1
+
+staged_all=$(git diff --cached --name-only --diff-filter=ACMR)
+if [ -z "$staged_all" ]; then
+  exit 0
+fi
+
+# 1. Fast deterministic zero-defect check on the staged diff.
+if [ -f "scripts/agent/audit_zero_defect.py" ]; then
+  audit_out=$(python3 scripts/agent/audit_zero_defect.py --staged 2>&1)
+  audit_status=$?
+  if [ $audit_status -ne 0 ]; then
+    echo "❌ Zero-defect pre-commit audit failed:"
+    echo
+    echo "$audit_out"
+    echo
+    echo "  Fix the findings above (see AGENTS.md / .agents/skills/basis-self-review/SKILL.md),"
+    echo "  then re-stage and commit again. Bypass locally with \`git commit --no-verify\`."
+    exit 1
+  fi
+fi
+
+# 2. Kotlin formatting gate (root + build-logic when touched).
 staged_kotlin=$(git diff --cached --name-only --diff-filter=ACMR -- '*.kt' '*.kts')
 
 if [ -z "$staged_kotlin" ]; then
@@ -22,10 +52,8 @@ if printf '%s\n' "$staged_kotlin" | grep -q '^build-logic/'; then
   build_logic_check=(-p build-logic)
 fi
 
-repo_root=$(git rev-parse --show-toplevel)
-
 # ktlint resolves `.editorconfig` relative to each file, so the build must run from the root.
-cd "$repo_root" || exit 1
+# (cd to repo_root above.)
 
 # Report only: never rewrite the index or the working tree, so a failed check cannot alter what is
 # about to be committed. `ktlintFormat` is the fix-it command, run deliberately by the contributor.
@@ -36,7 +64,7 @@ output=$(./gradlew --quiet ktlintCheck --console=plain 2>&1)
 status=$?
 
 if [ $status -eq 0 ] && [ ${#build_logic_check[@]} -gt 0 ]; then
-  output=$(./gradlew --quiet "${build_logic_check[@]}" ktlintCheck --console=plain 2>&1)
+  output=$(./gradlew --quiet ${build_logic_check[@]+"${build_logic_check[@]}"} ktlintCheck --console=plain 2>&1)
   status=$?
 fi
 

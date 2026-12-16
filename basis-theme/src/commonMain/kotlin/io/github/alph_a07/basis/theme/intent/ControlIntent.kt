@@ -15,7 +15,7 @@ import kotlinx.serialization.Serializable
  * @property mode Color modes generated for the resolved theme.
  * @property fonts Deep type locks such as per-level families and weight clamps; brand-level
  * typography identity belongs to [TypographyIdentity].
- * @property constraints Non-negotiable floors applied after all overrides.
+ * @property constraints Enforced floors applied after all overrides.
  */
 @Serializable
 public data class ControlIntent(

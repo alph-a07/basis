@@ -11,7 +11,6 @@ import io.github.alph_a07.basis.theme.tokens.core.resolveIn
  * @param value New OKLCH color value.
  * @return A copy of [ColorTokens] with the token updated.
  */
-@Suppress("LongMethod", "CyclomaticComplexMethod")
 public fun ColorTokens.replaceToken(path: ColorTokenPath, value: Oklch): ColorTokens = when (path) {
     ColorTokenPath.SurfaceDefault -> copy(surface = surface.copy(default = value))
     ColorTokenPath.SurfaceElevated -> copy(surface = surface.copy(elevated = value))

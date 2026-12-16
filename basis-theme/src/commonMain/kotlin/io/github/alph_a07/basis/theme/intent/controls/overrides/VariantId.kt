@@ -18,6 +18,7 @@ public data class VariantId internal constructor(
     public val name: String,
 ) {
 
+    /** Factory for [VariantId] values. */
     public companion object {
 
         /**

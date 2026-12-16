@@ -221,6 +221,7 @@ class SpOnlyFontSizeDetector : Detector(), SourceCodeScanner {
             value.toString()
         }
 
+    /** Shared detector constants and the reported [ISSUE]. */
     companion object {
         private const val DP_FQN = "androidx.compose.ui.unit.Dp"
         private const val DP_PACKAGE = "androidx.compose.ui.unit"
@@ -239,6 +240,7 @@ class SpOnlyFontSizeDetector : Detector(), SourceCodeScanner {
 
         private val NUMERIC_TYPES = setOf("int", "long", "float", "double", "short", "byte")
 
+        /** Issue reported for dp-based font sizes. */
         @JvmField
         val ISSUE: Issue =
             Issue.create(

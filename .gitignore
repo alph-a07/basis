@@ -37,6 +37,8 @@ kotlin-js-store/
 /.understand-anything/.trash-*/
 /.claude/skills/impeccable/
 /.agents/skills/impeccable/
+/.agents/.env-state.json
+/.agents/.gate-receipt.json
 skills-lock.json
 node_modules/
 dist/

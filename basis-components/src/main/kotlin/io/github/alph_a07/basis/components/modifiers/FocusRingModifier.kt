@@ -37,8 +37,8 @@ import io.github.alph_a07.basis.components.theme.locals.LocalBasisTheme
     sampleCode =
         "Box(\n" +
             "    modifier = Modifier\n" +
+            "        .focusable()\n" +
             "        .basisFocusRing(shape = RoundedCornerShape(BasisTheme.radius.level1.toDp()))\n" +
-            "        .basisClickable { /* action */ }\n" +
             ") {\n" +
             "    BasicText(\"Focusable Target\")\n" +
             "}",

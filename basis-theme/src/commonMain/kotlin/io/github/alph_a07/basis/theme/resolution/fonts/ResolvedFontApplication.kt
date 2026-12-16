@@ -1,6 +1,7 @@
 package io.github.alph_a07.basis.theme.resolution.fonts
 
 import io.github.alph_a07.basis.theme.core.FontWeightValue
+import io.github.alph_a07.basis.theme.intent.controls.FontFeatureSpec
 import io.github.alph_a07.basis.theme.intent.controls.WeightClamp
 import io.github.alph_a07.basis.theme.resolution.constants.FONT_MAX_WEIGHT
 import io.github.alph_a07.basis.theme.resolution.constants.FONT_MIN_WEIGHT
@@ -19,6 +20,7 @@ import io.github.alph_a07.basis.theme.tokens.typography.TypographyTokens
  * @param typography Typography tree to update.
  * @param fonts Resolved font role assignments.
  * @param weightClamps Per-level weight bounds from Control, keyed by token path.
+ * @param features Per-level OpenType feature tags from Control, keyed by token path.
  * @param isDark Whether the mode being resolved is Dark mode; when false, light-mode optical weight bias applies.
  * @return The typography tree with every family resolved, optical weights compensated, and clamps applied.
  */
@@ -26,6 +28,7 @@ internal fun applyResolvedFonts(
     typography: TypographyTokens,
     fonts: ResolvedFonts,
     weightClamps: Map<TypographyTokenPath, WeightClamp>,
+    features: Map<TypographyTokenPath, FontFeatureSpec> = emptyMap(),
     isDark: Boolean = true,
 ): TypographyTokens {
     fun role(current: TypeRole, path: TypographyTokenPath): TypeRole {
@@ -39,10 +42,12 @@ internal fun applyResolvedFonts(
             }
         val biasedWeight = offsetWeight(current.weight, opticalBias, family.isVariableWeightFont())
         val clampedWeight = weightClamps[path].clamp(biasedWeight, family.isVariableWeightFont())
+        val resolvedFeatures = features[path]?.features ?: emptySet()
 
         return current.copy(
             family = family,
             weight = clampedWeight,
+            features = resolvedFeatures,
         )
     }
 
